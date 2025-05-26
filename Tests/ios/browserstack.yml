@@ -1,0 +1,17 @@
+userName: ashishsharma_WR6DdO
+accessKey: BTaJ8qK7fxhzTTs6MEwc
+framework: robot
+app: ./pera-staging.ipa
+platforms:
+  - platformName: ios
+    deviceName: iPhone 14 Pro Max
+    platformVersion: 16
+  - platformName: ios
+    deviceName: iPhone XS
+    platformVersion: 15
+  - platformName: ios
+    deviceName: iPhone 11
+    platformVersion: 14
+browserstackLocal: true
+buildName: stage ios
+projectName: Pera Algo Wallet

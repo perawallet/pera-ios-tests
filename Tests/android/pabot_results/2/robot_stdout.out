@@ -1,0 +1,23 @@
+
+13:45:49 [browserstack_sdk.__init__][INFO] - Using existing app id bs://022fbabc7c692f2ccd73287a7402925d431e988b for hash : c8868c48e8fc27f8ec95d8e8fcdb84e7.
+
+13:45:49 [browserstack_sdk.__init__][INFO] - Using App : bs://022fbabc7c692f2ccd73287a7402925d431e988b.
+
+13:45:49 [browserstack_sdk.__init__][INFO] - Project and debug logs are captured by default. To disable, set disableAutoCaptureLogs: true in config.
+
+13:45:51 [browserstack_sdk.__init__][INFO] - Setting up for Browserstack, using framework: robot
+==============================================================================
+SingleTestAndroid                                                             
+==============================================================================
+Launch test on Pera app                                               
+13:45:51 [browserstack_sdk.__init__][INFO] - Completed setup!
+| PASS |
+------------------------------------------------------------------------------
+SingleTestAndroid                                                     | PASS |
+1 test, 1 passed, 0 failed
+==============================================================================
+Output:  /Users/anshoo/robot-appium-app-browserstack/Tests/android/pabot_results/2/output.xml
+
+13:47:05 [browserstack_sdk.__init__][INFO] - Handling session close
+
+13:47:05 [browserstack_sdk.__init__][INFO] - All done!

@@ -1,0 +1,24 @@
+userName: ashishsharma_WR6DdO
+accessKey: BTaJ8qK7fxhzTTs6MEwc
+framework: robot
+app: ./app.apk
+platforms:
+  - platformName: android
+    deviceName: Samsung Galaxy S22 Ultra
+    platformVersion: 12.0
+  - platformName: android
+    deviceName: Google Pixel 7 Pro
+    platformVersion: 13.0
+  - platformName: android
+    deviceName: OnePlus 9
+    platformVersion: 11.0
+parallelsPerPlatform: 1
+browserstackLocal: true
+buildName: stage-android
+projectName: Pera Algo Wallet
+CUSTOM_TAG_1: "You can set a custom Build Tag here"
+# Use CUSTOM_TAG_<N> and set more build tags as you need.
+debug: true
+networkLogs: true
+percy: true
+percyCaptureMode: auto
