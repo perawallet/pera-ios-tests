@@ -1,3 +1,14 @@
+*** Settings ***
+Resource    ../common/KeywordsFile.robot
+Test Setup     Open Test Application    platform=android
+Test Teardown  Close app
+
+*** Test Cases ***
+Launch test on Pera app
+    Validate splash screen with Welcome to Pera Wallet & Create a new account texts
+    Validate Create a new account in pera app
+    Add Another Account with Predefined/random account name
+
 # *** Settings ***
 # Library    AppiumLibrary
 # Library    OperatingSystem
@@ -35,23 +46,3 @@
 #     Validate splash screen with Welcome to Pera Wallet & Create a new account texts
 #     Validate Create a new account in pera app
 #     Add Another Account with Predefined/random account name
-
-*** Settings ***
-Library    AppiumLibrary
-Resource   ../common/KeywordsFile.robot
-
-Test Setup     Open app
-Test Teardown  Close app
-
-*** Keywords ***
-Open app
-    Open Application    http://${BROWSERSTACK_USERNAME}:${BROWSERSTACK_ACCESS_KEY}@hub-cloud.browserstack.com/wd/hub
-    Set Appium Timeout    30 seconds
-    Sleep    5s
-    Capture Page Screenshot    app_launched_android.png
-
-*** Test Cases ***
-Launch test on Pera app
-    Validate splash screen with Welcome to Pera Wallet & Create a new account texts
-    Validate Create a new account in pera app
-    Add Another Account with Predefined/random account name
