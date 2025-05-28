@@ -1,12 +1,13 @@
 *** Settings ***
 Library    AppiumLibrary
-Library    BuiltIn
+# Library    BuiltIn
 
 *** Variables ***
 # BrowserStack credentials
 ${BROWSERSTACK_USERNAME}    ashishsharma_WR6DdO
 ${BROWSERSTACK_ACCESS_KEY}  BTaJ8qK7fxhzTTs6MEwc
-# Create account Using UiSelector format from Appium Inspector
+
+# Android elements
 ${CREATE_ACCOUNT_BUTTON}    xpath=//android.widget.TextView[@text="Create a new account"]
 ${ACCOUNT_NAME_FIELD}       xpath=//android.widget.EditText[@resource-id="com.algorand.android:id/textInputEditText"]
 ${FINISH_BUTTON}           xpath=//android.widget.Button[@resource-id="com.algorand.android:id/nextButton"]
@@ -14,11 +15,25 @@ ${TEST_ACCOUNT_NAME}       Ashish
 # After account creation
 ${Plus_button_}        xpath=//android.widget.Button[@resource-id="com.algorand.android:id/secondaryButton"]
 
+# iOS elements
+${CREATE_ACCOUNT_BUTTON_IOS}    xpath=//XCUIElementTypeStaticText[@name="Create a new account"]
+${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
+${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeTextField[@value="MQVRTR...S7N76E"]
+${FINISH_BUTTON_IOS}           xpath=//XCUIElementTypeStaticText[@name="Finish Account Creation"]
+${TEST_ACCOUNT_NAME_IOS}       Ashish
+${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not now"]
+${Start_Using_Pera_Wallet}        xpath=//XCUIElementTypeButton[@name="Start Using Pera Wallet"]
+${Allow_Notification}        xpath=//XCUIElementTypeButton[@name="Allow"]
+${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
+${Cross_icon_ios}    accessibilityid=icon close
+
+
 
 *** Keywords ***
 Close app
     Close Application
 
+#Android app test case
 Validate splash screen with Welcome to Pera Wallet & Create a new account texts
     # Wait with retries and debugging
     Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_ACCOUNT_BUTTON}
@@ -47,3 +62,37 @@ Add Another Account with Predefined/random account name
     # Click the finish button to complete account creation
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=10s
     Click Element    ${FINISH_BUTTON}
+
+# iOS app test case
+Validate splash screen with Welcome to Pera Wallet & Create a new account texts iOS
+    # Wait with retries and debugging
+    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    
+    # Debugging info
+    Capture Page Screenshot
+    ${source}=    Get Source
+    Log    ${source}
+Validate Create a new account in pera app iOS
+    # Recorded steps from Appium Inspector
+    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    
+    Wait Until Element Is Visible    ${Skip_button_IOS}    timeout=15s
+    Click Element    ${Skip_button_IOS}
+    
+    Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
+    Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
+    
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=10s
+    Click Element    ${Pin_Not_Now_button_IOS}
+    Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=10s
+    Click Element    ${Start_Using_Pera_Wallet}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Click Element    ${Allow_Notification}
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Page Contains Element    ${Cross_icon_ios}    timeout=30s
+    Click Element    ${Cross_icon_ios}
+        

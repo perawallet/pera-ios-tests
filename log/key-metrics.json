@@ -1,0 +1,62 @@
+[
+    {
+        "duration": 1073.22705078125,
+        "name": "sdk:automate:hub-management",
+        "startTime": 1748423093915.502,
+        "worker": 38128,
+        "status": true,
+        "failure": null,
+        "details": null,
+        "entryType": "measure",
+        "platform": 0,
+        "command": null,
+        "testName": null,
+        "hookType": null,
+        "cli": false
+    },
+    {
+        "duration": 1471.18798828125,
+        "name": "sdk:testhub",
+        "startTime": 1748423097592.652,
+        "worker": 38128,
+        "status": true,
+        "failure": null,
+        "details": null,
+        "entryType": "measure",
+        "platform": 0,
+        "command": null,
+        "testName": null,
+        "hookType": null,
+        "cli": false
+    },
+    {
+        "duration": 6464.3779296875,
+        "name": "sdk:automate:local",
+        "startTime": 1748423099065.167,
+        "worker": 38128,
+        "status": true,
+        "failure": null,
+        "details": null,
+        "entryType": "measure",
+        "platform": 0,
+        "command": null,
+        "testName": null,
+        "hookType": null,
+        "cli": false
+    },
+    {
+        "duration": 913.7958984375,
+        "name": "sdk:automate:hub-management",
+        "startTime": 1748423105822.051,
+        "worker": 38204,
+        "status": true,
+        "failure": null,
+        "details": null,
+        "entryType": "measure",
+        "platform": 0,
+        "command": null,
+        "testName": null,
+        "hookType": null,
+        "cli": false
+    }
+]

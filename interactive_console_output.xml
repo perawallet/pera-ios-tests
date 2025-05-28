@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.0 (Python 3.9.6 on darwin)" generated="2025-05-25T21:09:05.616700" rpa="false" schemaversion="5">
+<robot generator="Robot 7.0 (Python 3.9.6 on darwin)" generated="2025-05-27T13:26:01.965994" rpa="false" schemaversion="5">
 <suite id="s1" name="Robot Interactive Console" source="/Users/anshoo/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored/robotframework_interactive/robot_interactive_console.robot">
 <test id="s1-t1" name="Default Task/Test" line="5">
 <kw name="Interpreter Main Loop" owner="MainLoop">
-<status status="PASS" start="2025-05-25T21:09:05.625941" elapsed="2.759788"/>
+<status status="PASS" start="2025-05-27T13:26:01.974917" elapsed="8.324394"/>
 </kw>
-<status status="PASS" start="2025-05-25T21:09:05.625763" elapsed="2.760151"/>
+<status status="PASS" start="2025-05-27T13:26:01.974747" elapsed="8.324878"/>
 </test>
-<status status="PASS" start="2025-05-25T21:09:05.617250" elapsed="2.769220"/>
+<status status="PASS" start="2025-05-27T13:26:01.966495" elapsed="8.333791"/>
 </suite>
 <statistics>
 <total>
@@ -20,6 +20,6 @@
 </suite>
 </statistics>
 <errors>
-<msg time="2025-05-25T21:09:05.614482" level="WARN">Error in file '/Users/anshoo/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored/robotframework_interactive/robot_interactive_console.robot' on line 4: Singular section headers like '*** Test Case ***' are deprecated. Use plural format like '*** Test Cases ***' instead.</msg>
+<msg time="2025-05-27T13:26:01.963824" level="WARN">Error in file '/Users/anshoo/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored/robotframework_interactive/robot_interactive_console.robot' on line 4: Singular section headers like '*** Test Case ***' are deprecated. Use plural format like '*** Test Cases ***' instead.</msg>
 </errors>
 </robot>

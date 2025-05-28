@@ -1,0 +1,111 @@
+# Mobile App Binaries
+*.apk
+*.ipa
+*.aab
+
+# Virtual Environment files
+.venv/
+venv/
+env/
+bin/
+lib/
+pyvenv.cfg
+.Python
+
+# Python cache and artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Robot Framework outputs
+output.xml
+log.html
+report.html
+pabot_results/
+*.png
+*.jpg
+
+# Node.js/JavaScript
+node_modules/
+package-lock.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local configuration files
+config.json
+.pabotsuitenames
+
+# Allure reports
+Allure_Report/
+output/
+
+# Test data and temporary files
+CACHEDIR.TAG
+*-1328582833
+
+# Version numbers (appears to be accidental inclusions)
+=0.9.4
+=0.10.0
+=1.0.0
+=1.1.0
+=1.5.3
+=1.6.1
+=2.0.0
+=2.10.1
+=2.12.0
+=2.13.2
+=2.29.0
+=3.1.2
+=3.3.3
+=4.17.3
+=6.0
+=6.0.0
+=6.0.2
+=7.3.1
+=9.5.0
+# Python-specific
+__pycache__/
+*.pyc
+.venv/
+env/
+*.egg-info/
+
+# Robot Framework-specific
+output.xml
+log.html
+report.html
+pabot_results/
+.pabotsuitenames
+
+# Appium-related (depending on your setup)
+node_modules/  # If you have any Node.js dependencies
+app/build/     # Android app build artifacts
+app/outputs/
+*.apk          # If you don't want to track specific APKs
+*.ipa          # If you don't want to track specific IPAs
+
+# OS-specific
+.DS_Store      # macOS Finder metadata
+.AppleDouble
+
+# Editor/IDE-specific
+.vscode/
+.idea/
+
+# Other temporary or sensitive files
+*.log
+*.swp
+*.bak
