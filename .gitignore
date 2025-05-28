@@ -39,6 +39,8 @@ app/outputs/
 output.xml
 log.html
 report.html
+interactive_console_output.xml
+local.log
 
 # Pabot parallel execution results directory
 pabot_results/
