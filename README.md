@@ -1,6 +1,6 @@
 # robot-appium-app-browserstack
 
-This repository demonstrates how to run Appium Python tests on BrowserStack App Automate.
+This repository demonstrates how to run Appium Python tests on BrowserStack App Automate for Pera.
 
 ## Based on
 
