@@ -97,4 +97,4 @@ config.json
 # Other common temporary or cache directories/files
 CACHEDIR.TAG
 *.bak
-*.tmp
+*.tmpenv/
