@@ -1,3 +1,38 @@
+# macOS
+.DS_Store
+
+# Logs/Reports
+log/
+*.log
+pabot_results/
+*.xml
+*.out
+
+# Binaries
+*.apk
+*.ipa
+
+# Temporary files
+key-metrics.json.lock
+# Python
+env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs/Temp files
+*.log
+*.lock
+key-metrics.json  # Add if it's auto-generated
 # --- Virtual Environment Files ---
 # Ignore the virtual environment directory itself
 .venv/
