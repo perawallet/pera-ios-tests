@@ -100,3 +100,64 @@ config.json
 CACHEDIR.TAG
 *.bak
 *.tmpenv/
+.DS_Store
+
+# Virtual Environment Files
+.venv/
+venv/
+env/
+*.pyenv/
+*.virtualenv/
+pyvenv.cfg
+.Python
+
+# Python Cache and Artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Mobile App Binaries
+*.apk
+*.ipa
+*.aab
+
+# Robot Framework Outputs and Logs
+output.xml
+log.html
+report.html
+pabot_results/
+results/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.log
+
+# Node.js/JavaScript Dependencies (If applicable)
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# System Files
+.DS_Store
+.AppleDouble
+Thumbs.db
+
+# Local Configuration and Temporary Files
+config.json
+.pabotsuitenames
+CACHEDIR.TAG
+*.bak
+*.tmp
