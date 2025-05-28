@@ -92,7 +92,7 @@ Thumbs.db
 # --- Local Configuration and Temporary Files ---
 # Local configuration files that should not be committed
 config.json
-.pabotsuitenames # Pabot specific file
+.pabotsuitenames
 
 # Other common temporary or cache directories/files
 CACHEDIR.TAG
