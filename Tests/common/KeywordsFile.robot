@@ -14,22 +14,25 @@ ${TEST_ACCOUNT_NAME}       Ashish
 ${Plus_button_}        xpath=//android.widget.Button[@resource-id="com.algorand.android:id/secondaryButton"]
 
 # iOS elements
-${CREATE_ACCOUNT_BUTTON_IOS}    xpath=//XCUIElementTypeStaticText[@name="Create a new account"]
+${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=Create a new wallet
+${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=Import an account
+${Clear_Text_IOS}       accessibility_id=Clear text
 ${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
-${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeTextField[@value="MQVRTR...S7N76E"]
+${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextField[2]
 ${FINISH_BUTTON_IOS}           xpath=//XCUIElementTypeStaticText[@name="Finish Account Creation"]
 ${TEST_ACCOUNT_NAME_IOS}       Ashish
 ${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not now"]
 ${Start_Using_Pera_Wallet}        xpath=//XCUIElementTypeButton[@name="Start Using Pera Wallet"]
 ${Allow_Notification}        xpath=//XCUIElementTypeButton[@name="Allow"]
 ${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
-${Cross_icon_ios}    accessibilityid=icon close
+${Cross_icon_ios}        xpath=//XCUIElementTypeButton[@name="icon close"]
+
 
 *** Keywords ***
 
 Close app
     Close Application
-
+# Android app test case
 Validate splash screen with Welcome to Pera Wallet & Create a new account texts
     Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_ACCOUNT_BUTTON}
     Capture Page Screenshot
@@ -51,9 +54,10 @@ Add Another Account with Predefined/random account name
     Click Element    ${CREATE_ACCOUNT_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=10s
     Click Element    ${FINISH_BUTTON}
-
+# iOS app test case
 Validate splash screen with Welcome to Pera Wallet & Create a new account texts iOS
     Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${IMPORT_ACCOUNT_BUTTON_IOS}
     Capture Page Screenshot
     ${source}=    Get Source
     Log    ${source}
@@ -61,18 +65,24 @@ Validate splash screen with Welcome to Pera Wallet & Create a new account texts 
 Validate Create a new account in pera app iOS
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Skip_button_IOS}    timeout=15s
-    Click Element    ${Skip_button_IOS}
+    # Wait Until Element Is Visible    ${Skip_button_IOS}    timeout=15s
+    # Click Element    ${Skip_button_IOS}
     Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
     Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=10s
-    Click Element    ${Pin_Not_Now_button_IOS}
-    Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=10s
-    Click Element    ${Start_Using_Pera_Wallet}
+    # Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=10s
+    # Click Element    ${Pin_Not_Now_button_IOS}
+    # Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=10s
+    # Click Element    ${Start_Using_Pera_Wallet}
     Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
     Click Element    ${Allow_Notification}
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Click Element    ${FINISH_BUTTON_IOS}
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
     Click Element    ${Plus_button_IOS}
     Wait Until Page Contains Element    ${Cross_icon_ios}    timeout=30s
@@ -89,9 +99,11 @@ Open iOS Application
     ...    platformName=ios
     ...    platformVersion=16
     ...    deviceName=iPhone 14 Pro
-    ...    app=bs://a428b3473a2bb67020606faa425127683564b485
+    ...    app=bs://724bc7ab6e2485e11ac6c5e9bafeb2a27ecb7ed0
     ...    automationName=XCUITest
     ...    autoGrantPermissions=true
+    ...    projectName=Pera Algo Wallet iOS
+    ...    buildName=PERA iOS - #7174
     Open Application    http://${BROWSERSTACK_USERNAME}:${BROWSERSTACK_ACCESS_KEY}@hub-cloud.browserstack.com/wd/hub    &{caps}
 
 Open Android Application
