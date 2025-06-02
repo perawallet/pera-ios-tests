@@ -107,3 +107,10 @@ browserstack-sdk robot Tests/ios/SingleTestiOS.robot
 You can run specific test cases by appending them to the command.
 
 View Results: Test execution results and debugging information can be found on the BrowserStack App Automate dashboard.
+
+
+
+
+####Testing
+
+This project is tested with BrowserStack (open source license).

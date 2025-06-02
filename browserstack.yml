@@ -19,7 +19,7 @@ debug: true
 # Device capabilities
 capabilities:
   ios:
-    app: bs://a428b3473a2bb67020606faa425127683564b485
+    app: bs://724bc7ab6e2485e11ac6c5e9bafeb2a27ecb7ed0
     platformName: ios
     platformVersion: "16"
     deviceName: iPhone 14 Pro
