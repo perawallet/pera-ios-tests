@@ -1,5 +1,6 @@
 *** Settings ***
-Resource    ../common/KeywordsFile.robot
+Resource    ../../Resources/keywords/common_keyword.robot
+Resource    ../../Resources/keywords/ios/onboarding_keywords.robot
 Test Setup     Open Test Application    platform=ios
 Test Teardown  Close app
 

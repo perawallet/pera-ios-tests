@@ -2,6 +2,10 @@
 
 This repository contains the automation framework and test scripts for the Pera Algo Wallet application. The framework is built using Robot Framework and Appium, leveraging Python for extended functionality.
 
+## Testing
+
+This project is tested with BrowserStack (open source license).
+
 ## Overview
 
 This automation suite aims to provide comprehensive testing for the Pera Algo Wallet mobile application on both Android and iOS platforms. It includes tests for various functionalities, ensuring the stability and reliability of the wallet.
@@ -107,10 +111,3 @@ browserstack-sdk robot Tests/ios/SingleTestiOS.robot
 You can run specific test cases by appending them to the command.
 
 View Results: Test execution results and debugging information can be found on the BrowserStack App Automate dashboard.
-
-
-
-
-####Testing
-
-This project is tested with BrowserStack (open source license).

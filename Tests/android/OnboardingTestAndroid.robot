@@ -1,0 +1,11 @@
+*** Settings ***
+Resource    ../../Resources/keywords/common_keyword.robot
+Resource    ../../Resources/keywords/android/oboarding_keywords.robot
+Test Setup     Open Test Application    platform=android
+Test Teardown  Close app
+
+*** Test Cases ***
+Launch test on Pera app
+    Validate splash screen with Welcome to Pera Wallet & Create a new account texts
+    Validate Create a new account in pera app
+    Add Another Account with Predefined/random account name
