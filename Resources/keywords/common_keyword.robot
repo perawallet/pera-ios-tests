@@ -16,7 +16,7 @@ Open Test Application
     ...    ELSE    Open Android Application
 
 Open iOS Application
-    ${caps}=    Create Dictionary
+    ${iOS_caps}=    Create Dictionary
     ...    platformName=ios
     ...    platformVersion=16
     ...    deviceName=iPhone 14 Pro
@@ -25,10 +25,10 @@ Open iOS Application
     ...    autoGrantPermissions=true
     ...    projectName=Pera Algo Wallet iOS
     ...    buildName=PERA iOS - #7174
-    Open Application    http://${BROWSERSTACK_USERNAME}:${BROWSERSTACK_ACCESS_KEY}@hub-cloud.browserstack.com/wd/hub    &{caps}
+    Open Application    ${REMOTE_URL}    &{iOS_caps}
 
 Open Android Application
-    ${caps}=    Create Dictionary
+    ${Android_caps}=    Create Dictionary
     ...    platformName=android
     ...    platformVersion=12.0
     ...    deviceName=Samsung Galaxy S22 Ultra
@@ -37,4 +37,4 @@ Open Android Application
     ...    autoGrantPermissions=true
     ...    projectName=Pera Algo Wallet Android
     ...    buildName=PERA Android - #0000
-    Open Application    http://${BROWSERSTACK_USERNAME}:${BROWSERSTACK_ACCESS_KEY}@hub-cloud.browserstack.com/wd/hub    &{caps}
+    Open Application    ${REMOTE_URL}    &{Android_caps}
