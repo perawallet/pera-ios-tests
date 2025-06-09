@@ -71,6 +71,7 @@ robotframework-pythonlibcore==4.4.1
 robotframework-retryfailed==0.2.0
 robotframework-seleniumlibrary==6.7.1
 robotframework-stacktrace==0.4.1
+robotframework-csvlibrary==0.0.5
 selenium==4.26.0
 six==1.17.0
 smmap==5.0.2

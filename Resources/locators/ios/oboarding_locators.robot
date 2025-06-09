@@ -7,6 +7,7 @@ Library    AppiumLibrary
 # iOS elements
 ${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=Create a new wallet
 ${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=Import an account
+${skip_button_on_import_account_IOS}    xpath=//XCUIElementTypeStaticText[@name="Skip"]
 ${Clear_Text_IOS}       accessibility_id=Clear text
 ${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
 ${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextField[2]
@@ -120,9 +121,47 @@ ${25Recovery_Passphrase23_IOS}    afraid
 ${25Recovery_Passphrase24_IOS}    about
 ${25Recovery_Passphrase25_IOS}    edge
 
+# Recovery Passphrase values for Rekeyed wallets
+${Recovery_Passphrase1}     noodle
+${Recovery_Passphrase2}     limit
+${Recovery_Passphrase3}     lobster
+${Recovery_Passphrase4}     bitter
+${Recovery_Passphrase5}     harbor
+${Recovery_Passphrase6}     dish
+${Recovery_Passphrase7}     radar
+${Recovery_Passphrase8}     shallow
+${Recovery_Passphrase9}     helmet
+${Recovery_Passphrase10}    bubble
+${Recovery_Passphrase11}    human
+${Recovery_Passphrase12}    tourist
+${Recovery_Passphrase13}    purpose
+${Recovery_Passphrase14}    steak
+${Recovery_Passphrase15}    car
+${Recovery_Passphrase16}    mother
+${Recovery_Passphrase17}    test
+${Recovery_Passphrase18}    mutual
+${Recovery_Passphrase19}    fringe
+${Recovery_Passphrase20}    buffalo
+${Recovery_Passphrase21}    behave
+${Recovery_Passphrase22}    reject
+${Recovery_Passphrase23}    tilt
+${Recovery_Passphrase24}    news
+
 ${Recover_button_after_passphrase_IOS}    xpath=//XCUIElementTypeStaticText[@name="Recover"]
 ${Select_all_accounts_to_recover_IOS}    xpath=//XCUIElementTypeButton[@name="Select all"]
 ${Continue_button_no_rekey_account_screen_IOS}    xpath=//XCUIElementTypeButton[@name="Continue"]
 ${Countine_button_Congratulations_screen_IOS}    xpath=//XCUIElementTypeStaticText[@name="Continue"]
 ${Import_wallet_IOS}    accessibility_id=Import a wallet
 ${Start_Using_Pera_Wallet_button_IOS}    xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
+${Setting_button_IOS}    xpath=//XCUIElementTypeButton[@name="Settings"]
+${Get_Help_IOS}    accessibility_id=Get Help
+${Developer_Settings_IOS}    xpath=//XCUIElementTypeStaticText[@name="Developer Settings"]
+${Node_Settings_IOS}    accessibility_id=Node Settings
+${TestNet_IOS}    accessibility_id=TestNet
+${TestNeet_radio_button_IOS}    accessibility_id=icon-radio-unselected
+${Back_button_IOS}    accessibility_id=icon back
+${Home_IOS}    xpath=//XCUIElementTypeButton[@name="Home"]
+${Select_Rekey_Accounts_IOS}    xpath=//XCUIElementTypeButton[@name="icon-checkbox-unselected"]
+${Choose_Rekeyed_Account_IOS}    accessibility_id=Choose accounts to add
+${Skip_Rekeyed_Account_IOS}    accessibility_id=Skip for now
+${Portfolio_Value_Home_IOS}    accessibility_id=Portfolio Value

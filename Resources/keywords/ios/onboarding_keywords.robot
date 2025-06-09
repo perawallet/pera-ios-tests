@@ -1,5 +1,6 @@
 *** Settings ***
 Library    AppiumLibrary
+Library    CSVLibrary
 Resource    ../../locators/ios/oboarding_locators.robot
 # Library    OperatingSystem
 
@@ -134,4 +135,80 @@ Import an account via recovery passphrase
     # Click Element    ${Start_Using_Pera_Wallet_button_IOS}
     # Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
     # Click Element    ${Allow_Notification}
+    Capture Page Screenshot
+
+Change Node to Testnet from Mainnet & Import an Rekeyed account via recovery passphrase
+    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Click Element    ${Allow_Notification}
+    Wait Until Element Is Visible    ${Setting_button_IOS}    timeout=10s
+    Click Element    ${Setting_button_IOS}
+    Scroll Down    ${Get_Help_IOS}
+    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=30s
+    Click Element    ${Developer_Settings_IOS}
+    Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=10s
+    Click Element    ${Node_Settings_IOS}
+    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=10s
+    Click Element    ${TestNet_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=10s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=10s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Home_IOS}    timeout=10s
+    Click Element    ${Home_IOS}
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=10s
+    Click Element    ${Import_wallet_IOS}
+    Wait Until Element Is Visible    ${Recover_Account_IOS}    timeout=15
+    Click Element    ${Recover_Account_IOS}
+    Wait Until Page Contains Element    ${Universal_Wallet24_IOS}    timeout=15
+    Click Element    ${Universal_Wallet24_IOS}
+    Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
+    Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
+    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=10
+    # Input the 24 words recovery passphrase
+    Input Text    ${Enter_Recovery_Passphrase1_IOS}     ${Recovery_Passphrase1}
+    Input Text    ${Enter_Recovery_Passphrase2_IOS}     ${Recovery_Passphrase2}
+    Input Text    ${Enter_Recovery_Passphrase3_IOS}     ${Recovery_Passphrase3}
+    Input Text    ${Enter_Recovery_Passphrase4_IOS}     ${Recovery_Passphrase4}
+    Input Text    ${Enter_Recovery_Passphrase5_IOS}     ${Recovery_Passphrase5}
+    Input Text    ${Enter_Recovery_Passphrase6_IOS}     ${Recovery_Passphrase6}
+    Input Text    ${Enter_Recovery_Passphrase7_IOS}     ${Recovery_Passphrase7}
+    Input Text    ${Enter_Recovery_Passphrase8_IOS}     ${Recovery_Passphrase8}
+    Input Text    ${Enter_Recovery_Passphrase9_IOS}     ${Recovery_Passphrase9}
+    Input Text    ${Enter_Recovery_Passphrase10_IOS}    ${Recovery_Passphrase10}
+    Input Text    ${Enter_Recovery_Passphrase11_IOS}    ${Recovery_Passphrase11}
+    Input Text    ${Enter_Recovery_Passphrase12_IOS}    ${Recovery_Passphrase12}
+    Input Text    ${Enter_24Recovery_Passphrase13_IOS}    ${Recovery_Passphrase13}
+    Input Text    ${Enter_24Recovery_Passphrase14_IOS}    ${Recovery_Passphrase14}
+    Input Text    ${Enter_24Recovery_Passphrase15_IOS}    ${Recovery_Passphrase15}
+    Input Text    ${Enter_24Recovery_Passphrase16_IOS}    ${Recovery_Passphrase16}
+    Input Text    ${Enter_24Recovery_Passphrase17_IOS}    ${Recovery_Passphrase17}
+    Input Text    ${Enter_24Recovery_Passphrase18_IOS}    ${Recovery_Passphrase18}
+    Input Text    ${Enter_24Recovery_Passphrase19_IOS}    ${Recovery_Passphrase19}
+    Input Text    ${Enter_24Recovery_Passphrase20_IOS}    ${Recovery_Passphrase20}
+    Input Text    ${Enter_24Recovery_Passphrase21_IOS}    ${Recovery_Passphrase21}
+    Input Text    ${Enter_24Recovery_Passphrase22_IOS}    ${Recovery_Passphrase22}
+    Input Text    ${Enter_24Recovery_Passphrase23_IOS}    ${Recovery_Passphrase23}
+    Input Text    ${Enter_24Recovery_Passphrase24_IOS}    ${Recovery_Passphrase24}
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=10
+    Click Element    ${Recover_button_after_passphrase_IOS}
+    Wait Until Element Is Visible    ${Select_all_accounts_to_recover_IOS}    timeout=30s
+    Click Element    ${Select_all_accounts_to_recover_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Select_Rekey_Accounts_IOS}    timeout=30s
+    Click Element    ${Select_Rekey_Accounts_IOS}
+    Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+    Click Element    ${Choose_Rekeyed_Account_IOS}
+    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
+    Click Element    ${Countine_button_Congratulations_screen_IOS}
+    Wait Until Element Is Visible    ${Portfolio_Value_Home_IOS}    timeout=10s
+    # ${Home_Portfolio}    Get Text    ${Portfolio_Value_Home_IOS}
+    # Log To Console    ${Home_Portfolio}
+    Element Should Contain Text    ${Portfolio_Value_Home_IOS}  Portfolio Value
     Capture Page Screenshot
