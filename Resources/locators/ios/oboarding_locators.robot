@@ -16,6 +16,8 @@ ${TEST_ACCOUNT_NAME_IOS}       Ashish
 ${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not now"]
 ${Start_Using_Pera_Wallet}        xpath=//XCUIElementTypeButton[@name="Start Using Pera Wallet"]
 ${Allow_Notification}        xpath=//XCUIElementTypeButton[@name="Allow"]
+${Allow_Camera_IOS}        xpath=//XCUIElementTypeButton[@name="Allow"]
+${Don’t_Allow_IOS}        accessibility_id=Don’t Allow
 ${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
 ${Cross_icon_ios}        xpath=//XCUIElementTypeButton[@name="icon close"]
 ${Recover_Account_IOS}        accessibility_id=Recover an account
@@ -122,30 +124,31 @@ ${25Recovery_Passphrase24_IOS}    about
 ${25Recovery_Passphrase25_IOS}    edge
 
 # Recovery Passphrase values for Rekeyed wallets
-${Recovery_Passphrase1}     noodle
-${Recovery_Passphrase2}     limit
-${Recovery_Passphrase3}     lobster
-${Recovery_Passphrase4}     bitter
-${Recovery_Passphrase5}     harbor
-${Recovery_Passphrase6}     dish
-${Recovery_Passphrase7}     radar
-${Recovery_Passphrase8}     shallow
-${Recovery_Passphrase9}     helmet
-${Recovery_Passphrase10}    bubble
-${Recovery_Passphrase11}    human
-${Recovery_Passphrase12}    tourist
-${Recovery_Passphrase13}    purpose
-${Recovery_Passphrase14}    steak
-${Recovery_Passphrase15}    car
-${Recovery_Passphrase16}    mother
-${Recovery_Passphrase17}    test
-${Recovery_Passphrase18}    mutual
-${Recovery_Passphrase19}    fringe
-${Recovery_Passphrase20}    buffalo
-${Recovery_Passphrase21}    behave
-${Recovery_Passphrase22}    reject
-${Recovery_Passphrase23}    tilt
-${Recovery_Passphrase24}    news
+${Recovery_Passphrase1}     reward
+${Recovery_Passphrase2}     horse
+${Recovery_Passphrase3}     dinosaur
+${Recovery_Passphrase4}     remove
+${Recovery_Passphrase5}     whip
+${Recovery_Passphrase6}     vintage
+${Recovery_Passphrase7}     disease
+${Recovery_Passphrase8}     angry
+${Recovery_Passphrase9}     seed
+${Recovery_Passphrase10}    hood
+${Recovery_Passphrase11}    cave
+${Recovery_Passphrase12}    welcome
+${Recovery_Passphrase13}    happy
+${Recovery_Passphrase14}    glance
+${Recovery_Passphrase15}    clinic
+${Recovery_Passphrase16}    runway
+${Recovery_Passphrase17}    movie
+${Recovery_Passphrase18}    angry
+${Recovery_Passphrase19}    school
+${Recovery_Passphrase20}    pride
+${Recovery_Passphrase21}    age
+${Recovery_Passphrase22}    inhale
+${Recovery_Passphrase23}    shy
+${Recovery_Passphrase24}    basic
+
 
 ${Recover_button_after_passphrase_IOS}    xpath=//XCUIElementTypeStaticText[@name="Recover"]
 ${Select_all_accounts_to_recover_IOS}    xpath=//XCUIElementTypeButton[@name="Select all"]
@@ -165,3 +168,23 @@ ${Select_Rekey_Accounts_IOS}    xpath=//XCUIElementTypeButton[@name="icon-checkb
 ${Choose_Rekeyed_Account_IOS}    accessibility_id=Choose accounts to add
 ${Skip_Rekeyed_Account_IOS}    accessibility_id=Skip for now
 ${Portfolio_Value_Home_IOS}    accessibility_id=Portfolio Value
+${Icon_rekeyed_account_IOS}    accessibility_id=Rekeyed Account
+${More_button_IOS}    xpath=//XCUIElementTypeButton[@name="More"]
+${Rekey_Standard_Account_IOS}    accessibility_id=Rekey to Standard Account
+${Start_Rekey_Process_IOS}    xpath=//XCUIElementTypeStaticText[@name="Start process"]
+${Select_Account_To_Rekey_IOS}    xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[3]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther[1]
+${Confirm_Rekeying_IOS}    xpath=//XCUIElementTypeStaticText[@name="Confirm"]
+${Confirm_Rekeying_Again_IOS}    xpath=(//XCUIElementTypeStaticText[@name="Confirm"])[2]
+${Done_Button_Acount_Rekeyed_Account_IOS}    xpath=//XCUIElementTypeStaticText[@name="Done"]
+
+${Recover_account_with_QR_code_IOS}    accessibility_id=Recover an account with QR code
+${QR_SCANNER_VIEW_IOS}    xpath=//XCUIElementTypeImage
+#     //XCUIElementTypeImage[@name="img-qr-overlay-center"]
+${Scan_QR_Code_IOS}    accessibility_id=img-qr-overlay-center
+${QR_CODE_IMAGE_PATH}    /Users/anshoo/robot-appium-app-browserstack/QR.png
+${Account_locators_on_Home_IOS}    xpath=//XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
+${Rescan_Rekeyed_Accounts_IOS}    accessibility_id=Rescan Rekeyed Accounts
+*** Variables ***
+${UPLOAD_FROM_GALLERY_BUTTON}    accessibility_id=Upload from Gallery
+${GALLERY_IMAGE}                 xpath=//XCUIElementTypeCell[1]  # First image in gallery
+${CONFIRM_BUTTON}               accessibility_id=Confirm
