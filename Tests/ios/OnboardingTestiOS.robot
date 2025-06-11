@@ -11,5 +11,8 @@ Test app launch & account creation test on Pera iOS app
 Test Importing of account via 24 and 25 words recovery passphares for Universal and Algo25 wallets
     Import an account via recovery passphrase
 Test Node change & Importing of Rekeyed account
-    Change Node to Testnet from Mainnet & Import an Rekeyed account via recovery passphrase
-        
+    Import an Rekeyed account via recovery passphrase - Testnet
+Test Importing of account via QR Code
+    Import an account via QR Code
+Test Scan for rekeyed accounts after importing an account
+    Scan for rekeyed accounts
