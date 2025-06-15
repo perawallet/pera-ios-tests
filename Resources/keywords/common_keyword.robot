@@ -30,8 +30,8 @@ Open iOS Application
 Open Android Application
     ${Android_caps}=    Create Dictionary
     ...    platformName=android
-    ...    platformVersion=12.0
-    ...    deviceName=Samsung Galaxy S22 Ultra
+    ...    platformVersion=14.0
+    ...    deviceName=Samsung Galaxy S24 Ultra
     ...    app=bs://022fbabc7c692f2ccd73287a7402925d431e988b
     ...    automationName=UiAutomator2
     ...    autoGrantPermissions=true

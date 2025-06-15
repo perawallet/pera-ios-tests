@@ -13,3 +13,5 @@ Test for importing options & Recovery Account via Passphrase
     Recover an account via passphrase
 Test Changing Node Settings & Import rekeyed account
     Import Rekeyed Account
+Test for Rescan Rekeyed Account & Rescan Account
+    Scan for rekeyed account
