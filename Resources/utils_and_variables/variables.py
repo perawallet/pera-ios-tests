@@ -6,7 +6,7 @@ BROWSERSTACK_URL = "https://hub-cloud.browserstack.com/wd/hub"
 BROWSERSTACK_APP_ID_IOS = "bs://724bc7ab6e2485e11ac6c5e9bafeb2a27ecb7ed0"
 BROWSERSTACK_APP_ID_ANDROID = "bs://022fbabc7c692f2ccd73287a7402925d431e988b"
 PROJECT_NAME = "Pera Algo Wallet iOS/Android"
-BUILD_NAME = f"CI Build #{os.getenv('GITHUB_RUN_NUMBER', 'Local')}"
+BUILD_NAME = f"Automation Test CI Build #{os.getenv('GITHUB_RUN_NUMBER', 'Local')}"
 TEST_SESSION_NAME_PREFIX = "Automated Pera Wallet Test"
 
 IOS_CAPABILITIES = {
