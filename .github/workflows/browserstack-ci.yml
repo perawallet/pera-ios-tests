@@ -1,4 +1,3 @@
-# Pera-Algo-Wallet-Test-Automation/.github/workflows/browserstack-ci.yml
 name: Pera Wallet App Automate (Android & iOS)
 
 on:
