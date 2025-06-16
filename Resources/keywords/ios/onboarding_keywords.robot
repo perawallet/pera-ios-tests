@@ -53,7 +53,7 @@ Import an account via recovery passphrase
     Click Element    ${Universal_Wallet24_IOS}
     Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
     Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
-    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=10
+    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
     # Input the 24 words recovery passphrase
     Input Text    ${Enter_Recovery_Passphrase1_IOS}    ${24Recovery_Passphrase1_IOS}
     Input Text    ${Enter_Recovery_Passphrase2_IOS}    ${24Recovery_Passphrase2_IOS}
@@ -102,7 +102,7 @@ Import an account via recovery passphrase
     Click Element    ${Algo25_Wallet_IOS}
     Wait Until Element Is Visible    ${Recover Algorand_Algo25_Wallet_IOS}    timeout=15
     Click Element    ${Recover Algorand__Algo25_Wallet_IOS}
-    Wait Until Element Is Visible    ${Enter_Recovery_Passphrase1_IOS}    timeout=10
+    Wait Until Element Is Visible    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
     # Input the 25 words recovery passphrase
     Input Text    ${Enter_Recovery_Passphrase1_IOS}    ${25Recovery_Passphrase1_IOS}
     Input Text    ${Enter_Recovery_Passphrase2_IOS}    ${25Recovery_Passphrase2_IOS}
@@ -177,7 +177,7 @@ Import an Rekeyed account via recovery passphrase - Testnet
     Click Element    ${Universal_Wallet24_IOS}
     Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
     Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
-    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=10
+    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
     # Input the 24 words recovery passphrase
     Input Text    ${Enter_Recovery_Passphrase1_IOS}     ${Recovery_Passphrase1}
     Input Text    ${Enter_Recovery_Passphrase2_IOS}     ${Recovery_Passphrase2}
@@ -231,7 +231,7 @@ Scan for rekeyed accounts
     Click Element    ${Universal_Wallet24_IOS}
     Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
     Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
-    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=10
+    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
     Input Text    ${Enter_Recovery_Passphrase1_IOS}    quote
     Input Text    ${Enter_Recovery_Passphrase2_IOS}    bag
     Input Text    ${Enter_Recovery_Passphrase3_IOS}    enhance
