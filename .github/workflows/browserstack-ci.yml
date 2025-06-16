@@ -41,7 +41,7 @@ jobs:
 
           # Add your 'Utils' and 'Resources' directories to Python's path
           # This is essential for Robot Framework to find your 'variables.py'
-          echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Utils" >> $GITHUB_ENV
+          echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources/utils_and_variables" >> $GITHUB_ENV
           echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources" >> $GITHUB_ENV
 
       # Removed: 'Upload App to BrowserStack' step since you're using pre-uploaded app IDs
@@ -55,9 +55,9 @@ jobs:
 
         run: |
           # Execute the Robot Framework tests specific to the current platform in the matrix.
-          # Example: If matrix.platform is 'android', it runs 'robot TestCases/android/'
-          # If matrix.platform is 'ios', it runs 'robot TestCases/ios/'
-          robot TestCases/${{ matrix.platform }}/
+          # Example: If matrix.platform is 'android', it runs 'robot Tests/android'
+          # If matrix.platform is 'ios', it runs 'robot Tests/ios/'
+          robot Tests/${{ matrix.platform }}/
 
       - name: Upload Test Reports (${{ matrix.platform }})
         if: always()
