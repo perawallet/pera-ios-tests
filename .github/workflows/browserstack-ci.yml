@@ -34,13 +34,13 @@ jobs:
           pip install robotframework
           pip install robotframework-appiumlibrary
           pip install pyzbar pillow
-          pip install robotframework-csvlibrary # <--- ADDED for CSVLibrary
-          pip install opencv-python           # <--- ADDED for cv2 (QrCodeScanner.py)
+          pip install robotframework-csvlibrary
+          pip install opencv-python
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
-          echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources/utils_and_variables" >> $GITHUB_ENV
-          echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources" >> $GITHUB_ENV
+          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources/utils_and_variables" >> $GITHUB_ENV
+          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources" >> $GITHUB_ENV
 
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
@@ -48,12 +48,10 @@ jobs:
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
 
         run: |
-          cd "${{ github.workspace }}/Pera-Algo-Wallet-Test-Automation" # <--- KEEP THIS crucial fix!
+          echo "GITHUB_WORKSPACE: ${{ github.workspace }}"
+          echo "Attempting to run tests from: ${{ github.workspace }}/Tests/${{ matrix.platform }}/"
 
-          echo "Current working directory before robot command: $(pwd)"
-          echo "Attempting to run tests from: Tests/${{ matrix.platform }}/"
-
-          robot Tests/${{ matrix.platform }}/
+          robot ${{ github.workspace }}/Tests/${{ matrix.platform }}/
 
       - name: Upload Test Reports (${{ matrix.platform }})
         if: always()
