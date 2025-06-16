@@ -15,9 +15,7 @@ jobs:
   run_appium_tests:
     strategy:
       matrix:
-        # Define the platforms to test. These names must match what your Robot Framework
-        # tests expect (e.g., 'android' for Android tests, 'ios' for iOS tests).
-        platform: [android, ios] # Running Android first, then iOS
+        platform: [android, ios]
 
     runs-on: ubuntu-latest
 
@@ -36,27 +34,25 @@ jobs:
           pip install robotframework
           pip install robotframework-appiumlibrary
           pip install pyzbar pillow
+          pip install robotframework-csvlibrary # <--- ADDED for CSVLibrary
+          pip install opencv-python           # <--- ADDED for cv2 (QrCodeScanner.py)
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
-          # Add your 'Utils' and 'Resources' directories to Python's path
-          # This is essential for Robot Framework to find your 'variables.py'
           echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources/utils_and_variables" >> $GITHUB_ENV
           echo "PYTHONPATH=$PYTHONPATH:$(pwd)/Resources" >> $GITHUB_ENV
-
-      # Removed: 'Upload App to BrowserStack' step since you're using pre-uploaded app IDs
 
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-          # The BROWSERSTACK_APP_ID is now determined inside Utils/variables.py
-          # The platform variable is implicitly available from the matrix strategy
 
         run: |
-          # Execute the Robot Framework tests specific to the current platform in the matrix.
-          # Example: If matrix.platform is 'android', it runs 'robot Tests/android'
-          # If matrix.platform is 'ios', it runs 'robot Tests/ios/'
+          cd "${{ github.workspace }}/Pera-Algo-Wallet-Test-Automation" # <--- KEEP THIS crucial fix!
+
+          echo "Current working directory before robot command: $(pwd)"
+          echo "Attempting to run tests from: Tests/${{ matrix.platform }}/"
+
           robot Tests/${{ matrix.platform }}/
 
       - name: Upload Test Reports (${{ matrix.platform }})
