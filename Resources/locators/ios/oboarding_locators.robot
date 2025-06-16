@@ -181,7 +181,7 @@ ${Recover_account_with_QR_code_IOS}    accessibility_id=Recover an account with 
 ${QR_SCANNER_VIEW_IOS}    xpath=//XCUIElementTypeImage
 #     //XCUIElementTypeImage[@name="img-qr-overlay-center"]
 ${Scan_QR_Code_IOS}    accessibility_id=img-qr-overlay-center
-${QR_CODE_IMAGE_PATH}    /Users/anshoo/robot-appium-app-browserstack/QR.png
+${QR_CODE_IMAGE_PATH}    /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/qr_codes/QR.png
 ${Account_locators_on_Home_IOS}    xpath=//XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
 ${Rescan_Rekeyed_Accounts_IOS}    accessibility_id=Rescan Rekeyed Accounts
 *** Variables ***

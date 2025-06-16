@@ -13,6 +13,7 @@ Test Importing of account via 24 and 25 words recovery passphares for Universal 
 Test Node change & Importing of Rekeyed account
     Import an Rekeyed account via recovery passphrase - Testnet
 Test Importing of account via QR Code
+    [Tags]    QRCodeExternalDependency    ExcludeFromCI
     Import an account via QR Code
 Test Scan for rekeyed accounts after importing an account
     Scan for rekeyed accounts
