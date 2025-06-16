@@ -80,7 +80,7 @@ Import an account via recovery passphrase
     Input Text    ${Enter_24Recovery_Passphrase23_IOS}    ${24Recovery_Passphrase23_IOS}
     Input Text    ${Enter_24Recovery_Passphrase24_IOS}    ${24Recovery_Passphrase24_IOS}
     # Recovering universal wallet account
-    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=10
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=30
     Click Element    ${Recover_button_after_passphrase_IOS}
 
     Wait Until Element Is Visible    ${Select_all_accounts_to_recover_IOS}    timeout=30s
@@ -88,13 +88,13 @@ Import an account via recovery passphrase
     Click Element    ${FINISH_BUTTON_IOS}
     Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=30s
     Click Element    ${Continue_button_no_rekey_account_screen_IOS}
-    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
     Click Element    ${Countine_button_Congratulations_screen_IOS}
     Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
     Click Element    ${Allow_Notification}
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=30s
+    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=60s
     Click Element    ${Import_wallet_IOS}
     Wait Until Element Is Visible    ${Recover_Account_IOS}    timeout=15
     Click Element    ${Recover_Account_IOS}
@@ -130,7 +130,7 @@ Import an account via recovery passphrase
     Input Text    ${Enter_25Recovery_Passphrase24_IOS}    ${25Recovery_Passphrase24_IOS}
     Input Text    ${Enter_25Recovery_Passphrase25_IOS}    ${25Recovery_Passphrase25_IOS}
     # Recovering Algo25 wallet account
-    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=10
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=30
     Click Element    ${Recover_button_after_passphrase_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}

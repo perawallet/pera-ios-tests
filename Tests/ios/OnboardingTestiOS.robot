@@ -8,12 +8,12 @@ Test Teardown  Close app
 Test app launch & account creation test on Pera iOS app
     Validate splash screen with Welcome to Pera Wallet & Create a new account texts iOS
     Validate Create a new account in pera app iOS
-Test Importing of account via 24 and 25 words recovery passphares for Universal and Algo25 wallets
+Test Importing of account via 24 and 25 words recovery passphares for Universal and Algo25 wallets iOS
     Import an account via recovery passphrase
-Test Node change & Importing of Rekeyed account
+Test Node change & Importing of Rekeyed account iOS
     Import an Rekeyed account via recovery passphrase - Testnet
-Test Importing of account via QR Code
+Test Importing of account via QR Code iOS
     [Tags]    QRCodeExternalDependency    ExcludeFromCI
     Import an account via QR Code
-Test Scan for rekeyed accounts after importing an account
+Test Scan for rekeyed accounts after importing an account iOS
     Scan for rekeyed accounts
