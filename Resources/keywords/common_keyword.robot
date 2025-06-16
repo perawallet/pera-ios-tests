@@ -25,6 +25,7 @@ Open Test Application
     ...    buildName=${BUILD_NAME}
     ...    sessionName=${TEST_SESSION_NAME_PREFIX} (${platform})
     ...    local=false
+    ...    idleTimeout=300
 
     ${desired_caps}=    Create Dictionary
     ...    platformName=${platform_caps}[platformName]
