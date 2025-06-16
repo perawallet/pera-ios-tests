@@ -206,8 +206,14 @@ Scan for rekeyed account
     Click Element    ${Select_2ndAccount_On_Home_Android}
     Wait Until Page Contains Element    ${More_Button_On_Account_View_Android}    timeout=30s
     Click Element    ${More_Button_On_Account_View_Android}
-    Wait Until Page Contains Element    ${Rescan_Rekeyed_Account_Android}    timeout=30s
-    Click Element    ${Rescan_Rekeyed_Account_Android}
-    Wait Until Page Contains Element    ${Countinue_Button_When_No_Rekeyed_Account_Found_Android}    timeout=30s
-    Click Element    ${Countinue_Button_When_No_Rekeyed_Account_Found_Android}
-    Capture Page Screenshot
+    
+    ${is_present}=    Run Keyword And Return Status    Page Should Contain Element    ${Rescan_Rekeyed_Account_Android}
+    IF    '${is_present}' == 'True'
+        Click Element    ${Rescan_Rekeyed_Account_Android}
+        Wait Until Page Contains Element    ${Countinue_Button_When_No_Rekeyed_Account_Found_Android}    timeout=30s
+        Click Element    ${Countinue_Button_When_No_Rekeyed_Account_Found_Android}
+        Capture Page Screenshot
+    ELSE
+        Capture Page Screenshot
+        Fail    Element '${Rescan_Rekeyed_Account_Android}' not found — failing the test.
+    END
