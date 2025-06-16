@@ -15,3 +15,5 @@ Test Changing Node Settings & Import rekeyed account
     Import Rekeyed Account
 Test for Rescan Rekeyed Account & Rescan Account
     Scan for rekeyed account
+Test recover wallet through watch an Address
+    Recover account through watch an Address

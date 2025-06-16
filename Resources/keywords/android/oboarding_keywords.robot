@@ -217,3 +217,21 @@ Scan for rekeyed account
         Capture Page Screenshot
         # Fail    Element '${Rescan_Rekeyed_Account_Android}' not found — failing the test.
     END
+
+Recover account through watch an Address
+    Wait Until Page Contains Element    ${Watch_An_Address_Android}    timeout=30s
+    Click Element    ${Watch_An_Address_Android}
+    Wait Until Page Contains Element    ${Create_Watch_Account_Android}    timeout=30s
+    Click Element    ${Create_Watch_Account_Android}
+    Wait Until Page Contains Element    ${Input_Field_Create_Watch_Account_Android}    timeout=30s
+    Input Text    ${Input_Field_Create_Watch_Account_Android}    ${Value_Watch_Account_Address_Android}
+    Wait Until Page Contains Element    ${Confirm_Button_Create_Watch_Account_Android}    timeout=30s
+    Click Element    ${Confirm_Button_Create_Watch_Account_Android}
+    Wait Until Page Contains Element    ${FINISH_BUTTON}    timeout=30s
+    Click Element    ${FINISH_BUTTON}
+    Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_Button_Android}    timeout=10s
+    Click Element    ${Start_Using_Pera_Wallet_Button_Android}
+    Wait Until Element Is Visible    ${Not_Now_Button_Android}    timeout=10s
+    Click Element    ${Not_Now_Button_Android}
+    Capture Page Screenshot
+    

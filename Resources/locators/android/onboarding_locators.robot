@@ -77,4 +77,13 @@ ${More_Button_On_Account_View_Android}        xpath=//android.widget.Button[@tex
 ${Rescan_Rekeyed_Account_Android}        xpath=//android.widget.TextView[@resource-id="com.algorand.android:id/rescanRekeyedAccountsLabelTextView"]
 ${Countinue_Button_When_No_Rekeyed_Account_Found_Android}        xpath=//android.widget.TextView[@text="Continue"]
 
+${Watch_An_Address_Android}        xpath=//android.widget.TextView[@text="Watch an address"]
+${Create_Watch_Account_Android}        xpath=//android.widget.TextView[@text="Create a Watch Account"]
+${Input_Field_Create_Watch_Account_Android}        xpath=//android.widget.EditText[@resource-id="com.algorand.android:id/textInputEditText"]
+${Value_Watch_Account_Address_Android}        UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
+${Confirm_Button_Create_Watch_Account_Android}        xpath=//android.widget.Button[@resource-id="com.algorand.android:id/confirmationButton"]
+${Start_Using_Pera_Wallet_Button_Android}        xpath=//android.widget.TextView[@text="Start Using Pera Wallet"]
+${Not_Now_Button_Android}        xpath=//android.widget.TextView[@text="Not now"]
+
+
 
