@@ -2,7 +2,7 @@
 Library    AppiumLibrary
 Library    CSVLibrary
 Library    OperatingSystem
-Resource    ../../locators/ios/oboarding_locators.robot
+Resource    ../../locators/ios/onboarding_locators_ios.robot
 Library    ../../utils_and_variables/QrCodeScanner.py
 #Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
@@ -364,3 +364,45 @@ Tap Allow Coordinates
 #     ${file_bytes}=    Get Binary File    ${file_path}
 #     ${base64_image}=    Evaluate    __import__('base64').b64encode($file_bytes).decode('ascii')    modules=base64
 #     RETURN    ${base64_image}
+
+Create a watch an wallet to recover the account
+    Wait Until Page Contains Element    ${Create_New_Wallet_IOS}    timeout=30s
+    Click Element    ${Create_New_Wallet_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Click Element    ${Allow_Notification}
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${Watch_An_Address_IOS}    timeout=10s
+    Click Element    ${Watch_An_Address_IOS}
+    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=10s
+    Click Element    ${Create_Watch_Account_IOS}
+    Wait Until Element Is Visible    ${Input_Field_Create_Watch_Account_IOS}    timeout=10
+    Input Text    ${Input_Field_Create_Watch_Account_IOS}    ${Value_Watch_Account_Address_IOS}
+    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=10s
+    Click Element    ${Create_Watch_Account_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=10s
+    Click Element    ${Countine_button_Congratulations_screen_IOS}
+
+Import via Algorand Secure Backup
+    Wait Until Element Is Visible    ${ImportAccount_IOS}    timeout=10s
+    Click Element    ${ImportAccount_IOS}
+    Wait Until Element Is Visible    ${Algorand_Secure_Backup_IOS}    timeout=10s
+    Click Element    ${Algorand_Secure_Backup_IOS}
+    Wait Until Element Is Visible    ${Select_Your_Backup_File_Button_IOS}    timeout=10s
+    Click Element    ${Select_Your_Backup_File_Button_IOS}
+    Wait Until Element Is Visible    ${Browser_Button_In_Files_IOS}    timeout=10s
+    Click Element    ${Browser_Button_In_Files_IOS}
+
+Push Secure Backup File
+    [Arguments]    ${file_path}
+        Execute Script    mobile:pushFile, {"path": "/On My iPhone/2025-06-17_backup", "payload": "${file_path}"}
+
+Push backup file to iOS devices
+        ${file_bytes}=    Get Binary File    Resources/test_data/backups_files/2025-06-17_backup
+        Push File    /On My iPhone/2025-06-17_backup    ${file_bytes}
+
+        
