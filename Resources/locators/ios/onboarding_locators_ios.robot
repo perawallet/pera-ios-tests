@@ -184,7 +184,20 @@ ${Scan_QR_Code_IOS}    accessibility_id=img-qr-overlay-center
 ${QR_CODE_IMAGE_PATH}    /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/qr_codes/QR.png
 ${Account_locators_on_Home_IOS}    xpath=//XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
 ${Rescan_Rekeyed_Accounts_IOS}    accessibility_id=Rescan Rekeyed Accounts
-*** Variables ***
+
 ${UPLOAD_FROM_GALLERY_BUTTON}    accessibility_id=Upload from Gallery
 ${GALLERY_IMAGE}                 xpath=//XCUIElementTypeCell[1]  # First image in gallery
 ${CONFIRM_BUTTON}               accessibility_id=Confirm
+
+${Create_New_Wallet_IOS}        xpath=//XCUIElementTypeStaticText[@name="Create a new wallet"]
+${ImportAccount_IOS}        xpath=//XCUIElementTypeStaticText[@name="Import an account"]
+${Watch_An_Address_IOS}        xpath=//XCUIElementTypeStaticText[@name="Watch an address"]
+${Create_Watch_Account_IOS}        xpath=//XCUIElementTypeStaticText[@name="Create a Watch Account"]
+${Input_Field_Create_Watch_Account_IOS}        xpath=//XCUIElementTypeTextView
+${Value_Watch_Account_Address_IOS}        UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
+
+
+${Algorand_Secure_Backup_IOS}        xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
+${Select_Your_Backup_File_Button_IOS}        xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther
+${Browser_Button_In_Files_IOS}        xpath=//XCUIElementTypeButton[@name="Browse"]
+${_IOS}        xpath=

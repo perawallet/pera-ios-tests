@@ -1,6 +1,6 @@
 *** Settings ***
 Resource    ../../Resources/keywords/common_keyword.robot
-Resource    ../../Resources/keywords/ios/onboarding_keywords.robot
+Resource    ../../Resources/keywords/ios/onboarding_keywords_ios.robot
 Test Setup     Open Test Application    platform=ios
 Test Teardown  Close app
 
@@ -17,3 +17,8 @@ Test Importing of account via QR Code iOS
     Import an account via QR Code
 Test Scan for rekeyed accounts after importing an account iOS
     Scan for rekeyed accounts
+Test Importing via Creating a watch account iOS
+    Create a watch an wallet to recover the account
+Test Importing of account via Algorand Secure Backup iOS
+    Import via Algorand Secure Backup
+
