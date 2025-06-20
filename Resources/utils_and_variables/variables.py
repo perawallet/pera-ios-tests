@@ -3,6 +3,8 @@ import os
 BROWSERSTACK_USERNAME = os.getenv('BROWSERSTACK_USERNAME')
 BROWSERSTACK_ACCESS_KEY = os.getenv('BROWSERSTACK_ACCESS_KEY')
 BROWSERSTACK_URL = "https://hub-cloud.browserstack.com/wd/hub"
+BROWSERSTACK_UPLOAD_URL = "https://api-cloud.browserstack.com/app-automate/upload"
+
 BROWSERSTACK_APP_ID_IOS = "bs://724bc7ab6e2485e11ac6c5e9bafeb2a27ecb7ed0"
 BROWSERSTACK_APP_ID_ANDROID = "bs://022fbabc7c692f2ccd73287a7402925d431e988b"
 PROJECT_NAME = "Pera Algo Wallet iOS/Android"

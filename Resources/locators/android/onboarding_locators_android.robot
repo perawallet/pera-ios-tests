@@ -85,5 +85,13 @@ ${Confirm_Button_Create_Watch_Account_Android}        xpath=//android.widget.But
 ${Start_Using_Pera_Wallet_Button_Android}        xpath=//android.widget.TextView[@text="Start Using Pera Wallet"]
 ${Not_Now_Button_Android}        xpath=//android.widget.TextView[@text="Not now"]
 
+${Algorand_Secure_Backup_Import_Android}        xpath=//android.widget.TextView[@text="Algorand Secure Backup"]
+${Backup_File_Upload_Button_Android}        xpath=//android.view.ViewGroup[@resource-id="com.algorand.android:id/fileUploadView"]
+${Hamburger_Button_In_Mobile_Files_Android}        xpath=//android.widget.ImageButton[@content-desc="Show roots"]
+${Download_From_Mobile_Files_Android}        xpath=//android.widget.TextView[@resource-id="android:id/title" and @text="Downloads"]
+
+${Secure_12Passphrase_Backup_FILE_PATH_Android}    Resources/test_data/backups_files/2025-06-17_backup
+${Mobile_DEST_PATH_Android}    /sdcard/Download/2025-06-17_backup
+
 
 
