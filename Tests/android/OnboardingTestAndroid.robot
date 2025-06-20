@@ -17,3 +17,6 @@ Test for Rescan Rekeyed Account & Rescan Account Android
     Scan for rekeyed account
 Test recover wallet through watch an Address Android
     Recover account through watch an Address
+Test wallet import via Algorand Secure Backup Android
+    Import Wallet via Algorand Secure Backup
+
