@@ -1,7 +1,12 @@
 *** Settings ***
 Library    AppiumLibrary
 Resource    ../../locators/android/onboarding_locators_android.robot
-# Library    OperatingSystem
+Library    OperatingSystem
+Library    Process
+Library    RequestsLibrary
+Variables    ../../utils_and_variables/variables.py
+Library    ../../utils_and_variables/variables.py    WITH NAME    VarsUtil
+
 
 *** Keywords ***
 Validate splash screen with Welcome to Pera Wallet & Create a new account texts
@@ -234,4 +239,77 @@ Recover account through watch an Address
     Wait Until Element Is Visible    ${Not_Now_Button_Android}    timeout=10s
     Click Element    ${Not_Now_Button_Android}
     Capture Page Screenshot
+
+Import Wallet via Algorand Secure Backup
+
+    Test wallet import via Algorand Secure Backup Android
+
+    Wait Until Page Contains Element    ${Import_Account_Android}    timeout=30s
+    Click Element    ${Import_Account_Android}
+    Wait Until Page Contains Element    ${Algorand_Secure_Backup_Import_Android}    timeout=30s
+    Click Element    ${Algorand_Secure_Backup_Import_Android}
+    Wait Until Page Contains Element    ${Backup_File_Upload_Button_Android}    timeout=30s
+    Click Element    ${Backup_File_Upload_Button_Android}
+    Wait Until Page Contains Element    ${Hamburger_Button_In_Mobile_Files_Android}    timeout=30s
+    Click Element    ${Hamburger_Button_In_Mobile_Files_Android}
+    Wait Until Page Contains Element    ${Download_From_Mobile_Files_Android}    timeout=30s
+    Click Element    ${Download_From_Mobile_Files_Android}
     
+
+
+*** Variables ***
+${BROWSERSTACK_UPLOAD_URL}    https://api-cloud.browserstack.com/app-automate/upload
+${BACKUP_FILE_PATH}           /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/backups_files/2025-06-17_backup
+${DEVICE_FILE_PATH}           /sdcard/Download/2025-06-17_backup
+*** Keywords ***
+Test wallet import via Algorand Secure Backup Android
+    ${file_url}=    Upload Backup File To BrowserStack
+    Transfer Backup To Device    ${file_url}
+    Import Wallet From Backup
+    
+
+Upload Backup File To BrowserStack
+    # 1. Verify file exists and is accessible
+    File Should Exist    ${BACKUP_FILE_PATH}
+    
+    # 2. Create proper multipart form data with explicit content type
+    ${file_data}=    Get Binary File    ${BACKUP_FILE_PATH}
+    ${files}=    Create Dictionary    
+    ...    file=(${BACKUP_FILE_PATH}, ${file_data}, application/octet-stream)
+    
+    # 3. Create auth and headers
+    ${auth}=    Create List    ***REMOVED***    ***REMOVED***
+    ${headers}=    Create Dictionary    
+    ...    Content-Type=multipart/form-data
+    
+    # 4. Create session and make request
+    Create Session    browserstack    https://api-cloud.browserstack.com    
+    ...    auth=${auth}    
+    ...    headers=${headers}
+    
+    ${response}=    POST On Session    browserstack    /app-automate/upload    
+    ...    files=${files}    
+    ...    expected_status=any
+    
+    # 5. Handle response
+    ${status}=    Set Variable    ${response.status_code}
+    Run Keyword If    ${status} == 422    
+    ...    Fail    Upload failed - Invalid file format or size (422)
+    Should Be Equal As Integers    ${status}    200    
+    ...    msg=Upload failed (${status}): ${response.text}
+    
+    RETURN    ${response.json()}[app_url]
+
+Transfer Backup To Device
+    [Arguments]    ${file_url}
+    ${params}=    Create Dictionary    
+    ...    action=receive    
+    ...    path=${DEVICE_FILE_PATH}    
+    ...    data=${file_url}
+    ${result}=    Execute Script    mobile:fileTransfer    ${params}
+    Should Be Equal    ${result}    success    msg=File transfer failed
+
+Import Wallet From Backup
+    Click Element    id=btn_import
+    Wait Until Page Contains    Backup File    10s
+    Click Element    xpath=//*[@text="2025-06-17_backup"]
