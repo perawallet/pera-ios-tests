@@ -36,11 +36,32 @@ jobs:
           pip install pyzbar pillow
           pip install robotframework-csvlibrary
           pip install opencv-python
+          pip install -r requirements.txt
+          pip install python-dotenv
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources/utils_and_variables" >> $GITHUB_ENV
           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources" >> $GITHUB_ENV
+      
+      - name: Decrypt and load environment
+        run: |
+          openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 \
+            -in .env.enc \
+            -out .env \
+            -pass pass:${{ secrets.ENV_PASSWORD }}
+    
+          echo "MNEMONIC_24_WORD=$(grep '^MNEMONIC_24_WORD=' .env | cut -d '=' -f2-)" >> $GITHUB_ENV
+          echo "MNEMONIC_25_WORD=$(grep '^MNEMONIC_25_WORD=' .env | cut -d '=' -f2-)" >> $GITHUB_ENV
+
+      # - name: Decrypt environment file
+      #   run: |
+      #     openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 \
+      #       -in .env.enc \
+      #       -out .env \
+      #       -pass pass:${{ secrets.ENV_PASSWORD }}
+      #   env:
+      #     ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
 
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
