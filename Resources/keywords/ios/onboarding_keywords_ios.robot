@@ -4,8 +4,10 @@ Library    CSVLibrary
 Library    OperatingSystem
 Resource    ../../locators/ios/onboarding_locators_ios.robot
 Library    ../../utils_and_variables/QrCodeScanner.py
+Resource    ../../utils_and_variables/common_vars.robot
 #Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
+Library    String
 
 
 
@@ -44,102 +46,145 @@ Validate Create a new account in pera app iOS
     # Click Element    ${Cross_icon_ios}
     
 # Recover account
-Import an account via recovery passphrase
-    Wait Until Page Contains Element    ${IMPORT_ACCOUNT_BUTTON_IOS}    timeout=30s
-    Click Element    ${IMPORT_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Recover_Account_IOS}    timeout=15
-    Click Element    ${Recover_Account_IOS}
-    Wait Until Page Contains Element    ${Universal_Wallet24_IOS}    timeout=15
+
+Create A New Wallet
+    [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
+    Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=60s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=60
+    Click Element    ${Allow_Notification}
+    Log    New wallet created successfully
+
+Import An Account
+    [Documentation]    Import an existing account via either 24 or 25 secure passphrases in the Pera app on iOS
+    [Arguments]    ${ACCOUNT_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    Log To Console    Mnemonic words: ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+
+    ${Import_Account_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${ImportAccount_IOS}    timeout=90s
+    ${Import_Wallet_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Import_wallet_IOS}    timeout=60s
+    IF    ${Import_Account_Found_iOS}
+        Click Element    ${ImportAccount_IOS}
+    ELSE IF    ${Import_Wallet_Found_iOS}
+        Click Element    ${Import_wallet_IOS}
+    ELSE
+        Fail    Neither Import Account nor Import Wallet button found on the page.
+        
+    END
+    
+    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
+    Click Element    ${Recover_Account__IOS}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
+    Click Element    ${Recover_button_after_passphrase_IOS}
+    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Select_all_accounts_to_recover_IOS}    timeout=90s
+    ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${FINISH_BUTTON_IOS}    timeout=60s
+    IF    ${Recover_Account_Found_iOS}
+        Click Element    ${Select_all_accounts_to_recover_IOS}
+        Click Element    ${FINISH_BUTTON_IOS}
+        Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=60s
+        Click Element    ${Continue_button_no_rekey_account_screen_IOS}
+        Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=60s
+        Click Element    ${Countine_button_Congratulations_screen_IOS}
+        Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
+        Click Element    ${Allow_Notification}
+        Capture Page Screenshot
+        Log    Account imported successfully
+    ELSE IF    ${No_Recover_Account_iOS}
+        Log    No recoverable accounts found. Proceeding to finish.
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${Not_Now_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${NOT_NOW_BUTTON_PIN_IOS}    timeout=90s
+        ${Countinue_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Countine_button_Congratulations_screen_IOS}    timeout=60s
+        IF    ${Not_Now_Found_iOS}
+            Click Element    ${NOT_NOW_BUTTON_PIN_IOS}
+            Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
+            Click Element    ${Start_Using_Pera_Wallet_button_IOS}
+            ${Allow_Button_Found_iOS}   Run Keyword And Return Status    Page Should Contain Element    ${Allow_Notification}    timeout=90s
+            IF    ${Allow_Button_Found_iOS}
+                Click Element    ${Allow_Notification}
+                Log    Account imported successfully
+            END
+            Log    Account imported successfully       
+
+        ELSE IF    ${Countinue_Found_iOS}
+            Click Element    ${Countine_button_Congratulations_screen_IOS}
+            Log    Account imported successfully
+
+        ELSE
+            Fail    Neither Not now nor Continue button found on the page.
+        
+        END
+
+    ELSE
+        Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
+    END
+    
+
+Recover/Import 24 Words Universal Wallet
+    [Arguments]    @{MNEMONIC_WORDS}
+    Wait Until Element Is Visible    ${Universal_Wallet24_IOS}    timeout=60s
     Click Element    ${Universal_Wallet24_IOS}
-    Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
+    Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=60s
     Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
     Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
-    # Input the 24 words recovery passphrase
-    Input Text    ${Enter_Recovery_Passphrase1_IOS}    ${24Recovery_Passphrase1_IOS}
-    Input Text    ${Enter_Recovery_Passphrase2_IOS}    ${24Recovery_Passphrase2_IOS}
-    Input Text    ${Enter_Recovery_Passphrase3_IOS}    ${24Recovery_Passphrase3_IOS}
-    Input Text    ${Enter_Recovery_Passphrase4_IOS}    ${24Recovery_Passphrase4_IOS}
-    Input Text    ${Enter_Recovery_Passphrase5_IOS}    ${24Recovery_Passphrase5_IOS}
-    Input Text    ${Enter_Recovery_Passphrase6_IOS}    ${24Recovery_Passphrase6_IOS}
-    Input Text    ${Enter_Recovery_Passphrase7_IOS}    ${24Recovery_Passphrase7_IOS}
-    Input Text    ${Enter_Recovery_Passphrase8_IOS}    ${24Recovery_Passphrase8_IOS}
-    Input Text    ${Enter_Recovery_Passphrase9_IOS}    ${24Recovery_Passphrase9_IOS}
-    Input Text    ${Enter_Recovery_Passphrase10_IOS}    ${24Recovery_Passphrase10_IOS}
-    Input Text    ${Enter_Recovery_Passphrase11_IOS}    ${24Recovery_Passphrase11_IOS}
-    Input Text    ${Enter_Recovery_Passphrase12_IOS}    ${24Recovery_Passphrase12_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase13_IOS}    ${24Recovery_Passphrase13_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase14_IOS}    ${24Recovery_Passphrase14_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase15_IOS}    ${24Recovery_Passphrase15_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase16_IOS}    ${24Recovery_Passphrase16_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase17_IOS}    ${24Recovery_Passphrase17_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase18_IOS}    ${24Recovery_Passphrase18_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase19_IOS}    ${24Recovery_Passphrase19_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase20_IOS}    ${24Recovery_Passphrase20_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase21_IOS}    ${24Recovery_Passphrase21_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase22_IOS}    ${24Recovery_Passphrase22_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase23_IOS}    ${24Recovery_Passphrase23_IOS}
-    Input Text    ${Enter_24Recovery_Passphrase24_IOS}    ${24Recovery_Passphrase24_IOS}
-    # Recovering universal wallet account
-    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=30
-    Click Element    ${Recover_button_after_passphrase_IOS}
 
-    Wait Until Element Is Visible    ${Select_all_accounts_to_recover_IOS}    timeout=30s
-    Click Element    ${Select_all_accounts_to_recover_IOS}
-    Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=30s
-    Click Element    ${Continue_button_no_rekey_account_screen_IOS}
-    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
-    Click Element    ${Countine_button_Congratulations_screen_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
-    Click Element    ${Allow_Notification}
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
-    Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=60s
-    Click Element    ${Import_wallet_IOS}
-    Wait Until Element Is Visible    ${Recover_Account_IOS}    timeout=15
-    Click Element    ${Recover_Account_IOS}
-    Wait Until Page Contains Element    ${Algo25_Wallet_IOS}    timeout=15
-    Click Element    ${Algo25_Wallet_IOS}
-    Wait Until Element Is Visible    ${Recover Algorand_Algo25_Wallet_IOS}    timeout=15
-    Click Element    ${Recover Algorand__Algo25_Wallet_IOS}
+    # Input words 1-12
+    FOR    ${index}    IN RANGE    0    12
+        ${field_num}=    Evaluate    ${index} + 1
+        ${locator}=    Set Variable    ${Enter_Recovery_Passphrase${field_num}_IOS}
+        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
+    END
+    
+    # Input words 13-24
+    FOR    ${index}    IN RANGE    12    24
+        ${field_num}=    Evaluate    ${index} + 1
+        ${locator}=    Set Variable    ${Enter_24Recovery_Passphrase${field_num}_IOS}
+        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
+    END
+
+Recover/Import 25 Words ALGO25 Wallet
+    [Arguments]    @{MNEMONIC_WORDS}
+    Wait Until Element Is Visible    ${ALGO25_Wallet_IOS}    timeout=60s
+    Click Element    ${ALGO25_Wallet_IOS}
+    Wait Until Element Is Visible    ${Recover_Algorand_Algo25_Wallet_IOS}    timeout=60s
+    Click Element    ${Recover_Algorand_Algo25_Wallet_IOS}
     Wait Until Element Is Visible    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
-    # Input the 25 words recovery passphrase
-    Input Text    ${Enter_Recovery_Passphrase1_IOS}    ${25Recovery_Passphrase1_IOS}
-    Input Text    ${Enter_Recovery_Passphrase2_IOS}    ${25Recovery_Passphrase2_IOS}
-    Input Text    ${Enter_Recovery_Passphrase3_IOS}    ${25Recovery_Passphrase3_IOS}
-    Input Text    ${Enter_Recovery_Passphrase4_IOS}    ${25Recovery_Passphrase4_IOS}
-    Input Text    ${Enter_Recovery_Passphrase5_IOS}    ${25Recovery_Passphrase5_IOS}
-    Input Text    ${Enter_Recovery_Passphrase6_IOS}    ${25Recovery_Passphrase6_IOS}
-    Input Text    ${Enter_Recovery_Passphrase7_IOS}    ${25Recovery_Passphrase7_IOS}
-    Input Text    ${Enter_Recovery_Passphrase8_IOS}    ${25Recovery_Passphrase8_IOS}
-    Input Text    ${Enter_Recovery_Passphrase9_IOS}    ${25Recovery_Passphrase9_IOS}
-    Input Text    ${Enter_Recovery_Passphrase10_IOS}    ${25Recovery_Passphrase10_IOS}
-    Input Text    ${Enter_Recovery_Passphrase11_IOS}    ${25Recovery_Passphrase11_IOS}
-    Input Text    ${Enter_Recovery_Passphrase12_IOS}    ${25Recovery_Passphrase12_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase13_IOS}    ${25Recovery_Passphrase13_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase14_IOS}    ${25Recovery_Passphrase14_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase15_IOS}    ${25Recovery_Passphrase15_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase16_IOS}    ${25Recovery_Passphrase16_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase17_IOS}    ${25Recovery_Passphrase17_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase18_IOS}    ${25Recovery_Passphrase18_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase19_IOS}    ${25Recovery_Passphrase19_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase20_IOS}    ${25Recovery_Passphrase20_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase21_IOS}    ${25Recovery_Passphrase21_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase22_IOS}    ${25Recovery_Passphrase22_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase23_IOS}    ${25Recovery_Passphrase23_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase24_IOS}    ${25Recovery_Passphrase24_IOS}
-    Input Text    ${Enter_25Recovery_Passphrase25_IOS}    ${25Recovery_Passphrase25_IOS}
-    # Recovering Algo25 wallet account
-    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=30
-    Click Element    ${Recover_button_after_passphrase_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
-    Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
-    Click Element    ${Countine_button_Congratulations_screen_IOS}
-    # Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
-    # Click Element    ${Start_Using_Pera_Wallet_button_IOS}
-    # Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
-    # Click Element    ${Allow_Notification}
+
+    # Input words 1-12
+    FOR    ${index}    IN RANGE    0    12
+        ${field_num}=    Evaluate    ${index} + 1
+        ${locator}=    Set Variable    ${Enter_Recovery_Passphrase${field_num}_IOS}
+        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
+    END
+    
+    # Input words 13-25
+    FOR    ${index}    IN RANGE    12    25
+        ${field_num}=    Evaluate    ${index} + 1
+        ${locator}=    Set Variable    ${Enter_25Recovery_Passphrase${field_num}_IOS}
+        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
+    END
+
+
+
+Import an account via recovery passphrase
+    
+    Import An Account    ${24_WORD_MNEMONIC}
+
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
+    Click Element    ${Plus_button_IOS}
+   
+    Import An Account    ${25_WORD_MNEMONIC}
+
     Capture Page Screenshot
 
 Change Node to Testnet from Mainnet

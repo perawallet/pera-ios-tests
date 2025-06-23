@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../Resources/keywords/common_keyword.robot
 Resource    ../../Resources/keywords/ios/onboarding_keywords_ios.robot
+Resource    ../../Resources/keywords/ios/pera_cards_keywords_ios.robot
 Test Setup     Open Test Application    platform=ios
 Test Teardown  Close app
 
@@ -21,4 +22,12 @@ Test Importing via Creating a watch account iOS
     Create a watch an wallet to recover the account
 Test Importing of account via Algorand Secure Backup iOS
     Import via Algorand Secure Backup
+
+Test import accounts using Universal wallet passphrases
+    # 24-word mnemonic example
+    Import An Account    ${24_WORD_MNEMONIC}
+Test import accounts using Algo25 wallet passphrases
+    # 25-word mnemonic example
+    Import An Account    ${25_WORD_MNEMONIC}
+
 

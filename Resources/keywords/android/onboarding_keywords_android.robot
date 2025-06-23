@@ -260,6 +260,7 @@ Import Wallet via Algorand Secure Backup
 *** Variables ***
 ${BACKUP_FILE_PATH}    /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/backups_files/2025-06-17_backup
 ${DEVICE_FILE_PATH}    /sdcard/Download/2025-06-17_backup
+${DEVICE_PATH}        /sdcard/Download/2025-06-17_backup
 
 *** Keywords ***
 Test wallet import via Algorand Secure Backup Android
@@ -267,24 +268,36 @@ Test wallet import via Algorand Secure Backup Android
     Import Wallet From Backup
     
 Transfer Backup File To Device
-    # Verify backup file exists
-    File Should Exist    ${BACKUP_FILE_PATH}
-    
-    # Read file and convert to base64
-    ${file_data}=    Get Binary File    ${BACKUP_FILE_PATH}
-    ${base64_data}=    Evaluate    base64.b64encode($file_data).decode('utf-8')    modules=base64
-    
-    # Push file to device
-    Push File    ${DEVICE_FILE_PATH}    ${base64_data}
-    
-    # Verify transfer
-    ${file_exists}=    Run Keyword And Ignore Error    File Should Exist On Device    ${DEVICE_FILE_PATH}
-    Run Keyword If    '${file_exists[0]}' == 'FAIL'    Fail    Backup file not found on device
+    # Method 1: Direct push with error handling
+    ${status}    ${error}=    Run Keyword And Ignore Error    Push File Directly
+    Run Keyword If    '${status}' == 'FAIL'    Use Alternative Transfer Method
 
-File Should Exist On Device
-    [Arguments]    ${path}
-    ${result}=    Execute Script    mobile: shell {"command": "ls", "args": ["${path}"]}
-    Should Not Be Empty    ${result}    msg=File ${path} not found on device
+Push File Directly
+    ${file_content}=    Get File    ${BACKUP_FILE_PATH}    encoding=ISO-8859-1
+    Push File    ${DEVICE_PATH}    ${file_content}
+    Verify File Transfer
+
+Use Alternative Transfer Method
+    # Method 2: Break into chunks if too large
+    ${file_size}=    Get File Size    ${BACKUP_FILE_PATH}
+    Run Keyword If    ${file_size} > 1000000    Transfer In Chunks
+    ...    ELSE    Fail    File transfer failed after all attempts
+
+Transfer In Chunks
+    ${chunk_size}=    Set Variable    500000
+    ${file_content}=    Get File    ${BACKUP_FILE_PATH}    encoding=ISO-8859-1
+    ${file_size}=    Get File Size    ${BACKUP_FILE_PATH}
+    
+    FOR    ${i}    IN RANGE    0    ${file_size}    ${chunk_size}
+        ${chunk}=    Evaluate    ${file_content}[${i}:${i}+${chunk_size}]
+        ${status}=    Run Keyword And Return Status    Push File    ${DEVICE_PATH}    ${chunk}
+        Run Keyword Unless    ${status}    Fail    Failed to transfer chunk starting at ${i}
+    END
+    Verify File Transfer
+
+Verify File Transfer
+    ${device_files}=    Execute Script    mobile: shell {"command": "ls", "args": ["/sdcard/Download"]}
+    Should Contain    ${device_files}    2025-06-17_backup    msg=Backup file not found on device
 
 Import Wallet From Backup
     Click Element    id=btn_import

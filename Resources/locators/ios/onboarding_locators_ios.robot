@@ -12,6 +12,7 @@ ${Clear_Text_IOS}       accessibility_id=Clear text
 ${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
 ${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextField[2]
 ${FINISH_BUTTON_IOS}           xpath=//XCUIElementTypeStaticText[@name="Finish Account Creation"]
+${NOT_NOW_BUTTON_PIN_IOS}    xpath=//XCUIElementTypeButton[@name="Not now"]
 ${TEST_ACCOUNT_NAME_IOS}       Ashish
 ${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not now"]
 ${Start_Using_Pera_Wallet}        xpath=//XCUIElementTypeButton[@name="Start Using Pera Wallet"]
@@ -21,6 +22,7 @@ ${Don’t_Allow_IOS}        accessibility_id=Don’t Allow
 ${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
 ${Cross_icon_ios}        xpath=//XCUIElementTypeButton[@name="icon close"]
 ${Recover_Account_IOS}        accessibility_id=Recover an account
+${Recover_An_Account__IOS}        xpath=//XCUIElementTypeStaticText[@name="Recover an account"]
 ${Recover_Acccount_With_QR_IOS}    accessibility_id=Recover an account with QR code
 ${Universal_Wallet24_IOS}    accessibility_id=Universal Wallet
 ${ALGO25_Wallet_IOS}    accessibility_id=ALGO25
