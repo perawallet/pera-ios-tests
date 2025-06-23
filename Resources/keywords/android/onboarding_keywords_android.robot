@@ -258,58 +258,35 @@ Import Wallet via Algorand Secure Backup
 
 
 *** Variables ***
-${BROWSERSTACK_UPLOAD_URL}    https://api-cloud.browserstack.com/app-automate/upload
-${BACKUP_FILE_PATH}           /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/backups_files/2025-06-17_backup
-${DEVICE_FILE_PATH}           /sdcard/Download/2025-06-17_backup
+${BACKUP_FILE_PATH}    /Users/anshoo/robot-appium-app-browserstack/Resources/test_data/backups_files/2025-06-17_backup
+${DEVICE_FILE_PATH}    /sdcard/Download/2025-06-17_backup
+
 *** Keywords ***
 Test wallet import via Algorand Secure Backup Android
-    ${file_url}=    Upload Backup File To BrowserStack
-    Transfer Backup To Device    ${file_url}
+    Transfer Backup File To Device
     Import Wallet From Backup
     
-
-Upload Backup File To BrowserStack
-    # 1. Verify file exists and is accessible
+Transfer Backup File To Device
+    # Verify backup file exists
     File Should Exist    ${BACKUP_FILE_PATH}
     
-    # 2. Create proper multipart form data with explicit content type
+    # Read file and convert to base64
     ${file_data}=    Get Binary File    ${BACKUP_FILE_PATH}
-    ${files}=    Create Dictionary    
-    ...    file=(${BACKUP_FILE_PATH}, ${file_data}, application/octet-stream)
+    ${base64_data}=    Evaluate    base64.b64encode($file_data).decode('utf-8')    modules=base64
     
-    # 3. Create auth and headers
-    ${auth}=    Create List    ashishsharma_WR6DdO    BTaJ8qK7fxhzTTs6MEwc
-    ${headers}=    Create Dictionary    
-    ...    Content-Type=multipart/form-data
+    # Push file to device
+    Push File    ${DEVICE_FILE_PATH}    ${base64_data}
     
-    # 4. Create session and make request
-    Create Session    browserstack    https://api-cloud.browserstack.com    
-    ...    auth=${auth}    
-    ...    headers=${headers}
-    
-    ${response}=    POST On Session    browserstack    /app-automate/upload    
-    ...    files=${files}    
-    ...    expected_status=any
-    
-    # 5. Handle response
-    ${status}=    Set Variable    ${response.status_code}
-    Run Keyword If    ${status} == 422    
-    ...    Fail    Upload failed - Invalid file format or size (422)
-    Should Be Equal As Integers    ${status}    200    
-    ...    msg=Upload failed (${status}): ${response.text}
-    
-    RETURN    ${response.json()}[app_url]
+    # Verify transfer
+    ${file_exists}=    Run Keyword And Ignore Error    File Should Exist On Device    ${DEVICE_FILE_PATH}
+    Run Keyword If    '${file_exists[0]}' == 'FAIL'    Fail    Backup file not found on device
 
-Transfer Backup To Device
-    [Arguments]    ${file_url}
-    ${params}=    Create Dictionary    
-    ...    action=receive    
-    ...    path=${DEVICE_FILE_PATH}    
-    ...    data=${file_url}
-    ${result}=    Execute Script    mobile:fileTransfer    ${params}
-    Should Be Equal    ${result}    success    msg=File transfer failed
+File Should Exist On Device
+    [Arguments]    ${path}
+    ${result}=    Execute Script    mobile: shell {"command": "ls", "args": ["${path}"]}
+    Should Not Be Empty    ${result}    msg=File ${path} not found on device
 
 Import Wallet From Backup
     Click Element    id=btn_import
-    Wait Until Page Contains    Backup File    10s
+    Wait Until Page Contains    Backup File    15s
     Click Element    xpath=//*[@text="2025-06-17_backup"]
