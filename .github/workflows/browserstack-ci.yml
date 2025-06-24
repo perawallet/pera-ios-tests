@@ -43,30 +43,12 @@ jobs:
           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources/utils_and_variables" >> $GITHUB_ENV
           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources" >> $GITHUB_ENV
       
-      - name: Decrypt and load environment
+      - name: Decrypt environment
+        env:
+          ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
         run: |
-          openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 \
-            -in .env.enc \
-            -out .env \
-            -pass pass:${{ secrets.ENV_PASSWORD }}
-    
-      - name: Decrypt .env.enc
-        run: |
-          openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 -in .env.enc -out .env -pass pass:${{ secrets.ENV_PASSWORD }}
-
-      - name: Load environment variables from .env
-        run: |
-          set -a
-          source .env
-          set +a    
-      # - name: Decrypt environment file
-      #   run: |
-      #     openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 \
-      #       -in .env.enc \
-      #       -out .env \
-      #       -pass pass:${{ secrets.ENV_PASSWORD }}
-      #   env:
-      #     ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
+          ./decrypt_env.sh
+          grep -q "MNEMONIC_" .env || exit 1  # Verify decryption
 
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
