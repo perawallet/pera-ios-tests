@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 
 def get_variables():
-    """The ONLY variable loader you need"""
     env_path = Path(__file__).parent / '.env'
     if env_path.exists():
         from dotenv import load_dotenv
