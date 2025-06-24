@@ -63,7 +63,7 @@ Import An Account
     
     ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
-    Log To Console    Mnemonic words: ${mnemonic_words}
+    # Log To Console    Mnemonic words: ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
     ${Import_Account_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${ImportAccount_IOS}    timeout=90s
@@ -247,60 +247,6 @@ Import an Rekeyed account via recovery passphrase - Testnet
     Click Element    ${Plus_button_IOS}
 
     Import An Account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
-    
-    # Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=10s
-    # Click Element    ${Import_wallet_IOS}
-    # Wait Until Element Is Visible    ${Recover_Account_IOS}    timeout=15
-    # Click Element    ${Recover_Account_IOS}
-    # Wait Until Page Contains Element    ${Universal_Wallet24_IOS}    timeout=15
-    # Click Element    ${Universal_Wallet24_IOS}
-    # Wait Until Element Is Visible    ${Recover_Algorand_Universal_Wallet_IOS}    timeout=15
-    # Click Element    ${Recover_Algorand_Universal_Wallet_IOS}
-    # Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_IOS}    timeout=30
-    # # Input the 24 words recovery passphrase
-    # Input Text    ${Enter_Recovery_Passphrase1_IOS}     ${Recovery_Passphrase1}
-    # Input Text    ${Enter_Recovery_Passphrase2_IOS}     ${Recovery_Passphrase2}
-    # Input Text    ${Enter_Recovery_Passphrase3_IOS}     ${Recovery_Passphrase3}
-    # Input Text    ${Enter_Recovery_Passphrase4_IOS}     ${Recovery_Passphrase4}
-    # Input Text    ${Enter_Recovery_Passphrase5_IOS}     ${Recovery_Passphrase5}
-    # Input Text    ${Enter_Recovery_Passphrase6_IOS}     ${Recovery_Passphrase6}
-    # Input Text    ${Enter_Recovery_Passphrase7_IOS}     ${Recovery_Passphrase7}
-    # Input Text    ${Enter_Recovery_Passphrase8_IOS}     ${Recovery_Passphrase8}
-    # Input Text    ${Enter_Recovery_Passphrase9_IOS}     ${Recovery_Passphrase9}
-    # Input Text    ${Enter_Recovery_Passphrase10_IOS}    ${Recovery_Passphrase10}
-    # Input Text    ${Enter_Recovery_Passphrase11_IOS}    ${Recovery_Passphrase11}
-    # Input Text    ${Enter_Recovery_Passphrase12_IOS}    ${Recovery_Passphrase12}
-    # Input Text    ${Enter_24Recovery_Passphrase13_IOS}    ${Recovery_Passphrase13}
-    # Input Text    ${Enter_24Recovery_Passphrase14_IOS}    ${Recovery_Passphrase14}
-    # Input Text    ${Enter_24Recovery_Passphrase15_IOS}    ${Recovery_Passphrase15}
-    # Input Text    ${Enter_24Recovery_Passphrase16_IOS}    ${Recovery_Passphrase16}
-    # Input Text    ${Enter_24Recovery_Passphrase17_IOS}    ${Recovery_Passphrase17}
-    # Input Text    ${Enter_24Recovery_Passphrase18_IOS}    ${Recovery_Passphrase18}
-    # Input Text    ${Enter_24Recovery_Passphrase19_IOS}    ${Recovery_Passphrase19}
-    # Input Text    ${Enter_24Recovery_Passphrase20_IOS}    ${Recovery_Passphrase20}
-    # Input Text    ${Enter_24Recovery_Passphrase21_IOS}    ${Recovery_Passphrase21}
-    # Input Text    ${Enter_24Recovery_Passphrase22_IOS}    ${Recovery_Passphrase22}
-    # Input Text    ${Enter_24Recovery_Passphrase23_IOS}    ${Recovery_Passphrase23}
-    # Input Text    ${Enter_24Recovery_Passphrase24_IOS}    ${Recovery_Passphrase24}
-    # Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=10
-    # Click Element    ${Recover_button_after_passphrase_IOS}
-    # Wait Until Element Is Visible    ${Select_all_accounts_to_recover_IOS}    timeout=30s
-    # Click Element    ${Select_all_accounts_to_recover_IOS}
-    # Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
-    # Click Element    ${FINISH_BUTTON_IOS}
-
-
-    # Wait Until Element Is Visible    ${Select_Rekey_Accounts_IOS}    timeout=30s
-    # Click Element    ${Select_Rekey_Accounts_IOS}
-    # Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
-    # Click Element    ${Choose_Rekeyed_Account_IOS}
-    # Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
-    # Click Element    ${Countine_button_Congratulations_screen_IOS}
-    # # Wait Until Element Is Visible    ${Portfolio_Value_Home_IOS}    timeout=10s
-    # # ${Home_Portfolio}    Get Text    ${Portfolio_Value_Home_IOS}
-    # # Log To Console    ${Home_Portfolio}
-    # # Element Should Contain Text    ${Portfolio_Value_Home_IOS}  Portfolio Value
-    # Capture Page Screenshot
 
     #Scan for Rekey account
 Scan for rekeyed accounts  
