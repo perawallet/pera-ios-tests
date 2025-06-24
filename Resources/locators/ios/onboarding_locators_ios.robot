@@ -72,58 +72,6 @@ ${Enter_25Recovery_Passphrase23_IOS}    xpath=//XCUIElementTypeScrollView/XCUIEl
 ${Enter_25Recovery_Passphrase24_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[11]/XCUIElementTypeTextField
 ${Enter_25Recovery_Passphrase25_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
 
-# Recovery Passphrase values for 24 words Universal wallet
-${24Recovery_Passphrase1_IOS}    slogan
-${24Recovery_Passphrase2_IOS}    annual
-${24Recovery_Passphrase3_IOS}    enact
-${24Recovery_Passphrase4_IOS}    like
-${24Recovery_Passphrase5_IOS}    rude
-${24Recovery_Passphrase6_IOS}    collect
-${24Recovery_Passphrase7_IOS}    spy
-${24Recovery_Passphrase8_IOS}    gold
-${24Recovery_Passphrase9_IOS}    opinion
-${24Recovery_Passphrase10_IOS}    high
-${24Recovery_Passphrase11_IOS}    arrange
-${24Recovery_Passphrase12_IOS}    vessel
-${24Recovery_Passphrase13_IOS}    another
-${24Recovery_Passphrase14_IOS}    jazz
-${24Recovery_Passphrase15_IOS}    wash
-${24Recovery_Passphrase16_IOS}    primary
-${24Recovery_Passphrase17_IOS}    surge
-${24Recovery_Passphrase18_IOS}    empower
-${24Recovery_Passphrase19_IOS}    raw
-${24Recovery_Passphrase20_IOS}    tattoo
-${24Recovery_Passphrase21_IOS}    capital
-${24Recovery_Passphrase22_IOS}    dog
-${24Recovery_Passphrase23_IOS}    inner
-${24Recovery_Passphrase24_IOS}    broom
-
-# Recovery Passphrase values for 25 words Algo25 wallet
-${25Recovery_Passphrase1_IOS}    uniform
-${25Recovery_Passphrase2_IOS}    jelly
-${25Recovery_Passphrase3_IOS}    humor
-${25Recovery_Passphrase4_IOS}    manage
-${25Recovery_Passphrase5_IOS}    crystal
-${25Recovery_Passphrase6_IOS}    prosper
-${25Recovery_Passphrase7_IOS}    enemy
-${25Recovery_Passphrase8_IOS}    express
-${25Recovery_Passphrase9_IOS}    merry
-${25Recovery_Passphrase10_IOS}    amateur
-${25Recovery_Passphrase11_IOS}    ridge
-${25Recovery_Passphrase12_IOS}    apology
-${25Recovery_Passphrase13_IOS}    fabric
-${25Recovery_Passphrase14_IOS}    area
-${25Recovery_Passphrase15_IOS}    place
-${25Recovery_Passphrase16_IOS}    drill
-${25Recovery_Passphrase17_IOS}    winter
-${25Recovery_Passphrase18_IOS}    reward
-${25Recovery_Passphrase19_IOS}    elite
-${25Recovery_Passphrase20_IOS}    canoe
-${25Recovery_Passphrase21_IOS}    shoot
-${25Recovery_Passphrase22_IOS}    rug
-${25Recovery_Passphrase23_IOS}    afraid
-${25Recovery_Passphrase24_IOS}    about
-${25Recovery_Passphrase25_IOS}    edge
 
 # Recovery Passphrase values for Rekeyed wallets
 ${Recovery_Passphrase1}     reward
@@ -202,4 +150,5 @@ ${Value_Watch_Account_Address_IOS}        UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7
 ${Algorand_Secure_Backup_IOS}        xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
 ${Select_Your_Backup_File_Button_IOS}        xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther
 ${Browser_Button_In_Files_IOS}        xpath=//XCUIElementTypeButton[@name="Browse"]
-${_IOS}        xpath=
+${Menu_Button_IOS}        xpath=//XCUIElementTypeButton[@name="Menu"]
+${Setting_Icon_IOS}        accessibility_id=tabbar icon settings selected
