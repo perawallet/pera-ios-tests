@@ -250,7 +250,7 @@ Import an Rekeyed account via recovery passphrase - Testnet
 
     #Scan for Rekey account
 Scan for rekeyed accounts  
-    Import An Account    ${RESCAN_ACOUNT_CHECK_MNEMONIC}
+    Import An Account    ${RESCAN_ACCOUNT_CHECK_MNEMONIC}
 
     Wait Until Element Is Visible    ${Account_locators_on_Home_IOS}    timeout=10s
     Click Element    ${Account_locators_on_Home_IOS}
