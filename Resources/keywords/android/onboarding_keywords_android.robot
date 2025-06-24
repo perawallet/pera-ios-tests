@@ -242,7 +242,6 @@ Recover account through watch an Address
 
 Import Wallet via Algorand Secure Backup
 
-    Test wallet import via Algorand Secure Backup Android
 
     Wait Until Page Contains Element    ${Import_Account_Android}    timeout=30s
     Click Element    ${Import_Account_Android}
@@ -254,6 +253,10 @@ Import Wallet via Algorand Secure Backup
     Click Element    ${Hamburger_Button_In_Mobile_Files_Android}
     Wait Until Page Contains Element    ${Download_From_Mobile_Files_Android}    timeout=30s
     Click Element    ${Download_From_Mobile_Files_Android}
+    Log    Importing wallet via Algorand Secure Backup
+    Capture Page Screenshot
+    # Test wallet import via Algorand Secure Backup Android
+
     
 
 

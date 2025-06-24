@@ -50,9 +50,15 @@ jobs:
             -out .env \
             -pass pass:${{ secrets.ENV_PASSWORD }}
     
-          echo "MNEMONIC_24_WORD=$(grep '^MNEMONIC_24_WORD=' .env | cut -d '=' -f2-)" >> $GITHUB_ENV
-          echo "MNEMONIC_25_WORD=$(grep '^MNEMONIC_25_WORD=' .env | cut -d '=' -f2-)" >> $GITHUB_ENV
+      - name: Decrypt .env.enc
+        run: |
+          openssl aes-256-cbc -d -in .env.enc -out .env -pass pass:${{ secrets.ENV_PASSWORD }}
 
+      - name: Load environment variables from .env
+        run: |
+          set -a
+          source .env
+          set +a    
       # - name: Decrypt environment file
       #   run: |
       #     openssl aes-256-cbc -d -salt -pbkdf2 -iter 10000 \
