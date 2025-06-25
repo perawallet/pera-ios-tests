@@ -87,27 +87,27 @@ Import An Account
     Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
     Click Element    ${Recover_button_after_passphrase_IOS}
 
-    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=300s
+    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=180s
     ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${FINISH_BUTTON_IOS}    timeout=90s
     IF    ${Recover_Account_Found_iOS}
         Click Element    ${Select_all_accounts_to_recover_IOS}
         Click Element    ${FINISH_BUTTON_IOS}
 
-        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=300s
+        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=180s
         ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s
         IF    ${ReKeyed_Account_Found_iOS}
             Click Element    ${Select_Rekey_Accounts_IOS}
             Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
             Click Element    ${Choose_Rekeyed_Account_IOS}
-            Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=30s
-            Click Element    ${Countine_button_Congratulations_screen_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
             Capture Page Screenshot
             Log    Rekeyed account found and imported successfully.
 
         ELSE IF    ${No_Rekeyed_Account_iOS}
             Click Element    ${Continue_button_no_rekey_account_screen_IOS}
-            Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=60s
-            Click Element    ${Countine_button_Congratulations_screen_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
             Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
             Click Element    ${Allow_Notification}
             Capture Page Screenshot
@@ -117,23 +117,12 @@ Import An Account
             Fail    Neither rekeyed accounts nor continue button found after recovery passphrase input.
         END
 
-
-
-
-        Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=60s
-        Click Element    ${Continue_button_no_rekey_account_screen_IOS}
-        Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=60s
-        Click Element    ${Countine_button_Congratulations_screen_IOS}
-        Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
-        Click Element    ${Allow_Notification}
-        Capture Page Screenshot
-        Log    Account imported successfully
     ELSE IF    ${No_Recover_Account_iOS}
         Log    No recoverable accounts found. Proceeding to finish.
         Click Element    ${FINISH_BUTTON_IOS}
 
         ${Not_Now_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${NOT_NOW_BUTTON_PIN_IOS}    timeout=90s
-        ${Countinue_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Countine_button_Congratulations_screen_IOS}    timeout=60s
+        ${Countinue_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
         IF    ${Not_Now_Found_iOS}
             Click Element    ${NOT_NOW_BUTTON_PIN_IOS}
             Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
@@ -146,7 +135,7 @@ Import An Account
             Log    Account imported successfully       
 
         ELSE IF    ${Countinue_Found_iOS}
-            Click Element    ${Countine_button_Congratulations_screen_IOS}
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
             Log    Account imported successfully
 
         ELSE
@@ -228,7 +217,7 @@ Change Node to Testnet from Mainnet
     Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=10s
     Click Element    ${Setting_Icon_IOS}
     Scroll Down    ${Get_Help_IOS}
-    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=30s
+    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=90s
     Click Element    ${Developer_Settings_IOS}
     Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=30s
     Click Element    ${Node_Settings_IOS}
@@ -369,8 +358,8 @@ Create a watch an wallet to recover the account
     Click Element    ${Create_Watch_Account_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Countine_button_Congratulations_screen_IOS}    timeout=10s
-    Click Element    ${Countine_button_Congratulations_screen_IOS}
+    Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=10s
+    Click Element    ${Countinue_button_Congratulations_screen_IOS}
 
 Import via Algorand Secure Backup
     Wait Until Element Is Visible    ${ImportAccount_IOS}    timeout=10s
