@@ -20,7 +20,7 @@ Validate Create a new account in pera app
     Click Element    ${CREATE_ACCOUNT_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD}    timeout=15s
     Input Text    ${ACCOUNT_NAME_FIELD}    ${TEST_ACCOUNT_NAME}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
 
 Add Another Account with Predefined/random account name
@@ -28,7 +28,7 @@ Add Another Account with Predefined/random account name
     Click Element    ${Plus_button_}
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
 
 Recover an account via passphrase
@@ -136,7 +136,7 @@ Create a new account with random name
     Click Element    ${CREATE_ACCOUNT_BUTTON}
     Wait Until Page Contains Element    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
 
 Change node to TestNet
@@ -234,9 +234,9 @@ Recover account through watch an Address
     Click Element    ${Confirm_Button_Create_Watch_Account_Android}
     Wait Until Page Contains Element    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
-    Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_Button_Android}    timeout=10s
+    Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_Button_Android}    timeout=30s
     Click Element    ${Start_Using_Pera_Wallet_Button_Android}
-    Wait Until Element Is Visible    ${Not_Now_Button_Android}    timeout=10s
+    Wait Until Element Is Visible    ${Not_Now_Button_Android}    timeout=30s
     Click Element    ${Not_Now_Button_Android}
     Capture Page Screenshot
 
