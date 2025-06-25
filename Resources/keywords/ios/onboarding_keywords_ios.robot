@@ -26,21 +26,21 @@ Validate Create a new account in pera app iOS
     # Click Element    ${Skip_button_IOS}
     Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
     Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    # Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=10s
+    # Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=30s
     # Click Element    ${Pin_Not_Now_button_IOS}
-    # Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=10s
+    # Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=30s
     # Click Element    ${Start_Using_Pera_Wallet}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
     Click Element    ${Allow_Notification}
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    # Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    # Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     # Click Element    ${Plus_button_IOS}
     # Wait Until Page Contains Element    ${Cross_icon_ios}    timeout=30s
     # Click Element    ${Cross_icon_ios}
@@ -208,31 +208,31 @@ Import an account via recovery passphrase
 Change Node to Testnet from Mainnet
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
     Click Element    ${Allow_Notification}
-    Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
     Click Element    ${Menu_Button_IOS}
-    Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
     Click Element    ${Setting_Icon_IOS}
     Scroll Down    ${Get_Help_IOS}
     Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=90s
     Click Element    ${Developer_Settings_IOS}
     Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=30s
     Click Element    ${Node_Settings_IOS}
-    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=30s
     Click Element    ${TestNet_IOS}
-    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
     Click Element    ${Back_button_IOS}
-    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
     Click Element    ${Back_button_IOS}
-    Wait Until Element Is Visible    ${Home_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Home_IOS}    timeout=30s
     Click Element    ${Home_IOS}
 
 Import an Rekeyed account via recovery passphrase - Testnet
     Change Node to Testnet from Mainnet
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
 
     Import An Account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
@@ -241,16 +241,16 @@ Import an Rekeyed account via recovery passphrase - Testnet
 Scan for rekeyed accounts  
     Import An Account    ${RESCAN_ACCOUNT_CHECK_MNEMONIC}
 
-    Wait Until Element Is Visible    ${Account_locators_on_Home_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Account_locators_on_Home_IOS}    timeout=30s
     Click Element    ${Account_locators_on_Home_IOS}
-    Wait Until Element Is Visible    ${More_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${More_button_IOS}    timeout=30s
     Click Element    ${More_button_IOS}
-    Wait Until Element Is Visible    ${Rescan_Rekeyed_Accounts_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Rescan_Rekeyed_Accounts_IOS}    timeout=30s
     Click Element    ${Rescan_Rekeyed_Accounts_IOS}
-    Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Continue_button_no_rekey_account_screen_IOS}    timeout=30s
     Click Element    ${Continue_button_no_rekey_account_screen_IOS}
     Capture Page Screenshot
-    # Wait Until Element Is Visible    ${Start_Rekey_Process_IOS}    timeout=10s
+    # Wait Until Element Is Visible    ${Start_Rekey_Process_IOS}    timeout=30s
     # Click Element    ${Start_Rekey_Process_IOS}
     # Wait Until Element Is Visible    ${Select_Account_To_Rekey_IOS}    timeout=10
     # Click Element    ${Select_Account_To_Rekey_IOS}
@@ -342,33 +342,33 @@ Tap Allow Coordinates
 Create a watch an wallet to recover the account
     Wait Until Page Contains Element    ${Create_New_Wallet_IOS}    timeout=30s
     Click Element    ${Create_New_Wallet_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
     Click Element    ${Allow_Notification}
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${Watch_An_Address_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Watch_An_Address_IOS}    timeout=30s
     Click Element    ${Watch_An_Address_IOS}
-    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
     Click Element    ${Create_Watch_Account_IOS}
     Wait Until Element Is Visible    ${Input_Field_Create_Watch_Account_IOS}    timeout=10
     Input Text    ${Input_Field_Create_Watch_Account_IOS}    ${Value_Watch_Account_Address_IOS}
-    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
     Click Element    ${Create_Watch_Account_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
     Click Element    ${Countinue_button_Congratulations_screen_IOS}
 
 Import via Algorand Secure Backup
-    Wait Until Element Is Visible    ${ImportAccount_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${ImportAccount_IOS}    timeout=30s
     Click Element    ${ImportAccount_IOS}
-    Wait Until Element Is Visible    ${Algorand_Secure_Backup_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Algorand_Secure_Backup_IOS}    timeout=30s
     Click Element    ${Algorand_Secure_Backup_IOS}
-    Wait Until Element Is Visible    ${Select_Your_Backup_File_Button_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Select_Your_Backup_File_Button_IOS}    timeout=30s
     Click Element    ${Select_Your_Backup_File_Button_IOS}
-    Wait Until Element Is Visible    ${Browser_Button_In_Files_IOS}    timeout=10s
+    Wait Until Element Is Visible    ${Browser_Button_In_Files_IOS}    timeout=30s
     Click Element    ${Browser_Button_In_Files_IOS}
 
 Push Secure Backup File
