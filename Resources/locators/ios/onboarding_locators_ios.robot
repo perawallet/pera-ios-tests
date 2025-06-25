@@ -72,38 +72,10 @@ ${Enter_25Recovery_Passphrase23_IOS}    xpath=//XCUIElementTypeScrollView/XCUIEl
 ${Enter_25Recovery_Passphrase24_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[11]/XCUIElementTypeTextField
 ${Enter_25Recovery_Passphrase25_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
 
-
-# Recovery Passphrase values for Rekeyed wallets
-${Recovery_Passphrase1}     reward
-${Recovery_Passphrase2}     horse
-${Recovery_Passphrase3}     dinosaur
-${Recovery_Passphrase4}     remove
-${Recovery_Passphrase5}     whip
-${Recovery_Passphrase6}     vintage
-${Recovery_Passphrase7}     disease
-${Recovery_Passphrase8}     angry
-${Recovery_Passphrase9}     seed
-${Recovery_Passphrase10}    hood
-${Recovery_Passphrase11}    cave
-${Recovery_Passphrase12}    welcome
-${Recovery_Passphrase13}    happy
-${Recovery_Passphrase14}    glance
-${Recovery_Passphrase15}    clinic
-${Recovery_Passphrase16}    runway
-${Recovery_Passphrase17}    movie
-${Recovery_Passphrase18}    angry
-${Recovery_Passphrase19}    school
-${Recovery_Passphrase20}    pride
-${Recovery_Passphrase21}    age
-${Recovery_Passphrase22}    inhale
-${Recovery_Passphrase23}    shy
-${Recovery_Passphrase24}    basic
-
-
 ${Recover_button_after_passphrase_IOS}    xpath=//XCUIElementTypeStaticText[@name="Recover"]
 ${Select_all_accounts_to_recover_IOS}    xpath=//XCUIElementTypeButton[@name="Select all"]
 ${Continue_button_no_rekey_account_screen_IOS}    xpath=//XCUIElementTypeButton[@name="Continue"]
-${Countine_button_Congratulations_screen_IOS}    xpath=//XCUIElementTypeStaticText[@name="Continue"]
+${Countinue_button_Congratulations_screen_IOS}    xpath=//XCUIElementTypeStaticText[@name="Continue"]
 ${Import_wallet_IOS}    accessibility_id=Import a wallet
 ${Start_Using_Pera_Wallet_button_IOS}    xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
 ${Setting_button_IOS}    xpath=//XCUIElementTypeButton[@name="Settings"]
