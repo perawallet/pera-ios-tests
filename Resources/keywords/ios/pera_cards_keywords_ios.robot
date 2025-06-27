@@ -70,6 +70,13 @@ Pera Cards - Validate Pera Cards screen
             Wait Until Page Contains Element    ${LOADER_ON_CREATING_YOUR_PERA_CARD_IOS}    timeout=90s
             Wait Until Page Contains Element    ${ACTIVATE_ACCOUNT_PROCEED_KYC_IOS}    timeout=90s
             Click Element    ${ACTIVATE_ACCOUNT_PROCEED_KYC_IOS}
+            Wait Until Page Contains Element    ${}    timeout=90s
+            Click Element    ${}
+            Wait Until Page Contains Element    ${NEXT_BUTTON_IMMERSIVE_WEB_VIEW}    timeout=90s
+            Click Element    ${NEXT_BUTTON_IMMERSIVE_WEB_VIEW}
+            Wait Until Page Contains Element    ${I_AGREE_BUTTON_IMMERSIVE_WEB_VIEW}    timeout=90s
+            Click Element    ${I_AGREE_BUTTON_IMMERSIVE_WEB_VIEW}
+            Wait Until Page Contains Element    ${INPUT_EMAIL_FIELD_IMMERSIVE_WEB_VIEW}
 
 
 
