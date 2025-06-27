@@ -205,7 +205,8 @@ Import an account via recovery passphrase
 
     Capture Page Screenshot
 
-Change Node to Testnet from Mainnet
+Change Node to Testnet from Mainnet after creating a new wallet
+    [Documentation]    Change the node from Mainnet to Testnet after you create a new wallet in the Pera app
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
@@ -230,8 +231,30 @@ Change Node to Testnet from Mainnet
     Wait Until Element Is Visible    ${Home_IOS}    timeout=30s
     Click Element    ${Home_IOS}
 
+Change Node to Testnet from Mainnet once user at home screen or importing a wallet
+    [Documentation]    Change the node from Mainnet to Testnet is user already on home screen or imported an account/wallet
+    Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
+    Click Element    ${Menu_Button_IOS}
+    Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
+    Click Element    ${Setting_Icon_IOS}
+    Scroll Down    ${Get_Help_IOS}
+    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=90s
+    Click Element    ${Developer_Settings_IOS}
+    Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=30s
+    Click Element    ${Node_Settings_IOS}
+    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=30s
+    Click Element    ${TestNet_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Home_IOS}    timeout=30s
+    Click Element    ${Home_IOS}    
+
 Import an Rekeyed account via recovery passphrase - Testnet
-    Change Node to Testnet from Mainnet
+    Change Node to Testnet from Mainnet after creating a new wallet
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
 

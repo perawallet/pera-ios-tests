@@ -5,7 +5,7 @@ framework: robot
 # Connection settings
 browserstackLocal: true
 acceptInsecureCerts: true
-idleTimeout: 300
+idleTimeout: 600
 newCommandTimeout: 120
 
 # Project settings

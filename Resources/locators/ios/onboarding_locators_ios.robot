@@ -4,7 +4,7 @@ Library    AppiumLibrary
 
 *** Variables ***
 
-# iOS elements
+# elements
 ${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=Create a new wallet
 ${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=Import an account
 ${skip_button_on_import_account_IOS}    xpath=//XCUIElementTypeStaticText[@name="Skip"]
