@@ -64,7 +64,5 @@ ${DEPOSIT_BUTTON_ON_PERA_CARD_IOS}    xpath=//XCUIElementTypeStaticText[@name="D
 ${MAX_BUTTON_ON_DEPOSIT_ON_PERA_CARD_IOS}    accessibility_id=Max
 ${INPUT_AMMOUNT_FIELD_ON_DEPOSIT_ON_PERA_CARD_IOS}    xpath=//XCUIElementTypeTextField[@value="0.00"]
 ${DEPOSIT_BUTTON_ON_DEPOSIT_ON_PERA_CARD_IOS}    xpath=//XCUIElementTypeButton[@name="Deposit"]
-
-
-
-
+${CLOSE_BUTTON_ON_TRXN_REQUEST_FAQ_ON_PERA_CARD_IOS}    xpath=//XCUIElementTypeButton[@name="Close"]
+${CONFIRM_BUTTON_ON_PERACARD}    xpath=//XCUIElementTypeButton[@name="Confirm"]
