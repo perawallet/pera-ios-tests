@@ -12,6 +12,7 @@ ${TEST_ACCOUNT_NAME}       Ashish
 ${Plus_button_}        xpath=//android.widget.Button[@resource-id="com.algorand.android:id/secondaryButton"]
 ${Import_Account_Android}        xpath=//android.widget.TextView[@text="Import an account"]
 ${Recover_Account_Android}        xpath=//android.widget.TextView[@text="Recover an account"]
+${Recover_Wallet_Android}        xpath=//android.widget.TextView[@text="Recover a wallet"]
 ${Recover_Algorand_Account_Android}        xpath=(//android.widget.TextView[@text="Recover an Algorand Account"])[2]
 ${Recover_Algorand_Wallet_Android}        xpath=(//android.widget.TextView[@text="Recover an Algorand Wallet"])[2]
 ${Universal_Account_Android}        xpath=//android.widget.TextView[@text="Universal"]
@@ -50,8 +51,8 @@ ${Enter_Recovery_Passphrase25_Android}        xpath=(//android.widget.EditText[@
 
 ${Recover_Button_After_Passphare_Android}        id=com.algorand.android:id/recoverButton
 ${Finish_Account_Creation_Button_Android}        xpath=//android.widget.Button[@resource-id="com.algorand.android:id/recoverButton"]
-
-${Setting_Button_Android}        xpath=(//android.widget.ImageView[@resource-id="com.algorand.android:id/navigation_bar_item_icon_view"])[5]
+${Menu_Button_Android}    xpath=(//android.widget.ImageView[@resource-id="com.algorand.android:id/navigation_bar_item_icon_view"])[5]
+${Setting_Button_Android}        xpath=//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.view.View[2]
 ${Developer_Settings__Android}        xpath=//android.widget.TextView[@resource-id="com.algorand.android:id/settingTitleTextView" and @text="Developer Settings"]
 ${Node_Settings_Android}        xpath=//android.widget.TextView[@resource-id="com.algorand.android:id/settingTitleTextView" and @text="Node Settings"]
 ${TestNet_Radio_Button_Android}        xpath=//android.widget.TextView[@resource-id="com.algorand.android:id/selectionItemView" and @text="TestNet"]
@@ -92,6 +93,16 @@ ${Download_From_Mobile_Files_Android}        xpath=//android.widget.TextView[@re
 
 ${Secure_12Passphrase_Backup_FILE_PATH_Android}    Resources/test_data/backups_files/2025-06-17_backup
 ${Mobile_DEST_PATH_Android}    /sdcard/Download/2025-06-17_backup
+
+${SELECT_ALL_CHECK_BOX_ANDROID}    xpath=//androidx.compose.ui.platform.ComposeView/android.view.View/android.view.View/android.widget.CheckBox
+${CONTINUE_BUTTON_ANDROID}    xpath=//android.widget.TextView[@text="Continue"]
+${FINISH_ACCOUNT_BUTTON_ANDROID}    xpath=//android.widget.TextView[@text="Finish Account Creation"]
+${FINISH_ACCOUNT_CREATION_BUTTON_AFTER_IMPORT_ANDROID}    id=com.algorand.android:id/nextButton
+${ALLOW_NOTIFICATION_BUTTON_ANDROID}    id=com.android.permissioncontroller:id/permission_allow_button
+${IMPORT_A_WALLET_BUTTON_ANDROID}    xpath=//android.widget.TextView[@text="Import a wallet"]
+
+
+
 
 
 

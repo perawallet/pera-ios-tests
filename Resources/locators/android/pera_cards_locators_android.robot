@@ -3,7 +3,7 @@ Library    AppiumLibrary
 
 *** Variables ***
 
-${CREATE_PERA_CARD_BUTTON_ANDROID}    uiautomator=new UiSelector().description("Create Pera Card")
+${CREATE_PERA_CARD_BUTTON_ANDROID}    xpath=//android.widget.TextView[@text="Create Pera Card"]
 ${GO_TO_PERA_CARD_BUTTON_ANDROID}    uiautomator=new UiSelector().description("Go to Cards")
 ${NEXT_BUTTON_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("Next")
 ${GET_STARTED_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("Get Started")

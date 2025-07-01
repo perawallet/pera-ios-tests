@@ -3,18 +3,112 @@ Library    AppiumLibrary
 Library    CSVLibrary
 Library    OperatingSystem
 Library    String
-Resource    ../../locators/ios/onboarding_locators_ios.robot
-Resource    ../../locators/ios/pera_cards_locators_ios.robot
+Resource    ../../locators/android/onboarding_locators_android.robot
+Resource    ../../locators/android/pera_cards_locators_android.robot
 Resource    onboarding_keywords_android.robot
+
+*** Variables ***
+
 
 
 *** Keywords ***
-Pera Cards - Validate Pera Cards screen
+
+Import an account on Android
+    [Documentation]    Import an existing wallet via either 24 or 25 secure passphrases in the Pera Android
+    [Arguments]    ${ACCOUNT_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    # Log To Console    Mnemonic words: ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+
+    ${IMPORT_ACCOUNT_BUTTON_ON_APP_LAUNCH_ANDROID}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Import_Account_Android}    timeout=90s
+    ${IMPORT_WALLET_BUTTON_AFTER_PLUS_ICON_FROM_HOME_ANDROID}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${IMPORT_A_WALLET_BUTTON_ANDROID}    timeout=60s
+    IF    ${IMPORT_ACCOUNT_BUTTON_ON_APP_LAUNCH_ANDROID}
+        Click Element    ${Import_Account_Android}
+    ELSE IF    ${IMPORT_WALLET_BUTTON_AFTER_PLUS_ICON_FROM_HOME_ANDROID}
+        Click Element    ${IMPORT_A_WALLET_BUTTON_ANDROID}
+    ELSE
+        Fail    Neither Import Account nor Import Wallet button found on the page.
+        
+    END
+    
+    Wait Until Element Is Visible    ${Recover_Wallet_Android}    timeout=60s
+    Click Element    ${Recover_Wallet_Android}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet Android    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet Android    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_Button_After_Passphare_Android}    timeout=60
+    Click Element    ${Recover_Button_After_Passphare_Android}
+
+    ${SELECT_ACCOUNT_ANDROID}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${SELECT_ALL_CHECK_BOX_ANDROID}    timeout=180s
+    ${FINISH_ACCOUNT_ANDROID}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${FINISH_ACCOUNT_CREATION_BUTTON_AFTER_IMPORT_ANDROID}    timeout=90s
+    IF    ${SELECT_ACCOUNT_ANDROID}
+        Click Element    ${SELECT_ALL_CHECK_BOX_ANDROID}
+        Wait Until Element Is Visible    ${CONTINUE_BUTTON_ANDROID}    timeout=60s
+        Click Element    ${CONTINUE_BUTTON_ANDROID}
+        Wait Until Element Is Visible    ${FINISH_ACCOUNT_BUTTON_ANDROID}    timeout=60s
+        Click Element    ${FINISH_ACCOUNT_BUTTON_ANDROID}
+
+        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}    timeout=90s
+        ${NO_NOTIIFICATION_POP_UP}=    Run Keyword And Return Status     Page Should Not Contain Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}    timeout=60s
+        IF    ${ALLOW_NOTIFICATION}
+            Click Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}
+            Log    Import Success
+        ELSE IF    ${NO_NOTIIFICATION_POP_UP}
+            Log    Wallet/Account Imported
+        ELSE
+            Fail    Notification pop up error  
+        END
+
+    ELSE IF    ${FINISH_ACCOUNT_ANDROID}
+        Click Element    ${FINISH_ACCOUNT_CREATION_BUTTON_AFTER_IMPORT_ANDROID}
+        
+        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}    timeout=90s
+        ${NO_NOTIIFICATION_POP_UP}=    Run Keyword And Return Status     Page Should Not Contain Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}    timeout=60s
+        IF    ${ALLOW_NOTIFICATION}
+            Click Element    ${ALLOW_NOTIFICATION_BUTTON_ANDROID}
+            Log    Import Success
+        ELSE IF    ${NO_NOTIIFICATION_POP_UP}
+            Log    Wallet/Account Imported
+        ELSE
+            Fail    Notification pop up error  
+        END
+
+    ELSE
+        Fail    Neither Finish Account nor any other account to select fount after filling passphrases and clicking recover.
+    END
+
+
+Recover/Import 24 Words Universal Wallet Android
+    [Arguments]    @{MNEMONIC_WORDS}
+
+    Wait Until Element Is Visible    ${Universal_Account_Android}    timeout=60s
+    Click Element    ${Universal_Account_Android}
+    Wait Until Element Is Visible    ${Recover_Algorand_Wallet_Android}    timeout=60s
+    Click Element    ${Recover_Algorand_Wallet_Android}
+    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_Android}    timeout=30
+    Input Text    ${Enter_Recovery_Passphrase1_Android}    ${MNEMONIC_WORDS}
+
+Recover/Import 25 Words ALGO25 Wallet Android
+    [Arguments]    @{MNEMONIC_WORDS}
+    Wait Until Element Is Visible    ${Algo25_Account_Android}    timeout=60s
+    Click Element    ${Algo25_Account_Android}
+    Wait Until Element Is Visible    ${Recover_Algorand_Wallet_Android}    timeout=60s
+    Click Element    ${Recover_Algorand_Wallet_Android}
+    Wait Until Element Is Visible    ${Enter_Recovery_Passphrase1_Android}    timeout=30
+    Input Text    ${Enter_Recovery_Passphrase1_Android}    ${MNEMONIC_WORDS}
+
+
+
+Pera Cards - Validate Pera Cards screen Android
     [Arguments]    ${PERA_CARDS_MNEMONIC}
     
-    Import An Account    ${PERA_CARDS_MNEMONIC}
+    Import an account on Android    ${PERA_CARDS_MNEMONIC}
 
-    Change Node to Testnet from Mainnet once user at home screen or importing a wallet
+    Change node to TestNet when user at home screen and already imported wallet
     
     Wait Until Element Is Visible    ${Menu_Button_ANDROID}    timeout=90s
     Click Element    ${Menu_Button_ANDROID}
