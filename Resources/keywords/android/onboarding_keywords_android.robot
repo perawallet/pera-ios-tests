@@ -53,45 +53,45 @@ Enter 25 recovery passphrase for normal import
     Input Text    ${Enter_Recovery_Passphrase1_Android}    ${25Recovery_Passphrase_Android}
 
     # Enter recovery passphrase 1 to 9
-    # Input Text    ${Enter_Recovery_Passphrase1_Android}    advice
-    # Input Text    ${Enter_Recovery_Passphrase2_Android}    accuse
-    # Input Text    ${Enter_Recovery_Passphrase3_Android}    hill
-    # Input Text    ${Enter_Recovery_Passphrase4_Android}    ankle
-    # Input Text    ${Enter_Recovery_Passphrase5_Android}    inside
-    # Input Text    ${Enter_Recovery_Passphrase6_Android}    mixed
-    # Input Text    ${Enter_Recovery_Passphrase7_Android}    silver
-    # Input Text    ${Enter_Recovery_Passphrase8_Android}    sentence
-    # Input Text    ${Enter_Recovery_Passphrase9_Android}    spot
+    # Input Text    ${Enter_Recovery_Passphrase1_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase2_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase3_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase4_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase5_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase6_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase7_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase8_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase9_Android}    
     # # Enter recovery passphrase 14 to 15
-    # Input Text    ${Enter_Recovery_Passphrase14_Android}   erosion
-    # Input Text    ${Enter_Recovery_Passphrase15_Android}   sunset
+    # Input Text    ${Enter_Recovery_Passphrase14_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase15_Android}   
     
     # Scroll    ${Enter_Recovery_Passphrase9_Android}    ${Enter_Recovery_Passphrase21_Android}
     # # Enter recovery passphrase 10
-    # Input Text    ${Enter_Recovery_Passphrase10_Android}   mask
+    # Input Text    ${Enter_Recovery_Passphrase10_Android}   
 
     # Scroll    ${Enter_Recovery_Passphrase10_Android}    ${Enter_Recovery_Passphrase21_Android}
     # # Enter recovery passphrase 11 to 12
-    # Input Text    ${Enter_Recovery_Passphrase11_Android}   bicycle
-    # Input Text    ${Enter_Recovery_Passphrase12_Android}   what
+    # Input Text    ${Enter_Recovery_Passphrase11_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase12_Android}   
 
     # Scroll    ${Enter_Recovery_Passphrase25_Android}    ${Enter_Recovery_Passphrase21_Android}
     # # Enter recovery passphrase 13
-    # Input Text    ${Enter_Recovery_Passphrase11_Android}   online
+    # Input Text    ${Enter_Recovery_Passphrase11_Android}   
     # # Enter recovery passphrase 16 to 25
-    # Input Text    ${Enter_Recovery_Passphrase14_Android}   hero
-    # Input Text    ${Enter_Recovery_Passphrase15_Android}   favorite
-    # Input Text    ${Enter_Recovery_Passphrase16_Android}   away
-    # Input Text    ${Enter_Recovery_Passphrase17_Android}   dance
-    # Input Text    ${Enter_Recovery_Passphrase18_Android}   boat
-    # Input Text    ${Enter_Recovery_Passphrase19_Android}   oval
-    # Input Text    ${Enter_Recovery_Passphrase20_Android}   large
-    # Input Text    ${Enter_Recovery_Passphrase21_Android}   excuse
-    # Input Text    ${Enter_Recovery_Passphrase22_Android}   able
-    # Input Text    ${Enter_Recovery_Passphrase23_Android}   crisp
+    # Input Text    ${Enter_Recovery_Passphrase14_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase15_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase16_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase17_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase18_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase19_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase20_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase21_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase22_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase23_Android}   
     # # Wait Until Page Contains Element    ${Enter_Recovery_Passphrase23_Android}    timeout=30s
     # # Click Element    ${Enter_Recovery_Passphrase23_Android}
-    # # Input Text    ${Enter_Recovery_Passphrase17_Android}   crisp
+    # # Input Text    ${Enter_Recovery_Passphrase17_Android}   
 
 Enter 25 recovery passphrase for rekeyed account import
     Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_Android}    timeout=30s
@@ -99,37 +99,37 @@ Enter 25 recovery passphrase for rekeyed account import
 
     # # Enter recovery passphrase 1 to 9
     # Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1_Android}    timeout=30s
-    # Input Text    ${Enter_Recovery_Passphrase1_Android}    error
-    # Input Text    ${Enter_Recovery_Passphrase2_Android}    spell
-    # Input Text    ${Enter_Recovery_Passphrase3_Android}    window
-    # Input Text    ${Enter_Recovery_Passphrase4_Android}    room
-    # Input Text    ${Enter_Recovery_Passphrase5_Android}    kite
-    # Input Text    ${Enter_Recovery_Passphrase6_Android}    despair
-    # Input Text    ${Enter_Recovery_Passphrase7_Android}    popular
-    # Input Text    ${Enter_Recovery_Passphrase8_Android}    arch
-    # Input Text    ${Enter_Recovery_Passphrase9_Android}    knife
+    # Input Text    ${Enter_Recovery_Passphrase1_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase2_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase3_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase4_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase5_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase6_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase7_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase8_Android}    
+    # Input Text    ${Enter_Recovery_Passphrase9_Android}    
     # # Enter recovery passphrase 14 to 15
-    # Input Text    ${Enter_Recovery_Passphrase14_Android}   large
-    # Input Text    ${Enter_Recovery_Passphrase15_Android}   stone
+    # Input Text    ${Enter_Recovery_Passphrase14_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase15_Android}   
     # # Enter recovery passphrase 16 to 22
-    # Input Text    ${Enter_Recovery_Passphrase16_Android}   venue
-    # Input Text    ${Enter_Recovery_Passphrase17_Android}   put
-    # Input Text    ${Enter_Recovery_Passphrase18_Android}   leopard
-    # Input Text    ${Enter_Recovery_Passphrase19_Android}   ridge
-    # Input Text    ${Enter_Recovery_Passphrase20_Android}   prize
-    # Input Text    ${Enter_Recovery_Passphrase21_Android}   believe
-    # Input Text    ${Enter_Recovery_Passphrase22_Android}   prevent
+    # Input Text    ${Enter_Recovery_Passphrase16_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase17_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase18_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase19_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase20_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase21_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase22_Android}   
 
     # Execute Script    mobile: scroll    strategy=-android uiautomator    selector=new UiSelector().resourceId("com.algorand.android:id/passphraseInputEditText").instance(20)
     # # Enter recovery passphrase 10 to 13
-    # Input Text    ${Enter_Recovery_Passphrase8_Android}   float
-    # Input Text    ${Enter_Recovery_Passphrase9_Android}   right
-    # Input Text    ${Enter_Recovery_Passphrase10_Android}   saddle
-    # Input Text    ${Enter_Recovery_Passphrase11_Android}   chimney
+    # Input Text    ${Enter_Recovery_Passphrase8_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase9_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase10_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase11_Android}   
     # # Enter recovery passphrase 23 to 25
-    # Input Text    ${Enter_Recovery_Passphrase21_Android}   write
-    # Input Text    ${Enter_Recovery_Passphrase22_Android}   ability
-    # Input Text    ${Enter_Recovery_Passphrase23_Android}   law
+    # Input Text    ${Enter_Recovery_Passphrase21_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase22_Android}   
+    # Input Text    ${Enter_Recovery_Passphrase23_Android}   
 
 Create a new account with random name
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
@@ -144,10 +144,10 @@ Change node to TestNet
     Click Element    ${CREATE_ACCOUNT_BUTTON}
     Wait Until Page Contains Element    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
+    Wait Until Page Contains Element    ${Menu_Button_Android}    timeout=30s
+    Click Element    ${Menu_Button_Android}
     Wait Until Page Contains Element    ${Setting_Button_Android}    timeout=30s
     Click Element    ${Setting_Button_Android}
-    Log Source
-
     #Scroll
     Execute Script    mobile: scroll    strategy=-android uiautomator    selector=new UiSelector().text("Get Help")              
     
@@ -163,6 +163,28 @@ Change node to TestNet
     Click Element    ${Back_Button_Android}
     Wait Until Page Contains Element    ${Home_Button_Android}    timeout=30s
     Click Element    ${Home_Button_Android}
+
+Change node to TestNet when user at home screen and already imported wallet
+    Wait Until Page Contains Element    ${Menu_Button_Android}    timeout=30s
+    Click Element    ${Menu_Button_Android}
+    Wait Until Page Contains Element    ${Setting_Button_Android}    timeout=30s
+    Click Element    ${Setting_Button_Android}
+    #Scroll
+    Execute Script    mobile: scroll    strategy=-android uiautomator    selector=new UiSelector().text("Get Help")              
+    
+    Wait Until Page Contains Element    ${Developer_Settings__Android}    timeout=30s
+    Click Element    ${Developer_Settings__Android}
+    Wait Until Page Contains Element    ${Node_Settings_Android}    timeout=30s
+    Click Element    ${Node_Settings_Android}
+    Wait Until Page Contains Element    ${TestNet_Radio_Button_Android}    timeout=30s
+    Click Element    ${TestNet_Radio_Button_Android}
+    Capture Page Screenshot
+    Click Element    ${Back_Button_Android}
+    Wait Until Page Contains Element    ${Back_Button_Android}    timeout=30s
+    Click Element    ${Back_Button_Android}
+    Wait Until Page Contains Element    ${Home_Button_Android}    timeout=30s
+    Click Element    ${Home_Button_Android}
+
 
 Import Rekeyed Account
     Change node to TestNet
