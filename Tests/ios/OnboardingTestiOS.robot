@@ -29,5 +29,8 @@ Test import accounts using Universal wallet passphrases
 Test import accounts using Algo25 wallet passphrases
     # 25-word mnemonic example
     Import An Account    ${25_WORD_MNEMONIC}
+Test PeraCard
+    Pera Cards - Validate Pera Cards screen
+
 
 

@@ -4,11 +4,18 @@ Library    AppiumLibrary
 *** Variables ***
 
 ${CREATE_PERA_CARD_BUTTON_ANDROID}    xpath=//android.widget.TextView[@text="Create Pera Card"]
-${GO_TO_PERA_CARD_BUTTON_ANDROID}    uiautomator=new UiSelector().description("Go to Cards")
-${NEXT_BUTTON_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("Next")
-${GET_STARTED_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("Get Started")
-${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("The Pera Card is currently in a beta phase and only available in selected countries. You can check your country’s eligibility here.")
-${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("I Agree")
+${GO_TO_PERA_CARD_BUTTON_ANDROID}    uiautomator=UiSelector().text("Go to Cards")
+${NEXT_BUTTON_PERA_CARD_ANDROID}    uiautomator=UiSelector().text("Next")
+# xpath=//android.widget.Button[@text="Next"]
+${GET_STARTED_PERA_CARD_ANDROID}    uiautomator=UiSelector().text("Get Started")
+${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    uiautomator=new UiSelector().text("The Pera Card is currently in a beta phase and only available in selected countries. You can check your country’s eligibility here.")
+${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    uiautomator=new UiSelector().text("I Agree")
+${COUNTRY_LIST_DROPDOWN_ON_PERA_CARD_ANDROID}    xpath=//android.widget.Button[@text="India India"]
+${INPUT_TEXT_COUNTRY_ON_PERA_CARD_ANDROID}    xpath=//android.widget.EditText
+
+# When selected country isn't supported
+${INFORM_ME_BUTTON_ON_PERA_CARD_ANDROID}    xpath=//android.widget.Button[@text="Inform me"]
+
 ${SELECT_WALLET_TO_CONNECT_PERA_CARD_ANDROID}    xpath=//android.view.View[@content-desc and @text]
 ${CONNECT_ACCOUNT_BUTTON_ANDROID}    uiautomator=new UiSelector().description("Connect Account")
 ${START_OVER_WHEN_NOT_ENOUGH_ALGO_TO_CREATE_PERA_CARD_ANDROID}    uiautomator=new UiSelector().description("Start over")
