@@ -123,12 +123,32 @@ Pera Cards - Validate Pera Cards screen Android
         Click Element    ${NEXT_BUTTON_PERA_CARD_ANDROID}
         Wait Until Page Contains Element    ${GET_STARTED_PERA_CARD_ANDROID}    timeout=90s
         Click Element    ${GET_STARTED_PERA_CARD_ANDROID}
-        Scroll Down    ${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}
-        Wait Until Page Contains Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    timeout=90s
-        Click Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}
-        # We are using the TESTNET network for testing purposes, so there will be preselected country New Zealand by default.
+        
+        # Scroll down to point number 9
+        Swipe    ${530}    ${1914}    ${557}    ${718}
+        Swipe    ${527}    ${1944}    ${541}    ${874}
+
+        # Execute Script    mobile: scroll    strategy=-android uiautomator    selector=${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}            
+        # Scroll Element Into View     ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}
+        # Scroll Down    ${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}
+        
+        # Tap on the I Agree button
+        @{finger} =    Create List    ${538}    ${2034}
+        @{positions} =    Create List    ${finger}
+        Tap With Positions    ${100}    ${positions}
+
+        # Wait Until Page Contains Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}    timeout=90s
+        # Click Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_ANDROID}
+        
+        Wait Until Element Is Visible    ${COUNTRY_LIST_DROPDOWN_ON_PERA_CARD_ANDROID}    timeout=90s
+        Click Element    ${COUNTRY_LIST_DROPDOWN_ON_PERA_CARD_ANDROID}
+        Wait Until Element Is Visible    ${INPUT_TEXT_COUNTRY_ON_PERA_CARD_ANDROID}    timeout=90
+        Input Text    ${INPUT_TEXT_COUNTRY_ON_PERA_CARD_ANDROID}    New Zealand  
+        
+        # When are using the TESTNET network for testing purposes, so there will be preselected country New Zealand by default.
         Wait Until Page Contains Element    ${NEXT_BUTTON_PERA_CARD_ANDROID}    timeout=90s
         Click Element    ${NEXT_BUTTON_PERA_CARD_ANDROID}
+
         Wait Until Page Contains Element    ${SELECT_WALLET_TO_CONNECT_PERA_CARD_ANDROID}    timeout=90s
         Click Element    ${SELECT_WALLET_TO_CONNECT_PERA_CARD_ANDROID}
         Wait Until Element Is Visible    ${CONNECT_ACCOUNT_BUTTON_ANDROID}    timeout=90s
