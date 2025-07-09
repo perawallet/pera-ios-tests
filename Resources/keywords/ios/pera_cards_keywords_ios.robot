@@ -19,7 +19,7 @@ Pera Cards - Validate Pera Cards screen
     Wait Until Element Is Visible    ${Menu_Button_IOS}    ${SHORTER_DELAY}
     Click Element    ${Menu_Button_IOS}
 
-    ${ADD_CARD}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${CREATE_PERA_CARD_BUTTON_IOS}    timeout=180s
+    ${ADD_CARD}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${CREATE_PERA_CARD_BUTTON_IOS}    timeout=90s
     ${ALREADY_ACTIVATED_ADDED_CARD_}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${GO_TO_PERA_CARD_BUTTON_IOS}    timeout=90s
     IF    ${ADD_CARD}
         Click Element    ${CREATE_PERA_CARD_BUTTON_IOS}
@@ -29,7 +29,17 @@ Pera Cards - Validate Pera Cards screen
         Click Element    ${NEXT_BUTTON_PERA_CARD__IOS}
         Wait Until Page Contains Element    ${GET_STARTED_PERA_CARD_IOS}    timeout=90s
         Click Element    ${GET_STARTED_PERA_CARD_IOS}
-        Scroll Down    ${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}
+        
+        Swipe    ${186}    ${645}    ${162}    ${324}
+        Sleep    time_=2s
+        Swipe    ${162}    ${446}    ${158}    ${298}
+        Sleep    time_=2s
+        Swipe    ${158}    ${671}    ${160}    ${289}
+        Sleep    time_=2s
+        Swipe    ${177}    ${596}    ${165}    ${373}
+
+
+        # Scroll Down    ${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}
         Wait Until Page Contains Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}    timeout=90s
         Click Element    ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}
         # We are using the TESTNET network for testing purposes, so there will be preselected country New Zealand by default.
