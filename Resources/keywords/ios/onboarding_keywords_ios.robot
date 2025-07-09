@@ -87,13 +87,13 @@ Import An Account
     Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
     Click Element    ${Recover_button_after_passphrase_IOS}
 
-    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=180s
-    ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${FINISH_BUTTON_IOS}    timeout=90s
+    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=90s
+    ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${FINISH_BUTTON_IOS}    timeout=90s
     IF    ${Recover_Account_Found_iOS}
         Click Element    ${Select_all_accounts_to_recover_IOS}
         Click Element    ${FINISH_BUTTON_IOS}
 
-        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=180s
+        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=90s
         ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s
         IF    ${ReKeyed_Account_Found_iOS}
             Click Element    ${Select_Rekey_Accounts_IOS}

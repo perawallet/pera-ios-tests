@@ -12,7 +12,7 @@ ${NEXT_BUTTON_PERA_CARD__IOS}    accessibility_id=Next
 ${GET_STARTED_PERA_CARD_IOS}    accessibility_id=Get Started
 ${POINT_9_ON_PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}    accessibility_id=The Pera Card is currently in a beta phase and only available in selected countries. You can check your country’s eligibility here.
 ${I_AGREE_BUTTON_ON__PRIVACY_POLICY_DISCLAIMER_PERA_CARD_IOS}    accessibility_id=I Agree
-${SELECT_WALLET_TO_CONNECT_PERA_CARD_IOS}    xpath=//XCUIElementTypeOther[@name and @value]
+${SELECT_WALLET_TO_CONNECT_PERA_CARD_IOS}    xpath=(//XCUIElementTypeOther[@name and @value])[2]
 ${CONNECT_ACCOUNT_BUTTON_IOS}    accessibility_id=Connect Account
 ${START_OVER_WHEN_NOT_ENOUGH_ALGO_TO_CREATE_PERA_CARD_IOS}    accessibility_id=Start over
 ${CROSS_BUTTON_IOS}    xpath=//XCUIElementTypeOther[@name="main"]/XCUIElementTypeButton[1]

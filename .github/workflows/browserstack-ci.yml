@@ -59,7 +59,7 @@ jobs:
           echo "GITHUB_WORKSPACE: ${{ github.workspace }}"
           echo "Attempting to run tests from: ${{ github.workspace }}/Tests/${{ matrix.platform }}/"
 
-          robot --exclude mnemonic --outputdir output --exclude ExcludeFromCI ${{ github.workspace }}/Tests/${{ matrix.platform }}/
+          browserstack-sdk robot --exclude mnemonic --outputdir output --exclude ExcludeFromCI ${{ github.workspace }}/Tests/${{ matrix.platform }}/
 
       - name: Upload Test Reports (${{ matrix.platform }})
         if: always()
