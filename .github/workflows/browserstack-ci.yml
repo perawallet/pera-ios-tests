@@ -37,6 +37,8 @@ jobs:
           pip install robotframework-csvlibrary
           pip install opencv-python
           pip install python-dotenv
+          pip install robotframework-pabot
+          pip install robotframework-seleniumlibrary
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
