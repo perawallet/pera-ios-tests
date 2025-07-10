@@ -42,8 +42,8 @@ jobs:
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
-          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources/utils_and_variables" >> $GITHUB_ENV
-          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/Resources" >> $GITHUB_ENV
+          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/utils_and_variables" >> $GITHUB_ENV
+          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}" >> $GITHUB_ENV
       
       - name: Decrypt environment
         env:
