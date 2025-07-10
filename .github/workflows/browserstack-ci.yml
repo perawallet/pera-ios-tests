@@ -50,10 +50,9 @@ jobs:
           ./decrypt_env.sh
           grep -q "MNEMONIC_" .env || exit 1  # Verify decryption
 
-      - name: Install BrowserStack SDK
-        run: |
-          npm install -g browserstack-sdk
-
+      - name: Install BrowserStack Local
+        run: npm install -g browserstack-local
+        
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}

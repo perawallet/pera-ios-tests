@@ -1,3 +1,38 @@
+# name: Semgrep Security Scan
+
+# on:
+#   pull_request:
+#     branches: ["main", "master"]
+#   push:
+#     branches: ["main", "master"]
+
+# permissions:
+#   contents: read
+#   security-events: write
+
+# jobs:
+#   semgrep-scan:
+#     name: Semgrep Analysis
+#     runs-on: ubuntu-latest
+    
+#     steps:
+#       - uses: actions/checkout@v4
+      
+#       - name: Run Semgrep and Upload Results
+#         run: |
+#           # Install Semgrep
+#           pip install semgrep
+          
+#           # Run scan and output to current directory
+#           semgrep --config=p/default --sarif --output=semgrep-results.sarif
+          
+#           # Upload results directly
+#           curl -X POST \
+#             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+#             -H "Accept: application/vnd.github.v3+json" \
+#             https://api.github.com/repos/${{ github.repository }}/code-scanning/sarifs \
+#             -d '{"commit_sha":"${{ github.sha }}","ref":"${{ github.ref }}","sarif":"$(base64 -w0 semgrep-results.sarif)"}'
+
 name: Semgrep Security Scan
 
 on:
@@ -14,21 +49,17 @@ jobs:
   semgrep-scan:
     name: Semgrep Analysis
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Run Semgrep and Upload Results
-        run: |
-          # Install Semgrep
-          pip install semgrep
-          
-          # Run scan and output to current directory
-          semgrep --config=p/default --sarif --output=semgrep-results.sarif
-          
-          # Upload results directly
-          curl -X POST \
-            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/${{ github.repository }}/code-scanning/sarifs \
-            -d '{"commit_sha":"${{ github.sha }}","ref":"${{ github.ref }}","sarif":"$(base64 -w0 semgrep-results.sarif)"}'
+
+      - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: Run Semgrep
+        run: semgrep --config=p/default --sarif --output=semgrep-results.sarif
+
+      - name: Upload SARIF file to GitHub
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep-results.sarif
