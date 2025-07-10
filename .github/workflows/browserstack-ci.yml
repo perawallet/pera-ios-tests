@@ -1,4 +1,4 @@
-name: Pera Wallet App Automate (Android & iOS)
+name: Pera Algo Wallet iOS App Automate
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
   run_appium_tests:
     strategy:
       matrix:
-        platform: [android, ios]
+        platform: [ios]
 
     runs-on: ubuntu-latest
 

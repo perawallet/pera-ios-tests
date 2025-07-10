@@ -9,13 +9,8 @@ This automation suite aims to provide comprehensive testing for the Pera Algo Wa
 ## Project Structure
 root/
 ├── Tests/
-│   ├── android/
-│   │   └── SingleTestAndroid.robot
-│   │   └── ... (other Android test files)
-│   └── ios/
-│       └── SingleTestiOS.robot
+│       └── TestiOS.robot
 │       └── ... (other iOS test files)
-├── Resources/
 │   ├── common/
 │   │   └── KeywordsFile.robot
 │   │   └── ... (other common keywords)

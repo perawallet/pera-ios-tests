@@ -25,13 +25,3 @@ capabilities:
     autoGrantPermissions: true
     noReset: false
     name: iOS Test
-
-  android:
-    app: bs://022fbabc7c692f2ccd73287a7402925d431e988b
-    platformName: android
-    platformVersion: "12.0"
-    deviceName: Samsung Galaxy S22 Ultra
-    automationName: UiAutomator2
-    autoGrantPermissions: true
-    noReset: false
-    name: Android Test

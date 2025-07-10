@@ -3,8 +3,8 @@ Library    AppiumLibrary
 Library    CSVLibrary
 Library    OperatingSystem
 Library    String
-Resource    ../../locators/ios/onboarding_locators_ios.robot
-Resource    ../../locators/ios/pera_cards_locators_ios.robot
+Resource    ../locators/onboarding_locators_ios.robot
+Resource    ../locators/pera_cards_locators_ios.robot
 Resource    onboarding_keywords_ios.robot
 
 
