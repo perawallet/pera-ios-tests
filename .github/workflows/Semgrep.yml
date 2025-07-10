@@ -60,6 +60,7 @@ jobs:
         run: semgrep --config=p/default --sarif --output=semgrep-results.sarif
 
       - name: Upload SARIF file to GitHub
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: semgrep-results.sarif
