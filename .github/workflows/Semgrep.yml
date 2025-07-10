@@ -5,8 +5,6 @@ on:
     branches: ["main", "master"]
   push:
     branches: ["main", "master"]
-  schedule:
-    - cron: '0 6 * * *'  # Daily at 6 AM UTC
 
 permissions:
   contents: read
@@ -14,24 +12,20 @@ permissions:
 
 jobs:
   semgrep-scan:
-    name: Semgrep Security Analysis
+    name: Semgrep Analysis
     runs-on: ubuntu-latest
-    container:
-      image: returntocorp/semgrep:latest
-
+    
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Run Semgrep Scan
-        run: |
-          semgrep --config=p/default \
-                  --sarif \
-                  --output=/tmp/semgrep-results.sarif \
-                  --error
-          echo "Semgrep scan completed with exit code $?"
-
-      - name: Upload SARIF Results
+      - uses: actions/checkout@v4
+      
+      - name: Run Semgrep
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/default
+        env:
+          SEMGREP_OUTPUT_FILE: semgrep.sarif
+          
+      - name: Upload Results
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: /tmp/semgrep-results.sarif
+          sarif_file: semgrep.sarif
