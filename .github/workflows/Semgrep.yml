@@ -18,21 +18,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Run Semgrep and Generate SARIF
-        id: semgrep
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install Semgrep
+        run: pip install semgrep
+      
+      - name: Run Semgrep Scan
+        id: scan
         run: |
+          # Create results directory
+          mkdir -p ./semgrep_results
           
-          python -m pip install semgrep
+          # Run scan with explicit path
+          semgrep --config=p/default \
+                  --sarif \
+                  --output=./semgrep_results/results.sarif \
+                  --error
           
-          
-          semgrep --config=p/default --sarif --output=${GITHUB_WORKSPACE}/semgrep-results.sarif
-          
-          if [ ! -f "${GITHUB_WORKSPACE}/semgrep-results.sarif" ]; then
+          # Verify file creation
+          if [ ! -f "./semgrep_results/results.sarif" ]; then
             echo "::error::SARIF file not created!"
             exit 1
           fi
           
+          echo "SARIF_FILE_PATH=./semgrep_results/results.sarif" >> $GITHUB_ENV
+      
       - name: Upload Results
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: ${GITHUB_WORKSPACE}/semgrep-results.sarif
+          sarif_file: $env.SARIF_FILE_PATH
