@@ -14,39 +14,22 @@ jobs:
   semgrep-scan:
     name: Semgrep Analysis
     runs-on: ubuntu-latest
-    
+
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-      
+
       - name: Install Semgrep
-        run: pip install semgrep
-      
-      - name: Run Semgrep Scan
-        id: scan
+        run: python -m pip install semgrep
+
+      - name: Run Semgrep and Generate SARIF
         run: |
-          # Create results directory
-          mkdir -p ./semgrep_results
-          
-          # Run scan with explicit path
-          semgrep --config=p/default \
-                  --sarif \
-                  --output=./semgrep_results/results.sarif \
-                  --error
-          
-          # Verify file creation
-          if [ ! -f "./semgrep_results/results.sarif" ]; then
+          semgrep --config=p/default --sarif --output=semgrep-results.sarif
+          if [ ! -f "semgrep-results.sarif" ]; then
             echo "::error::SARIF file not created!"
             exit 1
           fi
-          
-          echo "SARIF_FILE_PATH=./semgrep_results/results.sarif" >> $GITHUB_ENV
-      
-      - name: Upload Results
-        uses: github/codeql-action/upload-sarif@v3
+
+      - name: Upload Results to GitHub Security Dashboard
+        uses: github/codeql-action/upload-sarif@v2
         with:
-          sarif_file: $env.SARIF_FILE_PATH
+          sarif_file: semgrep-results.sarif
