@@ -2,9 +2,9 @@
 Library    AppiumLibrary
 Library    CSVLibrary
 Library    OperatingSystem
-Resource    ../../locators/ios/onboarding_locators_ios.robot
-Library    ../../utils_and_variables/QrCodeScanner.py
-Resource    ../../utils_and_variables/common_vars.robot
+Resource    ../locators/onboarding_locators_ios.robot
+Library    ../utils_and_variables/QrCodeScanner.py
+Resource    ../utils_and_variables/common_vars.robot
 #Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
 Library    String

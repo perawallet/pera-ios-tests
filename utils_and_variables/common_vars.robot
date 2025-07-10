@@ -1,6 +1,6 @@
 *** Settings ***
 Library    OperatingSystem
-Variables    ../../env_handler.py
+Variables    ../env_handler.py
 
 *** Variables ***
 

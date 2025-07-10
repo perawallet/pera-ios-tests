@@ -1,7 +1,7 @@
 *** Settings ***
-Resource    ../../Resources/keywords/common_keyword.robot
-Resource    ../../Resources/keywords/ios/onboarding_keywords_ios.robot
-Resource    ../../Resources/keywords/ios/pera_cards_keywords_ios.robot
+Resource    ../keywords/common_keyword.robot
+Resource    ../keywords/onboarding_keywords_ios.robot
+Resource    ../keywords/pera_cards_keywords_ios.robot
 Test Setup     Open Test Application    platform=ios
 Test Teardown  Close app
 
