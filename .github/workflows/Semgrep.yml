@@ -23,7 +23,7 @@ jobs:
         with:
           config: p/default
         env:
-          SEMGREP_OUTPUT_FILE: semgrep.sarif
+          SEMGREP_OUTPUT_FILE: sarif
           
       - name: Upload Results
         uses: github/codeql-action/upload-sarif@v3
