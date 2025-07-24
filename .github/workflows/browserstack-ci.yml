@@ -63,7 +63,7 @@ jobs:
 
         run: |
           echo "GITHUB_WORKSPACE: ${{ github.workspace }}"
-          echo "Attempting to run tests from: ${{ github.workspace }}/Tests
+          echo "Attempting to run tests from: ${{ github.workspace }}/Tests"
 
           browserstack-sdk robot --exclude mnemonic --outputdir output --exclude ExcludeFromCI ${{ github.workspace }}/Tests
 
