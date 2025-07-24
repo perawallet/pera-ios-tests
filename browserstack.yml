@@ -9,19 +9,7 @@ idleTimeout: 600
 newCommandTimeout: 120
 
 # Project settings
-projectName: Pera Algo Wallet
-buildName: pera-test-${DATE_TIME}
+projectName: Pera Algo Wallet iOS
+buildName: pera-ios-test-${DATE_TIME}
 networkLogs: true
 debug: true
-
-# Device capabilities
-capabilities:
-  ios:
-    app: bs://724bc7ab6e2485e11ac6c5e9bafeb2a27ecb7ed0
-    platformName: ios
-    platformVersion: "16"
-    deviceName: iPhone 14 Pro
-    automationName: XCUITest
-    autoGrantPermissions: true
-    noReset: false
-    name: iOS Test

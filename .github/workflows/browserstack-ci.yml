@@ -39,6 +39,7 @@ jobs:
           pip install python-dotenv
           pip install robotframework-pabot
           pip install robotframework-seleniumlibrary
+          python3 -m pip install browserstack-sdk
 
           sudo apt-get update && sudo apt-get install -y libzbar0
 
@@ -52,8 +53,8 @@ jobs:
           ./decrypt_env.sh
           grep -q "MNEMONIC_" .env || exit 1  # Verify decryption
 
-      - name: Install BrowserStack SDK
-        run: pip install browserstack-sdk
+      # - name: Install BrowserStack SDK
+      #   run: pip install browserstack-sdk
         
       - name: Run Robot Framework Tests on ${{ matrix.platform }}
         env:
