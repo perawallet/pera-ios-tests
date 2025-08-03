@@ -1,76 +1,182 @@
-name: Pera Algo Wallet iOS App Automate
+name: Pera - iOS Tests
 
 on:
   push:
-    branches:
-      - master
-      - develop
+    branches: [main, dev]
   pull_request:
-    branches:
-      - master
-      - develop
+    branches: [main, dev]
   workflow_dispatch:
 
-jobs:
-  run_appium_tests:
-    strategy:
-      matrix:
-        platform: [ios]
+permissions:
+  contents: read
 
+jobs:
+  ios-tests:
+    name: Run iOS Tests on BrowserStack
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Set up Python
+      - name: Set up Python 3.9
         uses: actions/setup-python@v5
         with:
           python-version: '3.9'
 
-      - name: Install Python dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install robotframework
-          pip install robotframework-appiumlibrary
-          pip install pyzbar pillow
-          pip install robotframework-csvlibrary
-          pip install opencv-python
-          pip install python-dotenv
-          pip install robotframework-pabot
-          pip install robotframework-seleniumlibrary
-          python3 -m pip install browserstack-sdk
+          pip install -r requirements.txt
+          pip install robotframework-browserstack robotframework-appiumlibrary robotframework-requests
+          pip install pyzbar pillow requests
+          sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
-          sudo apt-get update && sudo apt-get install -y libzbar0
-
-          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/utils_and_variables" >> $GITHUB_ENV
-          echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}" >> $GITHUB_ENV
-      
-      - name: Decrypt environment
+      - name: Decrypt environment variables
         env:
           ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
         run: |
+          chmod +x decrypt_env.sh
           ./decrypt_env.sh
-          grep -q "MNEMONIC_" .env || exit 1  # Verify decryption
+          grep -q "MNEMONIC_" .env || { echo "Decryption failed or MNEMONIC_ variables missing"; exit 1; }
 
-      # - name: Install BrowserStack SDK
-      #   run: pip install browserstack-sdk
-        
-      - name: Run Robot Framework Tests on ${{ matrix.platform }}
+      - name: Run BrowserStack tests
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-
+          BROWSERSTACK_IOS_APP_ID: "bs://<your_ios_app_id>"  # Replace with your iOS app ID
         run: |
-          echo "GITHUB_WORKSPACE: ${{ github.workspace }}"
-          echo "Attempting to run tests from: ${{ github.workspace }}/Tests/"
+          echo "Running iOS tests with BrowserStack..."
+          
+          # Create iOS BrowserStack capabilities file
+          cat > browserstack_capabilities.json <<EOF
+          {
+            "browserstack.idleTimeout": "300",
+            "platformName": "ios",
+            "deviceName": "iPhone 15 Pro Max",
+            "platformVersion": "17.0",
+            "app": "$BROWSERSTACK_IOS_APP_ID",
+            "automationName": "XCUITest",
+            "browserstack.user": "$BROWSERSTACK_USERNAME",
+            "browserstack.key": "$BROWSERSTACK_ACCESS_KEY",
+            "browserstack.ios.enableTouchId": "true",
+            "browserstack.ios.autoAcceptAlerts": "true",
+            "bstack:options": {
+              "projectName": "Pera Wallet iOS",
+              "buildName": "Build $GITHUB_RUN_NUMBER",
+              "sessionName": "iOS Tests",
+              "debug": true,
+              "networkLogs": true,
+              "appiumLogs": true,
+              "local": true,
+              "deviceOrientation": "portrait",
+              "seleniumVersion": "4.0.0"
+            }
+          }
+          EOF
+          
+          echo "BrowserStack iOS capabilities:"
+          cat browserstack_capabilities.json
+          
+          # Set PYTHONPATH
+          export PYTHONPATH=$PYTHONPATH:$GITHUB_WORKSPACE/Resources:$GITHUB_WORKSPACE/Resources/utils_and_variables
+          
+          # Run iOS tests
+          robot \
+            --variable BROWSERSTACK:True \
+            --variable PLATFORM:ios \
+            --variablefile browserstack_capabilities.json \
+            --outputdir ios-test-results \
+            --exclude mnemonic \
+            --exclude ExcludeFromCI \
+            --loglevel TRACE \
+            --xunit ios-robot-xunit.xml \
+            Tests/
 
-          browserstack-sdk robot --exclude mnemonic --outputdir output --exclude ExcludeFromCI ${{ github.workspace }}/Tests/
-
-      - name: Upload Test Reports (${{ matrix.platform }})
+      - name: Upload iOS results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: robot-framework-reports-${{ matrix.platform }}-${{ github.run_id }}
-          path: output/
+          name: ios-test-results-${{ github.run_number }}
+          path: |
+            ios-test-results/
+            browserstack_capabilities.json
           retention-days: 7
+# name: Pera Algo Wallet iOS App Automate
+
+# on:
+#   push:
+#     branches:
+#       - master
+#       - develop
+#   pull_request:
+#     branches:
+#       - master
+#       - develop
+#   workflow_dispatch:
+
+# jobs:
+#   run_appium_tests:
+#     strategy:
+#       matrix:
+#         platform: [ios]
+
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Set up Python
+#         uses: actions/setup-python@v5
+#         with:
+#           python-version: '3.9'
+
+#       - name: Install Python dependencies
+#         run: |
+#           python -m pip install --upgrade pip
+#           pip install robotframework
+#           pip install robotframework-appiumlibrary
+#           pip install pyzbar pillow
+#           pip install robotframework-csvlibrary
+#           pip install opencv-python
+#           pip install python-dotenv
+#           pip install robotframework-pabot
+#           pip install robotframework-seleniumlibrary
+#           python3 -m pip install browserstack-sdk
+
+#           sudo apt-get update && sudo apt-get install -y libzbar0
+
+#           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}/utils_and_variables" >> $GITHUB_ENV
+#           echo "PYTHONPATH=$PYTHONPATH:${{ github.workspace }}" >> $GITHUB_ENV
+      
+#       - name: Decrypt environment
+#         env:
+#           ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
+#         run: |
+#           ./decrypt_env.sh
+#           grep -q "MNEMONIC_" .env || exit 1  # Verify decryption
+
+#       # - name: Install BrowserStack SDK
+#       #   run: pip install browserstack-sdk
+        
+#       - name: Run Robot Framework Tests on ${{ matrix.platform }}
+#         env:
+#           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+#           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+
+#         run: |
+#           echo "GITHUB_WORKSPACE: ${{ github.workspace }}"
+#           echo "Attempting to run tests from: ${{ github.workspace }}/Tests/"
+
+#           browserstack-sdk robot --exclude mnemonic --outputdir output --exclude ExcludeFromCI ${{ github.workspace }}/Tests/
+
+#       - name: Upload Test Reports (${{ matrix.platform }})
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: robot-framework-reports-${{ matrix.platform }}-${{ github.run_id }}
+#           path: output/
+#           retention-days: 7
