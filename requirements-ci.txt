@@ -1,0 +1,13 @@
+robotframework
+robotframework-appiumlibrary
+robotframework-csvlibrary
+robotframework-requests
+robotframework-browserstack
+opencv-python
+python-dotenv
+robotframework-pabot
+robotframework-seleniumlibrary
+browserstack-sdk
+pyzbar
+pillow
+requests

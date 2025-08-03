@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements-ci.txt
           pip install robotframework-browserstack robotframework-appiumlibrary robotframework-requests
           pip install pyzbar pillow requests
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
@@ -46,7 +46,7 @@ jobs:
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-          BROWSERSTACK_IOS_APP_ID: "bs://<your_ios_app_id>"  # Replace with your iOS app ID
+          BROWSERSTACK_IOS_APP_ID: "bs://11108fba63757f1ad0c97df0b29fade3b0a9640d"
         run: |
           echo "Running iOS tests with BrowserStack..."
           
