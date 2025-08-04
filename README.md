@@ -8,20 +8,27 @@ This automation suite aims to provide comprehensive testing for the Pera Algo Wa
 
 ## Project Structure
 root/
-├── Tests/
-│       └── TestiOS.robot
-│       └── ... (other iOS test files)
-│   ├── common/
-│   │   └── KeywordsFile.robot
-│   │   └── ... (other common keywords)
-│   └── locators.py
-├── log/
-├── pabot_results/
-├── .gitignore
 ├── browserstack.yml
+├── keywords
+│   ├── common_keyword.robot
+│   └── ... (other keywords)
+├── locators
+│   ├── onboarding_locators_ios.robot
+│   └── ... (other locators)
+├── README.md
+├── requirements-ci.txt
 ├── requirements.txt
-└── README.md
-
+├── results
+│   ├── log.html
+│   ├── output.xml
+│   └── report.html
+├── Tests
+│   ├── onboarding_ios.robot
+│   └── ... (other tests)
+├── utils_and_variables
+│   ├── common_vars.robot
+│   └── ... (other vars & utils)
+└── test_data
 
 * **`Tests/`**: Contains Robot Framework test files specifically for the iOS version of the Pera Algo Wallet app.
 * **`keywords/`**: Holds Robot Framework resource files containing reusable keywords that are used for iOS tests.
