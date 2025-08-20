@@ -1,4 +1,4 @@
-# Pera Algo Wallet Test Automation
+# Pera Algo Wallet Test Automation iOS
 
 This repository contains the automation framework and test scripts for the Pera Algo Wallet iOS application. The framework is built using Robot Framework, BrowserStack and Appium, leveraging Python for extended functionality.
 
@@ -54,8 +54,8 @@ root/
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/perawallet/pera-ios-tests.git](https://github.com/perawallet/pera-ios-tests.git)
-    cd pera-ios-tests
+    git clone [https://github.com/perawallet/pera-ios-test.git](https://github.com/perawallet/pera-ios-test.git)
+    cd pera-ios-test
     ```
 
 2.  **Create and activate a virtual environment (recommended):**
@@ -93,7 +93,7 @@ Navigate to the project root:
 
 Bash
 
-cd pera-ios-tests
+cd pera-ios-test
 Run the tests using the BrowserStack SDK:
 
 Bash
