@@ -1,11 +1,36 @@
-robotframework
+browserstack-sdk==1.31.2
+robotframework==5.0.1
+robotframework-pabot==2.10.0
 robotframework-appiumlibrary
+robotframework-seleniumlibrary
+numpy
+six
 robotframework-csvlibrary
 robotframework-requests
 robotframework-browserstack
 opencv-python
 python-dotenv
-robotframework-seleniumlibrary
 pyzbar
 pillow
 requests
+
+
+
+
+# browserstack-sdk==1.31.2
+# robotframework==5.0.1
+# robotframework-pabot==2.10.0
+# robotframework-appiumlibrary
+# robotframework-seleniumlibrary
+# numpy
+# six
+# robotframework-csvlibrary
+# robotframework-requests
+# robotframework-browserstack
+# opencv-python
+# python-dotenv
+# pyzbar
+# pillow
+# requests
+
+
