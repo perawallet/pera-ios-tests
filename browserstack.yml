@@ -23,7 +23,6 @@ buildIdentifier: ${DATE_TIME}
 automationName: "XCUITest"
 appProfiling: true
 testObservability: true
-captureContent: true
 appiumLogs: true
 deviceLogs: true
 video: true
