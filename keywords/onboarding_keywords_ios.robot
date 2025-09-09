@@ -1,6 +1,5 @@
 *** Settings ***
 Library    AppiumLibrary
-Library    CSVLibrary
 Library    OperatingSystem
 Resource    ../locators/onboarding_locators_ios.robot
 Library    ../utils_and_variables/QrCodeScanner.py

@@ -69,7 +69,6 @@ requests-toolbelt==1.0.0
 robotframework==7.2.2
 robotframework-allurereport==1.1.1
 robotframework-appiumlibrary==2.1.0
-robotframework-csvlibrary==0.0.5
 robotframework-datadriver==1.11.2
 robotframework-metrics==3.7.0
 robotframework-pabot==2.18.0
