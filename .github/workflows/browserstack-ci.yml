@@ -29,9 +29,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python3 -m pip install browserstack-sdk==1.31.2
-          pip install pabot
-          pip install robotframework-pabot
+          # python3 -m pip install browserstack-sdk==1.31.2
+          # pip install pabot
+          # pip install robotframework-pabot
+          pip install browserstack-sdk robotframework-pabot robotframework
+          # Verify the installations
+          echo "Installed packages:"
+          pip list | grep -E "(browserstack|pabot|robot)" || echo "No matching packages found"
           pip install -r requirements-ci.txt
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
