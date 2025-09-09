@@ -1,5 +1,5 @@
 browserstack-sdk==1.31.2
-robotframework==8.1.2
+robotframework==7.3.2
 robotframework-pabot
 robotframework-appiumlibrary
 robotframework-seleniumlibrary
