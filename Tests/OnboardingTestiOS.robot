@@ -1,9 +1,9 @@
 *** Settings ***
-Resource    ../keywords/common_keyword.robot
+# Resource    ../keywords/common_keyword.robot
 Resource    ../keywords/onboarding_keywords_ios.robot
 Resource    ../keywords/pera_cards_keywords_ios.robot
-Test Setup     Open Test Application    platform=ios
-Test Teardown  Close app
+# Test Setup     Open Test Application    platform=ios
+# Test Teardown  Close app
 
 *** Test Cases ***
 Test app launch & account creation test on Pera iOS app
