@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python3 -m pip install browserstack-sdk
+          python3 -m pip install browserstack-sdk==1.31.2
           pip install -r requirements-ci.txt
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
@@ -83,7 +83,7 @@ jobs:
           export PYTHONPATH=$PYTHONPATH:$GITHUB_WORKSPACE/Resources:$GITHUB_WORKSPACE/Resources/utils_and_variables
           
           # Run iOS tests
-          robot \
+          browserstack-sdk robot \
             --variable BROWSERSTACK:True \
             --variable PLATFORM:ios \
             --variablefile browserstack_capabilities.json \
