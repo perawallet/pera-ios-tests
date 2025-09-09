@@ -1,11 +1,11 @@
 browserstack-sdk==1.31.2
-robotframework==5.0.1
-robotframework-pabot==2.10.0
-robotframework-appiumlibrary==3.1
-robotframework-seleniumlibrary==6.7.1
+robotframework==8.1.2
+robotframework-pabot
+robotframework-appiumlibrary
+robotframework-seleniumlibrary
 numpy
 six
-robotframework-requests==0.9.7
+robotframework-requests
 robotframework-browserstack
 opencv-python
 python-dotenv
