@@ -1,115 +1,3 @@
-# name: Pera - iOS Tests
-
-# on:
-#   push:
-#     branches: [main, dev]
-#   pull_request:
-#     branches: [main, dev]
-#   workflow_dispatch:
-
-# permissions:
-#   contents: read
-
-# jobs:
-#   ios-tests:
-#     name: Run iOS Tests on BrowserStack
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v4
-#         with:
-#           fetch-depth: 0
-
-#       - name: Set up Python 3.9
-#         uses: actions/setup-python@v5
-#         with:
-#           python-version: '3.9'
-
-#       - name: Install dependencies
-#         run: |
-#           python -m pip install --upgrade pip
-#           # python3 -m pip install browserstack-sdk==1.31.2
-#           # pip install pabot
-#           # pip install robotframework-pabot
-#           pip install browserstack-sdk robotframework-pabot robotframework
-#           # Verify the installations
-#           echo "Installed packages:"
-#           pip list | grep -E "(browserstack|pabot|robot)" || echo "No matching packages found"
-#           pip install -r requirements-ci.txt
-#           sudo apt-get update && sudo apt-get install -y libzbar0 jq
-
-#       - name: Decrypt environment variables
-#         env:
-#           ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
-#         run: |
-#           chmod +x decrypt_env.sh
-#           ./decrypt_env.sh
-#           grep -q "MNEMONIC_" .env || { echo "Decryption failed or MNEMONIC_ variables missing"; exit 1; }
-
-#       - name: Run BrowserStack tests
-#         env:
-#           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
-#           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-#           BROWSERSTACK_IOS_APP_ID: "bs://efe3a7fd1967168a3e5b87a312f13dbedb888f54"
-#         run: |
-#           echo "Running iOS tests with BrowserStack..."
-          
-#           # Create iOS BrowserStack capabilities file
-#           cat > browserstack_capabilities.json <<EOF
-#           {
-#             "browserstack.idleTimeout": "300",
-#             "platformName": "ios",
-#             "deviceName": "iPhone 15 Pro Max",
-#             "platformVersion": "17.0",
-#             "app": "$BROWSERSTACK_IOS_APP_ID",
-#             "automationName": "XCUITest",
-#             "browserstack.user": "$BROWSERSTACK_USERNAME",
-#             "browserstack.key": "$BROWSERSTACK_ACCESS_KEY",
-#             "browserstack.ios.enableTouchId": "True",
-#             "browserstack.ios.autoAcceptAlerts": "True",
-#             "bstack:options": {
-#               "projectName": "Pera Wallet iOS",
-#               "buildName": "Build $GITHUB_RUN_NUMBER",
-#               "sessionName": "iOS Tests",
-#               "debug": True,
-#               "networkLogs": True,
-#               "appiumLogs": True,
-#               "local": True,
-#               "deviceOrientation": "portrait",
-#               "seleniumVersion": "4.0.0"
-#             }
-#           }
-#           EOF
-          
-#           echo "BrowserStack iOS capabilities:"
-#           cat browserstack_capabilities.json
-          
-#           # Set PYTHONPATH
-#           export PYTHONPATH=$PYTHONPATH:$GITHUB_WORKSPACE/Resources:$GITHUB_WORKSPACE/Resources/utils_and_variables
-          
-#           # Run iOS tests
-#           browserstack-sdk robot \
-#             --variable BROWSERSTACK:True \
-#             --variable PLATFORM:ios \
-#             --variablefile browserstack_capabilities.json \
-#             --outputdir ios-test-results \
-#             --exclude mnemonic \
-#             --exclude ExcludeFromCI \
-#             --loglevel TRACE \
-#             --xunit ios-robot-xunit.xml \
-#             Tests/
-
-#       - name: Upload iOS results
-#         if: always()
-#         uses: actions/upload-artifact@v4
-#         with:
-#           name: ios-test-results-${{ github.run_number }}
-#           path: |
-#             ios-test-results/
-#             browserstack_capabilities.json
-#           retention-days: 7
-
 name: Pera - iOS Tests
 
 on:
@@ -126,24 +14,26 @@ jobs:
   ios-tests:
     name: Run iOS Tests on BrowserStack
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
+      - name: 📥 Checkout code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.9
+      - name: 🐍 Set up Python 3.9
         uses: actions/setup-python@v5
         with:
           python-version: '3.9'
 
-      - name: Install dependencies
+      - name: 📦 Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install "robotframework==5.0.1" "robotframework-pabot==2.12.0" "browserstack-sdk==1.31.2"
+          pip install browserstack-sdk==1.31.2 robotframework==6.1.1 robotframework-appiumlibrary
           pip install -r requirements-ci.txt
+          sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
-      - name: Decrypt environment variables
+      - name: 🔐 Decrypt environment variables
         env:
           ENV_PASSWORD: ${{ secrets.ENV_PASSWORD }}
         run: |
@@ -151,51 +41,59 @@ jobs:
           ./decrypt_env.sh
           grep -q "MNEMONIC_" .env || { echo "Decryption failed or MNEMONIC_ variables missing"; exit 1; }
 
-      - name: Create BrowserStack config file
+      - name: 🚀 Run BrowserStack iOS tests
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
           BROWSERSTACK_IOS_APP_ID: "bs://efe3a7fd1967168a3e5b87a312f13dbedb888f54"
         run: |
-          cat > browserstack.yml <<EOF
-          automationFramework: robot
-          app: $BROWSERSTACK_IOS_APP_ID
-          devices:
-            - deviceName: "iPhone 15 Pro Max"
-              osVersion: "17.0"
-          browserstackCredentials:
-            BROWSERSTACK_USERNAME: $BROWSERSTACK_USERNAME
-            BROWSERSTACK_ACCESS_KEY: $BROWSERSTACK_ACCESS_KEY
-          capabilities:
-            automationName: XCUITest
-            idleTimeout: 300
-            ios:
-              enableTouchId: true
-              autoAcceptAlerts: true
-          bstackOptions:
-            projectName: "Pera Wallet iOS"
-            buildName: "Build $GITHUB_RUN_NUMBER"
-            sessionName: "iOS Tests"
-            debug: true
-            networkLogs: true
-            appiumLogs: true
-            local: true
-            deviceOrientation: portrait
-            seleniumVersion: "4.0.0"
+          echo "Running iOS tests with BrowserStack..."
+
+          # Create capabilities file
+          cat > browserstack_capabilities.json <<EOF
+          {
+            "browserstack.idleTimeout": "300",
+            "platformName": "ios",
+            "deviceName": "iPhone 15 Pro Max",
+            "platformVersion": "17.0",
+            "app": "$BROWSERSTACK_IOS_APP_ID",
+            "automationName": "XCUITest",
+            "browserstack.user": "$BROWSERSTACK_USERNAME",
+            "browserstack.key": "$BROWSERSTACK_ACCESS_KEY",
+            "browserstack.ios.enableTouchId": "True",
+            "browserstack.ios.autoAcceptAlerts": "True",
+            "bstack:options": {
+              "projectName": "Pera Wallet iOS",
+              "buildName": "Build $GITHUB_RUN_NUMBER",
+              "sessionName": "iOS Tests",
+              "debug": true,
+              "networkLogs": true,
+              "appiumLogs": true,
+              "video": true,
+              "consoleLogs": "verbose",
+              "local": true,
+              "deviceOrientation": "portrait",
+              "seleniumVersion": "4.0.0"
+            }
+          }
           EOF
-          echo "Created browserstack.yml config file"
-          cat browserstack.yml
 
-      - name: Run BrowserStack tests (parallel with Pabot)
-        run: |
-          browserstack-sdk pabot --testlevelsplit --outputdir ios-test-results Tests/
+          # Set PYTHONPATH
+          export PYTHONPATH=$PYTHONPATH:$GITHUB_WORKSPACE/Resources:$GITHUB_WORKSPACE/Resources/utils_and_variables
 
-      - name: Upload iOS results
+          # Run tests using BrowserStack SDK
+          browserstack-sdk run \
+            --framework robot \
+            --variablefile browserstack_capabilities.json \
+            --outputdir ios-test-results \
+            Tests/
+
+      - name: 📤 Upload iOS test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-test-results-${{ github.run_number }}
           path: |
             ios-test-results/
-            browserstack.yml
+            browserstack_capabilities.json
           retention-days: 7
