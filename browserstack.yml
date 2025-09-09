@@ -1,13 +1,19 @@
-# Global settings
 framework: robot
 
-# Connection settings
 browserstackLocal: true
 acceptInsecureCerts: true
 idleTimeout: 600
 
-# Project settings
-projectName: Pera Algo Wallet iOS
-buildName: pera-ios-test-${DATE_TIME}
+projectName: Pera Wallet iOS
+buildName: "Build ${GITHUB_RUN_NUMBER}"
 networkLogs: true
 debug: true
+
+platforms:
+  - deviceName: "iPhone 15 Pro Max"
+    osVersion: "17.0"
+    app: "bs://efe3a7fd1967168a3e5b87a312f13dbedb888f54"
+    automationName: "XCUITest"
+    browserstack.ios.enableTouchId: true
+    browserstack.ios.autoAcceptAlerts: true
+    deviceOrientation: "portrait"
