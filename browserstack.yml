@@ -27,5 +27,3 @@ captureContent: true
 appiumLogs: true
 deviceLogs: true
 video: true
-captureContent: true
-# interactiveDebugging: true

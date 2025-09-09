@@ -1,6 +1,5 @@
 *** Settings ***
 Library    AppiumLibrary
-Library    CSVLibrary
 Library    OperatingSystem
 Library    String
 Resource    ../locators/onboarding_locators_ios.robot
