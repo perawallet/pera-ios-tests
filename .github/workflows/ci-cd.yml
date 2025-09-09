@@ -42,13 +42,9 @@ jobs:
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
           browserstack-sdk robot \
-            --variable BROWSERSTACK:True \
-            --variable PLATFORM:ios \
             --outputdir ios-test-results \
             --exclude mnemonic \
             --exclude ExcludeFromCI \
-            --loglevel TRACE \
-            --xunit ios-robot-xunit.xml \
             Tests/
 
       - name: Upload iOS results
