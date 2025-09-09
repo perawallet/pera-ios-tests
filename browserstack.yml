@@ -5,7 +5,7 @@ acceptInsecureCerts: true
 idleTimeout: 600
 
 projectName: "Pera Algo Wallet iOS"
-buildName: "Build ${GITHUB_RUN_NUMBER}"
+buildName: "iOS Test: ${BUILD_NUMBER}"
 networkLogs: true
 debug: true
 app: bs://efe3a7fd1967168a3e5b87a312f13dbedb888f54
@@ -21,8 +21,6 @@ platforms:
   #   deviceName: iPhone 12 Pro
 buildIdentifier: ${DATE_TIME}
 automationName: "XCUITest"
-appProfiling: true
-testObservability: true
 appiumLogs: true
 deviceLogs: true
 video: true
