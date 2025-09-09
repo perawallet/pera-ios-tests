@@ -60,6 +60,7 @@ jobs:
         run: |
           echo "Running iOS tests with BrowserStack..."
 
+          # Note: DO NOT add unsupported keys (like newCommandTimeout) to bstack:options
           cat > browserstack_capabilities.json <<EOF
           {
             "browserstack.idleTimeout": "300",
