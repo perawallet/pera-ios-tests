@@ -19,8 +19,8 @@ Open Test Application
     ${platform_caps}=    VarsUtil.Get Platform Capabilities    ${platform}
 
     ${bstack_options}=    Create Dictionary
-    ...    userName=${BROWSERSTACK_USERNAME}
-    ...    accessKey=${BROWSERSTACK_ACCESS_KEY}
+    ...    BROWSERSTACK_USERNAME=${BROWSERSTACK_USERNAME}
+    ...    BROWSERSTACK_ACCESS_KEY=${BROWSERSTACK_ACCESS_KEY}
     ...    projectName=${PROJECT_NAME}
     ...    buildName=${BUILD_NAME}
     ...    sessionName=${TEST_SESSION_NAME_PREFIX} (${platform})
