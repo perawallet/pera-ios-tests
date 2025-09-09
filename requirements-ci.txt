@@ -1,6 +1,6 @@
 browserstack-sdk==1.31.2
 robotframework==7.3.2
-robotframework-pabot
+robotframework-pabot==2.8.0
 robotframework-appiumlibrary
 robotframework-seleniumlibrary
 numpy
