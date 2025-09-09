@@ -5,7 +5,6 @@ robotframework-requests
 robotframework-browserstack
 opencv-python
 python-dotenv
-robotframework-pabot
 robotframework-seleniumlibrary
 pyzbar
 pillow

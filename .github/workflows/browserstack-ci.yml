@@ -30,6 +30,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python3 -m pip install browserstack-sdk==1.31.2
+          pip install pabot==1.8.0
           pip install -r requirements-ci.txt
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
@@ -60,16 +61,16 @@ jobs:
             "automationName": "XCUITest",
             "browserstack.user": "$BROWSERSTACK_USERNAME",
             "browserstack.key": "$BROWSERSTACK_ACCESS_KEY",
-            "browserstack.ios.enableTouchId": "true",
-            "browserstack.ios.autoAcceptAlerts": "true",
+            "browserstack.ios.enableTouchId": "True",
+            "browserstack.ios.autoAcceptAlerts": "True",
             "bstack:options": {
               "projectName": "Pera Wallet iOS",
               "buildName": "Build $GITHUB_RUN_NUMBER",
               "sessionName": "iOS Tests",
-              "debug": true,
-              "networkLogs": true,
-              "appiumLogs": true,
-              "local": true,
+              "debug": True,
+              "networkLogs": True,
+              "appiumLogs": True,
+              "local": True,
               "deviceOrientation": "portrait",
               "seleniumVersion": "4.0.0"
             }
