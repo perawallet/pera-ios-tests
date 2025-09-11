@@ -5,7 +5,7 @@ acceptInsecureCerts: true
 idleTimeout: 600
 
 projectName: "Pera Algo Wallet iOS"
-buildName: "iOS Test Build: ${GITHUB_RUN_NUMBER}"
+buildName: "iOS Test Build"
 
 networkLogs: true
 debug: true
