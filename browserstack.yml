@@ -9,7 +9,7 @@ buildName: "iOS Test Build: ${GITHUB_RUN_NUMBER}"
 
 networkLogs: true
 debug: true
-app: bs://efe3a7fd1967168a3e5b87a312f13dbedb888f54
+app: bs://c5577f75467fb212df69af5b51cd15ab83339d3b
 platforms:
   - platformName: ios
     platformVersion: 17
