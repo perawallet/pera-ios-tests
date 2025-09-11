@@ -13,8 +13,6 @@ permissions:
 jobs:
   ios-tests:
     runs-on: ubuntu-latest
-    env:
-      GITHUB_RUN_NUMBER: ${{ github.run_number }}
 
     steps:
       - name: Checkout code
@@ -42,7 +40,9 @@ jobs:
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
+          export GITHUB_RUN_NUMBER="${GITHUB_RUN_NUMBER}"
           browserstack-sdk robot \
             --outputdir ios-test-results \
             --exclude mnemonic \
