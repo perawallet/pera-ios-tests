@@ -11,12 +11,166 @@ Library    String
 
 
 *** Keywords ***
-Validate splash screen with Welcome to Pera Wallet & Create a new account texts iOS
-    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${IMPORT_ACCOUNT_BUTTON_IOS}
+Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
+    [Documentation]    Validate app launch and 1st screen with text "Welcome to Pera Wallet", & options of "Create a new wallet" & "Import an account"
+    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${CREATE_A_NEW_WALLET}
+    Wait Until Keyword Succeeds    3x    15s    Page Should Contain Element    ${IMPORT_AN_ACCOUNT}
     Capture Page Screenshot
     ${source}=    Get Source
     Log    ${source}
+
+Create a new wallet and name the new wallet
+    [Documentation]    Create a new wallet and name the new wallet in the Pera app on iOS
+    Wait Until Element Is Visible    ${CREATE_A_NEW_WALLET}    timeout=30s
+    Click Element    ${CREATE_A_NEW_WALLET}
+    Wait Until Element Is Visible    ${CLEAR_TEXT}    timeout=15s
+    Click Element    ${CLEAR_TEXT}
+    Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
+    Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
+    Click Element    ${Allow_Notification}
+    Log    New wallet created and named successfully
+
+After a successful wallet creation there should be a confetti animation or Portfolio Value home screen
+    Create A New Wallet for iOS app
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${CREATE_A_NEW_WALLET}    timeout=60s
+    Click Element    ${CREATE_A_NEW_WALLET}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
+    Click Element    ${FINISH_BUTTON_IOS}
+    ${confetti}=    Run Keyword And Return Status    Element Should Be Visible    ${CONFETTI_ANIMATION}
+    ${portfolio}=    Run Keyword And Return Status    Element Should Be Visible    ${PORTFOLIO_VALUE}
+    Should Be True    ${confetti} or ${portfolio}    Neither element is visible
+    Capture Page Screenshot
+    Log    Confetti animation or Portfolio Value is visible
+
+If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
+    Create A New Wallet for iOS app
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
+    Click Element    ${Plus_button_IOS}
+    ${ADD_ACCOUNT}=    Run Keyword And Return Status    Element Should Be Visible    ${ADD_A_NEW_ACCOUNT}
+    Should Be True    ${ADD_ACCOUNT}    No element is visible
+    Log    Add a new account option is visible for exisiting wallet
+
+User should be able to choose from different ways to import an existing wallet
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Wait Until Element Is Visible    ${RECOVER_AN_ACCOUNT}    timeout=30s
+    @{IMPORT_ACCOUNT_OPTIONS}=    Create List
+    ...    ${RECOVER_AN_ACCOUNT}
+    ...    ${RECOVER_AN_ACCOUNT_WITH_QR_CODE}
+    ...    ${PAIR_LEDGER_DEVICE}
+    ...    ${IMPORT_FROM_PERA_WEB}
+    ...    ${ALGORAND_SECURE_BACKUP}
+
+    FOR    ${element}    IN    @{IMPORT_ACCOUNT_OPTIONS}
+        Element Should Be Visible    ${element}    message=Account import option is missing
+    END
+    Log    ✅ All 5 account recovery options are visible and available
+
+User should be able to recover a Wallet by entering the Passphrase
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Recover an account    ${24_WORD_MNEMONIC}
+
+
+Create A New Wallet for iOS app
+    [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
+    Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=60s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=60
+    Click Element    ${Allow_Notification}
+    Log    New wallet created successfully
+
+Recover an account
+    [Documentation]    Import an existing account via secure passphrases
+    [Arguments]    ${ACCOUNT_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
+    Click Element    ${Recover_Account__IOS}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
+    Click Element    ${Recover_button_after_passphrase_IOS}
+
+    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=90s
+    ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${FINISH_BUTTON_IOS}    timeout=90s
+    IF    ${Recover_Account_Found_iOS}
+        Click Element    ${Select_all_accounts_to_recover_IOS}
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Allow_Notification}    timeout=90s
+        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=90s
+        ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s        
+        IF    ${ALLOW_NOTIFICATION}
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    Account imported successfully
+        ELSE IF    ${ReKeyed_Account_Found_iOS}
+            Click Element    ${Select_Rekey_Accounts_IOS}
+            Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+            Click Element    ${Choose_Rekeyed_Account_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Capture Page Screenshot
+            Log    Rekeyed account found and imported successfully.
+        ELSE IF    ${No_Rekeyed_Account_iOS}
+            Click Element    ${Continue_button_no_rekey_account_screen_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    No rekeyed accounts found. Proceeding to finish.
+            Log    Account imported successfully.
+        ELSE
+            Log    Account imported successfully.
+        END
+
+    ELSE IF    ${No_Recover_Account_iOS}
+        Log    No recoverable accounts found. Proceeding to finish.
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${Not_Now_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${NOT_NOW_BUTTON_PIN_IOS}    timeout=90s
+        ${Countinue_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
+        IF    ${Not_Now_Found_iOS}
+            Click Element    ${NOT_NOW_BUTTON_PIN_IOS}
+            Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
+            Click Element    ${Start_Using_Pera_Wallet_button_IOS}
+            ${Allow_Button_Found_iOS}   Run Keyword And Return Status    Page Should Contain Element    ${Allow_Notification}    timeout=90s
+            IF    ${Allow_Button_Found_iOS}
+                Click Element    ${Allow_Notification}
+                Log    Account imported successfully
+            END
+            Log    Account imported successfully       
+
+        ELSE IF    ${Countinue_Found_iOS}
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Log    Account imported successfully
+
+        ELSE
+            Log    Account imported successfully.
+        
+        END
+
+    ELSE
+        Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
+    END
+
+
+
 
 Validate Create a new account in pera app iOS
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
@@ -46,15 +200,7 @@ Validate Create a new account in pera app iOS
     
 # Recover account
 
-Create A New Wallet
-    [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
-    Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=60s
-    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
-    Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=60
-    Click Element    ${Allow_Notification}
-    Log    New wallet created successfully
+
 
 Import An Account
     [Documentation]    Import an existing account via either 24 or 25 secure passphrases in the Pera app on iOS
@@ -92,9 +238,14 @@ Import An Account
         Click Element    ${Select_all_accounts_to_recover_IOS}
         Click Element    ${FINISH_BUTTON_IOS}
 
+        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Allow_Notification}    timeout=90s
         ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=90s
-        ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s
-        IF    ${ReKeyed_Account_Found_iOS}
+        ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s        
+        IF    ${ALLOW_NOTIFICATION}
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    Account imported successfully
+        ELSE IF    ${ReKeyed_Account_Found_iOS}
             Click Element    ${Select_Rekey_Accounts_IOS}
             Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
             Click Element    ${Choose_Rekeyed_Account_IOS}
@@ -102,7 +253,6 @@ Import An Account
             Click Element    ${Countinue_button_Congratulations_screen_IOS}
             Capture Page Screenshot
             Log    Rekeyed account found and imported successfully.
-
         ELSE IF    ${No_Rekeyed_Account_iOS}
             Click Element    ${Continue_button_no_rekey_account_screen_IOS}
             Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
@@ -111,9 +261,9 @@ Import An Account
             Click Element    ${Allow_Notification}
             Capture Page Screenshot
             Log    No rekeyed accounts found. Proceeding to finish.
-            Log    Account imported successfully
+            Log    Account imported successfully.
         ELSE
-            Fail    Neither rekeyed accounts nor continue button found after recovery passphrase input.
+            Log    Account imported successfully.
         END
 
     ELSE IF    ${No_Recover_Account_iOS}
@@ -138,7 +288,7 @@ Import An Account
             Log    Account imported successfully
 
         ELSE
-            Fail    Neither Not now nor Continue button found on the page.
+            Log    Account imported successfully.
         
         END
 

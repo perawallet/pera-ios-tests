@@ -6,8 +6,27 @@ Test Setup     Open Test Application    platform=ios
 Test Teardown  Close app
 
 *** Test Cases ***
+Test UI should prompt the user to either "Create a new wallet" and "Import an account"
+    Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account" 
+    
+Test User should be to create a new wallet and name the new wallet
+    Create a new wallet and name the new wallet
+
+Test After a successful wallet creation there should be a confetti animation or Portfolio Value home screen
+    After a successful wallet creation there should be a confetti animation or Portfolio Value home screen
+
+Test If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
+    If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
+
+Test User should be able to choose from different ways to import an existing wallet
+    User should be able to choose from different ways to import an existing wallet
+
+Test User should be able to recover a Wallet by entering the Passphrase
+    User should be able to recover a Wallet by entering the Passphrase
+
+
 Test app launch & account creation test on Pera iOS app
-    Validate splash screen with Welcome to Pera Wallet & Create a new account texts iOS
+    Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account" 
     Validate Create a new account in pera app iOS
 
 Test Importing of account via 24 and 25 words recovery passphares for Universal and Algo25 wallets iOS

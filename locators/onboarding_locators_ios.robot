@@ -5,8 +5,11 @@ Library    AppiumLibrary
 *** Variables ***
 
 # elements
+${CREATE_A_NEW_WALLET}    accessibility_id=Create a new wallet
 ${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=Create a new wallet
 ${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=Import an account
+${IMPORT_AN_ACCOUNT}    accessibility_id=Import an account
+${CLEAR_TEXT}    accessibility_id=Clear text
 ${skip_button_on_import_account_IOS}    xpath=//XCUIElementTypeStaticText[@name="Skip"]
 ${Clear_Text_IOS}       accessibility_id=Clear text
 ${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
@@ -18,12 +21,20 @@ ${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not no
 ${Start_Using_Pera_Wallet}        xpath=//XCUIElementTypeButton[@name="Start Using Pera Wallet"]
 ${Allow_Notification}        xpath=//XCUIElementTypeButton[@name="Allow"]
 ${Allow_Camera_IOS}        xpath=//XCUIElementTypeButton[@name="Allow"]
+${CONFETTI_ANIMATION}        xpath=//XCUIElementTypeOther[@name="home.animation.confetti"]/XCUIElementTypeOther
 ${Don’t_Allow_IOS}        accessibility_id=Don’t Allow
+${PORTFOLIO_VALUE}        accessibility_id=Portfolio Value
+${PLUS_ADD_BUTTON}        accessibility_id=icon management add
+${ADD_A_NEW_ACCOUNT}        accessibility_id=Add a new account
 ${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
 ${Cross_icon_ios}        xpath=//XCUIElementTypeButton[@name="icon close"]
 ${Recover_Account_IOS}        accessibility_id=Recover an account
+${RECOVER_AN_ACCOUNT}        accessibility_id=Recover an account
 ${Recover_An_Account__IOS}        xpath=//XCUIElementTypeStaticText[@name="Recover an account"]
 ${Recover_Acccount_With_QR_IOS}    accessibility_id=Recover an account with QR code
+${RECOVER_AN_ACCOUNT_WITH_QR_CODE}        accessibility_id=Recover an account with QR code
+${PAIR_LEDGER_DEVICE}        accessibility_id=Pair Ledger Device
+${IMPORT_FROM_PERA_WEB}        accessibility_id=Import from Pera Web
 ${Universal_Wallet24_IOS}    accessibility_id=Universal Wallet
 ${ALGO25_Wallet_IOS}    accessibility_id=ALGO25
 ${Recover_Algorand_Universal_Wallet_IOS}    xpath=(//XCUIElementTypeStaticText[@name="Recover an Algorand Wallet"])[2]
@@ -120,6 +131,7 @@ ${Value_Watch_Account_Address_IOS}        UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7
 
 
 ${Algorand_Secure_Backup_IOS}        xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
+${ALGORAND_SECURE_BACKUP}        accessibility_id=Algorand Secure Backup
 ${Select_Your_Backup_File_Button_IOS}        xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther
 ${Browser_Button_In_Files_IOS}        xpath=//XCUIElementTypeButton[@name="Browse"]
 ${Menu_Button_IOS}        xpath=//XCUIElementTypeButton[@name="Menu"]
