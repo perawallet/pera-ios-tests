@@ -74,7 +74,7 @@ User should be able to choose from different ways to import an existing wallet
 User should be able to recover a Wallet by entering the Passphrase
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
-    Recover an account    ${24_WORD_MNEMONIC}
+    Import/Recover an account    ${24_WORD_MNEMONIC}
 
 
 Create A New Wallet for iOS app
@@ -86,6 +86,119 @@ Create A New Wallet for iOS app
     Wait Until Element Is Visible    ${Allow_Notification}    timeout=60
     Click Element    ${Allow_Notification}
     Log    New wallet created successfully
+
+Import/Recover an account
+    [Documentation]    Import an existing account via secure passphrases
+    [Arguments]    ${ACCOUNT_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
+    Click Element    ${Recover_Account__IOS}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
+    Click Element    ${Recover_button_after_passphrase_IOS}
+
+    # Calling the refactored keyword to handle the post-recovery UI
+    Handle Post Recovery Flow
+
+Handle Post Recovery Flow
+    [Documentation]    Handles the different UI states after entering a recovery passphrase.
+    
+    ${element_found}=    Wait Until Any Element Is Visible
+    ...    ${Select_all_accounts_to_recover_IOS}
+    ...    ${FINISH_BUTTON_IOS}
+    ...    timeout=90s
+
+    IF    '${element_found}' == '${Select_all_accounts_to_recover_IOS}'
+        Log    Recoverable accounts found. Starting import process.
+        Click Element    ${Select_all_accounts_to_recover_IOS}
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${next_element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${Select_Rekey_Accounts_IOS}
+        ...    ${Continue_button_no_rekey_account_screen_IOS}
+        ...    timeout=90s
+
+        IF    '${next_element_found}' == '${Allow_Notification}'
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    Account imported successfully.
+        ELSE IF    '${next_element_found}' == '${Select_Rekey_Accounts_IOS}'
+            Click Element    ${Select_Rekey_Accounts_IOS}
+            Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+            Click Element    ${Choose_Rekeyed_Account_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Capture Page Screenshot
+            Log    Rekeyed account found and imported successfully.
+        ELSE IF    '${next_element_found}' == '${Continue_button_no_rekey_account_screen_IOS}'
+            Click Element    ${Continue_button_no_rekey_account_screen_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    No rekeyed accounts found. Proceeding to finish.
+            Log    Account imported successfully.
+        ELSE
+            Log    No further options found. This is an expected outcome.
+        END
+
+    ELSE IF    '${element_found}' == '${FINISH_BUTTON_IOS}'
+        Log    No recoverable accounts found. Proceeding to finish.
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${next_element_found}=    Wait Until Any Element Is Visible
+        ...    ${NOT_NOW_BUTTON_PIN_IOS}
+        ...    ${Countinue_button_Congratulations_screen_IOS}
+        ...    timeout=90s
+
+        IF    '${next_element_found}' == '${NOT_NOW_BUTTON_PIN_IOS}'
+            Click Element    ${NOT_NOW_BUTTON_PIN_IOS}
+            Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
+            Click Element    ${Start_Using_Pera_Wallet_button_IOS}
+            Wait Until Element Is Visible    ${Allow_Notification}    timeout=90s
+            Click Element    ${Allow_Notification}
+            Log    Account imported successfully.
+        ELSE IF    '${next_element_found}' == '${Countinue_button_Congratulations_screen_IOS}'
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Log    Account imported successfully.
+        ELSE
+            Log    No further options found. This is an expected outcome.
+        END
+
+    ELSE
+        Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
+    END
+
+Wait Until Any Element Is Visible
+    [Documentation]    Waits for one of the provided locators to become visible and returns the first one found.
+    [Arguments]    @{locators}    ${timeout}=30s
+    ${start_time} =    Get Time
+    ${current_time} =    Get Time
+    ${elapsed_time} =    Evaluate    ${current_time} - ${start_time}
+    
+    WHILE    ${elapsed_time} < ${timeout}
+        FOR    ${locator}    IN    @{locators}
+            ${status} =    Run Keyword And Return Status    Wait Until Element Is Visible    ${locator}    timeout=1s
+            IF    ${status}
+                RETURN    ${locator}
+            END
+        END
+        Sleep    1s
+        ${current_time} =    Get Time
+        ${elapsed_time} =    Evaluate    ${current_time} - ${start_time}
+    END
+    Fail    Timeout waiting for any of the elements to be visible.
+
 
 Recover an account
     [Documentation]    Import an existing account via secure passphrases
