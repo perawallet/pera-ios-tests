@@ -195,7 +195,7 @@ Wait Until Any Element Is Visible
         END
         ${current_time}=    Get Time
         ${remaining}=    Subtract Date From Date    ${time_limit}    ${current_time}
-        IF    ${remaining.total_seconds()} <= 0
+        IF    ${remaining} <= 0
             Fail    Timeout waiting for any of the elements to be visible.
         END
         Sleep    1s
