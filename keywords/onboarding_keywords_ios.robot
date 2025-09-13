@@ -184,7 +184,7 @@ Wait Until Any Element Is Visible
     [Documentation]    Waits for one of the provided locators to become visible and returns the first one found.
     [Arguments]    @{locators}    ${timeout}=30s
     ${start_time}=    Get Time
-    ${time_limit}=    Add Time To Date    ${start_time}    ${timeout}s
+    ${time_limit}=    Add Time To Date    ${start_time}    ${timeout}
     
     WHILE    True
         FOR    ${locator}    IN    @{locators}
@@ -200,6 +200,7 @@ Wait Until Any Element Is Visible
         END
         Sleep    1s
     END
+
 
 
 
