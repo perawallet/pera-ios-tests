@@ -7,6 +7,7 @@ Resource    ../utils_and_variables/common_vars.robot
 #Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
 Library    String
+Library    DateTime
 
 
 
@@ -182,22 +183,24 @@ Handle Post Recovery Flow
 Wait Until Any Element Is Visible
     [Documentation]    Waits for one of the provided locators to become visible and returns the first one found.
     [Arguments]    @{locators}    ${timeout}=30s
-    ${start_time} =    Get Time
-    ${current_time} =    Get Time
-    ${elapsed_time} =    Evaluate    ${current_time} - ${start_time}
+    ${start_time}=    Get Time
+    ${time_limit}=    Add Time To Date    ${start_time}    ${timeout}s
     
-    WHILE    ${elapsed_time} < ${timeout}
+    WHILE    True
         FOR    ${locator}    IN    @{locators}
             ${status} =    Run Keyword And Return Status    Wait Until Element Is Visible    ${locator}    timeout=1s
             IF    ${status}
                 RETURN    ${locator}
             END
         END
+        ${current_time}=    Get Time
+        ${remaining}=    Subtract Date From Date    ${time_limit}    ${current_time}
+        IF    ${remaining.total_seconds()} <= 0
+            Fail    Timeout waiting for any of the elements to be visible.
+        END
         Sleep    1s
-        ${current_time} =    Get Time
-        ${elapsed_time} =    Evaluate    ${current_time} - ${start_time}
     END
-    Fail    Timeout waiting for any of the elements to be visible.
+
 
 
 Recover an account
