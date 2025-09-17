@@ -24,6 +24,9 @@ Test User should be able to choose from different ways to import an existing wal
 Test User should be able to recover a Wallet by entering the Passphrase
     User should be able to recover a Wallet by entering the Passphrase
 
+Test importing a wallet with rekeyed account
+    [Documentation]   If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
+    Importing a Wallet with Rekeyed account- Testnet
 
 Test app launch & account creation test on Pera iOS app
     Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account" 
