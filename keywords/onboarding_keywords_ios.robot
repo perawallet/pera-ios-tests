@@ -77,6 +77,16 @@ User should be able to recover a Wallet by entering the Passphrase
     Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${24_WORD_MNEMONIC}
 
+Importing a Wallet with Rekeyed account- Testnet
+    [Documentation]    If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
+    Create A New Wallet for iOS app
+    Change Node to Testnet
+    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
+    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=30s
+    Click Element    ${Import_wallet_IOS}
+    Import/Recover an account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    Log    Rekeyed account import functionality tested successfully
 
 Create A New Wallet for iOS app
     [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
@@ -471,6 +481,27 @@ Import an account via recovery passphrase
 
     Capture Page Screenshot
 
+Change Node to Testnet
+    Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
+    Click Element    ${Menu_Button_IOS}
+    Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
+    Click Element    ${Setting_Icon_IOS}
+    Scroll Down    ${Get_Help_IOS}
+    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=90s
+    Click Element    ${Developer_Settings_IOS}
+    Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=30s
+    Click Element    ${Node_Settings_IOS}
+    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=30s
+    Click Element    ${TestNet_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
+    Wait Until Element Is Visible    ${Home_IOS}    timeout=30s
+    Click Element    ${Home_IOS}    
+
 Change Node to Testnet from Mainnet after creating a new wallet
     [Documentation]    Change the node from Mainnet to Testnet after you create a new wallet in the Pera app
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
@@ -490,6 +521,8 @@ Change Node to Testnet from Mainnet after creating a new wallet
     Click Element    ${Node_Settings_IOS}
     Wait Until Element Is Visible    ${TestNet_IOS}    timeout=30s
     Click Element    ${TestNet_IOS}
+    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    Click Element    ${Back_button_IOS}
     Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
     Click Element    ${Back_button_IOS}
     Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
@@ -523,7 +556,6 @@ Import an Rekeyed account via recovery passphrase - Testnet
     Change Node to Testnet from Mainnet after creating a new wallet
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
-
     Import An Account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
 
     #Scan for Rekey account
