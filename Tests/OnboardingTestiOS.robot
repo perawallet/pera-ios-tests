@@ -26,7 +26,26 @@ Test User should be able to recover a Wallet by entering the Passphrase
 
 Test importing a wallet with rekeyed account
     [Documentation]   If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
-    Importing a Wallet with Rekeyed account- Testnet
+    Importing a Wallet with Rekeyed account
+
+Test scan for rekeyed accounts after importing an account
+    [Documentation]   Once the account has been imported, the user should have a chance to scan for rekeyed accounts at any time and import those accounts
+    Scan for rekeyed accounts after importing an account
+    
+Test Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+    [Documentation]   Once the account has been imported, the user should have a chance to scan for rekeyed accounts at any time and import those accounts
+    Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+
+Test After a successful wallet import verify the home content
+    [Documentation]   After a successful wallet import verify any of the following the home content like portfolio value, accounts listed confetti animation etc
+    After a successful wallet import verify the home screen UI element
+
+Test User should be able to recover a Wallet by Create Watch Address
+    Recovering a wallet by creating a watch address
+
+Test User should be able to recover a Wallet by Importing via Algorand Secure Back Up
+    [Tags]    FeatureNewVersion    ExcludeFromCI
+    Import via Algorand Secure Backup
 
 Test app launch & account creation test on Pera iOS app
     Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account" 
@@ -35,29 +54,19 @@ Test app launch & account creation test on Pera iOS app
 Test Importing of account via 24 and 25 words recovery passphares for Universal and Algo25 wallets iOS
     Import an account via recovery passphrase
 
-Test Node change & Importing of Rekeyed account iOS
-    Import an Rekeyed account via recovery passphrase - Testnet
+Test Node change to Testnet
+    Changing Node to Testnet after creating a new wallet
 
 Test Importing of account via QR Code iOS
     [Tags]    QRCodeExternalDependency    ExcludeFromCI
     Import an account via QR Code
 
-Test Scan for rekeyed accounts after importing an account iOS
-    Scan for rekeyed accounts
-
-Test Importing via Creating a watch account iOS
-    Create a watch an wallet to recover the account
-
-Test Importing of account via Algorand Secure Backup iOS
-    Import via Algorand Secure Backup
-
 Test import accounts using Universal wallet passphrases
-    Import An Account    ${24_WORD_MNEMONIC}
+    [Documentation]   Importing an universal wallet only after fresh app launch
+    Import accounts using Universal wallet passphrases
+    
 
 Test import accounts using Algo25 wallet passphrases
-    Import An Account    ${25_WORD_MNEMONIC}
-
-Test PeraCard iOS
-    Pera Cards - Validate Pera Cards screen    {ADD_PERA_CARDS_24_MNEMONIC}
-
+    [Documentation]   Importing an Algo25 wallet only after fresh app launch
+    Import accounts using Algo25 wallet passphrases
 

@@ -25,3 +25,4 @@ automationName: "XCUITest"
 appiumLogs: true
 deviceLogs: true
 video: true
+selfHeal: true

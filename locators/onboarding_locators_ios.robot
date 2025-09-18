@@ -84,9 +84,11 @@ ${Enter_25Recovery_Passphrase24_IOS}    xpath=//XCUIElementTypeScrollView/XCUIEl
 ${Enter_25Recovery_Passphrase25_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
 
 ${Recover_button_after_passphrase_IOS}    xpath=//XCUIElementTypeStaticText[@name="Recover"]
-${Select_all_accounts_to_recover_IOS}    xpath=//XCUIElementTypeButton[@name="Select all"]
+${Select_all_accounts_to_recover_IOS}    xpath=/XCUIElementTypeApplication/XCUIElementTypeWindow[1]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton
+${SELECT_ADDRESS}    xpath=//XCUIElementTypeImage
 ${Continue_button_no_rekey_account_screen_IOS}    xpath=//XCUIElementTypeButton[@name="Continue"]
 ${Countinue_button_Congratulations_screen_IOS}    xpath=//XCUIElementTypeStaticText[@name="Continue"]
+${CONTINUE_BUTTON}    accessibility_id=Continue
 ${Import_wallet_IOS}    accessibility_id=Import a wallet
 ${Start_Using_Pera_Wallet_button_IOS}    xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
 ${Setting_button_IOS}    xpath=//XCUIElementTypeButton[@name="Settings"]
@@ -125,9 +127,12 @@ ${CONFIRM_BUTTON}               accessibility_id=Confirm
 ${Create_New_Wallet_IOS}        xpath=//XCUIElementTypeStaticText[@name="Create a new wallet"]
 ${ImportAccount_IOS}        xpath=//XCUIElementTypeStaticText[@name="Import an account"]
 ${Watch_An_Address_IOS}        xpath=//XCUIElementTypeStaticText[@name="Watch an address"]
+${WATCH_AN_ADDRESS}        accessibility_id=Watch an address
 ${Create_Watch_Account_IOS}        xpath=//XCUIElementTypeStaticText[@name="Create a Watch Account"]
 ${Input_Field_Create_Watch_Account_IOS}        xpath=//XCUIElementTypeTextView
 ${Value_Watch_Account_Address_IOS}        UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
+${WATCH_ACCOUNT_SHORT_NAME}        ashish.algo
+${SELECT_WATCH_ACCOUNT}        xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther
 
 
 ${Algorand_Secure_Backup_IOS}        xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
@@ -136,3 +141,7 @@ ${Select_Your_Backup_File_Button_IOS}        xpath=//XCUIElementTypeScrollView/X
 ${Browser_Button_In_Files_IOS}        xpath=//XCUIElementTypeButton[@name="Browse"]
 ${Menu_Button_IOS}        xpath=//XCUIElementTypeButton[@name="Menu"]
 ${Setting_Icon_IOS}        accessibility_id=tabbar icon settings selected
+
+${SELECT_ACCOUNT}        xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
+${els11}       xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]
+${SELECT_ACCOUNT_YAIHLZ...ZY7HJY}       xpath=//XCUIElementTypeStaticText[@name="YAIHLZ...ZY7HJY"]

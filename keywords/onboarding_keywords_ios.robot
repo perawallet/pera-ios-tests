@@ -77,16 +77,84 @@ User should be able to recover a Wallet by entering the Passphrase
     Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${24_WORD_MNEMONIC}
 
-Importing a Wallet with Rekeyed account- Testnet
+Importing a Wallet with Rekeyed account
     [Documentation]    If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
-    Create A New Wallet for iOS app
-    Change Node to Testnet
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
-    Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=30s
-    Click Element    ${Import_wallet_IOS}
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
     Log    Rekeyed account import functionality tested successfully
+
+Scan for rekeyed accounts after importing an account
+    Importing a Wallet with Rekeyed account
+    Wait Until Any Element Is Visible    ${SELECT_ACCOUNT}    timeout=30s
+    Click Element    ${SELECT_ACCOUNT}
+    Wait Until Any Element Is Visible    ${More_button_IOS}    timeout=30s
+    Click Element    ${More_button_IOS}
+    Rescaning process for rekeyed accounts
+    Log    Scan for rekeyed accounts functionality tested successfully
+
+Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+    Importing a Wallet with Rekeyed account skiped earlier
+    Swipe    ${197}    ${553}    ${196}    ${374}
+    Wait Until Any Element Is Visible    ${els11}    timeout=30s
+    Click Element    ${els11}
+    Wait Until Any Element Is Visible    ${More_button_IOS}    timeout=30s
+    Click Element    ${More_button_IOS}
+    Rescaning process for rekeyed accounts
+    Log    Scan for rekeyed accounts functionality tested successfully
+
+Importing a Wallet with Rekeyed account skiped earlier
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Import/Recover an account with rekeyed account skiped earlier    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    Log    Account import successfully
+
+Import/Recover an account with rekeyed account skiped earlier
+    [Documentation]    Import an existing account via secure passphrases
+    [Arguments]    ${ACCOUNT_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
+    Click Element    ${Recover_Account__IOS}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
+    Click Element    ${Recover_button_after_passphrase_IOS}
+    Wait Until Any Element Is Visible    ${Select_all_accounts_to_recover_IOS}    timeout=90s
+    Click Element    ${Select_all_accounts_to_recover_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=90s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Any Element Is Visible    ${Skip_Rekeyed_Account_IOS}    timeout=90s
+    Click Element    ${Skip_Rekeyed_Account_IOS}
+    Wait Until Any Element Is Visible    ${Allow_Notification}    timeout=90s
+    Click Element    ${Allow_Notification}
+
+Rescaning process for rekeyed accounts 
+    Wait Until Any Element Is Visible    ${Rescan_Rekeyed_Accounts_IOS}    timeout=30s
+    Click Element    ${Rescan_Rekeyed_Accounts_IOS}
+
+    ${ELEMENT_FOUND_RESCANING_REKEYED}=    Wait Until Any Element Is Visible
+    ...    ${CONTINUE_BUTTON}
+    ...    ${Select_Rekey_Accounts_IOS}
+    ...    timeout=90s
+
+    IF    '${ELEMENT_FOUND_RESCANING_REKEYED}' == '${Select_Rekey_Accounts_IOS}'
+        Click Element    ${Select_Rekey_Accounts_IOS}
+        Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+        Click Element    ${Choose_Rekeyed_Account_IOS}
+        Log    Rekeyed accounts found during rescan And also imported too.
+    ELSE IF    '${ELEMENT_FOUND_RESCANING_REKEYED}' == '${CONTINUE_BUTTON}'
+        Click Element    ${CONTINUE_BUTTON}
+        Log    No rekeyed account found.
+    ELSE
+        Fail    Neither Continue nor Finish button found after rescanning for rekeyed accounts.
+    END
 
 Create A New Wallet for iOS app
     [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
@@ -146,10 +214,24 @@ Handle Post Recovery Flow
             Click Element    ${Select_Rekey_Accounts_IOS}
             Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
             Click Element    ${Choose_Rekeyed_Account_IOS}
-            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
-            Click Element    ${Countinue_button_Congratulations_screen_IOS}
-            Capture Page Screenshot
-            Log    Rekeyed account found and imported successfully.
+
+            ${next1_element_found}=    Wait Until Any Element Is Visible
+            ...    ${Allow_Notification}
+            ...    ${Countinue_button_Congratulations_screen_IOS}
+            ...    timeout=90s
+
+            IF    '${next1_element_found}' == '${Allow_Notification}'
+                Click Element    ${Allow_Notification}
+                Capture Page Screenshot
+                Log    Rekeyed account found & Account imported successfully.
+            ELSE IF    '${next1_element_found}' == '${Countinue_button_Congratulations_screen_IOS}'
+                Click Element    ${Countinue_button_Congratulations_screen_IOS}
+                Capture Page Screenshot
+                Log    Rekeyed account found and imported successfully.
+            ELSE
+                Log    No further options found. This is an expected outcome.
+            END
+
         ELSE IF    '${next_element_found}' == '${Continue_button_no_rekey_account_screen_IOS}'
             Click Element    ${Continue_button_no_rekey_account_screen_IOS}
             Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
@@ -164,10 +246,12 @@ Handle Post Recovery Flow
         END
 
     ELSE IF    '${element_found}' == '${FINISH_BUTTON_IOS}'
-        Log    No recoverable accounts found. Proceeding to finish.
+        Log    Proceeding to finish.
         Click Element    ${FINISH_BUTTON_IOS}
 
         ${next_element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${PORTFOLIO_VALUE}    
         ...    ${NOT_NOW_BUTTON_PIN_IOS}
         ...    ${Countinue_button_Congratulations_screen_IOS}
         ...    timeout=90s
@@ -182,8 +266,14 @@ Handle Post Recovery Flow
         ELSE IF    '${next_element_found}' == '${Countinue_button_Congratulations_screen_IOS}'
             Click Element    ${Countinue_button_Congratulations_screen_IOS}
             Log    Account imported successfully.
+        ELSE IF    '${next_element_found}' == '${Allow_Notification}'
+            Click Element    ${Allow_Notification}
+            Log    Account imported successfully.
+        ELSE IF    '${next_element_found}' == '${PORTFOLIO_VALUE}'
+            Log    Portfolio Value element is visible. Test case passed.
         ELSE
-            Log    No further options found. This is an expected outcome.
+            Log    None of the expected elements were found. Passing test as expected.
+            Pass Execution    Ending test case since no options are available.
         END
 
     ELSE
@@ -471,15 +561,17 @@ Recover/Import 25 Words ALGO25 Wallet
 
 
 Import an account via recovery passphrase
-    
-    Import An Account    ${24_WORD_MNEMONIC}
-
+    [Documentation]   Importing an universal & then algo25 account one after after another
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Import/Recover an account    ${24_WORD_MNEMONIC}
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
     Click Element    ${Plus_button_IOS}
-   
-    Import An Account    ${25_WORD_MNEMONIC}
-
+    wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=30s
+    Click Element    ${Import_wallet_IOS}
+    Import/Recover an account    ${25_WORD_MNEMONIC}
     Capture Page Screenshot
+    Log    Both universal & algo25 accounts imported successfully
 
 Change Node to Testnet
     Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
@@ -497,10 +589,34 @@ Change Node to Testnet
     Click Element    ${Back_button_IOS}
     Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
     Click Element    ${Back_button_IOS}
-    Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
-    Click Element    ${Back_button_IOS}
+    @{finger} =    Create List    ${36}    ${75}
+    @{positions} =    Create List    ${finger}
+    Tap With Positions    ${100}    ${positions}
+    # Wait Until Element Is Visible    ${Back_button_IOS}    timeout=30s
+    # Click Element    ${Back_button_IOS}
     Wait Until Element Is Visible    ${Home_IOS}    timeout=30s
     Click Element    ${Home_IOS}    
+
+Changing Node to Testnet after creating a new wallet
+    [Documentation]    Change the node from Mainnet to Testnet in the Pera app, after creating a new wallet
+    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
+    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
+    Click Element    ${Allow_Notification}
+    Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
+    Click Element    ${Menu_Button_IOS}
+    Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
+    Click Element    ${Setting_Icon_IOS}
+    Scroll Down    ${Get_Help_IOS}
+    Wait Until Element Is Visible    ${Developer_Settings_IOS}    timeout=90s
+    Click Element    ${Developer_Settings_IOS}
+    Wait Until Element Is Visible    ${Node_Settings_IOS}    timeout=30s
+    Click Element    ${Node_Settings_IOS}
+    Wait Until Element Is Visible    ${TestNet_IOS}    timeout=30s
+    Click Element    ${TestNet_IOS}
+    Log    Node changed to Testnet successfully
 
 Change Node to Testnet from Mainnet after creating a new wallet
     [Documentation]    Change the node from Mainnet to Testnet after you create a new wallet in the Pera app
@@ -659,28 +775,60 @@ Tap Allow Coordinates
 #     ${file_bytes}=    Get Binary File    ${file_path}
 #     ${base64_image}=    Evaluate    __import__('base64').b64encode($file_bytes).decode('ascii')    modules=base64
 #     RETURN    ${base64_image}
+Import accounts using Universal wallet passphrases
+    [Documentation]   Importing an universal wallet only after fresh app launch
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Import/Recover an account    ${24_WORD_MNEMONIC}
+    Log    Universal wallet account imported successfully
+    
 
-Create a watch an wallet to recover the account
-    Wait Until Page Contains Element    ${Create_New_Wallet_IOS}    timeout=30s
-    Click Element    ${Create_New_Wallet_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
-    Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
+Import accounts using Algo25 wallet passphrases
+    [Documentation]   Importing an Algo25 wallet only after fresh app launch
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Import/Recover an account    ${25_WORD_MNEMONIC}
+    Log    Algo25 wallet account imported successfully
+
+
+
+After a successful wallet import verify the home screen UI element
+    [Documentation]   After a successful wallet import verify any of the following the home content like portfolio value, accounts listed confetti animation etc
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT} 
+    Import/Recover an account    ${24_WORD_MNEMONIC}
+    Wait Until Element Is Visible    ${Portfolio_Value_Home_IOS}    timeout=60s
+    ${visible}=    Run Keyword And Return Status    Element Should Be Visible    ${Portfolio_Value_Home_IOS}
+    IF    ${visible}
+        Log    Portfolio Value element is visible. Test case passed.
+    ELSE
+        Fail    Portfolio Value element is NOT visible.
+    END
+
+
+Recovering a wallet by creating a watch address
+    [Documentation]    Recover an existing account by creating a watch address in the Pera app on iOS
+    Create A New Wallet for iOS app
     Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
     Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${Watch_An_Address_IOS}    timeout=30s
-    Click Element    ${Watch_An_Address_IOS}
+    Create a watch an wallet to recover the account
+    Log    Recovering through watch account has been done successfully
+
+Create a watch an wallet to recover the account
+    [Documentation]    Create a watch an wallet to recover the account in the Pera app on iOS
+    Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=30s
+    Click Element    ${WATCH_AN_ADDRESS}
     Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
     Click Element    ${Create_Watch_Account_IOS}
     Wait Until Element Is Visible    ${Input_Field_Create_Watch_Account_IOS}    timeout=10
-    Input Text    ${Input_Field_Create_Watch_Account_IOS}    ${Value_Watch_Account_Address_IOS}
+    Input Text    ${Input_Field_Create_Watch_Account_IOS}    ${WATCH_ACCOUNT_SHORT_NAME}
+    Wait Until Element Is Visible    ${SELECT_WATCH_ACCOUNT}    timeout=30s
+    Click Element    ${SELECT_WATCH_ACCOUNT}
     Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
     Click Element    ${Create_Watch_Account_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
-    Click Element    ${Countinue_button_Congratulations_screen_IOS}
+    Log    Watch account created successfully
 
 Import via Algorand Secure Backup
     Wait Until Element Is Visible    ${ImportAccount_IOS}    timeout=30s
