@@ -26,15 +26,15 @@ Test User should be able to recover a Wallet by entering the Passphrase
 
 Test importing a wallet with rekeyed account
     [Documentation]   If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
-    Importing a Wallet with Rekeyed account
+    Importing a Wallet with Rekeyed account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
 
 Test scan for rekeyed accounts after importing an account
     [Documentation]   Once the account has been imported, the user should have a chance to scan for rekeyed accounts at any time and import those accounts
     Scan for rekeyed accounts after importing an account
     
-Test Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+Test Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     [Documentation]   Once the account has been imported, the user should have a chance to scan for rekeyed accounts at any time and import those accounts
-    Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+    Scan for rekeyed accounts when earlier user has skipped rekeyed account import
 
 Test After a successful wallet import verify the home content
     [Documentation]   After a successful wallet import verify any of the following the home content like portfolio value, accounts listed confetti animation etc

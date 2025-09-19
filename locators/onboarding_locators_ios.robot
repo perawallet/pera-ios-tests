@@ -84,6 +84,8 @@ ${Enter_25Recovery_Passphrase24_IOS}    xpath=//XCUIElementTypeScrollView/XCUIEl
 ${Enter_25Recovery_Passphrase25_IOS}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
 
 ${Recover_button_after_passphrase_IOS}    xpath=//XCUIElementTypeStaticText[@name="Recover"]
+${SELECT_ALL_ADDRESS}    xpath=//XCUIElementTypeStaticText[@name="Select all"]
+${SELECT_ALL_ADDRESS_CHECKBOX}    xpath=//XCUIElementTypeButton[@name="Select all"]
 ${Select_all_accounts_to_recover_IOS}    xpath=/XCUIElementTypeApplication/XCUIElementTypeWindow[1]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton
 ${SELECT_ADDRESS}    xpath=//XCUIElementTypeImage
 ${Continue_button_no_rekey_account_screen_IOS}    xpath=//XCUIElementTypeButton[@name="Continue"]
@@ -143,5 +145,5 @@ ${Menu_Button_IOS}        xpath=//XCUIElementTypeButton[@name="Menu"]
 ${Setting_Icon_IOS}        accessibility_id=tabbar icon settings selected
 
 ${SELECT_ACCOUNT}        xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
-${els11}       xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]
+${SELECT_ACCOUNT1}       xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]
 ${SELECT_ACCOUNT_YAIHLZ...ZY7HJY}       xpath=//XCUIElementTypeStaticText[@name="YAIHLZ...ZY7HJY"]

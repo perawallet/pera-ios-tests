@@ -79,13 +79,38 @@ User should be able to recover a Wallet by entering the Passphrase
 
 Importing a Wallet with Rekeyed account
     [Documentation]    If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
+    [Arguments]    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    
+    ${mnemonic_words}=    Split String    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    ${word_count}=    Get Length    ${mnemonic_words}
+    Log To Console    Word count: ${word_count}
+    
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
-    Import/Recover an account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
+    Click Element    ${Recover_Account__IOS}
+
+    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
+    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
+    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
+
+    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
+    Click Element    ${Recover_button_after_passphrase_IOS}
+    Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
+    Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=90s
+    Click Element    ${FINISH_BUTTON_IOS}
+    Wait Until Element Is Visible    ${Select_Rekey_Accounts_IOS}    timeout=90s
+    Click Element    ${Select_Rekey_Accounts_IOS}
+    Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+    Click Element    ${Choose_Rekeyed_Account_IOS}
+    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
+    Click Element    ${Allow_Notification}
     Log    Rekeyed account import functionality tested successfully
 
 Scan for rekeyed accounts after importing an account
-    Importing a Wallet with Rekeyed account
+    Importing a Wallet with Rekeyed account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
+    Scroll Down    ${SELECT_ACCOUNT}   
     Wait Until Any Element Is Visible    ${SELECT_ACCOUNT}    timeout=30s
     Click Element    ${SELECT_ACCOUNT}
     Wait Until Any Element Is Visible    ${More_button_IOS}    timeout=30s
@@ -93,12 +118,13 @@ Scan for rekeyed accounts after importing an account
     Rescaning process for rekeyed accounts
     Log    Scan for rekeyed accounts functionality tested successfully
 
-Scan for rekeyed accounts when erlier user has skipped rekeyed account import
+Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     Importing a Wallet with Rekeyed account skiped earlier
-    Swipe    ${197}    ${553}    ${196}    ${374}
-    Wait Until Any Element Is Visible    ${els11}    timeout=30s
-    Click Element    ${els11}
-    Wait Until Any Element Is Visible    ${More_button_IOS}    timeout=30s
+    # Swipe    ${197}    ${553}    ${196}    ${374}
+    Scroll Down    ${SELECT_ACCOUNT1}
+    Wait Until Element Is Visible    ${SELECT_ACCOUNT1}    timeout=30s
+    Click Element    ${SELECT_ACCOUNT1}
+    Wait Until Element Is Visible    ${More_button_IOS}    timeout=30s
     Click Element    ${More_button_IOS}
     Rescaning process for rekeyed accounts
     Log    Scan for rekeyed accounts functionality tested successfully
@@ -193,6 +219,7 @@ Handle Post Recovery Flow
     ${element_found}=    Wait Until Any Element Is Visible
     ...    ${Select_all_accounts_to_recover_IOS}
     ...    ${FINISH_BUTTON_IOS}
+    ...    ${SELECT_ALL_ADDRESS_CHECKBOX}
     ...    timeout=90s
 
     IF    '${element_found}' == '${Select_all_accounts_to_recover_IOS}'
@@ -275,6 +302,55 @@ Handle Post Recovery Flow
             Log    None of the expected elements were found. Passing test as expected.
             Pass Execution    Ending test case since no options are available.
         END
+
+    ELSE IF    '${element_found}' == '${SELECT_ALL_ADDRESS_CHECKBOX}'
+        Log    Recoverable accounts found. Starting import process.
+        Click Element    ${FINISH_BUTTON_IOS}
+
+        ${next_element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${Select_Rekey_Accounts_IOS}
+        ...    ${Continue_button_no_rekey_account_screen_IOS}
+        ...    timeout=90s
+
+        IF    '${next_element_found}' == '${Allow_Notification}'
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    Account imported successfully.
+        ELSE IF    '${next_element_found}' == '${Select_Rekey_Accounts_IOS}'
+            Click Element    ${Select_Rekey_Accounts_IOS}
+            Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
+            Click Element    ${Choose_Rekeyed_Account_IOS}
+
+            ${next1_element_found}=    Wait Until Any Element Is Visible
+            ...    ${Allow_Notification}
+            ...    ${Countinue_button_Congratulations_screen_IOS}
+            ...    timeout=90s
+
+            IF    '${next1_element_found}' == '${Allow_Notification}'
+                Click Element    ${Allow_Notification}
+                Capture Page Screenshot
+                Log    Rekeyed account found & Account imported successfully.
+            ELSE IF    '${next1_element_found}' == '${Countinue_button_Congratulations_screen_IOS}'
+                Click Element    ${Countinue_button_Congratulations_screen_IOS}
+                Capture Page Screenshot
+                Log    Rekeyed account found and imported successfully.
+            ELSE
+                Log    No further options found. This is an expected outcome.
+            END
+
+        ELSE IF    '${next_element_found}' == '${Continue_button_no_rekey_account_screen_IOS}'
+            Click Element    ${Continue_button_no_rekey_account_screen_IOS}
+            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
+            Click Element    ${Countinue_button_Congratulations_screen_IOS}
+            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
+            Click Element    ${Allow_Notification}
+            Capture Page Screenshot
+            Log    No rekeyed accounts found. Proceeding to finish.
+            Log    Account imported successfully.
+        ELSE
+            Log    No further options found. This is an expected outcome.
+        END   
 
     ELSE
         Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
