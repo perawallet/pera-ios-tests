@@ -9,7 +9,7 @@ buildName: "iOS Test Build"
 
 networkLogs: true
 debug: true
-app: bs://283ccd6d0c3c59e3bfed417936c93ed89b8f2354
+app: bs://da6809fa33311399e455d1a350e83cba41602b91
 platforms:
   - platformName: ios
     platformVersion: 17
