@@ -5,11 +5,11 @@ acceptInsecureCerts: true
 idleTimeout: 600
 
 projectName: "Pera Algo Wallet iOS"
-buildName: "iOS Test RC Build[6.13.0 (7866)]"
+buildName: "iOS Test RC Build[6.14.0 (7949)]"
 
 networkLogs: true
 debug: true
-app: bs://c52b941b1ac355eab0fcd32bccd7bde18ec4d0f2
+app: bs://8ae019f108cebc9ce21c1473102e952d1527729d
 platforms:
   - platformName: ios
     platformVersion: 17
