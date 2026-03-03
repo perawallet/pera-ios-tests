@@ -9,7 +9,7 @@ buildName: "iOS Test RC Build[6.14.0 (7949)]"
 
 networkLogs: true
 debug: true
-app: bs://8ae019f108cebc9ce21c1473102e952d1527729d
+app: bs://09ebf257c0b21d53264f56af7c0e479ca09286f4
 platforms:
   - platformName: ios
     platformVersion: 17
