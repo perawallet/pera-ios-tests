@@ -9,7 +9,7 @@ buildName: "iOS Test RN Build"
 
 networkLogs: true
 debug: true
-app: bs://508437f3a8bc690bff176917b9af9a503b70c991
+app: bs://4930e7d69ad81118bb4f1f810af9299eb210e990
 platforms:
   - platformName: ios
     platformVersion: 17
@@ -26,3 +26,4 @@ appiumLogs: true
 deviceLogs: true
 video: true
 selfHeal: true
+aiAuthoring: true
