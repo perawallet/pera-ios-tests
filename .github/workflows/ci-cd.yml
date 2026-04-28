@@ -45,7 +45,10 @@ jobs:
             --outputdir ios-test-results \
             --exclude mnemonic \
             --exclude ExcludeFromCI \
-            Tests/
+            Tests/OnboardingTestiOS.robot \
+            Tests/SendReceiveTest.robot \
+            Tests/SettingsTest.robot \
+            Tests/StakeTest.robot
 
       - name: Upload iOS results
         if: always()
