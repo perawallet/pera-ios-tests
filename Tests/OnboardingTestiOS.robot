@@ -57,9 +57,6 @@ Test Importing of account via 24 and 25 words recovery passphares for Universal 
 Test Node change to Testnet
     Changing Node to Testnet after creating a new wallet
 
-Test Importing of account via QR Code iOS
-    [Tags]    QRCodeExternalDependency    ExcludeFromCI
-    Import an account via QR Code
 
 Test import accounts using Universal wallet passphrases
     [Documentation]   Importing an universal wallet only after fresh app launch

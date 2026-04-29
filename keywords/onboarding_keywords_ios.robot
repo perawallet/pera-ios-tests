@@ -2,7 +2,6 @@
 Library    AppiumLibrary
 Library    OperatingSystem
 Resource    ../locators/onboarding_locators_ios.robot
-Library    ../utils_and_variables/QrCodeScanner.py
 Resource    ../utils_and_variables/common_vars.robot
 #Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
@@ -772,22 +771,6 @@ Scan for rekeyed accounts
     # Wait Until Element Is Visible    ${Confirm_Rekeying_Again_IOS}    timeout=10
     # Click Element    ${Confirm_Rekeying_Again_IOS}
 
-# Import wallet from QR Code this feature is not support by browser-stack opensource version, try to decode the QR code and then import it.
-Import an account via QR Code
-    [Documentation]    This will check the functionality till camera will get open to scan QR code and decode the QR code only Image injection isnt supported by current plan of browserstack
-    Wait Until Page Contains Element    ${IMPORT_ACCOUNT_BUTTON_IOS}    timeout=30s
-    Click Element    ${IMPORT_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Recover_account_with_QR_code_IOS}    timeout=15
-    Click Element    ${Recover_account_with_QR_code_IOS}
-    Handle Camera Permission Popup
-    Wait Until Page Contains Element    ${QR_SCANNER_VIEW_IOS}    timeout=15
-    ${qr_content}=    Scan QR From File    ${QR_CODE_IMAGE_PATH}
-    Should Not Be Empty    ${qr_content}    QR code should be detected
-    Log    QR Code Content: ${qr_content}
-    # Log To Console    QR Code Content: ${qr_content}
-    # Inject QR Code To Device    ${QR_CODE_IMAGE_PATH}
-    # Wait Until Page Contains Element    ${Recover_button_after_passphrase_IOS}    30s
-    Capture Page Screenshot
 
 
 Handle Camera Permission Popup
