@@ -2,7 +2,7 @@
 Resource    ../keywords/common_keyword.robot
 Resource    ../keywords/onboarding_keywords_ios.robot
 Resource    ../keywords/pera_cards_keywords_ios.robot
-Test Setup     Open Test Application    platform=ios
+Test Setup     Open Test Application For Onboarding
 Test Teardown  Close app
 
 *** Test Cases ***
