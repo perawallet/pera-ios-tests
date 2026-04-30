@@ -1,14 +1,13 @@
 *** Settings ***
 Library    OperatingSystem
 Variables    ../env_handler.py
+Resource    ../locators/send_receive_locators.robot
+Resource    ../locators/stake_locators.robot
 
 *** Variables ***
 
 ${24_WORD_MNEMONIC}    %{MNEMONIC_24_WORD}
 ${25_WORD_MNEMONIC}    %{MNEMONIC_25_WORD}
-${REKEYED_ACCOUNT_24_WORD_MNEMONIC}    %{MNEMONIC_24_REKEYED_ACCOUNT}
-${RESCAN_ACCOUNT_CHECK_MNEMONIC}    %{MNEMONIC_24_CHECK_RESCAN_ACCOUNT}
-${PERA_CARDS_24_MNEMONIC}    %{MNEMONIC_24_PERA_CARDS}
 
 
 ${SHORTER_DELAY}    30s
