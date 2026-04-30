@@ -6,7 +6,7 @@ Appium-Python-Client==3.2.1
 attrs==25.3.0
 beautifulsoup4==4.13.4
 browserstack-local==1.2.10
-browserstack-sdk==1.26.3
+browserstack-sdk @ https://sdk-assets.browserstack.com/python/browserstack_sdk-latest.tar.gz
 certifi==2025.4.26
 charset-normalizer==3.4.2
 click==8.1.8
