@@ -4,7 +4,7 @@ Library    AppiumLibrary
 *** Variables ***
 
 # Staking Navigation Elements (Bottom tab menu -> menu screen -> staking)
-${MENU_BUTTON}                          xpath=//XCUIElementTypeButton[@name='menu']
+${MENU_BUTTON}                          xpath=//XCUIElementTypeButton[@name='Menu']
 ${STAKING_BUTTON}                        accessibility_id=menu_staking_button
 
 # Staking Screen Elements (from app code)
