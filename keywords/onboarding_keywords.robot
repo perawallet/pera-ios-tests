@@ -1,13 +1,10 @@
 *** Settings ***
 Library    AppiumLibrary
-Library    OperatingSystem
 Resource    ../locators/onboarding_locators.robot
 Resource    ../utils_and_variables/common_vars.robot
-#Library    AppiumLibrary    autoGrantPermissions=true
 Library    Collections
 Library    String
 Library    DateTime
-
 
 *** Keywords ***
 Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
@@ -112,18 +109,17 @@ Scan for rekeyed accounts after importing an account
     Click Element    ${SELECT_ACCOUNT}
     Wait Until Any Element Is Visible    ${MORE_BUTTON}    timeout=30s
     Click Element    ${MORE_BUTTON}
-    Rescaning process for rekeyed accounts
+    Rescanning Process For Rekeyed Accounts
     Log    Scan for rekeyed accounts functionality tested successfully
 
 Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     Importing a Wallet with Rekeyed account skiped earlier
-    # Swipe    ${197}    ${553}    ${196}    ${374}
     Scroll Down    ${SELECT_ACCOUNT1}
     Wait Until Element Is Visible    ${SELECT_ACCOUNT1}    timeout=30s
     Click Element    ${SELECT_ACCOUNT1}
     Wait Until Element Is Visible    ${MORE_BUTTON}    timeout=30s
     Click Element    ${MORE_BUTTON}
-    Rescaning process for rekeyed accounts
+    Rescanning Process For Rekeyed Accounts
     Log    Scan for rekeyed accounts functionality tested successfully
 
 Importing a Wallet with Rekeyed account skiped earlier
@@ -157,7 +153,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${SKIP_REKEYED_BUTTON}
     Dismiss Notification Prompt If Present
 
-Rescaning process for rekeyed accounts 
+Rescanning Process For Rekeyed Accounts 
     Wait Until Any Element Is Visible    ${RESCAN_REKEYED_ACCOUNTS}    timeout=30s
     Click Element    ${RESCAN_REKEYED_ACCOUNTS}
 
@@ -179,7 +175,7 @@ Rescaning process for rekeyed accounts
     END
 
 Create A New Wallet
-    [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
+    [Documentation]    Creates a new wallet with a predefined auto-generated name
     Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON}    timeout=60s
     Click Element    ${CREATE_ACCOUNT_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
@@ -382,7 +378,6 @@ Wait Until Any Element Is Visible
         Sleep    1s
     END
 
-
 Validate Create a new account in pera app
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON}
@@ -401,16 +396,12 @@ Validate Create a new account in pera app
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
     
-# Recover account
-
-
 Import An Account
-    [Documentation]    Import an existing account via either 24 or 25 secure passphrases in the Pera app on iOS
+    [Documentation]    Import an existing account via either 24-word or 25-word secure passphrases
     [Arguments]    ${ACCOUNT_MNEMONIC}
     
     ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
-    # Log To Console    Mnemonic words: ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
     ${IMPORT_ACCOUNT_FOUND}=    Run Keyword And Return Status    Page Should Contain Element    ${IMPORT_ACCOUNT_XPATH}    timeout=90s
@@ -498,7 +489,6 @@ Import An Account
         Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
     END
     
-
 Recover/Import 24 Words Universal Wallet
     [Arguments]    @{MNEMONIC_WORDS}
     Wait Until Element Is Visible    ${UNIVERSAL_WALLET_24}    timeout=60s
@@ -543,7 +533,6 @@ Recover/Import 25 Words ALGO25 Wallet
         Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
     END
 
-
 Import an account via recovery passphrase
     [Documentation]   Importing an universal & then algo25 account one after after another
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
@@ -558,31 +547,6 @@ Import an account via recovery passphrase
     Import/Recover an account    ${25_WORD_MNEMONIC}
     Capture Page Screenshot
     Log    Both universal & algo25 accounts imported successfully
-
-Change Node to Testnet
-    Wait Until Element Is Visible    ${MENU_BUTTON}    timeout=30s
-    Click Element    ${MENU_BUTTON}
-    Wait Until Element Is Visible    ${SETTINGS_ICON}    timeout=30s
-    Click Element    ${SETTINGS_ICON}
-    Scroll Down    ${GET_HELP_ITEM}
-    Wait Until Element Is Visible    ${DEVELOPER_SETTINGS_ITEM}    timeout=90s
-    Click Element    ${DEVELOPER_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
-    Click Element    ${NODE_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
-    Click Element    ${TESTNET_OPTION}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    @{finger} =    Create List    ${36}    ${75}
-    @{positions} =    Create List    ${finger}
-    Tap With Positions    ${100}    ${positions}
-    # Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    # Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${HOME_BUTTON}    timeout=30s
-    Click Element    ${HOME_BUTTON}    
-
 Changing Node to Testnet after creating a new wallet
     [Documentation]    Change the node from Mainnet to Testnet in the Pera app, after creating a new wallet
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
@@ -603,90 +567,6 @@ Changing Node to Testnet after creating a new wallet
     Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
     Click Element    ${TESTNET_OPTION}
     Log    Node changed to Testnet successfully
-
-Change Node to Testnet from Mainnet after creating a new wallet
-    [Documentation]    Change the node from Mainnet to Testnet after you create a new wallet in the Pera app
-    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
-    Click Element    ${CREATE_ACCOUNT_BUTTON}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
-    Click Element    ${FINISH_BUTTON}
-    Dismiss Notification Prompt If Present
-    Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${MENU_BUTTON}    timeout=30s
-    Click Element    ${MENU_BUTTON}
-    Wait Until Element Is Visible    ${SETTINGS_ICON}    timeout=30s
-    Click Element    ${SETTINGS_ICON}
-    Scroll Down    ${GET_HELP_ITEM}
-    Wait Until Element Is Visible    ${DEVELOPER_SETTINGS_ITEM}    timeout=90s
-    Click Element    ${DEVELOPER_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
-    Click Element    ${NODE_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
-    Click Element    ${TESTNET_OPTION}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${HOME_BUTTON}    timeout=30s
-    Click Element    ${HOME_BUTTON}
-
-Change Node to Testnet from Mainnet once user at home screen or importing a wallet
-    [Documentation]    Change the node from Mainnet to Testnet is user already on home screen or imported an account/wallet
-    Wait Until Element Is Visible    ${MENU_BUTTON}    timeout=30s
-    Click Element    ${MENU_BUTTON}
-    Wait Until Element Is Visible    ${SETTINGS_ICON}    timeout=30s
-    Click Element    ${SETTINGS_ICON}
-    Scroll Down    ${GET_HELP_ITEM}
-    Wait Until Element Is Visible    ${DEVELOPER_SETTINGS_ITEM}    timeout=90s
-    Click Element    ${DEVELOPER_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
-    Click Element    ${NODE_SETTINGS_ITEM}
-    Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
-    Click Element    ${TESTNET_OPTION}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${BACK_BUTTON}    timeout=30s
-    Click Element    ${BACK_BUTTON}
-    Wait Until Element Is Visible    ${HOME_BUTTON}    timeout=30s
-    Click Element    ${HOME_BUTTON}    
-
-Import an Rekeyed account via recovery passphrase - Testnet
-    Change Node to Testnet from Mainnet after creating a new wallet
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
-    Click Element    ${ACCOUNT_SELECTION_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
-    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
-    Wait Until Element Is Visible    ${ADD_ACCOUNT_IMPORT_BUTTON}    timeout=30s
-    Click Element    ${ADD_ACCOUNT_IMPORT_BUTTON}
-    Import An Account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
-
-    #Scan for Rekey account
-Scan for rekeyed accounts  
-    Import An Account    ${RESCAN_ACCOUNT_CHECK_MNEMONIC}
-
-    Wait Until Element Is Visible    ${HOME_ACCOUNT_ITEM}    timeout=30s
-    Click Element    ${HOME_ACCOUNT_ITEM}
-    Wait Until Element Is Visible    ${MORE_BUTTON}    timeout=30s
-    Click Element    ${MORE_BUTTON}
-    Wait Until Element Is Visible    ${RESCAN_REKEYED_ACCOUNTS}    timeout=30s
-    Click Element    ${RESCAN_REKEYED_ACCOUNTS}
-    Wait Until Element Is Visible    ${CONTINUE_NO_REKEY_BUTTON}    timeout=30s
-    Click Element    ${CONTINUE_NO_REKEY_BUTTON}
-    Capture Page Screenshot
-    # Wait Until Element Is Visible    ${Start_Rekey_Process}    timeout=30s
-    # Click Element    ${Start_Rekey_Process}
-    # Wait Until Element Is Visible    ${Select_Account_To_Rekey}    timeout=10
-    # Click Element    ${Select_Account_To_Rekey}
-    # Wait Until Element Is Visible    ${Confirm_Rekeying}    timeout=10
-    # Click Element    ${Confirm_Rekeying}
-    # Wait Until Element Is Visible    ${Confirm_Rekeying_Again}    timeout=10
-    # Click Element    ${Confirm_Rekeying_Again}
-
-
 Import accounts using Universal wallet passphrases
     [Documentation]   Importing an universal wallet only after fresh app launch
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
@@ -694,14 +574,12 @@ Import accounts using Universal wallet passphrases
     Import/Recover an account    ${24_WORD_MNEMONIC}
     Log    Universal wallet account imported successfully
     
-
 Import accounts using Algo25 wallet passphrases
     [Documentation]   Importing an Algo25 wallet only after fresh app launch
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${25_WORD_MNEMONIC}
     Log    Algo25 wallet account imported successfully
-
 
 After a successful wallet import verify the home screen UI element
     [Documentation]   After a successful wallet import verify any of the following the home content like portfolio value, accounts listed confetti animation etc
@@ -716,9 +594,8 @@ After a successful wallet import verify the home screen UI element
         Fail    Portfolio Value element is NOT visible.
     END
 
-
 Recovering a wallet by creating a watch address
-    [Documentation]    Recover an existing account by creating a watch address in the Pera app on iOS
+    [Documentation]    Recover an existing account by creating a watch address
     Create A New Wallet
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
@@ -755,7 +632,7 @@ Import via Algorand Secure Backup
     Click Element    ${FILES_BROWSE_BUTTON}
 
 Dismiss Notification Prompt If Present
-    [Documentation]    Dismisses iOS notification permission prompt if it appears, safe to call even if not shown
+    [Documentation]    Dismisses notification permission prompt if it appears (safe no-op if not shown)
     ${notification_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
     IF    ${notification_visible}
         Click Element    ${Allow_Notification}

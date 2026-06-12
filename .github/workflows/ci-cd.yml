@@ -32,19 +32,6 @@ jobs:
           pip install -r requirements.txt
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
-      - name: Set environment variables from GitHub Secrets
-        run: |
-          echo "MNEMONIC_24_WORD=${{ secrets.MNEMONIC_24_WORD }}" >> $GITHUB_ENV
-          echo "MNEMONIC_25_WORD=${{ secrets.MNEMONIC_25_WORD }}" >> $GITHUB_ENV
-          echo "MNEMONIC_24_REKEYED_ACCOUNT=${{ secrets.MNEMONIC_24_REKEYED_ACCOUNT }}" >> $GITHUB_ENV
-          echo "RESCAN_ACCOUNT_CHECK_MNEMONIC=${{ secrets.RESCAN_ACCOUNT_CHECK_MNEMONIC }}" >> $GITHUB_ENV
-
-      - name: Verify environment variables
-        run: |
-          echo "MNEMONIC_24_WORD loaded: ${MNEMONIC_24_WORD:0:20}..."
-          echo "MNEMONIC_25_WORD loaded: ${MNEMONIC_25_WORD:0:20}..."
-          echo "MNEMONIC_24_REKEYED_ACCOUNT loaded: ${MNEMONIC_24_REKEYED_ACCOUNT:0:20}..."
-
       - name: Run iOS tests on BrowserStack
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
