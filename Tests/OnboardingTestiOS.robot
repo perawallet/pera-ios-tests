@@ -67,3 +67,27 @@ Test import accounts using Algo25 wallet passphrases
     [Documentation]   Importing an Algo25 wallet only after fresh app launch
     Import accounts using Algo25 wallet passphrases
 
+Test Add new account to existing HD wallet
+    [Documentation]    After creating the first HD wallet, the "Add Account" button should appear on the AddAccount screen and create a second account in the same HD wallet
+    Add New Account To Existing HD Wallet
+
+Test Create Algo25 account for existing user via Other Options
+    [Documentation]    From the AddAccount screen, tapping "See Other Options" reveals Algo25; tapping it creates a new Algo25 account
+    Create Algo25 Account For Existing User
+
+Test See Other Options toggle reveals Watch and Algo25 options
+    [Documentation]    Tapping "See Other Options" on the AddAccount screen should reveal Watch Address and Create Algo25 buttons
+    Verify See Other Options Toggle Shows Additional Options
+
+Test Close AddAccount screen returns to home screen
+    [Documentation]    Tapping the X/close button on the AddAccount screen should dismiss it and return to the Portfolio Value home screen
+    Close AddAccount Screen Returns To Home Screen
+
+Test Watch address using testID locators and direct Algorand address
+    [Documentation]    Adds a watch account by entering a direct Algorand address using testID-stable locators (not NFD)
+    Watch Address Using TestID Locators
+
+Test All import option buttons accessible via testID
+    [Documentation]    All 5 import options on the ImportAccountOptions screen should be accessible via their testID accessibility identifiers
+    Verify All Import Options Accessible Via TestID
+
