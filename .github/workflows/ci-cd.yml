@@ -58,7 +58,7 @@ jobs:
             --outputdir ios-test-results \
             --exclude mnemonic \
             --exclude ExcludeFromCI \
-            Tests/OnboardingTestiOS.robot \
+            Tests/OnboardingTest.robot \
             Tests/SendReceiveTest.robot \
             Tests/SettingsTest.robot \
             Tests/StakeTest.robot

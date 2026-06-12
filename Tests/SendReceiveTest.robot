@@ -1,5 +1,5 @@
 *** Settings ***
-Resource    ../keywords/common_keyword.robot
+Resource    ../keywords/common_keywords.robot
 Resource    ../keywords/send_receive_keywords.robot
 Test Setup     Open Test Application
 Test Teardown  Close app

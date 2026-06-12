@@ -21,10 +21,12 @@ log.html
 report.html
 pabot_results/
 results/
+ios-test-results/
 Allure_Report/
 allure-results/
 interactive_console_output.xml
 *.log
+.pabotsuitenames
 
 # ── Test artifacts ─────────────────────────────────────────────────────────────
 *.png

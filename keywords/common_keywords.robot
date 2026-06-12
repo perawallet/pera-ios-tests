@@ -8,21 +8,19 @@ Close app
     Close Application
 
 Open Test Application
-    [Arguments]    ${platform}=ios
     [Documentation]    Opens the app and creates/navigates to an account for non-onboarding tests.
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
-    Dismiss iOS Notification Prompt If Present
+    Dismiss App Launch Notification Prompt
     Ensure Account Exists
 
 Open Test Application For Onboarding
-    [Arguments]    ${platform}=ios
     [Documentation]    Opens the app for onboarding tests — no account setup, lands on welcome or home screen.
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
-    Dismiss iOS Notification Prompt If Present
+    Dismiss App Launch Notification Prompt
 
-Dismiss iOS Notification Prompt If Present
+Dismiss App Launch Notification Prompt
     [Documentation]    Dismisses the iOS system notification permission dialog if shown at launch.
     ${allow_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    xpath=//XCUIElementTypeButton[@name="Allow"]    timeout=8s
     IF    ${allow_visible}

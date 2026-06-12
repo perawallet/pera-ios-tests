@@ -1,11 +1,7 @@
 *** Settings ***
 Library    AppiumLibrary
 Resource    ../locators/send_receive_locators.robot
-Library    OperatingSystem
-Library    Process
-Library    RequestsLibrary
-Variables   ../utils_and_variables/variables.py
-Resource   ../utils_and_variables/common_vars.robot
+Resource    ../utils_and_variables/common_vars.robot
 
 *** Keywords ***
 Open Send Funds Flow
