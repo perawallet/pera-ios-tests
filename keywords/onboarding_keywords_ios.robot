@@ -23,22 +23,21 @@ Create a new wallet and name the new wallet
     [Documentation]    Create a new wallet and name the new wallet in the Pera app on iOS
     Wait Until Element Is Visible    ${CREATE_A_NEW_WALLET}    timeout=30s
     Click Element    ${CREATE_A_NEW_WALLET}
-    Wait Until Element Is Visible    ${CLEAR_TEXT}    timeout=15s
-    Click Element    ${CLEAR_TEXT}
-    Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
+    Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=30s
     Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
     Log    New wallet created and named successfully
 
 After a successful wallet creation there should be a confetti animation or Portfolio Value home screen
     Create A New Wallet for iOS app
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
-    Click Element    ${Plus_button_IOS}
-    Wait Until Element Is Visible    ${CREATE_A_NEW_WALLET}    timeout=60s
-    Click Element    ${CREATE_A_NEW_WALLET}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=30s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
     Click Element    ${FINISH_BUTTON_IOS}
     ${confetti}=    Run Keyword And Return Status    Element Should Be Visible    ${CONFETTI_ANIMATION}
@@ -49,8 +48,9 @@ After a successful wallet creation there should be a confetti animation or Portf
 
 If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
     Create A New Wallet for iOS app
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
-    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ADD_A_NEW_ACCOUNT}    timeout=30s
     ${ADD_ACCOUNT}=    Run Keyword And Return Status    Element Should Be Visible    ${ADD_A_NEW_ACCOUNT}
     Should Be True    ${ADD_ACCOUNT}    No element is visible
     Log    Add a new account option is visible for exisiting wallet
@@ -103,8 +103,7 @@ Importing a Wallet with Rekeyed account
     Click Element    ${Select_Rekey_Accounts_IOS}
     Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
     Click Element    ${Choose_Rekeyed_Account_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
     Log    Rekeyed account import functionality tested successfully
 
 Scan for rekeyed accounts after importing an account
@@ -157,8 +156,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${FINISH_BUTTON_IOS}
     Wait Until Any Element Is Visible    ${Skip_Rekeyed_Account_IOS}    timeout=90s
     Click Element    ${Skip_Rekeyed_Account_IOS}
-    Wait Until Any Element Is Visible    ${Allow_Notification}    timeout=90s
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
 
 Rescaning process for rekeyed accounts 
     Wait Until Any Element Is Visible    ${Rescan_Rekeyed_Accounts_IOS}    timeout=30s
@@ -185,11 +183,20 @@ Create A New Wallet for iOS app
     [Documentation]    Create a new wallet with predefine randon name in the Pera app on iOS
     Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=60s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}     timeout=60s
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=60s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=60
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Log    New wallet created successfully
+
+Dismiss PIN Security Prompt If Present
+    [Documentation]    Dismisses the PIN security prompt (new app build shows this after first wallet creation)
+    ${pin_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${PIN_PROMPT_NOT_NOW_BUTTON}    timeout=8s
+    IF    ${pin_visible}
+        Click Element    ${PIN_PROMPT_NOT_NOW_BUTTON}
+        Sleep    2s
+    END
 
 Import/Recover an account
     [Documentation]    Import an existing account via secure passphrases
@@ -467,28 +474,20 @@ Recover an account
 Validate Create a new account in pera app iOS
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
-    # Wait Until Element Is Visible    ${Skip_button_IOS}    timeout=15s
-    # Click Element    ${Skip_button_IOS}
     Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD_IOS}    timeout=15s
     Input Text    ${ACCOUNT_NAME_FIELD_IOS}    ${TEST_ACCOUNT_NAME_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    # Wait Until Element Is Visible    ${Pin_Not_Now_button_IOS}    timeout=30s
-    # Click Element    ${Pin_Not_Now_button_IOS}
-    # Wait Until Element Is Visible    ${Start_Using_Pera_Wallet}    timeout=30s
-    # Click Element    ${Start_Using_Pera_Wallet}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
-    Click Element    ${Plus_button_IOS}
-    Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON_IOS}    timeout=30s
-    Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
+    Dismiss Notification Prompt If Present
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    # Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
-    # Click Element    ${Plus_button_IOS}
-    # Wait Until Page Contains Element    ${Cross_icon_ios}    timeout=30s
-    # Click Element    ${Cross_icon_ios}
     
 # Recover account
 
@@ -640,10 +639,12 @@ Import an account via recovery passphrase
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${24_WORD_MNEMONIC}
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=60s
-    Click Element    ${Plus_button_IOS}
-    wait Until Element Is Visible    ${Import_wallet_IOS}    timeout=30s
-    Click Element    ${Import_wallet_IOS}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_IMPORT_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_IMPORT_BUTTON}
     Import/Recover an account    ${25_WORD_MNEMONIC}
     Capture Page Screenshot
     Log    Both universal & algo25 accounts imported successfully
@@ -678,8 +679,8 @@ Changing Node to Testnet after creating a new wallet
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
+    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
     Click Element    ${Menu_Button_IOS}
     Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
@@ -699,8 +700,8 @@ Change Node to Testnet from Mainnet after creating a new wallet
     Click Element    ${CREATE_ACCOUNT_BUTTON_IOS}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
-    Wait Until Element Is Visible    ${Allow_Notification}    timeout=30s
-    Click Element    ${Allow_Notification}
+    Dismiss Notification Prompt If Present
+    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${Menu_Button_IOS}    timeout=30s
     Click Element    ${Menu_Button_IOS}
     Wait Until Element Is Visible    ${Setting_Icon_IOS}    timeout=30s
@@ -745,8 +746,12 @@ Change Node to Testnet from Mainnet once user at home screen or importing a wall
 
 Import an Rekeyed account via recovery passphrase - Testnet
     Change Node to Testnet from Mainnet after creating a new wallet
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
-    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_IMPORT_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_IMPORT_BUTTON}
     Import An Account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
 
     #Scan for Rekey account
@@ -868,23 +873,26 @@ After a successful wallet import verify the home screen UI element
 Recovering a wallet by creating a watch address
     [Documentation]    Recover an existing account by creating a watch address in the Pera app on iOS
     Create A New Wallet for iOS app
-    Wait Until Element Is Visible    ${Plus_button_IOS}    timeout=30s
-    Click Element    ${Plus_button_IOS}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
     Create a watch an wallet to recover the account
     Log    Recovering through watch account has been done successfully
 
 Create a watch an wallet to recover the account
-    [Documentation]    Create a watch an wallet to recover the account in the Pera app on iOS
-    Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=30s
-    Click Element    ${WATCH_AN_ADDRESS}
-    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
-    Click Element    ${Create_Watch_Account_IOS}
-    Wait Until Element Is Visible    ${Input_Field_Create_Watch_Account_IOS}    timeout=10
-    Input Text    ${Input_Field_Create_Watch_Account_IOS}    ${WATCH_ACCOUNT_SHORT_NAME}
-    Wait Until Element Is Visible    ${SELECT_WATCH_ACCOUNT}    timeout=30s
-    Click Element    ${SELECT_WATCH_ACCOUNT}
-    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
-    Click Element    ${Create_Watch_Account_IOS}
+    [Documentation]    Create a watch account on the AddAccount screen (new app: Watch is behind See Other Options toggle)
+    ${watch_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=8s
+    IF    not ${watch_visible}
+        Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=15s
+        Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    END
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
+    Click Element    ${ADD_ACCOUNT_WATCH_BUTTON}
+    Wait Until Element Is Visible    ${WATCH_ADDRESS_INPUT_TESTID}    timeout=30s
+    Input Text    ${WATCH_ADDRESS_INPUT_TESTID}    ${Value_Watch_Account_Address_IOS}
+    Sleep    2s
+    Click Element    ${WATCH_ADDRESS_SUBMIT_TESTID}
     Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
     Click Element    ${FINISH_BUTTON_IOS}
     Log    Watch account created successfully
@@ -907,4 +915,88 @@ Push backup file to iOS devices
         ${file_bytes}=    Get Binary File    Resources/test_data/backups_files/2025-06-17_backup
         Push File    /On My iPhone/2025-06-17_backup    ${file_bytes}
 
-        
+Dismiss Notification Prompt If Present
+    [Documentation]    Dismisses iOS notification permission prompt if it appears, safe to call even if not shown
+    ${notification_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
+    Run Keyword If    ${notification_visible}    Click Element    ${Allow_Notification}
+
+Navigate To Add Account Screen
+    [Documentation]    Creates a fresh wallet then opens AddAccount screen via the account selection button
+    Create A New Wallet for iOS app
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+
+Add New Account To Existing HD Wallet
+    [Documentation]    Taps "Add Account" on the AddAccount screen to create a 2nd account from the same HD wallet
+    Navigate To Add Account Screen
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=60s
+    Click Element    ${FINISH_BUTTON_IOS}
+    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
+    Log    Second HD account added successfully, final element: ${found}
+
+Create Algo25 Account For Existing User
+    [Documentation]    Opens Other Options from AddAccount screen and creates an Algo25 account
+    Navigate To Add Account Screen
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}    timeout=15s
+    Click Element    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=60s
+    Click Element    ${FINISH_BUTTON_IOS}
+    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
+    Log    Algo25 account created successfully, final element: ${found}
+
+Verify See Other Options Toggle Shows Additional Options
+    [Documentation]    Verifies tapping "See Other Options" reveals Watch and Algo25 buttons
+    Navigate To Add Account Screen
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
+    Element Should Be Visible    ${ADD_ACCOUNT_WATCH_BUTTON}
+    Element Should Be Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
+    Log    Other options visible: Watch and Algo25 are present after tapping toggle
+
+Close AddAccount Screen Returns To Home Screen
+    [Documentation]    Verifies the X/close button on AddAccount screen exits back to the home screen
+    Navigate To Add Account Screen
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_CLOSE_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_CLOSE_BUTTON}
+    Wait Until Element Is Visible    ${PORTFOLIO_VALUE}    timeout=30s
+    Log    Close button on AddAccount screen correctly returns to home screen
+
+Watch Address Using TestID Locators
+    [Documentation]    Adds a watch account using testID locators and a direct Algorand address (no NFD)
+    Navigate To Add Account Screen
+    ${watch_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=8s
+    IF    not ${watch_visible}
+        Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    END
+    Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=15s
+    Click Element    ${WATCH_AN_ADDRESS}
+    Wait Until Element Is Visible    ${Create_Watch_Account_IOS}    timeout=30s
+    Click Element    ${Create_Watch_Account_IOS}
+    Wait Until Element Is Visible    ${WATCH_ADDRESS_INPUT_TESTID}    timeout=30s
+    Input Text    ${WATCH_ADDRESS_INPUT_TESTID}    ${Value_Watch_Account_Address_IOS}
+    Sleep    2s
+    Click Element    ${WATCH_ADDRESS_SUBMIT_TESTID}
+    Wait Until Element Is Visible    ${FINISH_BUTTON_IOS}    timeout=30s
+    Click Element    ${FINISH_BUTTON_IOS}
+    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
+    Log    Watch account added via testID locators, final element: ${found}
+
+Verify All Import Options Accessible Via TestID
+    [Documentation]    Verifies all 5 import option buttons are accessible by their testID accessibility identifiers
+    Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
+    Click Element    ${IMPORT_AN_ACCOUNT}
+    Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=30s
+    Element Should Be Visible    ${IMPORT_OPTION_RECOVER_WALLET}
+    Element Should Be Visible    ${IMPORT_OPTION_RECOVER_QR}
+    Element Should Be Visible    ${IMPORT_OPTION_PAIR_LEDGER}
+    Element Should Be Visible    ${IMPORT_OPTION_PERA_WEB}
+    Element Should Be Visible    ${IMPORT_OPTION_ASB}
+    Capture Page Screenshot
+    Log    All 5 import options accessible via testID: recover, qr, ledger, peraweb, asb

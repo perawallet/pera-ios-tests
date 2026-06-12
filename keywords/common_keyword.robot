@@ -48,8 +48,17 @@ Open Test Application For Onboarding
     [Documentation]    Opens the application for onboarding tests (without account setup).
     Log To Console    Attempting to open app for onboarding tests: ${platform}
     Open Application    ${BROWSERSTACK_URL}
-    Sleep    3s    # Wait for app to fully load
+    Sleep    5s
+    Dismiss iOS Notification Prompt If Present
     Log To Console    App opened for onboarding tests - no account setup performed.
+
+Dismiss iOS Notification Prompt If Present
+    [Documentation]    Dismisses the iOS system notification permission dialog if it appears before the welcome screen
+    ${allow_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    xpath=//XCUIElementTypeButton[@name="Allow"]    timeout=8s
+    IF    ${allow_visible}
+        Click Element    xpath=//XCUIElementTypeButton[@name="Allow"]
+        Sleep    2s
+    END
 
 Import Test Account
     [Documentation]    Imports a test account using mnemonic from .env file (iOS version)

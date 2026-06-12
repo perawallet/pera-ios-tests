@@ -4,17 +4,17 @@ Library    AppiumLibrary
 
 *** Variables ***
 
-# elements
-${CREATE_A_NEW_WALLET}    accessibility_id=Create a new wallet
-${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=Create a new wallet
-${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=Import an account
-${IMPORT_AN_ACCOUNT}    accessibility_id=Import an account
+# elements — testID-based identifiers (new app build)
+${CREATE_A_NEW_WALLET}    accessibility_id=onboarding_create_wallet_button
+${CREATE_ACCOUNT_BUTTON_IOS}    accessibility_id=onboarding_create_wallet_button
+${IMPORT_ACCOUNT_BUTTON_IOS}    accessibility_id=onboarding_import_account_button
+${IMPORT_AN_ACCOUNT}    accessibility_id=onboarding_import_account_button
 ${CLEAR_TEXT}    accessibility_id=Clear text
 ${skip_button_on_import_account_IOS}    xpath=//XCUIElementTypeStaticText[@name="Skip"]
 ${Clear_Text_IOS}       accessibility_id=Clear text
 ${Skip_button_IOS}       xpath=//XCUIElementTypeStaticText[@name="Skip for now"]
-${ACCOUNT_NAME_FIELD_IOS}       xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeTextField[2]
-${FINISH_BUTTON_IOS}           xpath=//XCUIElementTypeStaticText[@name="Finish Account Creation"]
+${ACCOUNT_NAME_FIELD_IOS}       accessibility_id=name_account_name_input
+${FINISH_BUTTON_IOS}            accessibility_id=name_account_finish_button
 ${NOT_NOW_BUTTON_PIN_IOS}    xpath=//XCUIElementTypeButton[@name="Not now"]
 ${TEST_ACCOUNT_NAME_IOS}       Ashish
 ${Pin_Not_Now_button_IOS}        xpath=//XCUIElementTypeStaticText[@name="Not now"]
@@ -24,10 +24,14 @@ ${Allow_Camera_IOS}        xpath=//XCUIElementTypeButton[@name="Allow"]
 ${CONFETTI_ANIMATION}        xpath=//XCUIElementTypeOther[@name="home.animation.confetti"]/XCUIElementTypeOther
 ${Don’t_Allow_IOS}        accessibility_id=Don’t Allow
 ${PORTFOLIO_VALUE}        accessibility_id=Portfolio Value
-${PLUS_ADD_BUTTON}        accessibility_id=icon management add
-${ADD_A_NEW_ACCOUNT}        accessibility_id=Add a new account
-${Plus_button_IOS}        xpath=//XCUIElementTypeButton[@name="icon management add"]
-${Cross_icon_ios}        xpath=//XCUIElementTypeButton[@name="icon close"]
+${PLUS_ADD_BUTTON}              accessibility_id=account_menu_add_account_button
+${ADD_A_NEW_ACCOUNT}            accessibility_id=account_menu_add_account_button
+${Plus_button_IOS}              accessibility_id=account_selection_button
+${Cross_icon_ios}               xpath=//XCUIElementTypeButton[@name="icon close"]
+${ACCOUNT_SELECTION_BUTTON}     accessibility_id=account_selection_button
+${ACCOUNT_MENU_ADD_BUTTON}      accessibility_id=account_menu_add_account_button
+${ACCOUNT_MENU_CLOSE_BUTTON}    accessibility_id=account_menu_close_button
+${PIN_PROMPT_NOT_NOW_BUTTON}    accessibility_id=pin_security_prompt_not_now_button
 ${Recover_Account_IOS}        accessibility_id=Recover an account
 ${RECOVER_AN_ACCOUNT}        accessibility_id=Recover an account
 ${Recover_An_Account__IOS}        xpath=//XCUIElementTypeStaticText[@name="Recover an account"]
@@ -147,3 +151,28 @@ ${Setting_Icon_IOS}        accessibility_id=tabbar icon settings selected
 ${SELECT_ACCOUNT}        xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
 ${SELECT_ACCOUNT1}       xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]
 ${SELECT_ACCOUNT_YAIHLZ...ZY7HJY}       xpath=//XCUIElementTypeStaticText[@name="YAIHLZ...ZY7HJY"]
+
+# AddAccountScreen testID-based locators
+${ADD_ACCOUNT_ADD_BUTTON}                accessibility_id=add_account_add_button
+${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}      accessibility_id=add_account_create_algo25_button
+${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}  accessibility_id=add_account_see_other_options_button
+${ADD_ACCOUNT_CLOSE_BUTTON}              accessibility_id=add_account_close_button
+${ADD_ACCOUNT_IMPORT_BUTTON}             accessibility_id=add_account_import_button
+${ADD_ACCOUNT_WATCH_BUTTON}              accessibility_id=add_account_watch_button
+${ADD_ACCOUNT_CREATE_UNIVERSAL_BUTTON}   accessibility_id=add_account_create_universal_wallet_button
+${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    accessibility_id=add_account_create_multisig_button
+
+# WatchAccountScreen testID-based locators
+${WATCH_ADDRESS_INPUT_TESTID}    accessibility_id=watch_account_address_input
+${WATCH_ADDRESS_SUBMIT_TESTID}   accessibility_id=watch_account_submit_button
+
+# ImportAccountOptionsScreen testID-based locators
+${IMPORT_OPTION_RECOVER_WALLET}   accessibility_id=import_account_options_recover_wallet_button
+${IMPORT_OPTION_RECOVER_QR}       accessibility_id=import_account_options_recover_qr_button
+${IMPORT_OPTION_PAIR_LEDGER}      accessibility_id=import_account_options_pair_ledger_button
+${IMPORT_OPTION_PERA_WEB}         accessibility_id=import_account_options_pera_web_button
+${IMPORT_OPTION_ASB}              accessibility_id=import_account_options_asb_button
+
+# OnboardingScreen testID-based locators
+${ONBOARDING_CREATE_WALLET_TESTID}   accessibility_id=onboarding_create_wallet_button
+${ONBOARDING_IMPORT_ACCOUNT_TESTID}  accessibility_id=onboarding_import_account_button
