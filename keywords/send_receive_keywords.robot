@@ -8,8 +8,12 @@ Variables   ../utils_and_variables/variables.py
 Resource   ../utils_and_variables/common_vars.robot
 
 *** Keywords ***
-Navigate to Send Funds Flow
+Open Send Funds Flow
     [Documentation]    Opens send funds flow from main screen
+    Navigate to Send Funds Flow
+
+Navigate to Send Funds Flow
+    [Documentation]    Navigates to the send funds screen
     Wait Until Page Contains Element    ${SEND_BUTTON}    30s
     Click Element    ${SEND_BUTTON}
     Capture Page Screenshot

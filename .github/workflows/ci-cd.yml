@@ -1,4 +1,4 @@
-name: Pera - iOS Tests
+name: Pera iOS Tests
 
 on:
   push:
@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          node-version: '24'
 
       - name: Set up Python 3.9
         uses: actions/setup-python@v5
@@ -31,35 +29,30 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-ci.txt
+          pip install -r requirements.txt
           sudo apt-get update && sudo apt-get install -y libzbar0 jq
 
-      - name: Set Environment Variables from GitHub Secrets
+      - name: Set environment variables from GitHub Secrets
         run: |
-          echo "MNEMONIC_25_WORD=${{ secrets.MNEMONIC_25_WORD }}" >> $GITHUB_ENV
-          echo "MNEMONICS_25_WORD=${{ secrets.MNEMONICS_25_WORD }}" >> $GITHUB_ENV
           echo "MNEMONIC_24_WORD=${{ secrets.MNEMONIC_24_WORD }}" >> $GITHUB_ENV
-          echo "MNEMONICS_24_WORD=${{ secrets.MNEMONICS_24_WORD }}" >> $GITHUB_ENV
+          echo "MNEMONIC_25_WORD=${{ secrets.MNEMONIC_25_WORD }}" >> $GITHUB_ENV
           echo "MNEMONIC_24_REKEYED_ACCOUNT=${{ secrets.MNEMONIC_24_REKEYED_ACCOUNT }}" >> $GITHUB_ENV
+          echo "RESCAN_ACCOUNT_CHECK_MNEMONIC=${{ secrets.RESCAN_ACCOUNT_CHECK_MNEMONIC }}" >> $GITHUB_ENV
 
-      - name: Verify Environment Variables
+      - name: Verify environment variables
         run: |
-          echo "Loaded Mnemonics:"
-          echo "MNEMONIC_25_WORD: ${MNEMONIC_25_WORD:0:20}..."
-          echo "MNEMONICS_25_WORD: ${MNEMONICS_25_WORD:0:20}..."
-          echo "MNEMONIC_24_WORD: ${MNEMONIC_24_WORD:0:20}..."
-          echo "MNEMONICS_24_WORD: ${MNEMONICS_24_WORD:0:20}..."
-          echo "MNEMONIC_24_REKEYED_ACCOUNT: ${MNEMONIC_24_REKEYED_ACCOUNT:0:20}..."
+          echo "MNEMONIC_24_WORD loaded: ${MNEMONIC_24_WORD:0:20}..."
+          echo "MNEMONIC_25_WORD loaded: ${MNEMONIC_25_WORD:0:20}..."
+          echo "MNEMONIC_24_REKEYED_ACCOUNT loaded: ${MNEMONIC_24_REKEYED_ACCOUNT:0:20}..."
 
       - name: Run iOS tests on BrowserStack
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-          MNEMONIC_25_WORD: ${{ secrets.MNEMONIC_25_WORD }}
-          MNEMONICS_25_WORD: ${{ secrets.MNEMONICS_25_WORD }}
           MNEMONIC_24_WORD: ${{ secrets.MNEMONIC_24_WORD }}
-          MNEMONICS_24_WORD: ${{ secrets.MNEMONICS_24_WORD }}
+          MNEMONIC_25_WORD: ${{ secrets.MNEMONIC_25_WORD }}
           MNEMONIC_24_REKEYED_ACCOUNT: ${{ secrets.MNEMONIC_24_REKEYED_ACCOUNT }}
+          RESCAN_ACCOUNT_CHECK_MNEMONIC: ${{ secrets.RESCAN_ACCOUNT_CHECK_MNEMONIC }}
         run: |
           browserstack-sdk robot \
             --outputdir ios-test-results \
@@ -70,11 +63,10 @@ jobs:
             Tests/SettingsTest.robot \
             Tests/StakeTest.robot
 
-      - name: Upload iOS results
+      - name: Upload iOS test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-test-results-${{ github.run_number }}
-          path: |
-            ios-test-results/
+          path: ios-test-results/
           retention-days: 7

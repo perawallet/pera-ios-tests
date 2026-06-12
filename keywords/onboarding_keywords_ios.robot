@@ -86,8 +86,8 @@ Importing a Wallet with Rekeyed account
     
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
-    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
-    Click Element    ${Recover_Account__IOS}
+    Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=60s
+    Click Element    ${IMPORT_OPTION_RECOVER_WALLET}
 
     Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
@@ -141,8 +141,8 @@ Import/Recover an account with rekeyed account skiped earlier
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
-    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
-    Click Element    ${Recover_Account__IOS}
+    Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=60s
+    Click Element    ${IMPORT_OPTION_RECOVER_WALLET}
 
     Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
@@ -206,8 +206,8 @@ Import/Recover an account
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
-    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
-    Click Element    ${Recover_Account__IOS}
+    Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=60s
+    Click Element    ${IMPORT_OPTION_RECOVER_WALLET}
 
     Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
@@ -386,87 +386,6 @@ Wait Until Any Element Is Visible
 
 
 
-Recover an account
-    [Documentation]    Import an existing account via secure passphrases
-    [Arguments]    ${ACCOUNT_MNEMONIC}
-    
-    ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
-    ${word_count}=    Get Length    ${mnemonic_words}
-    Log To Console    Word count: ${word_count}
-
-    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
-    Click Element    ${Recover_Account__IOS}
-
-    Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
-    ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
-    ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
-
-    Wait Until Element Is Visible    ${Recover_button_after_passphrase_IOS}    timeout=60
-    Click Element    ${Recover_button_after_passphrase_IOS}
-
-    ${Recover_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_all_accounts_to_recover_IOS}    timeout=90s
-    ${No_Recover_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${FINISH_BUTTON_IOS}    timeout=90s
-    IF    ${Recover_Account_Found_iOS}
-        Click Element    ${Select_all_accounts_to_recover_IOS}
-        Click Element    ${FINISH_BUTTON_IOS}
-
-        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Allow_Notification}    timeout=90s
-        ${ReKeyed_Account_Found_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Select_Rekey_Accounts_IOS}    timeout=90s
-        ${No_Rekeyed_Account_iOS}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Continue_button_no_rekey_account_screen_IOS}    timeout=90s        
-        IF    ${ALLOW_NOTIFICATION}
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    Account imported successfully
-        ELSE IF    ${ReKeyed_Account_Found_iOS}
-            Click Element    ${Select_Rekey_Accounts_IOS}
-            Wait Until Element Is Visible    ${Choose_Rekeyed_Account_IOS}    timeout=30s
-            Click Element    ${Choose_Rekeyed_Account_IOS}
-            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=30s
-            Click Element    ${Countinue_button_Congratulations_screen_IOS}
-            Capture Page Screenshot
-            Log    Rekeyed account found and imported successfully.
-        ELSE IF    ${No_Rekeyed_Account_iOS}
-            Click Element    ${Continue_button_no_rekey_account_screen_IOS}
-            Wait Until Element Is Visible    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
-            Click Element    ${Countinue_button_Congratulations_screen_IOS}
-            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    No rekeyed accounts found. Proceeding to finish.
-            Log    Account imported successfully.
-        ELSE
-            Log    Account imported successfully.
-        END
-
-    ELSE IF    ${No_Recover_Account_iOS}
-        Log    No recoverable accounts found. Proceeding to finish.
-        Click Element    ${FINISH_BUTTON_IOS}
-
-        ${Not_Now_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${NOT_NOW_BUTTON_PIN_IOS}    timeout=90s
-        ${Countinue_Found_iOS}=    Run Keyword And Return Status    Page Should Contain Element    ${Countinue_button_Congratulations_screen_IOS}    timeout=60s
-        IF    ${Not_Now_Found_iOS}
-            Click Element    ${NOT_NOW_BUTTON_PIN_IOS}
-            Wait Until Element Is Visible    ${Start_Using_Pera_Wallet_button_IOS}    timeout=30s
-            Click Element    ${Start_Using_Pera_Wallet_button_IOS}
-            ${Allow_Button_Found_iOS}   Run Keyword And Return Status    Page Should Contain Element    ${Allow_Notification}    timeout=90s
-            IF    ${Allow_Button_Found_iOS}
-                Click Element    ${Allow_Notification}
-                Log    Account imported successfully
-            END
-            Log    Account imported successfully       
-
-        ELSE IF    ${Countinue_Found_iOS}
-            Click Element    ${Countinue_button_Congratulations_screen_IOS}
-            Log    Account imported successfully
-
-        ELSE
-            Log    Account imported successfully.
-        
-        END
-
-    ELSE
-        Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
-    END
 
 
 
@@ -513,8 +432,8 @@ Import An Account
         
     END
     
-    Wait Until Element Is Visible    ${Recover_Account__IOS}    timeout=60s
-    Click Element    ${Recover_Account__IOS}
+    Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=60s
+    Click Element    ${IMPORT_OPTION_RECOVER_WALLET}
 
     Run Keyword If    ${word_count} == 24    Recover/Import 24 Words Universal Wallet    @{mnemonic_words}
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
@@ -918,7 +837,9 @@ Push backup file to iOS devices
 Dismiss Notification Prompt If Present
     [Documentation]    Dismisses iOS notification permission prompt if it appears, safe to call even if not shown
     ${notification_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
-    Run Keyword If    ${notification_visible}    Click Element    ${Allow_Notification}
+    IF    ${notification_visible}
+        Click Element    ${Allow_Notification}
+    END
 
 Navigate To Add Account Screen
     [Documentation]    Creates a fresh wallet then opens AddAccount screen via the account selection button
