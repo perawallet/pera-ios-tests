@@ -2,6 +2,7 @@
 robotframework==7.3.2
 robotframework-appiumlibrary==2.1.0
 robotframework-pabot==2.8.0
+robotframework-seleniumlibrary
 
 # BrowserStack SDK + integration
 browserstack-sdk==1.31.2
