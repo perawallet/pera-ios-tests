@@ -60,17 +60,6 @@ ${SETTINGS_DELETE_ALL_CONFIRM_BOTTOM_SHEET}     accessibility_id=settings_delete
 ${SETTINGS_DELETE_ALL_SUCCESS_BOTTOM_SHEET}     accessibility_id=settings_delete_all_success_bottom_sheet
 ${SETTINGS_RATINGS_BOTTOM_SHEET}                accessibility_id=settings_ratings_bottom_sheet
 
-# Send/Receive Elements (from app code)
-${SEND_BUTTON}                          accessibility_id=send_button
-${RECEIVE_BUTTON}                       accessibility_id=receive_button
-${ADDRESS_INPUT}                         accessibility_id=address_input
-${CURRENCY_INPUT}                        accessibility_id=amount_input
-${SEND_CONFIRM_BUTTON}                    accessibility_id=send_confirm_button
-${RECEIVE_QR_CODE}                      accessibility_id=receive_qr_code
-${RECEIVE_ADDRESS_DISPLAY}                accessibility_id=receive_address_display
-${RECEIVE_COPY_ADDRESS_BUTTON}            accessibility_id=receive_copy_address_button
-${RECEIVE_SHARE_ADDRESS_BUTTON}           accessibility_id=receive_share_address_button
-
-# Navigation Elements (reuse existing)
+# Navigation Elements
 ${ACCOUNT_SCREEN_SETTINGS_BUTTON}       accessibility_id=menu_settings_button
 ${BACK_BUTTON}                          accessibility_id=icon back

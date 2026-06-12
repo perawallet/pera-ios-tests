@@ -11,18 +11,18 @@ pera-ios-test/
 ├── .github/workflows/
 │   └── ci-cd.yml               # GitHub Actions CI pipeline
 ├── Tests/
-│   ├── OnboardingTestiOS.robot  # 23 onboarding tests (fresh + existing user flows)
+│   ├── OnboardingTest.robot     # 23 onboarding tests (fresh + existing user flows)
 │   ├── SendReceiveTest.robot    # Send & receive flow tests
 │   ├── SettingsTest.robot       # Settings screen tests
 │   └── StakeTest.robot          # Staking screen tests
 ├── keywords/
-│   ├── common_keyword.robot     # App launch, session setup/teardown
-│   ├── onboarding_keywords_ios.robot  # Wallet creation, import, account management
+│   ├── common_keywords.robot    # App launch, session setup/teardown
+│   ├── onboarding_keywords.robot  # Wallet creation, import, account management
 │   ├── send_receive_keywords.robot
 │   ├── settings_keywords.robot
 │   └── stake_keywords.robot
 ├── locators/
-│   ├── onboarding_locators_ios.robot  # All onboarding testID/xpath locators
+│   ├── onboarding_locators.robot    # All onboarding testID/xpath locators
 │   ├── send_receive_locators.robot
 │   ├── settings_locators.robot
 │   └── stake_locators.robot
@@ -107,7 +107,7 @@ browserstack-sdk robot \
   --outputdir results \
   --exclude mnemonic \
   --exclude ExcludeFromCI \
-  Tests/OnboardingTestiOS.robot
+  Tests/OnboardingTest.robot
 ```
 
 ### Run a single test
@@ -116,7 +116,7 @@ browserstack-sdk robot \
 browserstack-sdk robot \
   --outputdir results \
   --test "Test UI should prompt the user to either \"Create a new wallet\" and \"Import an account\"" \
-  Tests/OnboardingTestiOS.robot
+  Tests/OnboardingTest.robot
 ```
 
 ### Run all test suites
@@ -135,7 +135,7 @@ browserstack-sdk robot \
 browserstack-sdk robot \
   --outputdir results \
   --include mnemonic \
-  Tests/OnboardingTestiOS.robot
+  Tests/OnboardingTest.robot
 ```
 
 ---

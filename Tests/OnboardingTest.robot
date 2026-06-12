@@ -1,6 +1,6 @@
 *** Settings ***
-Resource    ../keywords/common_keyword.robot
-Resource    ../keywords/onboarding_keywords_ios.robot
+Resource    ../keywords/common_keywords.robot
+Resource    ../keywords/onboarding_keywords.robot
 Test Setup     Open Test Application For Onboarding
 Test Teardown  Close app
 
@@ -59,10 +59,10 @@ Test User should be able to recover a Wallet by Importing via Algorand Secure Ba
     [Documentation]    User can restore accounts from an Algorand Secure Backup (.asb) file
     Import via Algorand Secure Backup
 
-Test app launch and account creation test on Pera iOS app
+Test app launch and account creation test on Pera app
     [Documentation]    Smoke test: welcome screen visible, create wallet, add second account via HD flow
     Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
-    Validate Create a new account in pera app iOS
+    Validate Create a new account in pera app
 
 Test Importing of account via 24 and 25 word recovery passphrases for Universal and Algo25 wallets
     [Tags]    mnemonic

@@ -1,11 +1,7 @@
 *** Settings ***
 Library    AppiumLibrary
 Resource    ../locators/stake_locators.robot
-Library    OperatingSystem
-Library    Process
-Library    RequestsLibrary
-Variables   ../utils_and_variables/variables.py
-Resource   ../utils_and_variables/common_vars.robot
+Resource    ../utils_and_variables/common_vars.robot
 
 *** Keywords ***
 Navigate to Staking Screen
