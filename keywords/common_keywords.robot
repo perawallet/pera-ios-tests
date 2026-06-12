@@ -21,7 +21,7 @@ Open Test Application For Onboarding
     Dismiss App Launch Notification Prompt
 
 Dismiss App Launch Notification Prompt
-    [Documentation]    Dismisses the iOS system notification permission dialog if shown at launch.
+    [Documentation]    Dismisses the system notification permission dialog if shown at launch.
     ${allow_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    xpath=//XCUIElementTypeButton[@name="Allow"]    timeout=8s
     IF    ${allow_visible}
         Click Element    xpath=//XCUIElementTypeButton[@name="Allow"]
