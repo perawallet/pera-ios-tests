@@ -92,11 +92,16 @@ Importing a Wallet with Rekeyed account
     Click Element    ${RECOVER_BUTTON}
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
     Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
+    Sleep    1.5s
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${SELECT_REKEY_CHECKBOX}    timeout=90s
-    Click Element    ${SELECT_REKEY_CHECKBOX}
+    # ImportRekeyedAddressesScreen has no select-all; checkboxes are per-address.
+    # Click the first available checkbox to enable the Continue button.
+    Wait Until Page Contains Element    accessibility_id=import_rekeyed_addresses_screen    timeout=90s
+    Wait Until Page Contains Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]    timeout=30s
+    Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
+    Sleep    1s
     Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
     Click Element    ${CHOOSE_REKEYED_ACCOUNT}
     Dismiss Notification Prompt If Present
@@ -147,6 +152,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${RECOVER_BUTTON}
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
     Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
+    Sleep    1.5s
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     Dismiss PIN Security Prompt If Present
@@ -226,6 +232,7 @@ Handle Post Recovery Flow
 
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
+        Sleep    1.5s
     END
 
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
@@ -454,9 +461,10 @@ Import an account via recovery passphrase
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${24_WORD_MNEMONIC}
+    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
+    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_IMPORT_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_IMPORT_BUTTON}
