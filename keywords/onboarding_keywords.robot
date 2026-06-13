@@ -94,6 +94,7 @@ Importing a Wallet with Rekeyed account
     Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${SELECT_REKEY_CHECKBOX}    timeout=90s
     Click Element    ${SELECT_REKEY_CHECKBOX}
     Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
@@ -148,6 +149,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    Dismiss PIN Security Prompt If Present
     Wait Until Any Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=90s
     Click Element    ${SKIP_REKEYED_BUTTON}
     Dismiss Notification Prompt If Present
@@ -185,10 +187,10 @@ Create A New Wallet
     Log    New wallet created successfully
 
 Dismiss PIN Security Prompt If Present
-    [Documentation]    Dismisses the PIN security prompt (new app build shows this after first wallet creation)
-    ${pin_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${PIN_PROMPT_NOT_NOW_BUTTON}    timeout=8s
+    [Documentation]    Dismisses the PIN security prompt by clicking "Don't ask again" (top-right corner).
+    ${pin_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${PIN_PROMPT_DONT_ASK_BUTTON}    timeout=8s
     IF    ${pin_visible}
-        Click Element    ${PIN_PROMPT_NOT_NOW_BUTTON}
+        Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    2s
     END
 
@@ -234,7 +236,20 @@ Handle Post Recovery Flow
     ...    ${ACCOUNT_SELECTION_BUTTON}
     ...    ${CHOOSE_REKEYED_ACCOUNT}
     ...    ${SKIP_REKEYED_BUTTON}
+    ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
     ...    timeout=90s
+
+    # PIN screen can appear between Continue and the next flow screen — dismiss it then re-wait
+    IF    '${next_element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+        Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        Sleep    2s
+        ${next_element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${ACCOUNT_SELECTION_BUTTON}
+        ...    ${CHOOSE_REKEYED_ACCOUNT}
+        ...    ${SKIP_REKEYED_BUTTON}
+        ...    timeout=90s
+    END
 
     IF    '${next_element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
         Click Element    ${CHOOSE_REKEYED_ACCOUNT}
