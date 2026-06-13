@@ -87,12 +87,12 @@ Importing a Wallet with Rekeyed account
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60
+    Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
     Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=90s
-    Click Element    ${FINISH_BUTTON}
+    Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
+    Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     Wait Until Element Is Visible    ${SELECT_REKEY_CHECKBOX}    timeout=90s
     Click Element    ${SELECT_REKEY_CHECKBOX}
     Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
@@ -141,12 +141,12 @@ Import/Recover an account with rekeyed account skiped earlier
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60
+    Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
     Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=90s
-    Click Element    ${FINISH_BUTTON}
+    Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
+    Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     Wait Until Any Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=90s
     Click Element    ${SKIP_REKEYED_BUTTON}
     Dismiss Notification Prompt If Present
@@ -213,142 +213,44 @@ Import/Recover an account
     Handle Post Recovery Flow
 
 Handle Post Recovery Flow
-    [Documentation]    Handles the different UI states after entering a recovery passphrase.
-    
+    [Documentation]    Handles the UI after entering a recovery passphrase.
+    ...    Flow: ImportSelectAddresses (select all → continue) → optional rekeyed screen → home.
+
+    # Wait for Select All checkbox (accounts to pick) or just the Continue button (already imported)
     ${element_found}=    Wait Until Any Element Is Visible
     ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
-    ...    ${FINISH_BUTTON}
-    ...    ${SELECT_ALL_ADDRESS_CHECKBOX}
+    ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
     ...    timeout=90s
 
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
-        Log    Recoverable accounts found. Starting import process.
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
-        Click Element    ${FINISH_BUTTON}
+    END
 
-        ${next_element_found}=    Wait Until Any Element Is Visible
-        ...    ${Allow_Notification}
-        ...    ${SELECT_REKEY_CHECKBOX}
-        ...    ${CONTINUE_NO_REKEY_BUTTON}
-        ...    timeout=90s
+    Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
+    Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
 
-        IF    '${next_element_found}' == '${Allow_Notification}'
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    Account imported successfully.
-        ELSE IF    '${next_element_found}' == '${SELECT_REKEY_CHECKBOX}'
-            Click Element    ${SELECT_REKEY_CHECKBOX}
-            Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
-            Click Element    ${CHOOSE_REKEYED_ACCOUNT}
+    ${next_element_found}=    Wait Until Any Element Is Visible
+    ...    ${Allow_Notification}
+    ...    ${ACCOUNT_SELECTION_BUTTON}
+    ...    ${CHOOSE_REKEYED_ACCOUNT}
+    ...    ${SKIP_REKEYED_BUTTON}
+    ...    timeout=90s
 
-            ${next1_element_found}=    Wait Until Any Element Is Visible
-            ...    ${Allow_Notification}
-            ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
-            ...    timeout=90s
-
-            IF    '${next1_element_found}' == '${Allow_Notification}'
-                Click Element    ${Allow_Notification}
-                Capture Page Screenshot
-                Log    Rekeyed account found & Account imported successfully.
-            ELSE IF    '${next1_element_found}' == '${CONTINUE_CONGRATULATIONS_BUTTON}'
-                Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-                Capture Page Screenshot
-                Log    Rekeyed account found and imported successfully.
-            ELSE
-                Log    No further options found. This is an expected outcome.
-            END
-
-        ELSE IF    '${next_element_found}' == '${CONTINUE_NO_REKEY_BUTTON}'
-            Click Element    ${CONTINUE_NO_REKEY_BUTTON}
-            Wait Until Element Is Visible    ${CONTINUE_CONGRATULATIONS_BUTTON}    timeout=60s
-            Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    No rekeyed accounts found. Proceeding to finish.
-            Log    Account imported successfully.
-        ELSE
-            Log    No further options found. This is an expected outcome.
-        END
-
-    ELSE IF    '${element_found}' == '${FINISH_BUTTON}'
-        Log    Proceeding to finish.
-        Click Element    ${FINISH_BUTTON}
-
-        ${next_element_found}=    Wait Until Any Element Is Visible
-        ...    ${Allow_Notification}
-        ...    ${ACCOUNT_SELECTION_BUTTON}
-        ...    ${NOT_NOW_PIN_BUTTON}
-        ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
-        ...    timeout=90s
-
-        IF    '${next_element_found}' == '${NOT_NOW_PIN_BUTTON}'
-            Click Element    ${NOT_NOW_PIN_BUTTON}
-            Wait Until Element Is Visible    ${START_USING_PERA_BUTTON}    timeout=30s
-            Click Element    ${START_USING_PERA_BUTTON}
-            Wait Until Element Is Visible    ${Allow_Notification}    timeout=90s
-            Click Element    ${Allow_Notification}
-        ELSE IF    '${next_element_found}' == '${CONTINUE_CONGRATULATIONS_BUTTON}'
-            Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-        ELSE IF    '${next_element_found}' == '${Allow_Notification}'
-            Click Element    ${Allow_Notification}
-        ELSE IF    '${next_element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
-            Log    Home screen visible, import complete.
-        ELSE
-            Pass Execution    No further post-recovery elements found — treating as complete.
-        END
-
-    ELSE IF    '${element_found}' == '${SELECT_ALL_ADDRESS_CHECKBOX}'
-        Log    Recoverable accounts found. Starting import process.
-        Click Element    ${FINISH_BUTTON}
-
-        ${next_element_found}=    Wait Until Any Element Is Visible
-        ...    ${Allow_Notification}
-        ...    ${SELECT_REKEY_CHECKBOX}
-        ...    ${CONTINUE_NO_REKEY_BUTTON}
-        ...    timeout=90s
-
-        IF    '${next_element_found}' == '${Allow_Notification}'
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    Account imported successfully.
-        ELSE IF    '${next_element_found}' == '${SELECT_REKEY_CHECKBOX}'
-            Click Element    ${SELECT_REKEY_CHECKBOX}
-            Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
-            Click Element    ${CHOOSE_REKEYED_ACCOUNT}
-
-            ${next1_element_found}=    Wait Until Any Element Is Visible
-            ...    ${Allow_Notification}
-            ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
-            ...    timeout=90s
-
-            IF    '${next1_element_found}' == '${Allow_Notification}'
-                Click Element    ${Allow_Notification}
-                Capture Page Screenshot
-                Log    Rekeyed account found & Account imported successfully.
-            ELSE IF    '${next1_element_found}' == '${CONTINUE_CONGRATULATIONS_BUTTON}'
-                Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-                Capture Page Screenshot
-                Log    Rekeyed account found and imported successfully.
-            ELSE
-                Log    No further options found. This is an expected outcome.
-            END
-
-        ELSE IF    '${next_element_found}' == '${CONTINUE_NO_REKEY_BUTTON}'
-            Click Element    ${CONTINUE_NO_REKEY_BUTTON}
-            Wait Until Element Is Visible    ${CONTINUE_CONGRATULATIONS_BUTTON}    timeout=60s
-            Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-            Wait Until Element Is Visible    ${Allow_Notification}    timeout=60s
-            Click Element    ${Allow_Notification}
-            Capture Page Screenshot
-            Log    No rekeyed accounts found. Proceeding to finish.
-            Log    Account imported successfully.
-        ELSE
-            Log    No further options found. This is an expected outcome.
-        END   
-
+    IF    '${next_element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
+        Click Element    ${CHOOSE_REKEYED_ACCOUNT}
+        Dismiss Notification Prompt If Present
+        Log    Rekeyed accounts imported successfully.
+    ELSE IF    '${next_element_found}' == '${SKIP_REKEYED_BUTTON}'
+        Click Element    ${SKIP_REKEYED_BUTTON}
+        Dismiss Notification Prompt If Present
+        Log    Rekeyed accounts skipped.
+    ELSE IF    '${next_element_found}' == '${Allow_Notification}'
+        Click Element    ${Allow_Notification}
+        Log    Account imported successfully.
+    ELSE IF    '${next_element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
+        Log    Home screen visible, import complete.
     ELSE
-        Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
+        Pass Execution    No further post-recovery elements found — treating as complete.
     END
 
 Wait Until Any Element Is Visible
@@ -489,19 +391,10 @@ Recover/Import 24 Words Universal Wallet
     Click Element    ${UNIVERSAL_WALLET_24}
     Wait Until Element Is Visible    ${RECOVER_UNIVERSAL_BUTTON}    timeout=60s
     Click Element    ${RECOVER_UNIVERSAL_BUTTON}
-    Wait Until Page Contains Element    ${Enter_Recovery_Passphrase1}    timeout=30
+    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
 
-    # Input words 1-12
-    FOR    ${index}    IN RANGE    0    12
-        ${field_num}=    Evaluate    ${index} + 1
-        ${locator}=    Set Variable    ${Enter_Recovery_Passphrase${field_num}}
-        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
-    END
-    
-    # Input words 13-24
-    FOR    ${index}    IN RANGE    12    24
-        ${field_num}=    Evaluate    ${index} + 1
-        ${locator}=    Set Variable    ${Enter_24Recovery_Passphrase${field_num}}
+    FOR    ${index}    IN RANGE    0    24
+        ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
         Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
     END
 
@@ -511,19 +404,10 @@ Recover/Import 25 Words ALGO25 Wallet
     Click Element    ${ALGO25_WALLET}
     Wait Until Element Is Visible    ${RECOVER_ALGO25_BUTTON}    timeout=60s
     Click Element    ${RECOVER_ALGO25_BUTTON}
-    Wait Until Element Is Visible    ${Enter_Recovery_Passphrase1}    timeout=30
+    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
 
-    # Input words 1-12
-    FOR    ${index}    IN RANGE    0    12
-        ${field_num}=    Evaluate    ${index} + 1
-        ${locator}=    Set Variable    ${Enter_Recovery_Passphrase${field_num}}
-        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
-    END
-    
-    # Input words 13-25
-    FOR    ${index}    IN RANGE    12    25
-        ${field_num}=    Evaluate    ${index} + 1
-        ${locator}=    Set Variable    ${Enter_25Recovery_Passphrase${field_num}}
+    FOR    ${index}    IN RANGE    0    25
+        ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
         Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
     END
 
