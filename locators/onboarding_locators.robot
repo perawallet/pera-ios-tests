@@ -14,6 +14,7 @@ ${FINISH_BUTTON}                     accessibility_id=name_account_finish_button
 ${TEST_ACCOUNT_NAME}                 Ashish
 
 # ── Post-creation prompts ──────────────────────────────────────────────────────
+${PIN_PROMPT_DONT_ASK_BUTTON}        accessibility_id=pin_security_prompt_dont_ask_button
 ${PIN_PROMPT_NOT_NOW_BUTTON}         accessibility_id=pin_security_prompt_not_now_button
 ${Allow_Notification}                xpath=//XCUIElementTypeButton[@name="Allow"]
 
