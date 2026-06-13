@@ -55,73 +55,39 @@ ${PAIR_LEDGER_DEVICE}                accessibility_id=import_account_options_pai
 ${IMPORT_FROM_PERA_WEB}              accessibility_id=import_account_options_pera_web_button
 ${ALGORAND_SECURE_BACKUP}            accessibility_id=import_account_options_asb_button
 
-# ── Recovery — Wallet Type Selection ──────────────────────────────────────────
-${UNIVERSAL_WALLET_24}               accessibility_id=Universal Wallet
-${ALGO25_WALLET}                     accessibility_id=ALGO25
-${RECOVER_UNIVERSAL_BUTTON}          xpath=(//XCUIElementTypeStaticText[@name="Recover an Algorand Wallet"])[2]
-${RECOVER_ALGO25_BUTTON}             xpath=(//XCUIElementTypeStaticText[@name="Recover an Algorand Account"])[2]
-${RECOVER_BUTTON}                    xpath=//XCUIElementTypeStaticText[@name="Recover"]
+# ── Recovery — Wallet Type Selection (bottom sheet after tapping Recover Wallet) ─
+${UNIVERSAL_WALLET_24}               accessibility_id=import_options_hd_wallet_button
+${ALGO25_WALLET}                     accessibility_id=import_options_algo25_button
+# Both wallet types land on the same ImportInfo screen with this recover button
+${RECOVER_UNIVERSAL_BUTTON}          accessibility_id=import_info_recover_button
+${RECOVER_ALGO25_BUTTON}             accessibility_id=import_info_recover_button
+# "Import" button at end of passphrase entry on ImportAccountScreen
+${RECOVER_BUTTON}                    accessibility_id=import_account_import_button
 
-# ── Recovery — Account Selection ──────────────────────────────────────────────
-${SELECT_ALL_ADDRESS_CHECKBOX}       xpath=//XCUIElementTypeButton[@name="Select all"]
-${SELECT_ALL_ACCOUNTS_BUTTON}        xpath=/XCUIElementTypeApplication/XCUIElementTypeWindow[1]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeButton
-${CONTINUE_NO_REKEY_BUTTON}          xpath=//XCUIElementTypeButton[@name="Continue"]
-${CONTINUE_CONGRATULATIONS_BUTTON}   xpath=//XCUIElementTypeStaticText[@name="Continue"]
-${CONTINUE_BUTTON}                   accessibility_id=Continue
+# ── Recovery — Account Selection (ImportSelectAddressesScreen) ─────────────────
+${SELECT_ALL_ADDRESS_CHECKBOX}       accessibility_id=import_select_addresses_select_all_checkbox
+${SELECT_ALL_ACCOUNTS_BUTTON}        accessibility_id=import_select_addresses_select_all_checkbox
+${IMPORT_SELECT_CONTINUE_BUTTON}     accessibility_id=import_select_addresses_continue_button
+# Rekeyed screen continue/skip — ImportRekeyedAddressesFooter
+${CONTINUE_NO_REKEY_BUTTON}          accessibility_id=import_rekeyed_addresses_continue_button
+${CONTINUE_CONGRATULATIONS_BUTTON}   accessibility_id=import_rekeyed_addresses_continue_button
+${CONTINUE_BUTTON}                   accessibility_id=import_rekeyed_addresses_continue_button
 ${IMPORT_WALLET_BUTTON}              accessibility_id=Import a wallet
 ${IMPORT_ACCOUNT_XPATH}              xpath=//XCUIElementTypeStaticText[@name="Import an account"]
 ${START_USING_PERA_BUTTON}           xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
 ${NOT_NOW_PIN_BUTTON}                xpath=//XCUIElementTypeButton[@name="Not now"]
 
-# ── Rekeyed Accounts ───────────────────────────────────────────────────────────
-${SELECT_REKEY_CHECKBOX}             xpath=//XCUIElementTypeButton[@name="icon-checkbox-unselected"]
-${CHOOSE_REKEYED_ACCOUNT}            accessibility_id=Choose accounts to add
-${SKIP_REKEYED_BUTTON}               accessibility_id=Skip for now
-${RESCAN_REKEYED_ACCOUNTS}           accessibility_id=Rescan Rekeyed Accounts
+# ── Rekeyed Accounts (ImportRekeyedAddressesScreen) ───────────────────────────
+${SELECT_REKEY_CHECKBOX}             accessibility_id=rescan-rekeyed-select-all-checkbox
+${CHOOSE_REKEYED_ACCOUNT}            accessibility_id=import_rekeyed_addresses_continue_button
+${SKIP_REKEYED_BUTTON}               accessibility_id=import_rekeyed_addresses_skip_button
+${RESCAN_REKEYED_ACCOUNTS}           accessibility_id=rescan-rekeyed-add
 ${MORE_BUTTON}                       xpath=//XCUIElementTypeButton[@name="More"]
 
-# ── Recovery Passphrase Fields — shared words 1–12 ────────────────────────────
-${Enter_Recovery_Passphrase1}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[1]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase2}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[2]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase3}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[3]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase4}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[4]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase5}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[5]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase6}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[6]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase7}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[7]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase8}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[8]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase9}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[9]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase10}   xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[10]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase11}   xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[11]/XCUIElementTypeTextField
-${Enter_Recovery_Passphrase12}   xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
-
-# ── Recovery Passphrase — Universal Wallet words 13–24 ────────────────────────
-${Enter_24Recovery_Passphrase13}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[1]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase14}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase15}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase16}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase17}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase18}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[6]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase19}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[7]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase20}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[8]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase21}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[9]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase22}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[10]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase23}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[11]/XCUIElementTypeTextField
-${Enter_24Recovery_Passphrase24}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
-
-# ── Recovery Passphrase — Algo25 wallet words 13–25 ───────────────────────────
-${Enter_25Recovery_Passphrase13}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther[13]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase14}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[1]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase15}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase16}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase17}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase18}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase19}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[6]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase20}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[7]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase21}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[8]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase22}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[9]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase23}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[10]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase24}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[11]/XCUIElementTypeTextField
-${Enter_25Recovery_Passphrase25}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
+# ── Recovery Passphrase Fields — use dynamic locator in keywords ───────────────
+# Pattern: accessibility_id=import_account_word_input_${index} where index is 0-based
+# Words 1-24 → import_account_word_input_0 … import_account_word_input_23
+# Words 1-25 → import_account_word_input_0 … import_account_word_input_24
 
 # ── Settings / Navigation ──────────────────────────────────────────────────────
 ${MENU_BUTTON}                       accessibility_id=tab_menu_button
