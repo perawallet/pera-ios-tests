@@ -87,7 +87,7 @@ Importing a Wallet with Rekeyed account
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Hide Keyboard
+    Run Keyword And Ignore Error    Hide Keyboard
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
@@ -142,7 +142,7 @@ Import/Recover an account with rekeyed account skiped earlier
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Hide Keyboard
+    Run Keyword And Ignore Error    Hide Keyboard
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
@@ -208,7 +208,7 @@ Import/Recover an account
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Hide Keyboard
+    Run Keyword And Ignore Error    Hide Keyboard
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
 
@@ -320,7 +320,7 @@ Import An Account
     ...    ELSE IF    ${word_count} == 25    Recover/Import 25 Words ALGO25 Wallet    @{mnemonic_words}
     ...    ELSE    Fail    Invalid account mnemonic length. Expected 24 or 25 words, got: ${word_count}
 
-    Hide Keyboard
+    Run Keyword And Ignore Error    Hide Keyboard
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
 
