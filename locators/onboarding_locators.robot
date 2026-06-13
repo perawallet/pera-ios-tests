@@ -40,7 +40,8 @@ ${WATCH_AN_ADDRESS}                  accessibility_id=add_account_watch_button
 ${WATCH_ADDRESS_INPUT}               accessibility_id=watch_account_address_input
 ${WATCH_ADDRESS_SUBMIT}              accessibility_id=watch_account_submit_button
 ${WATCH_ACCOUNT_ADDRESS}             UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
-${CREATE_WATCH_ACCOUNT_LABEL}        xpath=//XCUIElementTypeStaticText[@name="Create a Watch Account"]
+# WatchInfoScreen "Create a Watch Account" button — no testID; TouchableOpacity without accessibilityRole renders as XCUIElementTypeOther
+${CREATE_WATCH_ACCOUNT_BUTTON}       xpath=//XCUIElementTypeOther[@name="Create a Watch Account"]
 
 # ── ImportAccountOptions Screen ────────────────────────────────────────────────
 ${IMPORT_OPTION_RECOVER_WALLET}      accessibility_id=import_account_options_recover_wallet_button
@@ -123,12 +124,11 @@ ${Enter_25Recovery_Passphrase24}    xpath=//XCUIElementTypeScrollView/XCUIElemen
 ${Enter_25Recovery_Passphrase25}    xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[12]/XCUIElementTypeTextField
 
 # ── Settings / Navigation ──────────────────────────────────────────────────────
-${MENU_BUTTON}                       xpath=//XCUIElementTypeButton[@name="Menu"]
-${SETTINGS_ICON}                     accessibility_id=tabbar icon settings selected
-${GET_HELP_ITEM}                     accessibility_id=Get Help
-${DEVELOPER_SETTINGS_ITEM}           xpath=//XCUIElementTypeStaticText[@name="Developer Settings"]
-${NODE_SETTINGS_ITEM}                accessibility_id=Node Settings
-${TESTNET_OPTION}                    accessibility_id=TestNet
+${MENU_BUTTON}                       accessibility_id=tab_menu_button
+${SETTINGS_ICON}                     accessibility_id=menu_settings_button
+${DEVELOPER_SETTINGS_ITEM}           accessibility_id=settings_item_developer_settings
+${NODE_SETTINGS_ITEM}                accessibility_id=developer_settings_node_item
+${TESTNET_OPTION}                    accessibility_id=node_settings_testnet_radio
 ${BACK_BUTTON}                       accessibility_id=icon back
 ${HOME_BUTTON}                       xpath=//XCUIElementTypeButton[@name="Home"]
 
