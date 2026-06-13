@@ -39,7 +39,6 @@ jobs:
           MNEMONIC_24_WORD: ${{ secrets.MNEMONIC_24_WORD }}
           MNEMONIC_25_WORD: ${{ secrets.MNEMONIC_25_WORD }}
           MNEMONIC_24_REKEYED_ACCOUNT: ${{ secrets.MNEMONIC_24_REKEYED_ACCOUNT }}
-          RESCAN_ACCOUNT_CHECK_MNEMONIC: ${{ secrets.RESCAN_ACCOUNT_CHECK_MNEMONIC }}
         run: |
           browserstack-sdk robot \
             --outputdir ios-test-results \
