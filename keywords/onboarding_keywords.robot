@@ -386,6 +386,13 @@ Import An Account
     
 Fill Mnemonic Word Fields
     [Arguments]    ${word_count}    @{mnemonic_words}
+    # Wipe clipboard before entry. handleWordChange (useMnemonicWordEntry.ts) reads clipboard
+    # when iOS XCUITest delivers keystrokes in a batch (delta > 1 and partial word != BIP39).
+    # A stale mnemonic on the clipboard would call updateWord(old_mnemonic, 0) which overwrites
+    # all slots and dismisses the keyboard, making the remaining Input Text calls silently fail.
+    # "IA==" is base64 of a single space — 0 BIP39 tokens, so the clipboard path never fires.
+    ${clip_args}=    Create Dictionary    content=IA==    contentType=plaintext
+    Execute Script    mobile: setClipboard    &{clip_args}
     # ImportAccountScreen uses a 2-column side-by-side grid inside a scroll view.
     # Both columns scroll together: top rows show fields 0-6 (left) and 12-18 (right),
     # lower rows show fields 6-11 (left) and 18-24 (right).
