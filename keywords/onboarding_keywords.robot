@@ -34,13 +34,11 @@ After a successful wallet creation there should be a confetti animation or Portf
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
-    Wait Until Element Is Visible    ${FINISH_BUTTON}     timeout=60s
+    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
-    ${confetti}=    Run Keyword And Return Status    Element Should Be Visible    ${CONFETTI_ANIMATION}
-    ${portfolio}=    Run Keyword And Return Status    Element Should Be Visible    ${PORTFOLIO_VALUE}
-    Should Be True    ${confetti} or ${portfolio}    Neither element is visible
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Capture Page Screenshot
-    Log    Confetti animation or Portfolio Value is visible
 
 If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
     Create A New Wallet
@@ -279,7 +277,7 @@ Handle Post Recovery Flow
 
         ${next_element_found}=    Wait Until Any Element Is Visible
         ...    ${Allow_Notification}
-        ...    ${PORTFOLIO_VALUE}    
+        ...    ${ACCOUNT_SELECTION_BUTTON}
         ...    ${NOT_NOW_PIN_BUTTON}
         ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
         ...    timeout=90s
@@ -290,18 +288,14 @@ Handle Post Recovery Flow
             Click Element    ${START_USING_PERA_BUTTON}
             Wait Until Element Is Visible    ${Allow_Notification}    timeout=90s
             Click Element    ${Allow_Notification}
-            Log    Account imported successfully.
         ELSE IF    '${next_element_found}' == '${CONTINUE_CONGRATULATIONS_BUTTON}'
             Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
-            Log    Account imported successfully.
         ELSE IF    '${next_element_found}' == '${Allow_Notification}'
             Click Element    ${Allow_Notification}
-            Log    Account imported successfully.
-        ELSE IF    '${next_element_found}' == '${PORTFOLIO_VALUE}'
-            Log    Portfolio Value element is visible. Test case passed.
+        ELSE IF    '${next_element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
+            Log    Home screen visible, import complete.
         ELSE
-            Log    None of the expected elements were found. Passing test as expected.
-            Pass Execution    Ending test case since no options are available.
+            Pass Execution    No further post-recovery elements found — treating as complete.
         END
 
     ELSE IF    '${element_found}' == '${SELECT_ALL_ADDRESS_CHECKBOX}'
@@ -559,8 +553,8 @@ Changing Node to Testnet after creating a new wallet
     Click Element    ${MENU_BUTTON}
     Wait Until Element Is Visible    ${SETTINGS_ICON}    timeout=30s
     Click Element    ${SETTINGS_ICON}
-    Scroll Down    ${GET_HELP_ITEM}
-    Wait Until Element Is Visible    ${DEVELOPER_SETTINGS_ITEM}    timeout=90s
+    Scroll Down    ${DEVELOPER_SETTINGS_ITEM}
+    Wait Until Element Is Visible    ${DEVELOPER_SETTINGS_ITEM}    timeout=30s
     Click Element    ${DEVELOPER_SETTINGS_ITEM}
     Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
     Click Element    ${NODE_SETTINGS_ITEM}
@@ -582,17 +576,12 @@ Import accounts using Algo25 wallet passphrases
     Log    Algo25 wallet account imported successfully
 
 After a successful wallet import verify the home screen UI element
-    [Documentation]   After a successful wallet import verify any of the following the home content like portfolio value, accounts listed confetti animation etc
+    [Documentation]   Imports a 24-word mnemonic account and verifies the home screen is reached.
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
-    Click Element    ${IMPORT_AN_ACCOUNT} 
+    Click Element    ${IMPORT_AN_ACCOUNT}
     Import/Recover an account    ${24_WORD_MNEMONIC}
-    Wait Until Element Is Visible    ${PORTFOLIO_VALUE}    timeout=60s
-    ${visible}=    Run Keyword And Return Status    Element Should Be Visible    ${PORTFOLIO_VALUE}
-    IF    ${visible}
-        Log    Portfolio Value element is visible. Test case passed.
-    ELSE
-        Fail    Portfolio Value element is NOT visible.
-    END
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Recovering a wallet by creating a watch address
     [Documentation]    Recover an existing account by creating a watch address
@@ -605,7 +594,7 @@ Recovering a wallet by creating a watch address
     Log    Recovering through watch account has been done successfully
 
 Create a watch an wallet to recover the account
-    [Documentation]    Create a watch account on the AddAccount screen (new app: Watch is behind See Other Options toggle)
+    [Documentation]    Create a watch account on the AddAccount screen (Watch is behind See Other Options toggle)
     ${watch_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=8s
     IF    not ${watch_visible}
         Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=15s
@@ -613,13 +602,16 @@ Create a watch an wallet to recover the account
     END
     Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
     Click Element    ${ADD_ACCOUNT_WATCH_BUTTON}
+    Wait Until Element Is Visible    ${CREATE_WATCH_ACCOUNT_BUTTON}    timeout=30s
+    Click Element    ${CREATE_WATCH_ACCOUNT_BUTTON}
     Wait Until Element Is Visible    ${WATCH_ADDRESS_INPUT}    timeout=30s
     Input Text    ${WATCH_ADDRESS_INPUT}    ${WATCH_ACCOUNT_ADDRESS}
     Sleep    2s
     Click Element    ${WATCH_ADDRESS_SUBMIT}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
-    Log    Watch account created successfully
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Import via Algorand Secure Backup
     Wait Until Element Is Visible    ${IMPORT_ACCOUNT_XPATH}    timeout=30s
@@ -653,38 +645,40 @@ Add New Account To Existing HD Wallet
     Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
-    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
-    Log    Second HD account added successfully, final element: ${found}
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Create Algo25 Account For Existing User
     [Documentation]    Opens Other Options from AddAccount screen and creates an Algo25 account
     Navigate To Add Account Screen
     Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    Sleep    2s
+    Scroll Down    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}    timeout=15s
     Click Element    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
-    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
-    Log    Algo25 account created successfully, final element: ${found}
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Verify See Other Options Toggle Shows Additional Options
     [Documentation]    Verifies tapping "See Other Options" reveals Watch and Algo25 buttons
     Navigate To Add Account Screen
     Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
+    Sleep    2s
     Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
     Element Should Be Visible    ${ADD_ACCOUNT_WATCH_BUTTON}
-    Element Should Be Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
-    Log    Other options visible: Watch and Algo25 are present after tapping toggle
+    Scroll Down    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}    timeout=15s
 
 Close AddAccount Screen Returns To Home Screen
     [Documentation]    Verifies the X/close button on AddAccount screen exits back to the home screen
     Navigate To Add Account Screen
     Wait Until Element Is Visible    ${ADD_ACCOUNT_CLOSE_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_CLOSE_BUTTON}
-    Wait Until Element Is Visible    ${PORTFOLIO_VALUE}    timeout=30s
-    Log    Close button on AddAccount screen correctly returns to home screen
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Watch Address Using TestID Locators
     [Documentation]    Adds a watch account using testID locators and a direct Algorand address (no NFD)
@@ -695,16 +689,16 @@ Watch Address Using TestID Locators
     END
     Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=15s
     Click Element    ${WATCH_AN_ADDRESS}
-    Wait Until Element Is Visible    ${CREATE_WATCH_ACCOUNT_LABEL}    timeout=30s
-    Click Element    ${CREATE_WATCH_ACCOUNT_LABEL}
+    Wait Until Element Is Visible    ${CREATE_WATCH_ACCOUNT_BUTTON}    timeout=30s
+    Click Element    ${CREATE_WATCH_ACCOUNT_BUTTON}
     Wait Until Element Is Visible    ${WATCH_ADDRESS_INPUT}    timeout=30s
     Input Text    ${WATCH_ADDRESS_INPUT}    ${WATCH_ACCOUNT_ADDRESS}
     Sleep    2s
     Click Element    ${WATCH_ADDRESS_SUBMIT}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
-    ${found}=    Wait Until Any Element Is Visible    ${CONFETTI_ANIMATION}    ${PORTFOLIO_VALUE}    timeout=60s
-    Log    Watch account added via testID locators, final element: ${found}
+    Dismiss PIN Security Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Verify All Import Options Accessible Via TestID
     [Documentation]    Verifies all 5 import option buttons are accessible by their testID accessibility identifiers
