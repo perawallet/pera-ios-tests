@@ -95,10 +95,17 @@ Importing a Wallet with Rekeyed account
     Sleep    1.5s
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
-    Dismiss PIN Security Prompt If Present
-    # ImportRekeyedAddressesScreen has no select-all; checkboxes are per-address.
-    # Click the first available checkbox to enable the Continue button.
-    Wait Until Page Contains Element    accessibility_id=import_rekeyed_addresses_screen    timeout=90s
+    # Wait for rekeyed screen or PIN — PIN dismissed inline so it never blocks the rekeyed screen
+    ${rekeyed_or_pin}=    Wait Until Any Element Is Visible
+    ...    ${SKIP_REKEYED_BUTTON}
+    ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
+    ...    timeout=90s
+    IF    '${rekeyed_or_pin}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+        Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        Sleep    2s
+        Wait Until Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=60s
+    END
+    # ImportRekeyedAddressesScreen has no select-all; click first checkbox to enable Continue
     Wait Until Page Contains Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]    timeout=30s
     Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
     Sleep    1s
@@ -155,8 +162,16 @@ Import/Recover an account with rekeyed account skiped earlier
     Sleep    1.5s
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
-    Dismiss PIN Security Prompt If Present
-    Wait Until Any Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=90s
+    # Wait for skip button or PIN — PIN dismissed inline so it never blocks the rekeyed screen
+    ${skip_or_pin}=    Wait Until Any Element Is Visible
+    ...    ${SKIP_REKEYED_BUTTON}
+    ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
+    ...    timeout=90s
+    IF    '${skip_or_pin}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+        Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        Sleep    2s
+        Wait Until Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=60s
+    END
     Click Element    ${SKIP_REKEYED_BUTTON}
     Dismiss Notification Prompt If Present
 
@@ -221,55 +236,87 @@ Import/Recover an account
     Handle Post Recovery Flow
 
 Handle Post Recovery Flow
-    [Documentation]    Handles the UI after entering a recovery passphrase.
-    ...    Flow: ImportSelectAddresses (select all → continue) → optional rekeyed screen → home.
+    [Documentation]    Handles post-import UI for both HD (24-word) and ALGO25 (25-word) wallets.
+    ...    HD wallets show ImportSelectAddressesScreen first.
+    ...    ALGO25 wallets bypass it and go directly to notification, home, or rekeyed screen.
 
-    # Wait for Select All checkbox (accounts to pick) or just the Continue button (already imported)
+    # HD wallets land on SelectAddressesScreen; ALGO25 wallets skip straight to home/notification
     ${element_found}=    Wait Until Any Element Is Visible
     ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
     ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
-    ...    timeout=90s
-
-    IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
-        Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
-        Sleep    1.5s
-    END
-
-    Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
-    Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
-
-    ${next_element_found}=    Wait Until Any Element Is Visible
     ...    ${Allow_Notification}
     ...    ${ACCOUNT_SELECTION_BUTTON}
-    ...    ${CHOOSE_REKEYED_ACCOUNT}
-    ...    ${SKIP_REKEYED_BUTTON}
     ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
     ...    timeout=90s
 
-    # PIN screen can appear between Continue and the next flow screen — dismiss it then re-wait
-    IF    '${next_element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+    # Dismiss PIN if it appears before SelectAddressesScreen (rare but possible)
+    IF    '${element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
         Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    2s
-        ${next_element_found}=    Wait Until Any Element Is Visible
+        ${element_found}=    Wait Until Any Element Is Visible
+        ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
+        ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        ...    ${Allow_Notification}
+        ...    ${ACCOUNT_SELECTION_BUTTON}
+        ...    timeout=90s
+    END
+
+    # HD wallet: SelectAddressesScreen — select all then continue
+    IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
+        Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
+        Sleep    1.5s
+        Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
+        Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        ${element_found}=    Wait Until Any Element Is Visible
         ...    ${Allow_Notification}
         ...    ${ACCOUNT_SELECTION_BUTTON}
         ...    ${CHOOSE_REKEYED_ACCOUNT}
         ...    ${SKIP_REKEYED_BUTTON}
+        ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
         ...    timeout=90s
+        IF    '${element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+            Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+            Sleep    2s
+            ${element_found}=    Wait Until Any Element Is Visible
+            ...    ${Allow_Notification}
+            ...    ${ACCOUNT_SELECTION_BUTTON}
+            ...    ${CHOOSE_REKEYED_ACCOUNT}
+            ...    ${SKIP_REKEYED_BUTTON}
+            ...    timeout=90s
+        END
+    ELSE IF    '${element_found}' == '${IMPORT_SELECT_CONTINUE_BUTTON}'
+        Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        ${element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${ACCOUNT_SELECTION_BUTTON}
+        ...    ${CHOOSE_REKEYED_ACCOUNT}
+        ...    ${SKIP_REKEYED_BUTTON}
+        ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        ...    timeout=90s
+        IF    '${element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+            Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+            Sleep    2s
+            ${element_found}=    Wait Until Any Element Is Visible
+            ...    ${Allow_Notification}
+            ...    ${ACCOUNT_SELECTION_BUTTON}
+            ...    ${CHOOSE_REKEYED_ACCOUNT}
+            ...    ${SKIP_REKEYED_BUTTON}
+            ...    timeout=90s
+        END
     END
 
-    IF    '${next_element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
+    IF    '${element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
         Click Element    ${CHOOSE_REKEYED_ACCOUNT}
         Dismiss Notification Prompt If Present
         Log    Rekeyed accounts imported successfully.
-    ELSE IF    '${next_element_found}' == '${SKIP_REKEYED_BUTTON}'
+    ELSE IF    '${element_found}' == '${SKIP_REKEYED_BUTTON}'
         Click Element    ${SKIP_REKEYED_BUTTON}
         Dismiss Notification Prompt If Present
         Log    Rekeyed accounts skipped.
-    ELSE IF    '${next_element_found}' == '${Allow_Notification}'
+    ELSE IF    '${element_found}' == '${Allow_Notification}'
         Click Element    ${Allow_Notification}
         Log    Account imported successfully.
-    ELSE IF    '${next_element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
+    ELSE IF    '${element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
         Log    Home screen visible, import complete.
     ELSE
         Pass Execution    No further post-recovery elements found — treating as complete.
