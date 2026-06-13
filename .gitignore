@@ -26,6 +26,7 @@ Allure_Report/
 allure-results/
 interactive_console_output.xml
 *.log
+*.err
 .pabotsuitenames
 
 # ── Test artifacts ─────────────────────────────────────────────────────────────
