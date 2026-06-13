@@ -1,5 +1,7 @@
 framework: robot
 
+parallelsPerPlatform: 1
+
 browserstackLocal: true
 acceptInsecureCerts: true
 idleTimeout: 600
