@@ -392,7 +392,7 @@ Fill Mnemonic Word Fields
     # all slots and dismisses the keyboard, making the remaining Input Text calls silently fail.
     # "IA==" is base64 of a single space — 0 BIP39 tokens, so the clipboard path never fires.
     ${clip_args}=    Create Dictionary    content=IA==    contentType=plaintext
-    Execute Script    mobile: setClipboard    &{clip_args}
+    Execute Script    mobile: setPasteboard    &{clip_args}
     # ImportAccountScreen uses a 2-column side-by-side grid inside a scroll view.
     # Both columns scroll together: top rows show fields 0-6 (left) and 12-18 (right),
     # lower rows show fields 6-11 (left) and 18-24 (right).
