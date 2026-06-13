@@ -5,6 +5,7 @@ Resource    ../utils_and_variables/common_vars.robot
 Library    Collections
 Library    String
 Library    DateTime
+Library    ${CURDIR}${/}IOSSlowType.py
 
 *** Keywords ***
 Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
@@ -386,13 +387,6 @@ Import An Account
     
 Fill Mnemonic Word Fields
     [Arguments]    ${word_count}    @{mnemonic_words}
-    # Wipe clipboard before entry. handleWordChange (useMnemonicWordEntry.ts) reads clipboard
-    # when iOS XCUITest delivers keystrokes in a batch (delta > 1 and partial word != BIP39).
-    # A stale mnemonic on the clipboard would call updateWord(old_mnemonic, 0) which overwrites
-    # all slots and dismisses the keyboard, making the remaining Input Text calls silently fail.
-    # "IA==" is base64 of a single space — 0 BIP39 tokens, so the clipboard path never fires.
-    ${clip_args}=    Create Dictionary    content=IA==    contentType=plaintext
-    Execute Script    mobile: setPasteboard    &{clip_args}
     # ImportAccountScreen uses a 2-column side-by-side grid inside a scroll view.
     # Both columns scroll together: top rows show fields 0-6 (left) and 12-18 (right),
     # lower rows show fields 6-11 (left) and 18-24 (right).
@@ -411,13 +405,13 @@ Fill Mnemonic Word Fields
         Click Element    ${locator}
         Sleep    0.3s
         Clear Text    ${locator}
-        Input Text    ${locator}    ${mnemonic_words}[${index}]
+        Slow Type    ${locator}    ${mnemonic_words}[${index}]
         Sleep    0.5s
         ${actual}=    Get Text    ${locator}
         IF    '${actual}' != '' and '${actual}' != '${mnemonic_words}[${index}]'
             Clear Text    ${locator}
             Sleep    0.5s
-            Input Text    ${locator}    ${mnemonic_words}[${index}]
+            Slow Type    ${locator}    ${mnemonic_words}[${index}]
             Sleep    1s
         END
     END
