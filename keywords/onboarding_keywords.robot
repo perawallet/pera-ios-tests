@@ -384,20 +384,46 @@ Import An Account
         Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
     END
     
+Fill Mnemonic Word Fields
+    [Arguments]    ${word_count}    @{mnemonic_words}
+    # ImportAccountScreen uses a 2-column side-by-side grid inside a scroll view.
+    # Both columns scroll together: top rows show fields 0-6 (left) and 12-18 (right),
+    # lower rows show fields 6-11 (left) and 18-24 (right).
+    # Scroll strategy: down at 6, back up at 12, down again at 18.
+    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
+    FOR    ${index}    IN RANGE    0    ${word_count}
+        ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
+        IF    ${index} == 6 or ${index} == 18
+            Swipe    196    450    196    150    800
+            Sleep    1s
+        ELSE IF    ${index} == 12
+            Swipe    196    150    196    450    800
+            Sleep    1s
+        END
+        Wait Until Page Contains Element    ${locator}    timeout=15s
+        Click Element    ${locator}
+        Sleep    0.3s
+        Clear Text    ${locator}
+        Input Text    ${locator}    ${mnemonic_words}[${index}]
+        Sleep    0.5s
+        ${actual}=    Get Text    ${locator}
+        IF    '${actual}' != '' and '${actual}' != '${mnemonic_words}[${index}]'
+            Clear Text    ${locator}
+            Sleep    0.5s
+            Input Text    ${locator}    ${mnemonic_words}[${index}]
+            Sleep    1s
+        END
+    END
+    Swipe    196    250    196    550    1000
+    Sleep    2s
+
 Recover/Import 24 Words Universal Wallet
     [Arguments]    @{MNEMONIC_WORDS}
     Wait Until Element Is Visible    ${UNIVERSAL_WALLET_24}    timeout=60s
     Click Element    ${UNIVERSAL_WALLET_24}
     Wait Until Element Is Visible    ${RECOVER_UNIVERSAL_BUTTON}    timeout=60s
     Click Element    ${RECOVER_UNIVERSAL_BUTTON}
-    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
-
-    FOR    ${index}    IN RANGE    0    24
-        ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
-        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
-    END
-    Swipe    196    250    196    550    1000
-    Sleep    2s
+    Fill Mnemonic Word Fields    24    @{MNEMONIC_WORDS}
 
 Recover/Import 25 Words ALGO25 Wallet
     [Arguments]    @{MNEMONIC_WORDS}
@@ -405,14 +431,7 @@ Recover/Import 25 Words ALGO25 Wallet
     Click Element    ${ALGO25_WALLET}
     Wait Until Element Is Visible    ${RECOVER_ALGO25_BUTTON}    timeout=60s
     Click Element    ${RECOVER_ALGO25_BUTTON}
-    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
-
-    FOR    ${index}    IN RANGE    0    25
-        ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
-        Input Text    ${locator}    ${MNEMONIC_WORDS[${index}]}
-    END
-    Swipe    196    250    196    550    1000
-    Sleep    2s
+    Fill Mnemonic Word Fields    25    @{MNEMONIC_WORDS}
 
 Import an account via recovery passphrase
     [Documentation]   Importing an universal & then algo25 account one after after another
