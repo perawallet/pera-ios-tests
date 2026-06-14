@@ -83,7 +83,9 @@ ${SELECT_REKEY_CHECKBOX}             accessibility_id=rescan-rekeyed-select-all-
 ${CHOOSE_REKEYED_ACCOUNT}            accessibility_id=import_rekeyed_addresses_continue_button
 ${SKIP_REKEYED_BUTTON}               accessibility_id=import_rekeyed_addresses_skip_button
 ${RESCAN_REKEYED_ACCOUNTS}           accessibility_id=rescan-rekeyed-add
-${MORE_BUTTON}                       xpath=//XCUIElementTypeButton[@name="More"]
+${MORE_BUTTON}                       accessibility_id=more_button
+${SEE_WALLET_STRUCTURE_BUTTON}       accessibility_id=See wallet structure
+${SCAN_NEW_ADDRESSES_BUTTON}         xpath=//XCUIElementTypeOther[@name="Scan new addresses"]
 
 # ── Recovery Passphrase Fields — use dynamic locator in keywords ───────────────
 # Pattern: accessibility_id=import_account_word_input_${index} where index is 0-based

@@ -121,22 +121,26 @@ Importing a Wallet with Rekeyed account
 Scan for rekeyed accounts after importing an account
     Importing a Wallet with Rekeyed account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
     Dismiss PIN Security Prompt If Present
-    Scroll Down    ${SELECT_ACCOUNT}
-    Wait Until Any Element Is Visible    ${SELECT_ACCOUNT}    timeout=30s
-    Click Element    ${SELECT_ACCOUNT}
-    Wait Until Any Element Is Visible    ${MORE_BUTTON}    timeout=30s
+    Wait Until Element Is Visible    ${MORE_BUTTON}    timeout=30s
     Click Element    ${MORE_BUTTON}
+    Wait Until Element Is Visible    ${SEE_WALLET_STRUCTURE_BUTTON}    timeout=30s
+    Click Element    ${SEE_WALLET_STRUCTURE_BUTTON}
+    Sleep    1s
+    Wait Until Element Is Visible    ${SCAN_NEW_ADDRESSES_BUTTON}    timeout=30s
+    Click Element    ${SCAN_NEW_ADDRESSES_BUTTON}
     Rescanning Process For Rekeyed Accounts
     Log    Scan for rekeyed accounts functionality tested successfully
 
 Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     Importing a Wallet with Rekeyed account skiped earlier
     Dismiss PIN Security Prompt If Present
-    Scroll Down    ${SELECT_ACCOUNT1}
-    Wait Until Element Is Visible    ${SELECT_ACCOUNT1}    timeout=30s
-    Click Element    ${SELECT_ACCOUNT1}
     Wait Until Element Is Visible    ${MORE_BUTTON}    timeout=30s
     Click Element    ${MORE_BUTTON}
+    Wait Until Element Is Visible    ${SEE_WALLET_STRUCTURE_BUTTON}    timeout=30s
+    Click Element    ${SEE_WALLET_STRUCTURE_BUTTON}
+    Sleep    1s
+    Wait Until Element Is Visible    ${SCAN_NEW_ADDRESSES_BUTTON}    timeout=30s
+    Click Element    ${SCAN_NEW_ADDRESSES_BUTTON}
     Rescanning Process For Rekeyed Accounts
     Log    Scan for rekeyed accounts functionality tested successfully
 
@@ -185,25 +189,24 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${SKIP_REKEYED_BUTTON}
     Dismiss Notification Prompt If Present
 
-Rescanning Process For Rekeyed Accounts 
-    Wait Until Any Element Is Visible    ${RESCAN_REKEYED_ACCOUNTS}    timeout=30s
-    Click Element    ${RESCAN_REKEYED_ACCOUNTS}
-
-    ${ELEMENT_FOUND_RESCANING_REKEYED}=    Wait Until Any Element Is Visible
-    ...    ${CONTINUE_BUTTON}
-    ...    ${SELECT_REKEY_CHECKBOX}
+Rescanning Process For Rekeyed Accounts
+    ${element_found}=    Wait Until Any Element Is Visible
+    ...    ${CHOOSE_REKEYED_ACCOUNT}
+    ...    ${ACCOUNT_SELECTION_BUTTON}
     ...    timeout=90s
 
-    IF    '${ELEMENT_FOUND_RESCANING_REKEYED}' == '${SELECT_REKEY_CHECKBOX}'
-        Click Element    ${SELECT_REKEY_CHECKBOX}
-        Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
+    IF    '${element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
+        ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${CHOOSE_REKEYED_ACCOUNT}
+        IF    not ${already_enabled}
+            Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
+            Sleep    1s
+        END
         Click Element    ${CHOOSE_REKEYED_ACCOUNT}
-        Log    Rekeyed accounts found during rescan And also imported too.
-    ELSE IF    '${ELEMENT_FOUND_RESCANING_REKEYED}' == '${CONTINUE_BUTTON}'
-        Click Element    ${CONTINUE_BUTTON}
-        Log    No rekeyed account found.
+        Log    Rescan complete — handled ImportRekeyedAddressesScreen
+    ELSE IF    '${element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
+        Log    Rescan complete — no new rekeyed accounts found, back on home
     ELSE
-        Fail    Neither Continue nor Finish button found after rescanning for rekeyed accounts.
+        Fail    Unexpected state after scanning for new addresses
     END
 
 Create A New Wallet
