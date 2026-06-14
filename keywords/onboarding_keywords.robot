@@ -91,8 +91,12 @@ Importing a Wallet with Rekeyed account
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
-    Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
-    Sleep    1.5s
+    # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
+    ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    IF    not ${already_enabled}
+        Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
+        Sleep    1.5s
+    END
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     # Wait for rekeyed screen or PIN — PIN dismissed inline so it never blocks the rekeyed screen
@@ -158,8 +162,12 @@ Import/Recover an account with rekeyed account skiped earlier
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
-    Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
-    Sleep    1.5s
+    # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
+    ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    IF    not ${already_enabled}
+        Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
+        Sleep    1.5s
+    END
     Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=90s
     Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
     # Wait for skip button or PIN — PIN dismissed inline so it never blocks the rekeyed screen
@@ -263,8 +271,12 @@ Handle Post Recovery Flow
 
     # HD wallet: SelectAddressesScreen — select all then continue
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
-        Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
-        Sleep    1.5s
+        # Accounts may be pre-selected — only click Select All if Continue is still disabled
+        ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        IF    not ${already_enabled}
+            Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
+            Sleep    1.5s
+        END
         Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
         Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
         ${element_found}=    Wait Until Any Element Is Visible
