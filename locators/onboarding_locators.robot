@@ -84,7 +84,6 @@ ${CHOOSE_REKEYED_ACCOUNT}            accessibility_id=import_rekeyed_addresses_c
 ${SKIP_REKEYED_BUTTON}               accessibility_id=import_rekeyed_addresses_skip_button
 ${RESCAN_REKEYED_ACCOUNTS}           accessibility_id=rescan-rekeyed-add
 ${MORE_BUTTON}                       accessibility_id=more_button
-${NO_FUNDS_MORE_BUTTON}              accessibility_id=More
 ${SEE_WALLET_STRUCTURE_BUTTON}       accessibility_id=See wallet structure
 ${SCAN_NEW_ADDRESSES_BUTTON}         xpath=//XCUIElementTypeOther[@name="Scan new addresses"]
 
