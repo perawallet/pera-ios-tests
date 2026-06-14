@@ -120,7 +120,8 @@ Importing a Wallet with Rekeyed account
 
 Scan for rekeyed accounts after importing an account
     Importing a Wallet with Rekeyed account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
-    Scroll Down    ${SELECT_ACCOUNT}   
+    Dismiss PIN Security Prompt If Present
+    Scroll Down    ${SELECT_ACCOUNT}
     Wait Until Any Element Is Visible    ${SELECT_ACCOUNT}    timeout=30s
     Click Element    ${SELECT_ACCOUNT}
     Wait Until Any Element Is Visible    ${MORE_BUTTON}    timeout=30s
@@ -130,6 +131,7 @@ Scan for rekeyed accounts after importing an account
 
 Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     Importing a Wallet with Rekeyed account skiped earlier
+    Dismiss PIN Security Prompt If Present
     Scroll Down    ${SELECT_ACCOUNT1}
     Wait Until Element Is Visible    ${SELECT_ACCOUNT1}    timeout=30s
     Click Element    ${SELECT_ACCOUNT1}
