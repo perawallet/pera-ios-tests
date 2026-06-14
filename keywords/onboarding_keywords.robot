@@ -135,19 +135,21 @@ Scan for rekeyed accounts when earlier user has skipped rekeyed account import
     Importing a Wallet with Rekeyed account skiped earlier
     ${post_import}=    Wait Until Any Element Is Visible
     ...    ${MORE_BUTTON}
+    ...    ${NO_FUNDS_MORE_BUTTON}
     ...    ${Allow_Notification}
     ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
     ...    timeout=60s
     IF    '${post_import}' == '${Allow_Notification}'
         Click Element    ${Allow_Notification}
         Dismiss PIN Security Prompt If Present
+        ${post_import}=    Wait Until Any Element Is Visible    ${MORE_BUTTON}    ${NO_FUNDS_MORE_BUTTON}    timeout=30s
     ELSE IF    '${post_import}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
         Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    2s
         Dismiss Notification Prompt If Present
+        ${post_import}=    Wait Until Any Element Is Visible    ${MORE_BUTTON}    ${NO_FUNDS_MORE_BUTTON}    timeout=30s
     END
-    Wait Until Element Is Visible    ${MORE_BUTTON}    timeout=30s
-    Click Element    ${MORE_BUTTON}
+    Click Element    ${post_import}
     Wait Until Element Is Visible    ${SEE_WALLET_STRUCTURE_BUTTON}    timeout=30s
     Click Element    ${SEE_WALLET_STRUCTURE_BUTTON}
     Sleep    1s
