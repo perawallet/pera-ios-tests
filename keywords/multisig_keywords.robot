@@ -10,18 +10,20 @@ Variables    ../utils_and_variables/variables.py
 # ─── Suite Setup ───────────────────────────────────────────────────────────────
 
 Setup Multisig Test Suite
-    [Documentation]    Opens app once for the full suite: creates wallet + imports watch account for A-08.
+    [Documentation]    Opens app once for the full suite. Minimal setup — just wallet creation.
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
-    Import Watch Account For Multisig Suite
 
-Import Watch Account For Multisig Suite
-    [Documentation]    Imports the watch address so A-08 (cannot add watch as participant) has a wallet-resident watch account.
+Import Watch Account If Not Present
+    [Documentation]    Imports the watch address as a watch-only account. Used by A-08 only.
+    ...                Uses the correct path: account menu → Add Account → See other options → Watch.
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=15s
+    Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
     Click Element    ${ADD_ACCOUNT_WATCH_BUTTON}
     Wait Until Element Is Visible    ${WATCH_ADDRESS_INPUT}    timeout=15s
@@ -56,6 +58,13 @@ Navigate To Create Multisig Screen
 
 Navigate Back To Home
     [Documentation]    Pops/dismisses screens until the home account selector is visible.
+    ...                Handles: MultisigIntroDialog (backdrop tap), AddAccount (close button), nav screens (back button), sheets (swipe down).
+    ${dialog_visible}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}    timeout=2s
+    IF    ${dialog_visible}
+        Tap    200    80
+        Sleep    1s
+    END
     FOR    ${i}    IN RANGE    15
         ${on_home}=    Run Keyword And Return Status
         ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=2s
@@ -66,7 +75,13 @@ Navigate Back To Home
             Click Element    ${BACK_BUTTON}
             Sleep    1s
         ELSE
-            Run Keyword And Ignore Error    Click Element    ${HOME_TAB}
+            ${close_visible}=    Run Keyword And Return Status
+            ...    Element Should Be Visible    ${ADD_ACCOUNT_CLOSE_BUTTON}    timeout=2s
+            IF    ${close_visible}
+                Click Element    ${ADD_ACCOUNT_CLOSE_BUTTON}
+            ELSE
+                Swipe    200    400    200    800    500
+            END
             Sleep    1s
         END
     END
@@ -153,7 +168,7 @@ Dismiss Introduction Dialog Via Backdrop And Return
     Navigate To Multisig Introduction Dialog
     Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}
     Tap    200    80
-    Wait Until Element Is Not Visible    ${MULTISIG_INTRO_DIALOG}    timeout=10s
+    Wait Until Page Does Not Contain Element    ${MULTISIG_INTRO_DIALOG}    timeout=10s
     Navigate Back To Home
 
 Before You Create Go Back Test
@@ -182,11 +197,12 @@ Invalid Address Shows No Add Icon
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
     Input Text    ${ADDRESS_SEARCH_INPUT}    INVALID123
     Sleep    2s
-    Element Should Not Be Visible    ${ADDRESS_SEARCH_ADD_ICON}
+    Page Should Not Contain Element    ${ADDRESS_SEARCH_ADD_ICON}
     Swipe    200    400    200    900    500
     Navigate Back To Home
 
 Watch Account Cannot Be Added As Participant
+    Import Watch Account If Not Present
     Navigate To Create Multisig Screen
     Click Element    ${ADD_PARTICIPANT_BUTTON}
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
@@ -194,7 +210,7 @@ Watch Account Cannot Be Added As Participant
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_ADD_ICON}    timeout=15s
     Click Element    ${ADDRESS_SEARCH_ADD_ICON}
     Sleep    3s
-    Element Should Not Be Visible    ${PARTICIPANT_ITEM_FIRST}
+    Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
     Swipe    200    400    200    900    500
     Navigate Back To Home
 
@@ -209,7 +225,7 @@ Shared Account Cannot Be Added As Participant
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_ADD_ICON}    timeout=15s
     Click Element    ${ADDRESS_SEARCH_ADD_ICON}
     Sleep    5s
-    Element Should Not Be Visible    ${PARTICIPANT_ITEM_FIRST}
+    Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
     Swipe    200    400    200    900    500
     Navigate Back To Home
 
@@ -219,7 +235,7 @@ Remove Participant Test
     Element Should Be Visible    ${PARTICIPANT_ITEM_FIRST}
     Element Should Be Visible    ${PARTICIPANT_REMOVE_FIRST}
     Click Element    ${PARTICIPANT_REMOVE_FIRST}
-    Element Should Not Be Visible    ${PARTICIPANT_ITEM_FIRST}
+    Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
     Navigate Back To Home
 
 Edit Participant Name Test
@@ -244,7 +260,7 @@ Max 16 Participants Enforced Test
         Add Participant By Address    ${PARTICIPANT_3}
         Add Participant By Address    ${PARTICIPANT_4}
     END
-    Element Should Not Be Visible    ${ADD_PARTICIPANT_BUTTON}
+    Page Should Not Contain Element    ${ADD_PARTICIPANT_BUTTON}
     Navigate Back To Home
 
 Default Threshold Equals Participant Count Test
@@ -297,6 +313,6 @@ Default Name Is Shared Account Test
     Proceed To Set Threshold Screen
     Proceed To Before You Create Sheet
     Proceed To Name Screen
-    ${default_name}=    Get Value    ${NAME_ACCOUNT_INPUT}
+    ${default_name}=    Get Text    ${NAME_ACCOUNT_INPUT}
     Should Contain    ${default_name}    Shared Account
     Navigate Back To Home
