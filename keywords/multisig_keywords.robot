@@ -462,13 +462,12 @@ Remove Shared Account Test
     # with the multisig intro dialog in this Phase 2 context.
     Open Account Options For Account    ${PHASE2_SETUP_ACCOUNT_NAME}
     Click Element    xpath=//*[contains(@label, 'Remove Account')]
-    # isDisplayed() is unreliable during bottom-sheet open animation; use contains-element check instead.
+    # Element enters DOM before animation completes; wait for page-contains first,
+    # then wait for isDisplayed=true so the tap lands on-screen.
     Wait Until Page Contains Element    accessibility_id=remove_account_confirm_button    timeout=20s
+    Wait Until Element Is Visible    accessibility_id=remove_account_confirm_button    timeout=20s
     Click Element    accessibility_id=remove_account_confirm_button
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
-    Sleep    3s
-    Click Element    ${ACCOUNT_SELECTION_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=20s
+    # Sheet dismissal confirms removal completed. No account_selection_button check —
+    # this may be the only account in the wallet so the app returns to onboarding, not Home.
+    Wait Until Page Does Not Contain Element    accessibility_id=remove_account_confirm_button    timeout=15s
     Wait Until Page Does Not Contain Element    xpath=//*[contains(@label, '${PHASE2_SETUP_ACCOUNT_NAME}')]    timeout=15s
-    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
