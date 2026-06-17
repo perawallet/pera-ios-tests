@@ -2,6 +2,7 @@
 Resource    ../keywords/multisig_keywords.robot
 Suite Setup     Setup Multisig Test Suite
 Suite Teardown  Close Application
+Test Teardown   Navigate Back To Home
 
 *** Test Cases ***
 

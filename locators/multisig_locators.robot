@@ -37,12 +37,14 @@ ${PARTICIPANT_COUNT_VALUE}              accessibility_id=participant_count_value
 
 # ── NameMultisigScreen ─────────────────────────────────────────────────────────
 ${NAME_ACCOUNT_INPUT}                   accessibility_id=name_account_name_input
+${NAME_ACCOUNT_CLEAR_BUTTON}            accessibility_id=name_account_clear_button
 ${NAME_ACCOUNT_FINISH_BUTTON}           accessibility_id=name_account_finish_button
 
 # ── General Navigation ─────────────────────────────────────────────────────────
 ${BACK_BUTTON}                          accessibility_id=icon back
 ${ACCOUNT_SELECTION_BUTTON}             accessibility_id=account_selection_button
 ${ACCOUNT_MENU_ADD_BUTTON}              accessibility_id=account_menu_add_account_button
+${ACCOUNT_MENU_CLOSE_BUTTON}            accessibility_id=account_menu_close_button
 ${HOME_TAB}                             xpath=//XCUIElementTypeButton[@name="Home"]
 
 # ── Test Data — Participant Addresses (mainnet-compatible, no funds required) ──
@@ -56,3 +58,23 @@ ${WATCH_ADDRESS}    IHPZHJZA4P76ICZHG5TDJYGWGBQHNBWSCAYFM3LKY5JAU7ELOJYMGIIZTI
 ${KNOWN_MAINNET_MULTISIG_ADDRESS}    TODO_FILL_KNOWN_MAINNET_MULTISIG_ADDRESS
 # Custom name used in A-17
 ${SHARED_ACCOUNT_CUSTOM_NAME}       TestSharedA17
+
+# ── Home Screen Button Panel ───────────────────────────────────────────────────
+${MORE_BUTTON}                          accessibility_id=more_button
+
+# ── SharedAccountDetailsContent (bottom sheet) ────────────────────────────────
+${SHARED_ACCOUNT_DETAILS_CONTENT}       accessibility_id=shared_account_details_content
+${SHARED_ACCOUNT_THRESHOLD}             accessibility_id=shared_account_threshold
+${SHARED_ACCOUNT_PARTICIPANT_COUNT}     accessibility_id=shared_account_participant_count
+
+# ── ImportSharedAccountScreen ──────────────────────────────────────────────────
+${IMPORT_SHARED_ACCOUNT_SCREEN}         accessibility_id=import-shared-account-screen
+${IMPORT_SHARED_ACCOUNT_RETRY}          accessibility_id=import-shared-account-retry
+${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}     accessibility_id=import-shared-account-add-button
+${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}  accessibility_id=import-shared-account-ignore-button
+
+# ── Phase 2 test data ──────────────────────────────────────────────────────────
+# Account created during Phase 2 suite setup (P1+P3+P4, 3-of-3) — used in D-01, E-01..E-04
+${PHASE2_SETUP_ACCOUNT_NAME}            Phase2ShAccount
+# Account created and immediately removed in E-05
+${PHASE2_E05_ACCOUNT_NAME}              Phase2E05Acct
