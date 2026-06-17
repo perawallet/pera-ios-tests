@@ -78,3 +78,10 @@ ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}  accessibility_id=import-shared-account-i
 ${PHASE2_SETUP_ACCOUNT_NAME}            Phase2ShAccount
 # Account created and immediately removed in E-05
 ${PHASE2_E05_ACCOUNT_NAME}              Phase2E05Acct
+
+# ── Phase 3 test data ──────────────────────────────────────────────────────────
+# Account created during Phase 3 suite setup (own wallet + P1 + P2, 3-of-3, canSign=true)
+# Used in D-04 (verifies standard rekey options are absent for shared accounts)
+${PHASE3_SETUP_ACCOUNT_NAME}            Phase3ShAccount
+# Second participant slot locator — used in F-01 to verify duplicate address is accepted
+${PARTICIPANT_ITEM_SECOND}              xpath=//*[contains(@name, 'participant_item_1_')]
