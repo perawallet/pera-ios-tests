@@ -462,8 +462,9 @@ Remove Shared Account Test
     # with the multisig intro dialog in this Phase 2 context.
     Open Account Options For Account    ${PHASE2_SETUP_ACCOUNT_NAME}
     Click Element    xpath=//*[contains(@label, 'Remove Account')]
-    Wait Until Page Contains    Are you sure you want to remove    timeout=10s
-    Click Element    xpath=//*[@label='Remove']
+    # isDisplayed() is unreliable during bottom-sheet open animation; use contains-element check instead.
+    Wait Until Page Contains Element    accessibility_id=remove_account_confirm_button    timeout=20s
+    Click Element    accessibility_id=remove_account_confirm_button
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
     Sleep    3s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
