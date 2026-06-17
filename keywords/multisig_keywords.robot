@@ -456,6 +456,84 @@ Export Share Account Opens Export Sheet Test
     Sleep    0.5s
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
+# ─── Phase 3 Suite Setup ─────────────────────────────────────────────────────
+
+Setup Multisig Phase3 Test Suite
+    [Documentation]    Opens app, ensures wallet, creates Phase 3 setup account
+    ...                (own wallet account + P1 + P2, 3-of-3, canSign=true).
+    ...                Used by D-04: canSign=true means 'Rekey to Shared Account'
+    ...                appears while standard rekey options are absent.
+    Open Application    ${BROWSERSTACK_URL}
+    Sleep    5s
+    Dismiss App Launch Notification Prompt
+    Ensure Account Exists
+    Navigate To Create Multisig Screen
+    Add Own Wallet Account As Participant
+    Add Participant By Address    ${PARTICIPANT_1}
+    Add Participant By Address    ${PARTICIPANT_2}
+    Proceed To Set Threshold Screen
+    Proceed To Before You Create Sheet
+    Proceed To Name Screen
+    Complete Creation With Custom Name    ${PHASE3_SETUP_ACCOUNT_NAME}
+
+# ─── Group D Phase 3 Test Keywords ───────────────────────────────────────────
+
+No Standard Rekey Options For Shared Account Test
+    [Documentation]    D-04: standard rekey options (Ledger/Standard) are absent for
+    ...                shared accounts. Only 'Rekey to Shared Account' appears when
+    ...                the wallet holds a signer (canSign=true).
+    Open Account Options For Account    ${PHASE3_SETUP_ACCOUNT_NAME}
+    Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Ledger')]
+    Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Standard')]
+    Element Should Be Visible    xpath=//*[contains(@label, 'Rekey to Shared Account')]
+    # OPTIONS sheet is size='modal' with scrollable content — swipe from drag handle
+    # area (y~70) to avoid the swipe being absorbed by the ScrollView.
+    Run Keyword And Ignore Error    Swipe    196    70    196    750    500
+    Sleep    0.5s
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+
+# ─── Group F Phase 3 Test Keywords ───────────────────────────────────────────
+
+Duplicate Participant Accepted Test
+    [Documentation]    F-01: adding the same participant address twice is intentionally
+    ...                allowed — Algorand multisig treats slots as ordered, so [A, A, B]
+    ...                is a valid composition. Both rows appear and Continue is enabled.
+    Navigate To Create Multisig Screen
+    Add Participant By Address    ${PARTICIPANT_1}
+    Add Participant By Address    ${PARTICIPANT_1}
+    Wait Until Page Contains Element    ${PARTICIPANT_ITEM_FIRST}    timeout=10s
+    Wait Until Page Contains Element    ${PARTICIPANT_ITEM_SECOND}    timeout=10s
+    Element Should Be Enabled    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Navigate Back To Home
+
+Create Shared Account 1 Of 8 Test
+    [Documentation]    F-02: a shared account with 8 participants and threshold 1
+    ...                can be created successfully end-to-end.
+    ...                Uses P1–P4 twice each (duplicates are allowed).
+    Navigate To Create Multisig Screen
+    Add Participant By Address    ${PARTICIPANT_1}
+    Add Participant By Address    ${PARTICIPANT_2}
+    Add Participant By Address    ${PARTICIPANT_3}
+    Add Participant By Address    ${PARTICIPANT_4}
+    Add Participant By Address    ${PARTICIPANT_1}
+    Add Participant By Address    ${PARTICIPANT_2}
+    Add Participant By Address    ${PARTICIPANT_3}
+    Add Participant By Address    ${PARTICIPANT_4}
+    Proceed To Set Threshold Screen
+    # Default threshold = participant count (8); decrement 7 times to reach 1
+    FOR    ${i}    IN RANGE    7
+        Click Element    ${THRESHOLD_DECREMENT_BUTTON}
+        Sleep    0.3s
+    END
+    # threshold_value uses getTestProps → accessibilityLabel=testID (not the number).
+    # Verify threshold=1 indirectly: decrement button is disabled only at min (1).
+    Element Should Be Disabled    ${THRESHOLD_DECREMENT_BUTTON}
+    ${participant_count}=    Get Text    ${PARTICIPANT_COUNT_VALUE}
+    Should Be Equal As Strings    ${participant_count}    8
+    Proceed To Before You Create Sheet
+    Proceed To Name Screen
+    Complete Creation With Default Name
+
 Remove Shared Account Test
     # E-05 is the last test in this suite, so it's safe to remove the suite-setup account.
     # Avoids Navigate To Create Multisig Screen which hits a session-state timing issue
