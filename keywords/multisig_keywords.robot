@@ -86,7 +86,11 @@ Navigate Back To Home
         ELSE
             Run Keyword And Ignore Error    Click Element    accessibility_id=navigation_back_button
         END
-        Sleep    1s
+        Sleep    2s
+        # exitAccountFlow() navigates home — check now before the generic loop fires
+        ${home_after_ignore}=    Run Keyword And Return Status
+        ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=3s
+        Return From Keyword If    ${home_after_ignore}
     END
     ${dialog_visible}=    Run Keyword And Return Status
     ...    Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}    timeout=1s
