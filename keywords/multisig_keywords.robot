@@ -579,6 +579,37 @@ Setup Multisig Phase4 Test Suite
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
 
+Navigate Back To Home Phase4
+    [Documentation]    Phase 4-specific teardown. Clicking Ignore on the import screen calls
+    ...                exitAccountFlow() → navigation.reset. If that doesn't resolve to the home
+    ...                screen (deeplink re-fire race or slow reset), falls back to terminate +
+    ...                activate so the next test starts from a guaranteed clean state.
+    ${already_home}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=2s
+    Return From Keyword If    ${already_home}
+    # Try to dismiss the import screen gracefully first.
+    ${import_present}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
+    IF    ${import_present}
+        ${ignore_visible}=    Run Keyword And Return Status
+        ...    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    timeout=2s
+        IF    ${ignore_visible}
+            Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+        ELSE
+            Run Keyword And Ignore Error    Click Element    accessibility_id=navigation_back_button
+        END
+        Sleep    3s
+    END
+    ${already_home}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=5s
+    Return From Keyword If    ${already_home}
+    # Graceful dismiss didn't land on Home — terminate + activate to guarantee clean state.
+    # exitAccountFlow() → navigation.reset can race with a pending deeplink re-fire on iOS.
+    Terminate Application    ${PHASE4_BUNDLE_ID}
+    Sleep    2s
+    Activate Application    ${PHASE4_BUNDLE_ID}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+
 # ─── Phase 4 Deeplink Navigation ─────────────────────────────────────────────
 
 Open Import Shared Account Via Deeplink

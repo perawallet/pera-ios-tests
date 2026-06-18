@@ -6,7 +6,7 @@ Variables    ../utils_and_variables/variables.py
 
 Suite Setup     Setup Multisig Phase4 Test Suite
 Suite Teardown  Close Application
-Test Teardown   Navigate Back To Home
+Test Teardown   Navigate Back To Home Phase4
 
 *** Test Cases ***
 
