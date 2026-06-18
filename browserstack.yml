@@ -24,6 +24,7 @@ platforms:
   #   deviceName: iPhone 12 Pro
 buildIdentifier: ${DATE_TIME}
 automationName: "XCUITest"
+appiumVersion: "2.6.0"
 appiumLogs: true
 deviceLogs: true
 video: true
