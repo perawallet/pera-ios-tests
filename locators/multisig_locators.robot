@@ -85,3 +85,14 @@ ${PHASE2_E05_ACCOUNT_NAME}              Phase2E05Acct
 ${PHASE3_SETUP_ACCOUNT_NAME}            Phase3ShAccount
 # Second participant slot locator — used in F-01 to verify duplicate address is accepted
 ${PARTICIPANT_ITEM_SECOND}              xpath=//*[contains(@name, 'participant_item_1_')]
+
+# ── ImportSharedAccountScreen participant rows (Phase 4) ───────────────────────
+${IMPORT_PARTICIPANT_ROW_ANY}           xpath=//*[contains(@name, 'import-participant-row-')]
+${IMPORT_PARTICIPANT_ROW_P1}            xpath=//*[contains(@name, 'import-participant-row-YMSZFDG4')]
+
+# ── Phase 4 test data ──────────────────────────────────────────────────────────
+# Phase2ShAccount address (P1+P3+P4, 3-of-3, threshold=3) — deterministic and
+# registered with the backend during Phase 2 creation runs.
+${PHASE4_KNOWN_MSIG_ADDRESS}            XUYLM5AGYOJ2JDHUKZVQFSP47K447G54BS36MRAEHSILEMEX2CWW3SHU64
+# Staging bundle ID — required for mobile:deepLink on Appium 2.x
+${PHASE4_BUNDLE_ID}                     com.algorandllc.perarn.staging
