@@ -73,12 +73,19 @@ Navigate Back To Home
     ${already_home}=    Run Keyword And Return Status
     ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=1s
     Return From Keyword If    ${already_home}
-    # If the import screen is showing (e.g. after a deeplink), dismiss it first so
-    # the generic back-press loop below has a clean starting state.
-    ${import_visible}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    timeout=2s
-    IF    ${import_visible}
-        Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    # If the import screen is showing (e.g. after a deeplink), dismiss it first.
+    # Use Page Contains (not Element Is Visible) because import-shared-account-screen
+    # has accessible:false and is_displayed() returns false for it on iOS.
+    ${import_present}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
+    IF    ${import_present}
+        ${ignore_visible}=    Run Keyword And Return Status
+        ...    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    timeout=2s
+        IF    ${ignore_visible}
+            Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+        ELSE
+            Run Keyword And Ignore Error    Click Element    accessibility_id=navigation_back_button
+        END
         Sleep    1s
     END
     ${dialog_visible}=    Run Keyword And Return Status
@@ -578,8 +585,9 @@ Open Import Shared Account Via Deeplink
     [Arguments]    ${address}
     ${url}=    Set Variable    perawallet://app/shared-account-import/?address=${address}
     Execute Script    mobile: deepLink    url=${url}    bundleId=${PHASE4_BUNDLE_ID}
-    Wait Until Element Is Visible    ${IMPORT_SHARED_ACCOUNT_SCREEN}    timeout=20s
-    Sleep    2s
+    # import-shared-account-screen has accessible:false → use Page Contains, not Element Is Visible.
+    Wait Until Page Contains Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}    timeout=20s
+    Sleep    3s
 
 # ─── Group B Phase 4 Test Keywords ───────────────────────────────────────────
 
@@ -587,15 +595,16 @@ Import Shared Account Screen Loads Test
     [Documentation]    B-01: deeplink to a known multisig address shows the import screen
     ...                with the Ignore and Add buttons visible.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_SCREEN}
+    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
 
 Import Screen Lists All Participants Test
     [Documentation]    B-08: import screen lists at least one participant row, including P1.
+    ...                Participant rows have accessible:false — use Page Contains, not Element Is Visible.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
     Wait Until Page Contains Element    ${IMPORT_PARTICIPANT_ROW_ANY}    timeout=10s
-    Element Should Be Visible    ${IMPORT_PARTICIPANT_ROW_P1}
+    Page Should Contain Element    ${IMPORT_PARTICIPANT_ROW_P1}
 
 Import Ignore Dismisses Without Adding Test
     [Documentation]    B-03: tapping Ignore dismisses the import screen and returns to Home
@@ -620,7 +629,7 @@ Non Participant Can Import Shared Account Test
     [Documentation]    F-05: a wallet that is NOT a participant of the multisig can still
     ...                import it as a watch-only shared account. Import screen shows normally.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_SCREEN}
+    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
 
