@@ -553,6 +553,23 @@ Create Shared Account 1 Of 8 Test
     Proceed To Name Screen
     Complete Creation With Default Name
 
+Create Shared Account All Own Accounts Test
+    [Documentation]    F-03: a shared account composed entirely of the user's own wallet
+    ...                accounts can be created end-to-end. The participant picker excludes
+    ...                only by type (multisig/watch) and the send-FROM address — it does not
+    ...                exclude already-added accounts — so the wallet's own account fills both
+    ...                slots (duplicates are allowed), giving an all-own 2-of-2 composition.
+    Navigate To Create Multisig Screen
+    Add Own Wallet Account As Participant
+    Add Own Wallet Account As Participant
+    Wait Until Page Contains Element    ${PARTICIPANT_ITEM_FIRST}    timeout=10s
+    Wait Until Page Contains Element    ${PARTICIPANT_ITEM_SECOND}    timeout=10s
+    Element Should Be Enabled    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Proceed To Set Threshold Screen
+    Proceed To Before You Create Sheet
+    Proceed To Name Screen
+    Complete Creation With Default Name
+
 Remove Shared Account Test
     # E-05 is the last test in this suite, so it's safe to remove the suite-setup account.
     # Avoids Navigate To Create Multisig Screen which hits a session-state timing issue
