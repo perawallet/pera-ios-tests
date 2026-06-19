@@ -90,6 +90,13 @@ ${PARTICIPANT_ITEM_SECOND}              xpath=//*[contains(@name, 'participant_i
 ${IMPORT_PARTICIPANT_ROW_ANY}           xpath=//*[contains(@name, 'import-participant-row-')]
 ${IMPORT_PARTICIPANT_ROW_P1}            xpath=//*[contains(@name, 'import-participant-row-YMSZFDG4')]
 
+# ── PIN security prompt (blocks deeplinks if not permanently dismissed) ─────────
+# not_now = session-only hide (onHide → in-memory); reappears on every relaunch.
+# dont_ask = persisted suppression (onDismiss → setPreference → MMKV); survives relaunch.
+${PIN_PROMPT}                           accessibility_id=pin_security_prompt
+${PIN_PROMPT_NOT_NOW_BUTTON}            accessibility_id=pin_security_prompt_not_now_button
+${PIN_PROMPT_DONT_ASK_BUTTON}           accessibility_id=pin_security_prompt_dont_ask_button
+
 # ── Phase 4 test data ──────────────────────────────────────────────────────────
 # Phase2ShAccount address (P1+P3+P4, 3-of-3, threshold=3) — deterministic and
 # registered with the backend during Phase 2 creation runs.
