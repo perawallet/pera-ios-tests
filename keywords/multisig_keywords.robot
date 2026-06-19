@@ -517,7 +517,9 @@ Export Share Account Opens Export Sheet Test
     # Explicitly close the export sheet — Navigate Back To Home uses back button taps which
     # don't dismiss iOS bottom sheets, so cleanup must be done here before teardown runs.
     # End at y=700 to stay above the tab bar (tab bar starts ~y=769 on iPhone 15 Pro).
-    Swipe    200    400    200    700    500
+    # Wrap the gesture: a raw Swipe can raise an Appium error and fail the test even though
+    # the assertion already passed — Ensure Home Or Recover then handles dismissal/recovery.
+    Run Keyword And Ignore Error    Swipe    200    400    200    700    500
     Sleep    0.5s
     Ensure Home Or Recover
 
