@@ -17,10 +17,13 @@ Tap At Coordinates
 
 Setup Multisig Test Suite
     [Documentation]    Opens app once for the full suite. Minimal setup — just wallet creation.
+    ...                Permanently suppresses the PIN prompt so it never covers Home and never
+    ...                defeats the relaunch-recovery teardown (the prompt appears ~3s after launch).
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
+    Suppress PIN Prompt Permanently
 
 Import Watch Account If Not Present
     [Documentation]    Imports the watch address as a watch-only account. Used by A-08 only.
@@ -400,6 +403,7 @@ Setup Multisig Phase2 Test Suite
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
+    Suppress PIN Prompt Permanently
     Navigate To Create Multisig Screen
     Add Participant By Address    ${PARTICIPANT_1}
     Add Participant By Address    ${PARTICIPANT_3}
@@ -534,6 +538,7 @@ Setup Multisig Phase3 Test Suite
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
+    Suppress PIN Prompt Permanently
     Navigate To Create Multisig Screen
     Add Own Wallet Account As Participant
     Add Participant By Address    ${PARTICIPANT_1}
@@ -553,11 +558,9 @@ No Standard Rekey Options For Shared Account Test
     Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Ledger')]
     Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Standard')]
     Element Should Be Visible    xpath=//*[contains(@label, 'Rekey to Shared Account')]
-    # OPTIONS sheet is size='modal' with scrollable content — swipe from drag handle
-    # area (y~70) to avoid the swipe being absorbed by the ScrollView.
-    Run Keyword And Ignore Error    Swipe    196    70    196    750    500
-    Sleep    0.5s
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    # OPTIONS sheet is size='modal' — its drag-handle swipe is absorbed by the ScrollView
+    # intermittently; use the robust dismissal (retry + relaunch fallback) like D-01.
+    Dismiss Modal Sheet And Return Home
 
 # ─── Group F Phase 3 Test Keywords ───────────────────────────────────────────
 
