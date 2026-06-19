@@ -690,11 +690,16 @@ Import Ignore Dismisses Without Adding Test
     Page Should Not Contain Element    xpath=//*[contains(@label, '${PHASE4_KNOWN_MSIG_ADDRESS}')]
 
 Import Tap Add Saves Account Test
-    [Documentation]    B-02: tapping Add on the import screen saves the account and returns to Home.
-    ...                Must run before F-04 (duplicate check).
+    [Documentation]    B-02: tapping Add opens the Name screen (handleAddAccount →
+    ...                navigation.push('NameMultisig')), NOT straight home. Tapping
+    ...                "Finish Account Creation" there saves the account and returns Home.
+    ...                Must run before F-04 (duplicate check depends on this account existing).
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Click Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
+    Wait Until Element Is Visible    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=15s
+    Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
+    Dismiss PIN Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
 
 # ─── Group F Phase 4 Test Keywords ───────────────────────────────────────────
@@ -708,17 +713,13 @@ Non Participant Can Import Shared Account Test
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
 
 Import Duplicate Already In Wallet Test
-    [Documentation]    F-04: deeplink to an address already in the wallet shows the import
-    ...                screen in a state that indicates it is already added (Add button absent
-    ...                or Retry button visible), or the screen is skipped and returns Home.
-    ...                Depends on B-02 having added the account first.
+    [Documentation]    F-04: deeplinking an address already in the wallet (added by B-02)
+    ...                shows the import screen with the Add button DISABLED — the app keeps
+    ...                the button present but sets isAddDisabled via isAlreadyImported (it
+    ...                does not remove it). Ignore dismisses back to Home.
+    ...                Depends on B-02 having saved the account first.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    # App may redirect straight to home (already in wallet) or show screen without Add button.
-    ${home_already}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=5s
-    Return From Keyword If    ${home_already}
-    # If still on import screen, Add button should be gone; Ignore still present to dismiss.
-    Page Should Not Contain Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
+    Element Should Be Disabled    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
