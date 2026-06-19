@@ -572,12 +572,45 @@ Remove Shared Account Test
 # ─── Phase 4 Suite Setup ─────────────────────────────────────────────────────
 
 Setup Multisig Phase4 Test Suite
-    [Documentation]    Opens app, dismisses notification prompt, ensures wallet exists.
-    ...                Phase 4 tests use deeplink navigation — no account creation needed at setup.
+    [Documentation]    Opens app, dismisses notification prompt, ensures wallet exists, then
+    ...                PERMANENTLY suppresses the PIN security prompt. The PIN prompt reappears
+    ...                on every relaunch/home-return and sits on top of deeplink navigation,
+    ...                blocking the import screen. "Don't ask again" persists the suppression
+    ...                via setPreference (MMKV), so it survives the teardown terminate+activate.
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
+    Suppress PIN Prompt Permanently
+
+Suppress PIN Prompt Permanently
+    [Documentation]    Persists PIN-prompt suppression so it never blocks a deeplink again.
+    ...                Account creation taps "Not now" (onHide — in-memory only), so the prompt
+    ...                would reappear on the next relaunch. We relaunch once to get a fresh
+    ...                session where the prompt reappears (~3s display delay), then tap
+    ...                "Don't ask again" (onDismiss → setPreference → MMKV) to persist it.
+    ...                No-op if the preference is already set (prompt never appears).
+    Terminate Application    ${PHASE4_BUNDLE_ID}
+    Sleep    2s
+    Activate Application    ${PHASE4_BUNDLE_ID}
+    Sleep    2s
+    ${pin_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${PIN_PROMPT_DONT_ASK_BUTTON}    timeout=15s
+    IF    ${pin_visible}
+        Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        Sleep    1s
+    END
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+
+Dismiss PIN Prompt If Present
+    [Documentation]    Defensive session-level dismiss. Used inside the deeplink flow in case
+    ...                the prompt still races in front of the import screen.
+    ${pin_visible}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${PIN_PROMPT_NOT_NOW_BUTTON}    timeout=2s
+    IF    ${pin_visible}
+        Click Element    ${PIN_PROMPT_NOT_NOW_BUTTON}
+        Sleep    1s
+    END
 
 Navigate Back To Home Phase4
     [Documentation]    Phase 4-specific teardown. Clicking Ignore on the import screen calls
@@ -608,6 +641,9 @@ Navigate Back To Home Phase4
     Terminate Application    ${PHASE4_BUNDLE_ID}
     Sleep    2s
     Activate Application    ${PHASE4_BUNDLE_ID}
+    Sleep    2s
+    # Persisted "Don't ask again" should keep the PIN prompt away, but dismiss defensively.
+    Dismiss PIN Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
 
 # ─── Phase 4 Deeplink Navigation ─────────────────────────────────────────────
@@ -620,6 +656,9 @@ Open Import Shared Account Via Deeplink
     [Arguments]    ${address}
     ${url}=    Set Variable    perawallet://app/shared-account-import/?address=${address}
     Execute Script    mobile: deepLink    url=${url}    bundleId=${PHASE4_BUNDLE_ID}
+    Sleep    2s
+    # Defensive: if the PIN prompt raced in front of the deeplink target, dismiss it.
+    Dismiss PIN Prompt If Present
     # import-shared-account-screen has accessible:false → use Page Contains, not Element Is Visible.
     Wait Until Page Contains Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}    timeout=20s
     Sleep    3s
