@@ -112,7 +112,39 @@ Navigate Back To Home
     Sleep    0.5s
     Run Keyword And Ignore Error    Swipe    200    400    200    800    300
     Sleep    0.5s
+    # If the targeted gestures didn't land us home (e.g. a size='modal' sheet whose
+    # swipe-to-dismiss was absorbed by its ScrollView), relaunch to guarantee a clean
+    # home state. This breaks cascades where one stuck sheet fails every later test.
+    ${home}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
+    IF    not ${home}
+        Recover To Home Via Relaunch
+    END
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+
+Recover To Home Via Relaunch
+    [Documentation]    Last-resort recovery: terminate + activate the app to force a clean
+    ...                home state when a sheet/screen won't dismiss via gestures. Persisted
+    ...                accounts survive the relaunch. Dismisses the PIN prompt defensively.
+    Terminate Application    ${STAGING_BUNDLE_ID}
+    Sleep    2s
+    Activate Application    ${STAGING_BUNDLE_ID}
+    Sleep    2s
+    Dismiss PIN Prompt If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+
+Dismiss Modal Sheet And Return Home
+    [Documentation]    Closes a size='modal' bottom sheet (e.g. AccountOptions) and returns Home.
+    ...                The drag-handle swipe is absorbed by the sheet's ScrollView intermittently,
+    ...                so retry up to 3×; if still not Home, relaunch to guarantee a clean state.
+    FOR    ${i}    IN RANGE    3
+        Run Keyword And Ignore Error    Swipe    196    70    196    750    500
+        Sleep    1s
+        ${home}=    Run Keyword And Return Status
+        ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=3s
+        Return From Keyword If    ${home}
+    END
+    Recover To Home Via Relaunch
 
 # ─── Participant Management ─────────────────────────────────────────────────────
 
@@ -405,6 +437,16 @@ Dismiss Account Options Sheet
     ...                mid-screen swipes; close that sheet with a drag from the handle area (y~70).
     Run Keyword And Ignore Error    Swipe    200    450    200    800    500
     Sleep    0.5s
+    Ensure Home Or Recover
+
+Ensure Home Or Recover
+    [Documentation]    Confirms we're back on Home; if a sheet-dismiss gesture missed and we're not,
+    ...                relaunch to recover so the failure doesn't cascade into later tests.
+    ${home}=    Run Keyword And Return Status
+    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
+    IF    not ${home}
+        Recover To Home Via Relaunch
+    END
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
 Navigate To Shared Account Details
@@ -432,10 +474,9 @@ No Auth Shown For Unsignable Shared Account Test
     Wait Until Element Is Visible    accessibility_id=account-type-info-button    timeout=15s
     Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Shared')]
     # OPTIONS sheet is size='modal' with scrollable content — mid-screen swipes are absorbed by the
-    # ScrollView. Must start swipe from the drag handle area (y~70) to bypass scroll and close the sheet.
-    Run Keyword And Ignore Error    Swipe    196    70    196    750    500
-    Sleep    0.5s
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    # ScrollView, so the drag-handle swipe (y~70) is flaky. Retry it a few times, then fall back to a
+    # relaunch so a missed gesture doesn't leave the sheet open and cascade into the next tests.
+    Dismiss Modal Sheet And Return Home
 
 # ─── Group E Test Keywords ────────────────────────────────────────────────────
 
@@ -478,7 +519,7 @@ Export Share Account Opens Export Sheet Test
     # End at y=700 to stay above the tab bar (tab bar starts ~y=769 on iPhone 15 Pro).
     Swipe    200    400    200    700    500
     Sleep    0.5s
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    Ensure Home Or Recover
 
 # ─── Phase 3 Suite Setup ─────────────────────────────────────────────────────
 

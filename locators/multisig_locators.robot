@@ -97,6 +97,9 @@ ${PIN_PROMPT}                           accessibility_id=pin_security_prompt
 ${PIN_PROMPT_NOT_NOW_BUTTON}            accessibility_id=pin_security_prompt_not_now_button
 ${PIN_PROMPT_DONT_ASK_BUTTON}           accessibility_id=pin_security_prompt_dont_ask_button
 
+# ── Staging bundle id — used for terminate+activate recovery in shared teardown ──
+${STAGING_BUNDLE_ID}                    com.algorandllc.perarn.staging
+
 # ── Phase 4 test data ──────────────────────────────────────────────────────────
 # Phase2ShAccount address (P1+P3+P4, 3-of-3, threshold=3) — deterministic and
 # registered with the backend during Phase 2 creation runs.
