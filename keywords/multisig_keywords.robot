@@ -129,10 +129,15 @@ Add Participant By Address
 
 Add Own Wallet Account As Participant
     [Documentation]    Opens participant search without typing — selects the first wallet account shown under "My Accounts".
+    ...                After selecting, the AddParticipant sheet dismisses and the screen re-renders
+    ...                with the new participant row; that re-layout can invalidate the continue-button
+    ...                reference mid-check (StaleElementReferenceException). Settle, then retry the
+    ...                visibility check via Wait Until Keyword Succeeds so a stale reference is absorbed.
     Click Element    ${ADD_PARTICIPANT_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_RESULT_ROW_FIRST}    timeout=15s
     Click Element    ${ACCOUNT_RESULT_ROW_FIRST}
-    Wait Until Element Is Visible    ${CREATE_MULTISIG_CONTINUE_BUTTON}    timeout=15s
+    Sleep    2s
+    Wait Until Keyword Succeeds    5x    2s    Element Should Be Visible    ${CREATE_MULTISIG_CONTINUE_BUTTON}
 
 # ─── Screen Transitions ────────────────────────────────────────────────────────
 
