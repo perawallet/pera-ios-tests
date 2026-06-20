@@ -17,13 +17,16 @@ Tap At Coordinates
 
 Setup Multisig Test Suite
     [Documentation]    Opens app once for the full suite. Minimal setup — just wallet creation.
-    ...                Permanently suppresses the PIN prompt so it never covers Home and never
-    ...                defeats the relaunch-recovery teardown (the prompt appears ~3s after launch).
+    ...                Does NOT call Suppress PIN Prompt Permanently: that keyword's terminate+
+    ...                activate intermittently hangs on flaky BrowserStack sessions, and this
+    ...                (Group A) suite doesn't need it — its tests end at Home (PIN stays
+    ...                session-hidden after Create Quick Test Wallet's "Not now"), and the rare
+    ...                relaunch-recovery path in Navigate Back To Home already runs
+    ...                Dismiss PIN Prompt If Present after any relaunch.
     Open Application    ${BROWSERSTACK_URL}
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
-    Suppress PIN Prompt Permanently
 
 Import Watch Account If Not Present
     [Documentation]    Imports the watch address as a watch-only account. Used by A-08 only.
