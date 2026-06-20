@@ -1,8 +1,8 @@
 *** Settings ***
 Library    AppiumLibrary
-Resource    ../utils_and_variables/common_vars.robot
-Resource    permission_keywords.robot
-Variables    ../utils_and_variables/variables.py
+Resource    ../variables/common.resource
+Resource    permission.resource
+Variables    ../variables/config.py
 
 *** Keywords ***
 Close app

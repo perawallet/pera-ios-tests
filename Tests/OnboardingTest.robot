@@ -1,6 +1,6 @@
 *** Settings ***
-Resource    ../keywords/common_keywords.robot
-Resource    ../keywords/onboarding_keywords.robot
+Resource    ../Resources/keywords/common.resource
+Resource    ../Resources/keywords/onboarding.resource
 Test Setup     Open Test Application For Onboarding
 Test Teardown  Close app
 

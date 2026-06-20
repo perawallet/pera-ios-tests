@@ -4,8 +4,8 @@ Documentation    Settings screen test suite.
 ...              the Settings screen. All tests carry on from where the previous one left,
 ...              returning to the Settings screen as the anchor state after each test.
 ...              Suite Teardown closes the app once at the end.
-Resource    ../resources/keywords/common_keyword.robot
-Resource    ../resources/keywords/settings_keywords.robot
+Resource    ../Resources/keywords/common_session.resource
+Resource    ../Resources/keywords/settings.resource
 Suite Setup       Settings Suite Setup
 Suite Teardown    Close app
 

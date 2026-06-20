@@ -1,5 +1,5 @@
 *** Settings ***
-Resource    ../keywords/multisig_keywords.robot
+Resource    ../Resources/keywords/multisig.resource
 Suite Setup     Setup Multisig Phase2 Test Suite
 Suite Teardown  Close Application
 Test Teardown   Navigate Back To Home

@@ -1,13 +1,13 @@
 *** Settings ***
 Library    AppiumLibrary
-Resource    ../locators/stake_locators.robot
-Resource    ../keywords/permission_keywords.robot
-Resource    ../keywords/common_keyword.robot
+Resource    ../locators/stake.resource
+Resource    permission.resource
+Resource    common_session.resource
 Library    OperatingSystem
 Library    Process
 Library    RequestsLibrary
-Variables   ../utils_and_variables/variables.py
-Resource   ../utils_and_variables/common_vars.robot
+Variables   ../variables/config.py
+Resource   ../variables/common.resource
 
 *** Variables ***
 ${STAKING_AVAILABLE}    True

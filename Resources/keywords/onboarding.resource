@@ -1,7 +1,7 @@
 *** Settings ***
 Library    AppiumLibrary
-Resource    ../locators/onboarding_locators.robot
-Resource    ../utils_and_variables/common_vars.robot
+Resource    ../locators/onboarding.resource
+Resource    ../variables/common.resource
 Library    Collections
 Library    String
 Library    DateTime

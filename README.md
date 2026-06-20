@@ -8,35 +8,38 @@ Robot Framework + Appium + BrowserStack test suite for the **Pera Algo Wallet** 
 
 ```
 pera-ios-test/
-├── .github/workflows/
-│   └── ci-cd.yml               # GitHub Actions CI pipeline
-├── Tests/
-│   ├── OnboardingTest.robot     # 23 onboarding tests (fresh + existing user flows)
-│   ├── SendReceiveTest.robot    # Send & receive flow tests
-│   ├── SettingsTest.robot       # Settings screen tests
-│   └── StakeTest.robot          # Staking screen tests
-├── keywords/
-│   ├── common_keywords.robot    # App launch, session setup/teardown
-│   ├── onboarding_keywords.robot  # Wallet creation, import, account management
-│   ├── send_receive_keywords.robot
-│   ├── settings_keywords.robot
-│   └── stake_keywords.robot
-├── locators/
-│   ├── onboarding_locators.robot    # All onboarding testID/xpath locators
-│   ├── send_receive_locators.robot
-│   ├── settings_locators.robot
-│   └── stake_locators.robot
-├── utils_and_variables/
-│   ├── common_vars.robot        # Shared delay constants and mnemonic variable aliases
-│   └── variables.py             # BrowserStack URL constants
-├── test_data/
-│   ├── backups/                 # ASB backup files for import tests
-│   └── qr_codes/                # QR code images for scanner tests
-├── env_handler.py               # Loads MNEMONIC_/ACCOUNT_/REKEYED_/RESCAN_ env vars
-├── browserstack.yml             # BrowserStack device/app configuration
-├── requirements.txt             # Python dependencies
-└── cleanup.sh                   # Removes build artifacts locally
+├── .github/workflows/             # GitHub Actions CI pipeline
+├── Tests/                         # Test suites (.robot)
+│   ├── OnboardingTest.robot       # 23 onboarding tests
+│   ├── MultisigTest.robot         # Group A — shared-account creation (18)
+│   ├── MultisigPhase2Test.robot   # Import / constraints / account-mgmt (7)
+│   ├── MultisigPhase3Test.robot   # Rekey + edge cases (3)
+│   ├── MultisigPhase4Test.robot   # Import-via-deeplink flow (6)
+│   ├── MultisigPhase5Test.robot   # All-own-accounts creation (1)
+│   ├── ContactsTest.robot         # Contacts lifecycle (13)
+│   ├── SettingsTest.robot         # Settings screens (20)
+│   ├── StakeTest.robot            # Staking screen (6)
+│   └── SendReceiveTest.robot      # placeholder — to be built
+├── Resources/
+│   ├── keywords/                  # Reusable keyword files (.resource)
+│   │   ├── common.resource        # Session setup for account-present flows (multisig/onboarding)
+│   │   ├── common_session.resource# Session setup for fresh-app flows (contacts/settings/stake)
+│   │   ├── permission.resource    # iOS permission-prompt handling
+│   │   ├── multisig · onboarding · contacts · settings · stake (.resource)
+│   │   └── IOSSlowType.py         # Slow-type helper for flaky text inputs
+│   ├── locators/                  # Element locators (.resource)
+│   │   └── multisig · onboarding · contacts · settings · stake · send_receive
+│   └── variables/
+│       ├── common.resource        # Delays, mnemonics, test data (env-backed)
+│       └── config.py              # BrowserStack URL + credentials
+├── test_data/                     # ASB backups + QR codes for import tests
+├── env_handler.py                 # Loads MNEMONIC_/ACCOUNT_/REKEYED_/RESCAN_ env vars
+├── browserstack.yml               # BrowserStack device/app configuration
+├── requirements.txt               # Python dependencies
+└── cleanup.sh                     # Removes build artifacts locally
 ```
+
+> Structure mirrors the Android repo (`Resources/{keywords,locators,variables}` + `.resource`) so both per-platform repos stay consistent. Two session-setup files exist by design: multisig/onboarding need an account present at Home (`common.resource`), while contacts/settings/stake start from a fresh app (`common_session.resource`).
 
 ---
 

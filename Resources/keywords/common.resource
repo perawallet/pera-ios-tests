@@ -1,6 +1,6 @@
 *** Settings ***
 Library    AppiumLibrary
-Variables    ../utils_and_variables/variables.py
+Variables    ../variables/config.py
 
 *** Keywords ***
 Close app
