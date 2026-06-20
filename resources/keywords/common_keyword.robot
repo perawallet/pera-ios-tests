@@ -1,0 +1,102 @@
+*** Settings ***
+Library    AppiumLibrary
+Resource    ../utils_and_variables/common_vars.robot
+Resource    permission_keywords.robot
+Variables    ../utils_and_variables/variables.py
+
+*** Keywords ***
+Close app
+    [Documentation]    Closes the current application session.
+    Close Application
+
+Open Test Application
+    [Documentation]    Opens the application with BrowserStack capabilities and handles permissions.
+    Log To Console    Attempting to open app...
+    Open Application    ${BROWSERSTACK_URL}
+    Sleep    3s    # Wait for app to fully load
+    Handle Notification Permission    10s    # Handle all permission pop-ups
+    Sleep    2s    # Wait for permissions to be processed
+
+Open Test Application Without Permissions
+    [Arguments]    ${platform}=auto
+    [Documentation]    Opens the application without handling permissions (for testing).
+    Log To Console    Attempting to open app for platform: ${platform}
+    Open Application    ${BROWSERSTACK_URL}
+
+Setup Test Account
+    [Arguments]    ${account_type}=create    # Options: create, import
+    [Documentation]    Creates or imports a test account and navigates to account screen
+    Log To Console    Setting up test account with type: ${account_type} (Cross-Platform)...
+    # Check if we're on welcome screen or already have an account
+    ${welcome_visible}=    Run Keyword And Return Status    Wait Until Page Contains Element    accessibility_id=create_wallet_button    timeout=10s
+    Run Keyword If    ${welcome_visible} and '${account_type}' == 'create'    Create New Test Account
+    Run Keyword If    ${welcome_visible} and '${account_type}' == 'import'    Import Test Account
+    Run Keyword If    not ${welcome_visible}    Navigate To Account Screen
+    Log To Console    Test account setup completed (Cross-Platform).
+
+Create New Test Account
+    [Documentation]    Creates a new test wallet account
+    Wait Until Page Contains Element    accessibility_id=create_wallet_button    timeout=30s
+    Click Element    accessibility_id=create_wallet_button
+    Wait Until Page Contains Element    accessibility_id=account_name_input    timeout=30s
+    Input Text    accessibility_id=account_name_input    Test Account
+    Wait Until Page Contains Element    accessibility_id=finish_button    timeout=30s
+    Click Element    accessibility_id=finish_button
+    Wait Until Page Contains Element    accessibility_id=account_screen    timeout=30s
+    Log To Console    New test account created successfully.
+
+Navigate To Account Screen
+    [Documentation]    Navigates to the main account screen
+    Wait Until Page Contains Element    accessibility_id=account_screen    timeout=30s
+    Log To Console    Already on account screen or navigated successfully.
+
+Open Test Application For Onboarding
+    [Arguments]    ${platform}=android
+    [Documentation]    Opens the application for onboarding tests (without account setup).
+    Log To Console    Attempting to open app for onboarding tests: ${platform}
+    Open Application    ${BROWSERSTACK_URL}
+    Sleep    3s    # Wait for app to fully load
+    Handle All Permissions    10s    # Handle all permission pop-ups
+    Sleep    2s    # Wait for permissions to be processed
+    Log To Console    App opened for onboarding tests - no account setup performed.
+
+Import Test Account
+    [Documentation]    Imports a test account using mnemonic from .env file (Cross-Platform version)
+    Log To Console    Importing test account using mnemonic (Cross-Platform)...
+    # Check platform and use appropriate import method
+    ${is_ios}=    Run Keyword And Return Status    Should Be Equal    ${platform}    ios
+    Run Keyword If    ${is_ios}    Import Test Account iOS
+    Run Keyword If    not ${is_ios}    Import Test Account Android
+    Wait Until Page Contains Element    accessibility_id=account_screen    timeout=30s
+    Log To Console    Test account imported successfully (Cross-Platform).
+
+Import Test Account iOS
+    [Documentation]    iOS-specific import using existing iOS functionality
+    Import An Account    ${24_WORD_MNEMONIC}
+
+Tap Sheet Backdrop On iOS
+    [Documentation]    Taps the BottomSheetBackdrop (pressBehavior=close) in the scrim area
+    ...                above a modal bottom sheet to dismiss it.
+    ...                For 96%-height sheets on iPhone 15 Pro (852pt, topInset≈59pt):
+    ...                sheet top ≈ 91pt (~11%) from top; Dynamic Island ends at ~59pt (~7%).
+    ...                Taps at y=8% (≈68pt) — safely in the backdrop region above the sheet.
+    ${w}=    Get Window Width
+    ${h}=    Get Window Height
+    ${x}=    Evaluate    int(${w} * 0.5)
+    ${y}=    Evaluate    int(${h} * 0.08)
+    Execute Script    mobile: tap    x=${x}    y=${y}
+
+Import Test Account Android
+    [Documentation]    Android-specific import using existing Android functionality
+    Wait Until Page Contains Element    accessibility_id=import_a_wallet_button    timeout=30s
+    Click Element    accessibility_id=import_a_wallet_button
+    Wait Until Page Contains Element    accessibility_id=recover_wallet_button    timeout=30s
+    Click Element    accessibility_id=recover_wallet_button
+    Wait Until Page Contains Element    accessibility_id=algo25_wallet_button    timeout=30s
+    Click Element    accessibility_id=algo25_wallet_button
+    Wait Until Page Contains Element    accessibility_id=import_account_word_input_0    timeout=30s
+    Input Text    accessibility_id=import_account_word_input_0    ${25_WORD_MNEMONIC}
+    Wait Until Page Contains Element    accessibility_id=import_account_import_button    timeout=30s
+    Click Element    accessibility_id=import_account_import_button
+    Wait Until Page Contains Element    accessibility_id=finish_button    timeout=30s
+    Click Element    accessibility_id=finish_button

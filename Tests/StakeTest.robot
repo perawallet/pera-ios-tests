@@ -1,122 +1,138 @@
-# *** Settings ***
-# Resource    ../keywords/common_keywords.robot
-# Resource    ../keywords/stake_keywords.robot
-# Test Setup      Open Test Application
-# Test Teardown   Close app
-# 
-# *** Test Cases ***
-# 
-# # ─── Staking — Navigation & Hub Entry ───────────────────────────────────────────
-# 
-# Test User can navigate to the Staking hub from the Menu
-#     [Tags]    smoke    staking    navigation
-#     [Documentation]    Opening the Menu and tapping Staking must load the staking hub screen
-#     ...    with the subtitle and Help button visible — confirming the entry point works.
-#     Navigate to Staking Screen
-#     Verify Staking Hub Elements
-# 
-# Test Staking hub displays the list of available staking projects
-#     [Tags]    smoke    staking
-#     [Documentation]    After the staking screen loads, the projects list must be rendered
-#     ...    with at least one project card present — confirming the data fetch succeeded.
-#     Navigate to Staking Screen
-#     Verify Staking Projects List Is Visible
-# 
-# # ─── Staking — Screen States ─────────────────────────────────────────────────────
-# 
-# Test Staking shows a loading skeleton while projects are being fetched
-#     [Tags]    regression    staking    state    loading
-#     [Documentation]    The staking hub must display a loading skeleton container while
-#     ...    the project list is being fetched from the network. This verifies the loading
-#     ...    state UI is wired up correctly before data arrives.
-#     Navigate to Staking Screen
-#     Verify Staking Loading State
-# 
-# Test Staking shows an error state with a Retry button on fetch failure
-#     [Tags]    regression    staking    state    error
-#     [Documentation]    When the staking project fetch fails the screen must display an error
-#     ...    container with title, description, and a Retry button so the user can recover
-#     ...    without restarting the app.
-#     Navigate to Staking Screen
-#     Verify Staking Error State
-# 
-# Test Tapping Retry in the error state re-initiates the project fetch
-#     [Tags]    regression    staking    state    error
-#     [Documentation]    The Retry button in the staking error state must be tappable.
-#     ...    Tapping it must attempt to reload the staking projects list.
-#     Navigate to Staking Screen
-#     Verify Staking Error State
-#     Tap Staking Retry Button
-# 
-# # ─── Staking — Help Sheet ────────────────────────────────────────────────────────
-# 
-# Test User can open the Staking help sheet to read about staking
-#     [Tags]    regression    staking    help
-#     [Documentation]    Tapping the Help button on the staking hub must open an informational
-#     ...    sheet with a title and a close button — giving users context on how staking works.
-#     Navigate to Staking Screen
-#     Open Staking Help Sheet
-#     Verify Staking Help Sheet Elements
-# 
-# Test User can dismiss the Staking help sheet and return to the hub
-#     [Tags]    regression    staking    help
-#     [Documentation]    The help sheet must be dismissible via its close button. After dismissal
-#     ...    the user must land back on the staking hub, not exit the section entirely.
-#     Navigate to Staking Screen
-#     Open Staking Help Sheet
-#     Close Staking Help Sheet
-# 
-# # ─── Staking — Disclaimer Sheet ──────────────────────────────────────────────────
-# 
-# Test Staking disclaimer sheet displays all required information
-#     [Tags]    regression    staking    disclaimer
-#     [Documentation]    The staking disclaimer must render its title, body content explaining
-#     ...    the risks, an Accept button, and a Close button — all four must be present
-#     ...    before the user can commit to staking.
-#     Navigate to Staking Screen
-#     Verify Staking Disclaimer Sheet Elements
-# 
-# Test User can dismiss the disclaimer without accepting to proceed
-#     [Tags]    regression    staking    disclaimer
-#     [Documentation]    The disclaimer must be dismissible without accepting — the user must
-#     ...    be able to exit the flow and return to the staking hub without being forced to
-#     ...    accept the terms to continue browsing.
-#     Navigate to Staking Screen
-#     Verify Staking Disclaimer Sheet Elements
-#     Dismiss Staking Disclaimer
-# 
-# Test User can accept the disclaimer to proceed with staking
-#     [Tags]    regression    staking    disclaimer    critical
-#     [Documentation]    Tapping Accept on the disclaimer must allow the user to proceed past
-#     ...    the disclaimer gate into the actual staking flow. This is the critical path
-#     ...    for any user intending to stake their assets.
-#     Navigate to Staking Screen
-#     Verify Staking Disclaimer Sheet Elements
-#     Accept Staking Disclaimer
-# 
-# # ─── Staking — Project Cards ─────────────────────────────────────────────────────
-# 
-# Test Staking project card shows title and description for each project
-#     [Tags]    regression    staking    projects
-#     [Documentation]    Each staking project card must display its project title and description
-#     ...    so the user can understand the project before tapping into its detail screen.
-#     Navigate to Staking Screen
-#     Verify Staking Projects List Is Visible
-#     Verify Staking Project Card Elements    tinyman
-# 
-# Test User can tap a staking project card to view its details
-#     [Tags]    regression    staking    projects    critical
-#     [Documentation]    Tapping a project card must navigate to the project detail screen
-#     ...    where the user can see APY, terms, and initiate a stake.
-#     Navigate to Staking Screen
-#     Verify Staking Projects List Is Visible
-#     Tap Staking Project Card    tinyman
-# 
-# # ─── Staking — End-to-End Journey ───────────────────────────────────────────────
-# 
-# Test Complete staking hub browsing journey
-#     [Tags]    critical    staking    e2e
-#     [Documentation]    Full end-to-end user journey through the staking hub:
-#     ...    navigate to hub, verify projects, open help, close help.
-#     ...    Covers the complete no-stake browsing experience in one test.
-#     Full Staking Hub User Journey
+*** Settings ***
+Documentation    Staking screen test suite.
+...
+...              Suite Setup opens the app ONCE, creates a fresh test wallet, and navigates
+...              to the Staking screen. All tests share the same app session so that
+...              disclaimer acceptance in Test 5 persists into Test 6 (which verifies the
+...              disclaimer is NOT shown on a repeat project tap).
+...
+...              Anchor state: staking-screen. Each test returns to staking-screen at the
+...              end so the next test starts from the same point.
+...
+...              Suite Teardown closes the app once at the end.
+Resource    ../resources/keywords/common_keyword.robot
+Resource    ../resources/keywords/stake_keywords.robot
+Resource    ../resources/locators/settings_locators.robot
+Suite Setup       Staking Suite Setup
+Suite Teardown    Close app
+
+*** Test Cases ***
+Test User should be able to navigate to Staking screen and verify all sections
+    [Tags]    Staking
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    Verify that the Staking screen is open after Suite Setup and all core
+    ...                elements are visible: screen container, subtitle text, help button in
+    ...                the header, projects list, and at least one project card loaded.
+    Verify Staking Screen Elements
+    Verify Staking Projects Loaded
+
+Test User should be able to see first project card on the staking screen
+    [Tags]    Staking
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    Verify at least one staking project card is visible in the projects
+    ...                list. Project card IDs are dynamic (from the API) so we use a
+    ...                cross-platform XPath to match any card without hardcoding an ID.
+    Wait Until Page Contains Element    ${STAKING_FIRST_PROJECT_CARD}    timeout=30s
+    Capture Page Screenshot
+    Log    First project card is visible on the staking screen.
+
+Test User should be able to open staking help sheet and verify content
+    [Tags]    Staking    Help
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    Tap the help (?) button in the Staking screen header to open the
+    ...                Staking Types help bottom sheet, verify the sheet appears, then
+    ...                dismiss it by swiping down. Returns to staking-screen anchor state.
+    Open Staking Help Sheet
+    Verify Staking Help Sheet Elements
+    Dismiss Staking Help Sheet
+
+Test User should see disclaimer on first project tap and accept button should require scroll
+    [Tags]    Staking    Disclaimer
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    Tap a project card for the first time. Verify:
+    ...                1. Disclaimer bottom sheet appears (stakingDisclaimerAccepted not yet set)
+    ...                2. Accept button is DISABLED before scrolling
+    ...                3. Accept button becomes ENABLED after scrolling to the bottom
+    ...                Dismiss without accepting to keep disclaimer state unset for the next test.
+    Tap First Staking Project Card
+    Verify Staking Disclaimer Appears
+    Verify Disclaimer Accept Button Disabled
+    Scroll Staking Disclaimer To Bottom
+    Verify Disclaimer Accept Button Enabled
+    Dismiss Staking Disclaimer Without Accepting
+
+Test User should be able to accept staking disclaimer and open project
+    [Tags]    Staking    Disclaimer
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    Tap a project card, scroll the disclaimer to the bottom, and accept it.
+    ...                The app saves stakingDisclaimerAccepted=true and opens the project
+    ...                webview. Navigate back to the staking screen after the webview opens.
+    Tap First Staking Project Card
+    Verify Staking Disclaimer Appears
+    Accept Staking Disclaimer
+    Go Back to Staking Screen
+
+Test User should be able to open staking project directly after disclaimer is accepted
+    [Tags]    Staking    Disclaimer
+    [Setup]    Skip If Staking Unavailable
+    [Documentation]    After disclaimer is accepted (previous test saved the preference),
+    ...                tapping a project card must open the webview DIRECTLY without showing
+    ...                the disclaimer sheet again. Verifies the preference is persisted within
+    ...                the same session.
+    Tap First Staking Project Card
+    Wait Until Page Contains Element    ${BACK_BUTTON}    timeout=30s
+    Capture Page Screenshot
+    Log    Project webview opened directly — disclaimer sheet was not shown.
+    Go Back to Staking Screen
+
+*** Keywords ***
+Staking Suite Setup
+    [Documentation]    Open the app once, clear stale Android state, create a fresh wallet,
+    ...                and navigate to the Staking screen. Runs once before all tests.
+    ...                Android: mobile: clearApp (pm clear equivalent) wipes AsyncStorage
+    ...                (incl. stakingDisclaimerAccepted) then restarts the app.
+    ...                iOS: no reset — fresh session state is sufficient.
+    Open Test Application
+    ${platform}=    Get Platform
+    Run Keyword If    '${platform}' == 'Android'    Clear And Restart Android App
+    Create New Wallet For Staking Suite
+    Navigate to Staking Screen
+    Log    Suite setup complete — on Staking screen, ready for tests.
+
+Clear And Restart Android App
+    [Documentation]    Clears all app data via mobile: clearApp (UIAutomator2), then
+    ...                relaunches. Equivalent to adb pm clear — wipes AsyncStorage,
+    ...                preferences, and all stored state without reinstalling.
+    Execute Script    mobile: clearApp    appId=com.algorand.perarn.staging
+    Sleep    2s
+    Activate Application    com.algorand.perarn.staging
+    Sleep    3s
+    Handle Notification Permission    10s
+    Sleep    2s
+
+Create New Wallet For Staking Suite
+    [Documentation]    Create a new wallet from the onboarding screen, dismiss the PIN
+    ...                security prompt that appears after creation, and confirm we land on
+    ...                the account screen ready for further navigation.
+    Wait Until Page Contains Element    accessibility_id=onboarding_create_wallet_button    timeout=30s
+    Click Element                       accessibility_id=onboarding_create_wallet_button
+    Wait Until Page Contains Element    accessibility_id=name_account_name_input    timeout=30s
+    Input Text                          accessibility_id=name_account_name_input    TestAccount
+    Click Element                       accessibility_id=name_account_finish_button
+    # Wait Until Page Contains Element    accessibility_id=account_screen    timeout=60s
+    Log    New wallet created — on AccountScreen.
+    Dismiss PIN Security Prompt If Present
+
+Dismiss PIN Security Prompt If Present
+    [Documentation]    Dismisses the PIN security prompt (appears 3s after AccountScreen via
+    ...                LONG_PROMPT_DISPLAY_DELAY). Must wait for the BUTTON not the container —
+    ...                pin_security_prompt is PWView with accessible=false, invisible to Android
+    ...                accessibility tree. 20s covers AccountScreen load + 3s prompt delay.
+    ${prompt_visible}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${PIN_SECURITY_PROMPT_DONT_ASK_BUTTON}    timeout=20s
+    Run Keyword If    ${prompt_visible}
+    ...    Click Element    ${PIN_SECURITY_PROMPT_DONT_ASK_BUTTON}
+    Run Keyword If    ${prompt_visible}
+    ...    Log    PIN security prompt dismissed via Don't Ask Again.
+    Run Keyword If    not ${prompt_visible}
+    ...    Log    PIN security prompt not shown — skipping.
