@@ -2,12 +2,12 @@
 Library    AppiumLibrary
 Library    OperatingSystem
 Library    Process
-Resource    ../locators/contacts_locators.robot
-Resource    ../locators/settings_locators.robot
-Resource    ../keywords/permission_keywords.robot
-Resource    ../keywords/common_keyword.robot
-Variables   ../utils_and_variables/variables.py
-Resource    ../utils_and_variables/common_vars.robot
+Resource    ../locators/contacts.resource
+Resource    ../locators/settings.resource
+Resource    permission.resource
+Resource    common_session.resource
+Variables   ../variables/config.py
+Resource    ../variables/common.resource
 
 *** Keywords ***
 Tap Menu Tab

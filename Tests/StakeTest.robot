@@ -10,9 +10,9 @@ Documentation    Staking screen test suite.
 ...              end so the next test starts from the same point.
 ...
 ...              Suite Teardown closes the app once at the end.
-Resource    ../resources/keywords/common_keyword.robot
-Resource    ../resources/keywords/stake_keywords.robot
-Resource    ../resources/locators/settings_locators.robot
+Resource    ../Resources/keywords/common_session.resource
+Resource    ../Resources/keywords/stake.resource
+Resource    ../Resources/locators/settings.resource
 Suite Setup       Staking Suite Setup
 Suite Teardown    Close app
 

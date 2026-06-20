@@ -6,8 +6,8 @@ Documentation    Contacts section test suite — full lifecycle coverage.
 ...              a contact is added mid-suite, later tests operate on that contact,
 ...              and the final test deletes it and restores the empty state.
 ...              Suite Teardown closes the app.
-Resource    ../resources/keywords/common_keyword.robot
-Resource    ../resources/keywords/contacts_keywords.robot
+Resource    ../Resources/keywords/common_session.resource
+Resource    ../Resources/keywords/contacts.resource
 Suite Setup       Contacts Suite Setup
 Suite Teardown    Close app
 

@@ -1,8 +1,8 @@
 *** Settings ***
 Library    AppiumLibrary
-Resource    ../keywords/multisig_keywords.robot
-Resource    ../locators/multisig_locators.robot
-Variables    ../utils_and_variables/variables.py
+Resource    ../Resources/keywords/multisig.resource
+Resource    ../Resources/locators/multisig.resource
+Variables    ../Resources/variables/config.py
 
 Suite Setup     Setup Multisig Phase4 Test Suite
 Suite Teardown  Close Application

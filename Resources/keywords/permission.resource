@@ -1,8 +1,8 @@
 *** Settings ***
 Library    AppiumLibrary
 Library    OperatingSystem
-Resource    ../locators/send_receive_locators.robot
-Variables   ../utils_and_variables/variables.py
+Resource    ../locators/send_receive.resource
+Variables   ../variables/config.py
 
 *** Keywords ***
 Handle Notification Permission

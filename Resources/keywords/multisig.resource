@@ -1,9 +1,9 @@
 *** Settings ***
 Library    AppiumLibrary
-Resource    ../keywords/common_keywords.robot
-Resource    ../locators/multisig_locators.robot
-Resource    ../locators/onboarding_locators.robot
-Variables    ../utils_and_variables/variables.py
+Resource    common.resource
+Resource    ../locators/multisig.resource
+Resource    ../locators/onboarding.resource
+Variables    ../variables/config.py
 
 *** Keywords ***
 
