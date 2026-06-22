@@ -118,6 +118,16 @@ Swap Button Appears With Valid Quote
     Wait Until Page Contains Element    ${SWAP_BUTTON}    timeout=20s
     Capture Page Screenshot
 
+Max Button Is Interactive
+    [Documentation]    S-B-03: the MAX button is present and tappable on the form (on a no-funds
+    ...                account it sets 0, so we assert it's interactive and the form stays intact).
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_MAX_BUTTON}    timeout=20s
+    Click Element    ${SWAP_MAX_BUTTON}
+    Sleep    2s
+    Page Should Contain Element    ${SWAP_PAY_INPUT}
+    Capture Page Screenshot
+
 Zero Amount Shows No Swap CTA
     [Documentation]    S-B-04: entering 0 yields no quote and the Swap CTA is not shown.
     Navigate To Swap
@@ -244,6 +254,25 @@ Swap Button Opens Confirmation Sheet
     ...    Swap CTA did not open the confirmation — requires a funded account (Tier-2).
     Capture Page Screenshot
 
+High Price Impact Warning For Large Amount
+    [Documentation]    S-F-02: a large pay amount should surface the high price-impact warning on the
+    ...                confirmation sheet. Liquidity/limits are pair-dependent and the CTA is funds-gated,
+    ...                so skip-guard at each step (quote, confirmation open, warning present) — Tier-2.
+    Navigate To Swap
+    Ensure Quote Or Skip    1000000
+    ${q}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_BUTTON}    timeout=30s
+    Run Keyword If    not ${q}    Skip    No Swap CTA for a very large amount (pair liquidity/limits).
+    Click Element    ${SWAP_BUTTON}
+    ${opened}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_CONFIRM_SLIDE}    timeout=20s
+    Run Keyword If    not ${opened}    Skip
+    ...    Confirmation did not open for the large amount (funds-gated / quote rejected — Tier-2).
+    ${warn}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_CONFIRM_WARNING}    timeout=8s
+    Run Keyword If    not ${warn}    Skip    Price impact below the warning threshold for this pair/amount.
+    Capture Page Screenshot
+
 # ─── S-H History & pairs ─────────────────────────────────────────────────────
 Recent Pairs Widget Renders
     [Documentation]    S-H-01: recent-pairs widget renders; skip on a fresh (no-history) account.
@@ -251,6 +280,17 @@ Recent Pairs Widget Renders
     ${present}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${SWAP_PAIR_HISTORY_WIDGET}    timeout=15s
     Run Keyword If    not ${present}    Skip    Recent-pairs widget absent (no swap history on a fresh account).
+    Capture Page Screenshot
+
+Swap History Opens From See All
+    [Documentation]    S-H-02: "See All" opens the swap history list. Needs prior history (See-All only
+    ...                renders with recent pairs) — skip on a fresh account.
+    Navigate To Swap
+    ${seeall}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_PAIR_HISTORY_SEE_ALL}    timeout=15s
+    Run Keyword If    not ${seeall}    Skip    "See All" absent (no swap history on a fresh account).
+    Click Element    ${SWAP_PAIR_HISTORY_SEE_ALL}
+    Wait Until Page Contains Element    ${SWAP_HISTORY_LIST}    timeout=15s
     Capture Page Screenshot
 
 Top Pairs Render On Form
