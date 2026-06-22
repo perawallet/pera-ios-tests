@@ -21,6 +21,10 @@ S-B-01 Enter Pay Amount Produces A Quote
     [Tags]    Swap    Quote
     Enter Pay Amount Produces A Quote
 
+S-B-03 Max Button Is Interactive
+    [Tags]    Swap    Form
+    Max Button Is Interactive
+
 S-B-04 Zero Amount Shows No Swap CTA
     [Tags]    Swap    Quote    Validation
     Zero Amount Shows No Swap CTA
@@ -45,9 +49,17 @@ S-F-01 Swap Button Opens Confirmation Sheet
     [Tags]    Swap    Quote
     Swap Button Opens Confirmation Sheet
 
+S-F-02 High Price Impact Warning For Large Amount
+    [Tags]    Swap    Quote    Warning
+    High Price Impact Warning For Large Amount
+
 S-H-01 Recent Pairs Widget Renders
     [Tags]    Swap    History
     Recent Pairs Widget Renders
+
+S-H-02 Swap History Opens From See All
+    [Tags]    Swap    History
+    Swap History Opens From See All
 
 S-H-03 Top Pairs Render On Form
     [Tags]    Swap    History
