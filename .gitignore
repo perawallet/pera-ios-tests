@@ -67,3 +67,6 @@ CACHEDIR.TAG
 node_modules/
 package-lock.json
 yarn.lock
+
+# local test secrets (never commit)
+.test-secrets.env

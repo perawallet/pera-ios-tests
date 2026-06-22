@@ -1,0 +1,45 @@
+*** Settings ***
+Library    AppiumLibrary
+
+*** Variables ***
+# Swap testIDs are cross-platform (accessibility id == testID). iOS-specific entries noted.
+${SWAP_STAGING_BUNDLE_ID}         com.algorandllc.perarn.staging
+
+# ── Entry / navigation ───────────────────────────────────────────────────────
+# The Swap tab has no explicit tabBarButtonTestID, so it falls back to its label.
+${SWAP_TAB}                       accessibility_id=Swap
+${SWAP_AGE_GATE_CONFIRM}          xpath=//*[@label='I am 18 or older' or @name='I am 18 or older' or @text='I am 18 or older']
+${SWAP_ACCOUNT_SELECTION_BUTTON}  accessibility_id=account_selection_button
+# @gorhom bottom-sheet chrome — used by the teardown to dismiss a covering sheet.
+${SWAP_BOTTOM_SHEET_BACKDROP}     xpath=//*[@label='Bottom sheet backdrop' or @name='Bottom sheet backdrop']
+${SWAP_BOTTOM_SHEET_HANDLE}       xpath=//*[@label='Bottom sheet handle' or @name='Bottom sheet handle']
+
+# ── Introduction sheet (first-time only) ─────────────────────────────────────
+${SWAP_INTRO_START_BUTTON}        accessibility_id=swap-intro-start-button
+
+# ── Swap form ────────────────────────────────────────────────────────────────
+${SWAP_PAY_INPUT}                 accessibility_id=swap-pay-input
+${SWAP_RECEIVE_AMOUNT}            accessibility_id=swap-receive-amount
+${SWAP_BUTTON}                    accessibility_id=swap-button
+${SWAP_MAX_BUTTON}                accessibility_id=swap-max-button
+${SWAP_CONFIGURE_BUTTON}          accessibility_id=swap-configure-button
+${SWAP_PROVIDER_ROW}              accessibility_id=swap-provider-row
+
+# ── Configuration sheet ──────────────────────────────────────────────────────
+${SWAP_CONFIG_SLIPPAGE_INPUT}     accessibility_id=swap-config-slippage-input
+${SWAP_CONFIG_SLIPPAGE_CUSTOM}    accessibility_id=swap-config-slippage-chip-custom
+${SWAP_CONFIG_APPLY}              accessibility_id=swap-config-apply
+
+# ── Provider sheet ───────────────────────────────────────────────────────────
+${SWAP_PROVIDER_OPTION_AUTO}      accessibility_id=swap-provider-option-auto
+${SWAP_PROVIDER_APPLY}            accessibility_id=swap-provider-apply
+
+# ── Confirmation sheet (Tier 2 — funds-gated; skip-guarded in Tier-1) ────────
+${SWAP_CONFIRM_SLIDE}             accessibility_id=swap-confirm-slide
+${SWAP_CONFIRM_WARNING}           accessibility_id=swap-confirm-warning
+
+# ── History & pairs ──────────────────────────────────────────────────────────
+${SWAP_PAIR_HISTORY_WIDGET}       accessibility_id=swap-pair-history-widget
+${SWAP_PAIR_HISTORY_SEE_ALL}      accessibility_id=swap-pair-history-see-all
+${SWAP_HISTORY_LIST}              accessibility_id=swap-history-list
+${SWAP_TOP_PAIRS}                 accessibility_id=swap-top-pairs

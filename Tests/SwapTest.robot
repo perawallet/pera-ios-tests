@@ -1,0 +1,68 @@
+*** Settings ***
+Documentation     Swap (Tier 1 — no funds / no on-chain execution) — iOS.
+...               Mirrors the Android Swap Tier-1 suite: entry, form, quotes, providers, history, then
+...               configuration. Confirmation (S-F) is funds-gated → skip-guarded (Tier-2).
+...               Ordering note: the S-D configuration tests APPLY slippage / balance presets, which can
+...               leave the form in a sticky insufficient-balance state (a quote still shows but the
+...               provider row + Swap CTA vanish). To keep those mutations from polluting the quote /
+...               provider / confirmation tests, the S-D block runs LAST and each preset-applying test
+...               hard-resets the app via its own teardown.
+Resource          ../Resources/keywords/swap.resource
+Suite Setup       Swap Suite Setup
+Suite Teardown    Close Application
+Test Teardown     Return To Clean Swap Form
+
+*** Test Cases ***
+S-A-01 Swap Screen Loads With Form
+    [Tags]    Swap    smoke
+    Swap Screen Loads With Form
+
+S-B-01 Enter Pay Amount Produces A Quote
+    [Tags]    Swap    Quote
+    Enter Pay Amount Produces A Quote
+
+S-B-04 Zero Amount Shows No Swap CTA
+    [Tags]    Swap    Quote    Validation
+    Zero Amount Shows No Swap CTA
+
+S-B-05 Clearing Amount Clears Quote
+    [Tags]    Swap    Quote
+    Clearing Amount Clears Quote
+
+S-B-07 Swap Button Appears With Valid Quote
+    [Tags]    Swap    Quote
+    Swap Button Appears With Valid Quote
+
+S-E-01 Provider Row Shown With Quote
+    [Tags]    Swap    Provider
+    Provider Row Shown With Quote
+
+S-E-02 Open Provider Sheet And Apply Auto
+    [Tags]    Swap    Provider
+    Open Provider Sheet And Apply Auto
+
+S-F-01 Swap Button Opens Confirmation Sheet
+    [Tags]    Swap    Quote
+    Swap Button Opens Confirmation Sheet
+
+S-H-01 Recent Pairs Widget Renders
+    [Tags]    Swap    History
+    Recent Pairs Widget Renders
+
+S-H-03 Top Pairs Render On Form
+    [Tags]    Swap    History
+    Top Pairs Render On Form
+
+S-D-02 Configuration Slippage Preset Applies
+    [Tags]    Swap    Config
+    Configuration Slippage Preset Applies
+    [Teardown]    Reset Swap App By Relaunch
+
+S-D-03 Custom Slippage Out Of Range Shows Error
+    [Tags]    Swap    Config    Validation
+    Configuration Custom Slippage Out Of Range Shows Error
+
+S-D-04 Configuration Balance Preset Applies
+    [Tags]    Swap    Config
+    Configuration Balance Preset Applies
+    [Teardown]    Reset Swap App By Relaunch
