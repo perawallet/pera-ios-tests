@@ -147,6 +147,100 @@ Clearing Amount Clears Quote
     Page Should Not Contain Element    ${SWAP_BUTTON}
     Capture Page Screenshot
 
+# ─── S-C Asset selection ─────────────────────────────────────────────────────
+Dismiss Asset Picker
+    [Documentation]    Close the asset-selection bottom sheet and return to the swap form. Tries the
+    ...                backdrop + a pan-down from the sheet area; the teardown is the safety net.
+    Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
+    Run Keyword And Ignore Error    Swipe    196    300    196    780    500
+    Sleep    1s
+
+Open Pay Asset Selector
+    [Documentation]    S-C-01: tapping the pay-asset selector opens the asset picker (search + rows).
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_PAY_ASSET_SELECTOR}    timeout=20s
+    Click Element    ${SWAP_PAY_ASSET_SELECTOR}
+    Wait Until Page Contains Element    ${SWAP_ASSET_SEARCH}    timeout=15s
+    Wait Until Page Contains Element    ${SWAP_PAY_ASSET_ROW_ANY}    timeout=30s
+    Capture Page Screenshot
+    Dismiss Asset Picker
+
+Open Receive Asset Selector
+    [Documentation]    S-C-02: tapping the receive-asset selector opens the asset picker. The "to" list
+    ...                is DEX-fetched (swappable assets from the backend), so it can be slow/empty —
+    ...                assert the picker opened (search box), and treat an empty row list as a
+    ...                backend-driven skip rather than a failure.
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_SELECTOR}    timeout=20s
+    Click Element    ${SWAP_RECEIVE_ASSET_SELECTOR}
+    Wait Until Page Contains Element    ${SWAP_ASSET_SEARCH}    timeout=15s
+    ${rows}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_ROW_ANY}    timeout=35s
+    Capture Page Screenshot
+    Dismiss Asset Picker
+    Run Keyword If    not ${rows}    Skip    Receive (DEX) asset list did not populate on this run (backend-driven).
+
+Asset Search Filters The List
+    [Documentation]    S-C-03: the picker search box filters the asset list. Deterministic regardless of
+    ...                which assets the backend returns — with rows present, typing a string that cannot
+    ...                match anything must clear the row list (filter applied). Skip only if the list was
+    ...                empty to begin with (nothing to filter — backend-driven).
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_SELECTOR}    timeout=20s
+    Click Element    ${SWAP_RECEIVE_ASSET_SELECTOR}
+    Wait Until Page Contains Element    ${SWAP_ASSET_SEARCH}    timeout=15s
+    ${had_rows}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_ROW_ANY}    timeout=35s
+    Run Keyword If    not ${had_rows}    Run Keywords
+    ...    Dismiss Asset Picker    AND    Skip    Receive asset list empty on this run (backend-driven).
+    Input Text    ${SWAP_ASSET_SEARCH}    ZZQXNOMATCH9999
+    Wait Until Page Does Not Contain Element    ${SWAP_RECEIVE_ASSET_ROW_ANY}    timeout=15s
+    Capture Page Screenshot
+    Dismiss Asset Picker
+
+Select Receive Asset Updates Form
+    [Documentation]    S-C-04: picking an asset from the receive picker closes it and returns to the
+    ...                swap form (selection applied). Skip if the list is empty (no asset to pick).
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_SELECTOR}    timeout=20s
+    Click Element    ${SWAP_RECEIVE_ASSET_SELECTOR}
+    Wait Until Page Contains Element    ${SWAP_ASSET_SEARCH}    timeout=15s
+    ${has_row}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_RECEIVE_ASSET_ROW_ANY}    timeout=35s
+    Run Keyword If    not ${has_row}    Run Keywords
+    ...    Dismiss Asset Picker    AND    Skip    Receive asset list empty on this run (backend-driven).
+    Click Element    ${SWAP_RECEIVE_ASSET_ROW_ANY}
+    Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
+    Page Should Contain Element    ${SWAP_RECEIVE_ASSET_SELECTOR}
+    Capture Page Screenshot
+
+Select Pay Asset Updates Form
+    [Documentation]    S-C-05: picking an asset from the pay picker closes it and returns to the form.
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_PAY_ASSET_SELECTOR}    timeout=20s
+    Click Element    ${SWAP_PAY_ASSET_SELECTOR}
+    Wait Until Page Contains Element    ${SWAP_ASSET_SEARCH}    timeout=15s
+    ${has_row}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_PAY_ASSET_ROW_ANY}    timeout=30s
+    Run Keyword If    not ${has_row}    Run Keywords
+    ...    Dismiss Asset Picker    AND    Skip    Pay asset list empty on this run.
+    Click Element    ${SWAP_PAY_ASSET_ROW_ANY}
+    Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
+    Page Should Contain Element    ${SWAP_PAY_ASSET_SELECTOR}
+    Capture Page Screenshot
+
+Flip Direction Swaps Pay And Receive
+    [Documentation]    S-C-06: the flip button swaps the pay and receive sides; the form stays intact
+    ...                with both selectors and the pay input still present after flipping.
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_FLIP_BUTTON}    timeout=20s
+    Click Element    ${SWAP_FLIP_BUTTON}
+    Sleep    2s
+    Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
+    Page Should Contain Element    ${SWAP_PAY_ASSET_SELECTOR}
+    Page Should Contain Element    ${SWAP_RECEIVE_ASSET_SELECTOR}
+    Capture Page Screenshot
+
 # ─── S-D Configuration & slippage ────────────────────────────────────────────
 Open Swap Configuration Sheet
     [Documentation]    Open the configuration sheet. The configure-button tap can be non-functional when

@@ -17,6 +17,17 @@ ${SWAP_BOTTOM_SHEET_HANDLE}       xpath=//*[@label='Bottom sheet handle' or @nam
 # ── Introduction sheet (first-time only) ─────────────────────────────────────
 ${SWAP_INTRO_START_BUTTON}        accessibility_id=swap-intro-start-button
 
+# ── Asset selection (S-C — PERA-4441 testIDs) ────────────────────────────────
+${SWAP_PAY_ASSET_SELECTOR}        accessibility_id=swap-pay-asset-selector
+${SWAP_RECEIVE_ASSET_SELECTOR}    accessibility_id=swap-receive-asset-selector
+${SWAP_FLIP_BUTTON}               accessibility_id=swap-flip-button
+${SWAP_ASSET_SEARCH}              accessibility_id=searchable-list-search-input
+# Asset rows: pay picker = asset-list-item-<id> (shared list), receive picker = swap-asset-item-<id>.
+${SWAP_PAY_ASSET_ROW_ANY}         xpath=//*[starts-with(@name,'asset-list-item-')]
+# Receive ("to") rows are swap-asset-item-<id>; accept the generic asset-list-item-<id> too, since the
+# shared row view can surface either depending on the asset source.
+${SWAP_RECEIVE_ASSET_ROW_ANY}     xpath=//*[starts-with(@name,'swap-asset-item-') or starts-with(@name,'asset-list-item-')]
+
 # ── Swap form ────────────────────────────────────────────────────────────────
 ${SWAP_PAY_INPUT}                 accessibility_id=swap-pay-input
 ${SWAP_RECEIVE_AMOUNT}            accessibility_id=swap-receive-amount
