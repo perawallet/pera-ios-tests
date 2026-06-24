@@ -21,6 +21,11 @@ S-B-01 Enter Pay Amount Produces A Quote
     [Tags]    Swap    Quote
     Enter Pay Amount Produces A Quote
 
+S-B-02 Invalid Amount Shows No Swap CTA
+    [Tags]    Swap    Quote    Validation
+    Invalid Amount Shows No Swap CTA
+    [Teardown]    Reset Swap App By Relaunch
+
 S-B-03 Max Button Is Interactive
     [Tags]    Swap    Form
     Max Button Is Interactive
@@ -92,9 +97,18 @@ S-H-03 Top Pairs Render On Form
     [Tags]    Swap    History
     Top Pairs Render On Form
 
+S-D-01 Configuration Shows Slippage Presets
+    [Tags]    Swap    Config
+    Configuration Shows Slippage Presets
+
 S-D-02 Configuration Slippage Preset Applies
     [Tags]    Swap    Config
     Configuration Slippage Preset Applies
+    [Teardown]    Reset Swap App By Relaunch
+
+S-D-05 Configuration Valid Custom Slippage Is Accepted
+    [Tags]    Swap    Config
+    Configuration Valid Custom Slippage Is Accepted
     [Teardown]    Reset Swap App By Relaunch
 
 S-D-03 Custom Slippage Out Of Range Shows Error
