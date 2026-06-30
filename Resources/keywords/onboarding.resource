@@ -269,6 +269,7 @@ Handle Post Recovery Flow
     ${element_found}=    Wait Until Any Element Is Visible
     ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
     ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    ...    ${FINISH_BUTTON}
     ...    ${Allow_Notification}
     ...    ${ACCOUNT_SELECTION_BUTTON}
     ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
@@ -297,6 +298,7 @@ Handle Post Recovery Flow
         Wait Until Element Is Visible    ${IMPORT_SELECT_CONTINUE_BUTTON}    timeout=30s
         Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
         ${element_found}=    Wait Until Any Element Is Visible
+        ...    ${FINISH_BUTTON}
         ...    ${Allow_Notification}
         ...    ${ACCOUNT_SELECTION_BUTTON}
         ...    ${CHOOSE_REKEYED_ACCOUNT}
@@ -316,6 +318,7 @@ Handle Post Recovery Flow
     ELSE IF    '${element_found}' == '${IMPORT_SELECT_CONTINUE_BUTTON}'
         Click Element    ${IMPORT_SELECT_CONTINUE_BUTTON}
         ${element_found}=    Wait Until Any Element Is Visible
+        ...    ${FINISH_BUTTON}
         ...    ${Allow_Notification}
         ...    ${ACCOUNT_SELECTION_BUTTON}
         ...    ${CHOOSE_REKEYED_ACCOUNT}
@@ -334,6 +337,25 @@ Handle Post Recovery Flow
         END
     END
 
+    # Recovered accounts now show a Name-Account screen before notification/home — accept the
+    # default name, then re-resolve which downstream screen (notification/home/rekeyed) appears.
+    IF    '${element_found}' == '${FINISH_BUTTON}'
+        Click Element    ${FINISH_BUTTON}
+        ${element_found}=    Wait Until Any Element Is Visible
+        ...    ${Allow_Notification}
+        ...    ${ACCOUNT_SELECTION_BUTTON}
+        ...    ${CHOOSE_REKEYED_ACCOUNT}
+        ...    ${SKIP_REKEYED_BUTTON}
+        ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
+        ...    timeout=90s
+        IF    '${element_found}' == '${PIN_PROMPT_DONT_ASK_BUTTON}'
+            Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
+            Sleep    2s
+            ${element_found}=    Wait Until Any Element Is Visible
+            ...    ${Allow_Notification}    ${ACCOUNT_SELECTION_BUTTON}    ${CHOOSE_REKEYED_ACCOUNT}    ${SKIP_REKEYED_BUTTON}    timeout=90s
+        END
+    END
+
     IF    '${element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
         Click Element    ${CHOOSE_REKEYED_ACCOUNT}
         Dismiss Notification Prompt If Present
@@ -349,6 +371,12 @@ Handle Post Recovery Flow
         Log    Home screen visible, import complete.
     ELSE
         Pass Execution    No further post-recovery elements found — treating as complete.
+    END
+    # Final safety net: a naming screen can also appear last (ALGO25 path) — accept + settle to Home.
+    ${late_naming}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=5s
+    IF    ${late_naming}
+        Click Element    ${FINISH_BUTTON}
+        Run Keyword And Ignore Error    Dismiss Notification Prompt If Present
     END
 
 Wait Until Any Element Is Visible
