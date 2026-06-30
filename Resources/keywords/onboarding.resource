@@ -493,10 +493,10 @@ Fill Mnemonic Word Fields
     FOR    ${index}    IN RANGE    0    ${word_count}
         ${locator}=    Set Variable    accessibility_id=import_account_word_input_${index}
         IF    ${index} == 6 or ${index} == 18
-            Swipe    196    450    196    150    800
+            Swipe    start_x=196    start_y=450    end_x=196    end_y=150    duration=800
             Sleep    1s
         ELSE IF    ${index} == 12
-            Swipe    196    150    196    450    800
+            Swipe    start_x=196    start_y=150    end_x=196    end_y=450    duration=800
             Sleep    1s
         END
         Wait Until Page Contains Element    ${locator}    timeout=15s
@@ -513,7 +513,7 @@ Fill Mnemonic Word Fields
             Sleep    1s
         END
     END
-    Swipe    196    250    196    550    1000
+    Swipe    start_x=196    start_y=250    end_x=196    end_y=550    duration=1000
     Sleep    2s
 
 Recover/Import 24 Words Universal Wallet

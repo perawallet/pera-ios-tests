@@ -53,7 +53,7 @@ Return To Clean Swap Form
     END
     # A sheet is covering the form — try to dismiss it without disturbing the form underneath.
     Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
-    Run Keyword And Ignore Error    Swipe    196    520    196    780    500
+    Run Keyword And Ignore Error    Swipe    start_x=196    start_y=520    end_x=196    end_y=780    duration=500
     Sleep    1s
     ${on_form}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=6s
@@ -162,7 +162,7 @@ Dismiss Asset Picker
     [Documentation]    Close the asset-selection bottom sheet and return to the swap form. Tries the
     ...                backdrop + a pan-down from the sheet area; the teardown is the safety net.
     Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
-    Run Keyword And Ignore Error    Swipe    196    300    196    780    500
+    Run Keyword And Ignore Error    Swipe    start_x=196    start_y=300    end_x=196    end_y=780    duration=500
     Sleep    1s
 
 Open Pay Asset Selector

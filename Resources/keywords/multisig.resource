@@ -116,7 +116,7 @@ Navigate Back To Home
     Sleep    0.5s
     Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
     Sleep    0.5s
-    Run Keyword And Ignore Error    Swipe    200    400    200    800    300
+    Run Keyword And Ignore Error    Swipe    start_x=200    start_y=400    end_x=200    end_y=800    duration=300
     Sleep    0.5s
     # If the targeted gestures didn't land us home (e.g. a size='modal' sheet whose
     # swipe-to-dismiss was absorbed by its ScrollView), relaunch to guarantee a clean
@@ -144,7 +144,7 @@ Dismiss Modal Sheet And Return Home
     ...                The drag-handle swipe is absorbed by the sheet's ScrollView intermittently,
     ...                so retry up to 3×; if still not Home, relaunch to guarantee a clean state.
     FOR    ${i}    IN RANGE    3
-        Run Keyword And Ignore Error    Swipe    196    70    196    750    500
+        Run Keyword And Ignore Error    Swipe    start_x=196    start_y=70    end_x=196    end_y=750    duration=500
         Sleep    1s
         ${home}=    Run Keyword And Return Status
         ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=3s
@@ -272,7 +272,7 @@ Invalid Address Shows No Add Icon
     Input Text    ${ADDRESS_SEARCH_INPUT}    INVALID123
     Sleep    2s
     Page Should Not Contain Element    ${ADDRESS_SEARCH_ADD_ICON}
-    Swipe    200    400    200    900    500
+    Swipe    start_x=200    start_y=400    end_x=200    end_y=900    duration=500
     Navigate Back To Home
 
 Watch Account Cannot Be Added As Participant
@@ -285,7 +285,7 @@ Watch Account Cannot Be Added As Participant
     Click Element    ${ACCOUNT_RESULT_ROW_FIRST}
     Sleep    3s
     Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
-    Swipe    200    400    200    900    500
+    Swipe    start_x=200    start_y=400    end_x=200    end_y=900    duration=500
     Navigate Back To Home
 
 Shared Account Cannot Be Added As Participant
@@ -300,7 +300,7 @@ Shared Account Cannot Be Added As Participant
     Click Element    ${ADDRESS_SEARCH_ADD_ICON}
     Sleep    5s
     Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
-    Swipe    200    400    200    900    500
+    Swipe    start_x=200    start_y=400    end_x=200    end_y=900    duration=500
     Navigate Back To Home
 
 Remove Participant Test
@@ -442,7 +442,7 @@ Dismiss Account Options Sheet
     ...                The details sheet has no scrollable content — a 350pt mid-screen drag closes it.
     ...                Do NOT use this for the AccountOptions sheet whose scrollable content absorbs
     ...                mid-screen swipes; close that sheet with a drag from the handle area (y~70).
-    Run Keyword And Ignore Error    Swipe    200    450    200    800    500
+    Run Keyword And Ignore Error    Swipe    start_x=200    start_y=450    end_x=200    end_y=800    duration=500
     Sleep    0.5s
     Ensure Home Or Recover
 
@@ -526,7 +526,7 @@ Export Share Account Opens Export Sheet Test
     # End at y=700 to stay above the tab bar (tab bar starts ~y=769 on iPhone 15 Pro).
     # Wrap the gesture: a raw Swipe can raise an Appium error and fail the test even though
     # the assertion already passed — Ensure Home Or Recover then handles dismissal/recovery.
-    Run Keyword And Ignore Error    Swipe    200    400    200    700    500
+    Run Keyword And Ignore Error    Swipe    start_x=200    start_y=400    end_x=200    end_y=700    duration=500
     Sleep    0.5s
     Ensure Home Or Recover
 
