@@ -154,11 +154,27 @@ Dismiss Modal Sheet And Return Home
 
 # ─── Participant Management ─────────────────────────────────────────────────────
 
+Open Participant Search
+    [Documentation]    Opens the participant address-search reliably: re-taps Add Participant until
+    ...                the search input appears. A single tap occasionally doesn't register / the
+    ...                sheet renders slowly (esp. under parallel load), which otherwise flakes on
+    ...                address_search_input. Shared by every participant-add flow.
+    ...                Does NOT gate on the Add button being "visible": with many participant rows
+    ...                it scrolls below the fold (reports not-visible) yet is still tappable
+    ...                (XCUITest scrolls to it), so gating on visibility wrongly failed A-13.
+    FOR    ${i}    IN RANGE    3
+        Run Keyword And Ignore Error    Click Element    ${ADD_PARTICIPANT_BUTTON}
+        ${opened}=    Run Keyword And Return Status
+        ...    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=12s
+        Exit For Loop If    ${opened}
+        Sleep    1s
+    END
+    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=10s
+
 Add Participant By Address
     [Documentation]    Taps Add Participant, types the address, and confirms via the add icon.
     [Arguments]    ${address}
-    Click Element    ${ADD_PARTICIPANT_BUTTON}
-    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
+    Open Participant Search
     Input Text    ${ADDRESS_SEARCH_INPUT}    ${address}
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_ADD_ICON}    timeout=15s
     Click Element    ${ADDRESS_SEARCH_ADD_ICON}
@@ -171,7 +187,7 @@ Add Own Wallet Account As Participant
     ...                with the new participant row; that re-layout can invalidate the continue-button
     ...                reference mid-check (StaleElementReferenceException). Settle, then retry the
     ...                visibility check via Wait Until Keyword Succeeds so a stale reference is absorbed.
-    Click Element    ${ADD_PARTICIPANT_BUTTON}
+    Open Participant Search
     Wait Until Element Is Visible    ${ACCOUNT_RESULT_ROW_FIRST}    timeout=15s
     Click Element    ${ACCOUNT_RESULT_ROW_FIRST}
     Sleep    2s
@@ -267,8 +283,7 @@ Before You Create Proceed Test
 
 Invalid Address Shows No Add Icon
     Navigate To Create Multisig Screen
-    Click Element    ${ADD_PARTICIPANT_BUTTON}
-    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
+    Open Participant Search
     Input Text    ${ADDRESS_SEARCH_INPUT}    INVALID123
     Sleep    2s
     Page Should Not Contain Element    ${ADDRESS_SEARCH_ADD_ICON}
@@ -278,8 +293,7 @@ Invalid Address Shows No Add Icon
 Watch Account Cannot Be Added As Participant
     Import Watch Account If Not Present
     Navigate To Create Multisig Screen
-    Click Element    ${ADD_PARTICIPANT_BUTTON}
-    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
+    Open Participant Search
     Input Text    ${ADDRESS_SEARCH_INPUT}    ${WATCH_ADDRESS}
     Wait Until Element Is Visible    ${ACCOUNT_RESULT_ROW_FIRST}    timeout=15s
     Click Element    ${ACCOUNT_RESULT_ROW_FIRST}
@@ -293,8 +307,7 @@ Shared Account Cannot Be Added As Participant
     Skip If    '${KNOWN_MAINNET_MULTISIG_ADDRESS}' == 'TODO_FILL_KNOWN_MAINNET_MULTISIG_ADDRESS'
     ...    A-09 skipped: no mainnet multisig address configured in multisig_locators.robot
     Navigate To Create Multisig Screen
-    Click Element    ${ADD_PARTICIPANT_BUTTON}
-    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=15s
+    Open Participant Search
     Input Text    ${ADDRESS_SEARCH_INPUT}    ${KNOWN_MAINNET_MULTISIG_ADDRESS}
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_ADD_ICON}    timeout=15s
     Click Element    ${ADDRESS_SEARCH_ADD_ICON}
