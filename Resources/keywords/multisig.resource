@@ -498,9 +498,16 @@ Navigate To Shared Account Details
 # ─── Group B Test Keywords ────────────────────────────────────────────────────
 
 Invalid Deeplink Import Shows Error Test
-    # mobile: deepLink was introduced in Appium 2.x (XCUITest driver 4+).
-    # BrowserStack runs Appium 1.21.0 which does not support it.
-    Skip    B-04 requires mobile:deepLink (Appium 2.x) — not available on BrowserStack Appium 1.21
+    [Documentation]    B-04: a deeplink with a non-Algorand address opens the import screen in its
+    ...                error state (retry button) without crashing. mobile: deepLink is available
+    ...                (browserstack.yml pins appiumVersion 2.6.0) and is already used by the valid
+    ...                shared-account-import flow, so this now runs rather than being skipped.
+    ${url}=    Set Variable    perawallet://app/shared-account-import/?address=INVALID_NOT_AN_ALGORAND_ADDRESS
+    Execute Script    mobile: deepLink    url=${url}    bundleId=${PHASE4_BUNDLE_ID}
+    Sleep    3s
+    Dismiss PIN Prompt If Present
+    Wait Until Page Contains Element    ${IMPORT_SHARED_ACCOUNT_RETRY}    timeout=20s
+    Capture Page Screenshot
 
 # ─── Group D Test Keywords ────────────────────────────────────────────────────
 
