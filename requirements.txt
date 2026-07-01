@@ -1,6 +1,10 @@
 # Core test framework
 robotframework==7.3.2
-robotframework-appiumlibrary==2.1.0
+# AppiumLibrary 3.2.1 (was 2.1.0): the whole suite is written for the 3.x Swipe API
+# (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so every named Swipe
+# failed on CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18.
+# 3.2.1 matches pera-android-tests and the version the suite was validated against locally.
+robotframework-appiumlibrary==3.2.1
 robotframework-pabot==2.8.0
 robotframework-seleniumlibrary
 
