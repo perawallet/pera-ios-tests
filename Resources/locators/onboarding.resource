@@ -7,6 +7,8 @@ Library    AppiumLibrary
 ${CREATE_A_NEW_WALLET}               accessibility_id=onboarding_create_wallet_button
 ${CREATE_ACCOUNT_BUTTON}             accessibility_id=onboarding_create_wallet_button
 ${IMPORT_AN_ACCOUNT}                 accessibility_id=onboarding_import_account_button
+# TERMS_AGREE_BUTTON (PERA-4468 T&C gate) is defined in keywords/common.resource so it is
+# visible to every suite that calls Handle Terms Gate If Present (incl. non-onboarding setup).
 
 # ── Name Account Screen ────────────────────────────────────────────────────────
 ${ACCOUNT_NAME_FIELD}                accessibility_id=name_account_name_input

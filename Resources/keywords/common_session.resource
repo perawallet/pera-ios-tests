@@ -4,7 +4,23 @@ Resource    ../variables/common.resource
 Resource    permission.resource
 Variables    ../variables/config.py
 
+*** Variables ***
+# Terms & Conditions acceptance gate (PERA-4468) — bottom sheet shown after tapping Create/Import
+# on a fresh install. Defined here so the common_session suites (Contacts/Settings/Stake) resolve it.
+${TERMS_AGREE_BUTTON}    xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+
 *** Keywords ***
+Handle Terms Gate If Present
+    [Documentation]    PERA-4468: tapping Create/Import on a fresh install opens a Terms &
+    ...                Conditions bottom sheet that must be accepted before the flow proceeds.
+    ...                Tolerant no-op once the current terms version is already accepted.
+    ${shown}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${TERMS_AGREE_BUTTON}    timeout=8s
+    IF    ${shown}
+        Click Element    ${TERMS_AGREE_BUTTON}
+        Sleep    1s
+    END
+
 Close app
     [Documentation]    Closes the current application session.
     Close Application
@@ -38,6 +54,7 @@ Create New Test Account
     [Documentation]    Creates a new test wallet account
     Wait Until Page Contains Element    accessibility_id=create_wallet_button    timeout=30s
     Click Element    accessibility_id=create_wallet_button
+    Handle Terms Gate If Present
     Wait Until Page Contains Element    accessibility_id=account_name_input    timeout=30s
     Input Text    accessibility_id=account_name_input    Test Account
     Wait Until Page Contains Element    accessibility_id=finish_button    timeout=30s

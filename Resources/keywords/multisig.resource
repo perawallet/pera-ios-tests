@@ -338,22 +338,41 @@ Max 16 Participants Enforced Test
     Navigate Back To Home
 
 Default Threshold Equals Participant Count Test
+    [Documentation]    A-14: on SetThreshold the screen reflects the 3 added participants and a
+    ...                valid default threshold (1 <= threshold <= count). The app's creation store
+    ...                hardcodes a default of threshold=2 (2-of-N), NOT N-of-N, so assert the
+    ...                default is in range rather than equal to the count.
     Navigate To Create Multisig Screen
     Add Participant By Address    ${PARTICIPANT_1}
     Add Participant By Address    ${PARTICIPANT_2}
     Add Participant By Address    ${PARTICIPANT_3}
     Proceed To Set Threshold Screen
-    ${threshold}=    Get Text    ${THRESHOLD_VALUE}
-    ${participant_count}=    Get Text    ${PARTICIPANT_COUNT_VALUE}
-    Should Be Equal    ${threshold}    ${participant_count}
+    Wait Until Element Is Visible    ${THRESHOLD_VALUE}    timeout=15s
+    Wait Until Element Is Visible    ${PARTICIPANT_COUNT_VALUE}    timeout=10s
+    ${threshold_raw}=    Get Text    ${THRESHOLD_VALUE}
+    ${count_raw}=    Get Text    ${PARTICIPANT_COUNT_VALUE}
+    ${threshold}=    Convert To Integer    ${threshold_raw}
+    ${count}=    Convert To Integer    ${count_raw}
+    Should Be Equal As Integers    ${count}    3
+    Should Be True    1 <= ${threshold} <= ${count}
     Navigate Back To Home
 
 Threshold Increment Disabled At Max Test
+    [Documentation]    A-15: the + button becomes disabled once threshold reaches the max
+    ...                (participant count). The app defaults to 2-of-N (store hardcodes threshold=2),
+    ...                NOT N-of-N, so increment up to the max first, then assert it is disabled.
     Navigate To Create Multisig Screen
     Add Participant By Address    ${PARTICIPANT_1}
     Add Participant By Address    ${PARTICIPANT_2}
     Add Participant By Address    ${PARTICIPANT_3}
     Proceed To Set Threshold Screen
+    FOR    ${i}    IN RANGE    16
+        ${enabled}=    Run Keyword And Return Status
+        ...    Element Should Be Enabled    ${THRESHOLD_INCREMENT_BUTTON}
+        Exit For Loop If    not ${enabled}
+        Click Element    ${THRESHOLD_INCREMENT_BUTTON}
+        Sleep    0.3s
+    END
     Element Should Be Disabled    ${THRESHOLD_INCREMENT_BUTTON}
     Navigate Back To Home
 

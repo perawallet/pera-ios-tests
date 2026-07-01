@@ -156,6 +156,7 @@ Create New Wallet For Contacts Suite
     ...                prompt, and confirm we are on the account screen ready to navigate.
     Wait Until Page Contains Element    accessibility_id=onboarding_create_wallet_button    timeout=30s
     Click Element                       accessibility_id=onboarding_create_wallet_button
+    Handle Terms Gate If Present
     Wait Until Page Contains Element    accessibility_id=name_account_name_input    timeout=30s
     Input Text                          accessibility_id=name_account_name_input    TestAccount
     Click Element                       accessibility_id=name_account_finish_button
