@@ -2,75 +2,54 @@
 Library    AppiumLibrary
 
 *** Variables ***
+# Locators verified against the app source (modules/transactions/{send,receive}-funds) +
+# testIDs added on app branch test/send-receive-testids. testID -> name/label on iOS, so the
+# xpath rows match @name (and @label as a fallback). The earlier guessed locators
+# (address_input / amount_input / asset_selector / transaction_confirm_button) did NOT exist.
 
-# Platform specific native elements
-${ALLOW_BUTTON_iOS}    accessibility_id=Allow
-${ALLOW_BUTTON_ANDROID}    id=com.android.permissioncontroller:id/permission_allow_button
-${CAMERA_PERMISSION_ALLOW_BUTTON_iOS}    accessibility_id=OK
-${CAMERA_PERMISSION_ALLOW_BUTTON_ANDROID}    id=com.android.permissioncontroller:id/permission_allow_button
-${PHOTOS_PERMISSION_ALLOW_BUTTON_iOS}    accessibility_id=OK
-${PHOTOS_PERMISSION_ALLOW_BUTTON_ANDROID}    id=com.android.permissioncontroller:id/permission_allow_button
+# ─── Account overview entry (ButtonPanel funded / NoFundsButtonPanel unfunded) ───
+${SR_SEND_BUTTON}                    accessibility_id=send_button
+${SR_RECEIVE_BUTTON}                 accessibility_id=receive_button
+${SR_MORE_BUTTON}                    accessibility_id=more_button
+${SR_SHOW_QR_BUTTON}                 accessibility_id=show_qr_button
 
-# Core Navigation Elements
-${ACCOUNT_SCREEN}    accessibility_id=account_screen
-${BUTTON_PANEL}    accessibility_id=button_panel
-${SEND_BUTTON}    accessibility_id=send_button
-${RECEIVE_BUTTON}    accessibility_id=receive_button
+# ─── Receive flow ────────────────────────────────────────────────────────────
+${SR_RECEIVE_QR_CODE}                accessibility_id=receive_qr_code
+${SR_RECEIVE_COPY_ADDRESS}           accessibility_id=receive_copy_address_button
+${SR_RECEIVE_SHARE_ADDRESS}          accessibility_id=receive_share_address_button
+# Receive account-selection rows (only when canSelectAccount, e.g. from Menu receive)
+${SR_RECEIVE_ACCOUNT_ROW_ANY}        xpath=//*[starts-with(@name,'receive_account_row-') or starts-with(@label,'receive_account_row-')]
 
-# Send Flow Elements
-${ADDRESS_INPUT}    accessibility_id=address_input
-${ADDRESS_ENTRY_FIELD_INPUT}    accessibility_id=address_entry_field_input
-${ADDRESS_ENTRY_FIELD_QR_BUTTON}    accessibility_id=address_entry_field_qr_button
-${CURRENCY_INPUT}    accessibility_id=amount_input
-${ASSET_SELECTOR}    accessibility_id=asset_selector
-${FIRST_ASSET_OPTION}    accessibility_id=first_asset_option
-${SEND_CONFIRM_BUTTON}    accessibility_id=send_confirm_button
+# ─── Send: asset selection ───────────────────────────────────────────────────
+${SR_ASSET_ROW_ANY}                  xpath=//*[starts-with(@name,'asset-list-item-') or starts-with(@label,'asset-list-item-')]
 
-# Receive Flow Elements
-${ACCOUNT_SELECTION_BUTTON}    accessibility_id=account_selection_button
-${ACCOUNT_1}    accessibility_id=account-Account 1
-${ACCOUNT_2}    accessibility_id=account-Account 2
-${ACCOUNT_3}    accessibility_id=account-Account 3
-${RECEIVE_QR_CODE}    accessibility_id=receive_qr_code
-${RECEIVE_ADDRESS_DISPLAY}    accessibility_id=receive_address_display
-${RECEIVE_COPY_ADDRESS_BUTTON}    accessibility_id=receive_copy_address_button
-${RECEIVE_SHARE_ADDRESS_BUTTON}    accessibility_id=receive_share_address_button
+# ─── Send: amount entry (NumberPad — no free-text field) ─────────────────────
+${SR_INPUT_NEXT_BUTTON}              accessibility_id=send_input_next_button
+${SR_INPUT_MAX_BUTTON}               accessibility_id=send_input_max_button
+${SR_INPUT_NOTE_BUTTON}              accessibility_id=send_input_note_button
+# NumberPad keys: accessibility_id=numpad_key_<digit> | numpad_key_decimal | numpad_key_delete
 
-# QR Scanner Elements
-${QR_SCANNER_VIEW}    accessibility_id=qr_scanner_view
-${QR_CAMERA_BUTTON}    accessibility_id=qr_camera_button
-${QR_GALLERY_BUTTON}    accessibility_id=qr_gallery_button
+# ─── Send: destination ───────────────────────────────────────────────────────
+${SR_ADDRESS_SEARCH_INPUT}           accessibility_id=address_search_input
+${SR_ADDRESS_ADD_ICON}               accessibility_id=address-search-add-icon
+${SR_ACCOUNT_RESULT_ROW_ANY}         xpath=//*[starts-with(@name,'account_result_row_') or starts-with(@label,'account_result_row_')]
 
-# Asset Selection Elements
-${ASSET_LIST}    accessibility_id=asset_list
-${ALGO_ASSET}    accessibility_id=asset-ALGO
-${USDC_ASSET}    accessibility_id=asset-USDC
-${USDT_ASSET}    accessibility_id=asset-USDT
+# ─── Send: confirmation ──────────────────────────────────────────────────────
+${SR_SEND_CONFIRM_SLIDE}             accessibility_id=send_confirm_button
+${SR_ARC59_CONFIRM_SLIDE}            accessibility_id=arc59_send_confirm_slide
+${SR_ARC59_GO_BACK}                  accessibility_id=arc59_go_back_button
+${SR_CLOSE_ACCOUNT_WARNING}          accessibility_id=close_account_warning
+${SR_RECIPIENT_BELOW_MBR_WARNING}    accessibility_id=recipient_below_mbr_warning
 
-# Transaction Elements
-${TRANSACTION_AMOUNT_FIELD}    accessibility_id=transaction_amount_field
-${TRANSACTION_NOTE_FIELD}    accessibility_id=transaction_note_field
-${TRANSACTION_SEND_BUTTON}    accessibility_id=transaction_send_button
-${TRANSACTION_CONFIRM_BUTTON}    accessibility_id=transaction_confirm_button
+# ─── Send: add-note sheet ────────────────────────────────────────────────────
+${SR_ADD_NOTE_INPUT}                 accessibility_id=add_note_input
+${SR_ADD_NOTE_DONE}                  accessibility_id=add_note_done_button
 
-# Error/Validation Elements
-${ERROR_MESSAGE}    accessibility_id=error_message
-${INSUFFICIENT_BALANCE_ERROR}    accessibility_id=insufficient_balance_error
-${INVALID_ADDRESS_ERROR}    accessibility_id=invalid_address_error
-${INVALID_AMOUNT_ERROR}    accessibility_id=invalid_amount_error
+# ─── Send: express (local unopted asset) ─────────────────────────────────────
+${SR_EXPRESS_CONTINUE}               accessibility_id=express_continue_button
+${SR_EXPRESS_DONT_SHOW}              accessibility_id=express_dont_show_button
 
-# Success Elements
-${TRANSACTION_SUCCESS}    accessibility_id=transaction_success
-${TRANSACTION_PENDING}    accessibility_id=transaction_pending
-${BACK_TO_HOME_BUTTON}    accessibility_id=back_to_home_button
-
-
-
-${TEST_RECIPIENT_ADDRESS}    X2F7OS3PEQ3KCCYVGF7D3YQD6K2EJZJW5G5V
-${TEST_AMOUNT}               1.5
-${TEST_TIMEOUT}              10s
- 
-# Cross-Platform Locators
-${AMOUNT_INPUT}           accessibility_id=amount_input
-${ASSET_ALGO}            accessibility_id=asset-ALGO
-${ASSET_USDC}            accessibility_id=asset-USDC
+# ─── Send: terminal screens (PWResultView -> <testID>-primary / -link) ───────
+${SR_SUCCESS_DONE}                   accessibility_id=send_success-primary
+${SR_SUCCESS_EXPLORER}               accessibility_id=send_success-link
+${SR_INSUFFICIENT_DONE}              accessibility_id=send_insufficient_balance-primary
