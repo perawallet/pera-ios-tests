@@ -458,11 +458,12 @@ Tap Top Pair Populates Form
 
 # ─── Swap-V2 Batch-2: info→support / local-currency / quote-error (need app testIDs) ───
 Open Swap Info Support
-    [Documentation]    Main-Swap-UI #3: the info icon opens the Pera swap support article (webview).
+    [Documentation]    Main-Swap-UI #3: the info icon opens the Pera swap support article as a WebView
+    ...                OVERLAY (pushWebView) on top of the form — assert the support WebView appears.
     Navigate To Swap
     Wait Until Page Contains Element    ${SWAP_INFO_BUTTON}    timeout=20s
     Click Element    ${SWAP_INFO_BUTTON}
-    Wait Until Page Does Not Contain Element    ${SWAP_PAY_INPUT}    timeout=15s
+    Wait Until Page Contains Element    xpath=//XCUIElementTypeWebView    timeout=30s
     Capture Page Screenshot
 
 Toggle Use Local Currency
