@@ -58,3 +58,8 @@ ${SWAP_TOP_PAIRS}                 accessibility_id=swap-top-pairs
 # ── Swap-V2 gap coverage: provider manual-select + Top-5 ─────────────────────
 ${SWAP_PROVIDER_OPTION_NONAUTO}   xpath=//*[starts-with(@name,'swap-provider-option-') and @name!='swap-provider-option-auto']
 ${SWAP_TOP_PAIR_FIRST}            accessibility_id=swap-top-pair-0
+
+# ── Swap-V2 Batch-2 (need app testIDs shipping via swap-ui-testids PR) ────────
+${SWAP_INFO_BUTTON}               accessibility_id=swap_info_button
+${SWAP_QUOTE_ERROR}               accessibility_id=swap_quote_error
+${SWAP_LOCAL_CURRENCY_TOGGLE}     accessibility_id=swap_local_currency_toggle
