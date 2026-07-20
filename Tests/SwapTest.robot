@@ -119,3 +119,11 @@ S-D-04 Configuration Balance Preset Applies
     [Tags]    Swap    Config
     Configuration Balance Preset Applies
     [Teardown]    Reset Swap App By Relaunch
+
+S-E-03 Provider Can Be Selected Manually
+    [Tags]    Swap    provider
+    Select Provider Manually
+
+S-T-01 Top Pair Populates Swap Form
+    [Tags]    Swap    toppairs
+    Tap Top Pair Populates Form
