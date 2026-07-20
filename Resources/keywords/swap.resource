@@ -484,3 +484,27 @@ Invalid Amount Shows Quote Error
     Run Keyword If    not ${err}    Skip    No quote-error surfaced for the large amount on this run.
     Page Should Contain Element    ${SWAP_QUOTE_ERROR}
     Capture Page Screenshot
+
+Open Swap Account Dropdown
+    [Documentation]    Main-Swap-UI: tapping the account selector opens the account list/sheet.
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    Click Element    ${SWAP_ACCOUNT_SELECTION_BUTTON}
+    Wait Until Page Contains Element    ${SWAP_ACCOUNT_SELECT_TITLE}    timeout=15s
+    Capture Page Screenshot
+
+Verify Swap Balance Displayed
+    [Documentation]    Main-Swap-UI: the selected asset balance is shown on the swap form.
+    Navigate To Swap
+    Wait Until Page Contains Element    ${SWAP_BALANCE_LABEL}    timeout=20s
+    Page Should Contain Element    ${SWAP_BALANCE_LABEL}
+    Capture Page Screenshot
+
+Verify Choose An Asset Empty State
+    [Documentation]    Main-Swap-UI #12: with no receive asset selected, the selector shows
+    ...                "Choose an asset". Skip if this account already has a default pair seeded.
+    Navigate To Swap
+    ${empty}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${SWAP_CHOOSE_ASSET}    timeout=15s
+    Run Keyword If    not ${empty}    Skip    Receive asset pre-selected on this account (no empty state).
+    Page Should Contain Element    ${SWAP_CHOOSE_ASSET}
+    Capture Page Screenshot

@@ -63,3 +63,6 @@ ${SWAP_TOP_PAIR_FIRST}            accessibility_id=swap-top-pair-0
 ${SWAP_INFO_BUTTON}               accessibility_id=swap_info_button
 ${SWAP_QUOTE_ERROR}               accessibility_id=swap_quote_error
 ${SWAP_LOCAL_CURRENCY_TOGGLE}     accessibility_id=swap_local_currency_toggle
+${SWAP_ACCOUNT_SELECT_TITLE}      xpath=//*[contains(@name,'Select') or contains(@label,'Select') or contains(@name,'Account') or contains(@label,'Account')]
+${SWAP_BALANCE_LABEL}             xpath=//*[contains(@name,'Balance') or contains(@label,'Balance')]
+${SWAP_CHOOSE_ASSET}              xpath=//*[contains(@name,'Choose an asset') or contains(@label,'Choose an asset')]
