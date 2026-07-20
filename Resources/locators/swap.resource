@@ -54,3 +54,7 @@ ${SWAP_PAIR_HISTORY_WIDGET}       accessibility_id=swap-pair-history-widget
 ${SWAP_PAIR_HISTORY_SEE_ALL}      accessibility_id=swap-pair-history-see-all
 ${SWAP_HISTORY_LIST}              accessibility_id=swap-history-list
 ${SWAP_TOP_PAIRS}                 accessibility_id=swap-top-pairs
+
+# ── Swap-V2 gap coverage: provider manual-select + Top-5 ─────────────────────
+${SWAP_PROVIDER_OPTION_NONAUTO}   xpath=//*[starts-with(@name,'swap-provider-option-') and @name!='swap-provider-option-auto']
+${SWAP_TOP_PAIR_FIRST}            accessibility_id=swap-top-pair-0
