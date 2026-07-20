@@ -4,6 +4,21 @@ Library    OperatingSystem
 Resource    ../locators/send_receive.resource
 Variables   ../variables/config.py
 
+*** Variables ***
+# iOS system-permission dialog buttons. These were referenced throughout this file but never
+# defined anywhere, so `Handle iOS Notification Permission` threw "Variable not found",
+# silently failed to dismiss the launch notification prompt, and the prompt then covered the
+# create-wallet button — breaking Suite Setup for every suite using common_session (Contacts,
+# Stake). All three system prompts use a button titled "Allow" on iOS.
+${ALLOW_BUTTON_iOS}                       xpath=//XCUIElementTypeButton[@name="Allow"]
+${CAMERA_PERMISSION_ALLOW_BUTTON_iOS}     xpath=//XCUIElementTypeButton[@name="Allow" or @name="OK"]
+${PHOTOS_PERMISSION_ALLOW_BUTTON_iOS}     xpath=//XCUIElementTypeButton[@name="Allow" or @name="Allow Access to All Photos"]
+# Android siblings (dead code in this iOS repo — the Android branch never runs — but defined so the
+# file has no dangling variables). Standard Android permission-controller allow button.
+${ALLOW_BUTTON_ANDROID}                       id=com.android.permissioncontroller:id/permission_allow_button
+${CAMERA_PERMISSION_ALLOW_BUTTON_ANDROID}     id=com.android.permissioncontroller:id/permission_allow_foreground_only_button
+${PHOTOS_PERMISSION_ALLOW_BUTTON_ANDROID}     id=com.android.permissioncontroller:id/permission_allow_button
+
 *** Keywords ***
 Handle Notification Permission
     [Documentation]    Handles notification permission pop-up for both iOS and Android
