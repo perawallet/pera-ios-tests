@@ -1,0 +1,29 @@
+*** Settings ***
+Documentation     Transactions/Activity + Notifications — iOS. Mirrors Android. Fund-free surface:
+...               the account History tab empty-state, Overview<->History tab switching, and the
+...               notifications center (bell -> Messages screen). One freshly created wallet covers
+...               everything here.
+...
+...               Real transaction rows + detail need a funded account with history (iOS funded import
+...               is walled). Tx rows / tab buttons / notification rows have no testID (tapped by
+...               label / asserted by text) — tracked as needs-tx-testids for an app PR.
+Library           AppiumLibrary
+Resource          ../Resources/keywords/common.resource
+Resource          ../Resources/keywords/transactions.resource
+Suite Setup       Open Test Application
+Suite Teardown    Close app
+Test Teardown     Return To Account Home From Tx
+Force Tags        Transactions
+
+*** Test Cases ***
+TX-01 History Tab Shows Empty State
+    [Tags]    smoke
+    Verify History Empty State
+
+TX-02 Account Tabs Switch Overview And History
+    [Tags]    regression
+    Verify Account Tabs Switch
+
+TX-03 Notifications Center Opens
+    [Tags]    smoke
+    Verify Notifications Center Opens
