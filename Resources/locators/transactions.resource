@@ -14,6 +14,8 @@ ${TX_OVERVIEW_TAB}            xpath=//*[contains(@name,'Overview') or contains(@
 ${TX_NFTS_TAB}                xpath=//*[contains(@name,'NFTs') or contains(@label,'NFTs')]
 ${TX_HISTORY_TAB}             xpath=//*[contains(@name,'History') or contains(@label,'History')]
 ${TX_HISTORY_EMPTY_TEXT}      xpath=//*[contains(@name,'No transactions found') or contains(@label,'No transactions found')]
+# NFT tab empty state — body "Welcome to your NFT Gallery! ..." (distinctive; title is just "NFTs").
+${TX_NFT_EMPTY_TEXT}          xpath=//*[contains(@name,'NFT Gallery') or contains(@label,'NFT Gallery')]
 ${TX_NOTIFICATIONS_ICON}      accessibility_id=notifications_icon
 ${TX_INBOX_SCREEN}            accessibility_id=inbox_screen
 ${TX_INBOX_EMPTY}             accessibility_id=inbox_empty_state
