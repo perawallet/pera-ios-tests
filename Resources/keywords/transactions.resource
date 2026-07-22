@@ -12,7 +12,9 @@ Return To Account Home From Tx
     ...                pop it with the iOS left-edge back swipe; else re-select the Overview tab.
     ${home}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_MORE_BUTTON}
     Return From Keyword If    ${home}
-    Run Keyword And Ignore Error    Swipe    2    400    350    400    400
+    # iOS AppiumLibrary 2.x Swipe is OFFSET-based (start_x, start_y, offset_x, offset_y): swipe RIGHT
+    # from the left edge to pop a pushed screen (offset_y=0 -> horizontal, not diagonal).
+    Run Keyword And Ignore Error    Swipe    5    350    320    0    500
     Sleep    1s
     ${still}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_MORE_BUTTON}
     Run Keyword If    not ${still}    Run Keyword And Ignore Error    Click Element    ${TX_OVERVIEW_TAB}
@@ -39,6 +41,14 @@ Verify Account Tabs Switch
     Wait Until Page Contains Element    ${TX_HISTORY_EMPTY_TEXT}    timeout=20s
     Click Element    ${TX_OVERVIEW_TAB}
     Wait Until Page Contains Element    ${TX_MORE_BUTTON}    timeout=20s
+    Capture Page Screenshot
+
+Verify NFTs Empty State
+    [Documentation]    TX-04: on a fresh (no-NFT) account the NFTs tab shows the "NFT Gallery" empty
+    ...                state. Tab tapped by label.
+    Wait Until Page Contains Element    ${TX_NFTS_TAB}    timeout=30s
+    Click Element    ${TX_NFTS_TAB}
+    Wait Until Page Contains Element    ${TX_NFT_EMPTY_TEXT}    timeout=20s
     Capture Page Screenshot
 
 Open Notifications Center
