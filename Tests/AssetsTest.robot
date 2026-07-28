@@ -30,3 +30,20 @@ AST-03 Asset Detail Opens For ALGO
     ...                tappable ALGO row. Needs a funded account; excluded from the default/CI run.
     ...                (iOS funded-account import is also walled — see memory.)
     Open ALGO Asset Detail
+
+AST-M1 Manage Assets Sheet Opens
+    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    [Documentation]    PERA-4686: staged until a build carries manage_assets_button.
+    Open Manage Assets Sheet
+
+AST-M2 Asset Sort Options Render
+    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    Verify Asset Sort Options
+
+AST-M3 Asset Filter Options Render
+    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    Verify Asset Filter Options
+
+AST-M4 Remove Assets Screen Opens
+    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    Open Remove Assets Screen

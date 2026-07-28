@@ -65,3 +65,13 @@ Verify Notifications Center Opens
     ${empty}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_INBOX_EMPTY}
     Run Keyword If    not (${inbox} or ${empty})    Page Should Contain Element    ${TX_MESSAGES_ANY}
     Capture Page Screenshot
+
+Open First Transaction Detail
+    [Documentation]    PERA-4686 + funded (iOS): History tab -> tap first transaction_row_* ->
+    ...                transaction_details_screen. Needs funded history; popped via left-edge swipe.
+    Open History Tab
+    Wait Until Page Contains Element    ${TX_ROW_ANY}    timeout=20s
+    Click Element    ${TX_ROW_ANY}
+    Wait Until Page Contains Element    ${TX_DETAILS_SCREEN}    timeout=20s
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Swipe    5    350    320    0    500

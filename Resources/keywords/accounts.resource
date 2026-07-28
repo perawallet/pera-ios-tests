@@ -16,6 +16,8 @@ Return To Account Home
     ...                remove-confirm — dismissal is backdrop-only.
     ${pin}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_PIN_NOT_NOW}
     Run Keyword If    ${pin}    Run Keyword And Ignore Error    Click Element    ${ACC_PIN_NOT_NOW}
+    # A remove/backup confirm sub-view (from ACC-R1) blocks the backdrop; cancel it first.
+    Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CANCEL_LABEL}
     Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     ${home}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_MORE_BUTTON}
@@ -118,18 +120,77 @@ Open Receive QR From Panel
     Capture Page Screenshot
     Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
 
+Open Account Options Panel
+    [Documentation]    PERA-4686 (iOS): open the account-options sheet and LEAVE it open (unlike
+    ...                'Open Account Options Sheet' which self-closes via the backdrop for ACC-07).
+    ...                Anchors on the always-present top option (copy-address).
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=40s
+    Click Element    ${ACC_MORE_BUTTON}
+    Wait Until Page Contains Element    ${ACC_OPT_COPY_ADDRESS}    timeout=20s
+    Capture Page Screenshot
+
+Scroll Options Sheet Until Visible
+    [Documentation]    Management rows (rename/remove) sit below the fold; swipe the sheet up until the
+    ...                target is present + hittable (iOS offset-based Swipe, AppiumLibrary 2.1.0).
+    [Arguments]    ${locator}    ${max_swipes}=6
+    FOR    ${i}    IN RANGE    ${max_swipes}
+        ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+        Return From Keyword If    ${found}
+        Run Keyword And Ignore Error    Swipe    200    600    0    -350    800
+        Sleep    1s
+    END
+    Wait Until Page Contains Element    ${locator}    timeout=10s
+
 Remove Account Shows Confirmation
-    [Documentation]    PHASE-2 (needs-accounts-testids): opening Remove Account should surface the
-    ...                testID'd remove CONFIRMATION button (assert-only, never tapped). BLOCKED today:
-    ...                the account-options ROWS have no testID, and matching the "Remove Account" label
-    ...                is unreliable. Needs an app PR adding a remove-account option-row testID.
-    Open Account Options Sheet
-    Click Element    ${ACC_OPT_REMOVE_LABEL}
+    [Documentation]    PERA-4686 activation (iOS): open Remove Account via account_option_remove-account,
+    ...                assert the testID'd remove CONFIRMATION button, then cancel WITHOUT executing.
+    ...                A not-yet-backed-up account shows a backup-warning ("Yes, continue") sub-view first.
+    Open Account Options Panel
+    Scroll Options Sheet Until Visible    ${ACC_OPT_REMOVE}
+    Click Element    ${ACC_OPT_REMOVE}
     ${confirm}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${ACC_REMOVE_CONFIRM_BUTTON}    timeout=8s
     IF    not ${confirm}
-        Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CONTINUE_LABEL}
+        Wait Until Page Contains Element    ${ACC_REMOVE_CONTINUE_LABEL}    timeout=10s
+        Click Element    ${ACC_REMOVE_CONTINUE_LABEL}
         Wait Until Page Contains Element    ${ACC_REMOVE_CONFIRM_BUTTON}    timeout=10s
     END
     Page Should Contain Element    ${ACC_REMOVE_CONFIRM_BUTTON}
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CANCEL_LABEL}
+    Sleep    1s
+    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+
+Rename Account Updates Name
+    [Documentation]    PERA-4686 activation (iOS): Rename via account_option_rename-account →
+    ...                rename_account_input → rename_account_save_button; assert the new name shows.
+    Open Account Options Panel
+    Scroll Options Sheet Until Visible    ${ACC_OPT_RENAME}
+    Click Element    ${ACC_OPT_RENAME}
+    Wait Until Page Contains Element    ${ACC_RENAME_INPUT}    timeout=15s
+    Clear Text    ${ACC_RENAME_INPUT}
+    Input Text    ${ACC_RENAME_INPUT}    ${ACC_RENAME_NEW_NAME}
+    Click Element    ${ACC_RENAME_SAVE}
+    # iOS confirms a rename with an "Account renamed" toast and does NOT surface the new name as
+    # queryable text on the account detail (unlike Android). Assert the success confirmation, which
+    # is the app's explicit signal that the rename persisted.
+    Wait Until Page Contains Element
+    ...    xpath=//*[contains(@name,'Account renamed') or contains(@label,'Account renamed')]
+    ...    timeout=15s
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=15s
+    Capture Page Screenshot
+
+View Passphrase Reveal
+    [Documentation]    PERA-4686 activation (iOS): account_option_view-passphrase → acknowledge (4 rows)
+    ...                → reveal → passphrase grid. No PIN on a fresh wallet. Read-only; throwaway wallet.
+    Open Account Options Panel
+    Scroll Options Sheet Until Visible    ${ACC_OPT_VIEW_PASSPHRASE}
+    Click Element    ${ACC_OPT_VIEW_PASSPHRASE}
+    Wait Until Page Contains Element    ${ACC_PASSPHRASE_ACK_REVEAL}    timeout=20s
+    Click Element    ${ACC_PASSPHRASE_ACK_ROW0}
+    Click Element    ${ACC_PASSPHRASE_ACK_ROW1}
+    Click Element    ${ACC_PASSPHRASE_ACK_ROW2}
+    Click Element    ${ACC_PASSPHRASE_ACK_ROW3}
+    Click Element    ${ACC_PASSPHRASE_ACK_REVEAL}
+    Wait Until Page Contains Element    ${ACC_PASSPHRASE_GRID}    timeout=20s
     Capture Page Screenshot

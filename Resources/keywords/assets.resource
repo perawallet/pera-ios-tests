@@ -62,3 +62,43 @@ Open ALGO Asset Detail
     Click Element    ${AST_ALGO_ROW}
     Wait Until Page Contains Element    ${AST_ASSET_DETAILS_SCREEN}    timeout=20s
     Capture Page Screenshot
+
+Open Manage Assets Sheet
+    [Documentation]    PERA-4686 (iOS): manage button -> manage-assets sheet (sort/filter/remove).
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
+    Page Should Contain Element    ${AST_MANAGE_FILTER}
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+
+Verify Asset Sort Options
+    [Documentation]    PERA-4686 (iOS): manage -> sort -> options render.
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
+    Click Element    ${AST_MANAGE_SORT}
+    Wait Until Page Contains Element    ${AST_SORT_OPTION_ANY}    timeout=15s
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+
+Verify Asset Filter Options
+    [Documentation]    PERA-4686 (iOS): manage -> filter -> toggles render.
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_FILTER}    timeout=15s
+    Click Element    ${AST_MANAGE_FILTER}
+    Wait Until Page Contains Element    ${AST_FILTER_HIDE_ZERO}    timeout=15s
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+
+Open Remove Assets Screen
+    [Documentation]    PERA-4686 (iOS): manage -> remove -> Remove Assets screen (empty state on a
+    ...                fresh wallet). Popped via the iOS left-edge back swipe (offset-based).
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_REMOVE}    timeout=15s
+    Click Element    ${AST_MANAGE_REMOVE}
+    Wait Until Page Contains Element    ${AST_REMOVE_ASSETS_SCREEN}    timeout=15s
+    Capture Page Screenshot
+    Run Keyword And Ignore Error    Swipe    5    350    320    0    500

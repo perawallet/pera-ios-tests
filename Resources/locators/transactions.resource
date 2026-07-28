@@ -21,3 +21,7 @@ ${TX_INBOX_SCREEN}            accessibility_id=inbox_screen
 ${TX_INBOX_EMPTY}             accessibility_id=inbox_empty_state
 ${TX_NOTIF_EMPTY_TEXT}        xpath=//*[contains(@name,'No current notifications') or contains(@label,'No current notifications')]
 ${TX_MESSAGES_ANY}            xpath=//*[@name='inbox_screen' or @name='inbox_empty_state' or contains(@name,'Notifications') or contains(@name,'Inbox') or contains(@label,'Inbox')]
+
+# --- Transaction detail (PERA-4686 transaction_row_* + existing transaction_details_screen; iOS) ---
+${TX_ROW_ANY}                 xpath=//*[starts-with(@name,'transaction_row_') or starts-with(@label,'transaction_row_')]
+${TX_DETAILS_SCREEN}          accessibility_id=transaction_details_screen

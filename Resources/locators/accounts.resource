@@ -26,7 +26,26 @@ ${ACC_TYPE_INFO_BUTTON}           accessibility_id=account-type-info-button
 # Option rows have NO testID (app blocker) -> tapped by exact label text (en). See needs-accounts-testids.
 ${ACC_OPT_REMOVE_LABEL}           xpath=//*[@name='Remove Account' or @label='Remove Account']
 ${ACC_REMOVE_CONFIRM_BUTTON}      accessibility_id=remove_account_confirm_button
-${ACC_REMOVE_CONTINUE_LABEL}      xpath=//*[@name='Continue' or @label='Continue']
+# --- Account-options ROWS (PERA-4686 testIDs → accessibility_id on iOS) ---
+${ACC_OPT_REMOVE}                 accessibility_id=account_option_remove-account
+${ACC_OPT_RENAME}                 accessibility_id=account_option_rename-account
+${ACC_OPT_VIEW_PASSPHRASE}        accessibility_id=account_option_view-passphrase
+${ACC_OPT_COPY_ADDRESS}           accessibility_id=account_option_copy-address
+# --- Rename sheet (PERA-4686) ---
+${ACC_RENAME_INPUT}               accessibility_id=rename_account_input
+${ACC_RENAME_SAVE}                accessibility_id=rename_account_save_button
+# --- View-passphrase flow (existing app testIDs) ---
+${ACC_PASSPHRASE_ACK_REVEAL}      accessibility_id=passphrase_acknowledge_bottom_sheet_reveal
+${ACC_PASSPHRASE_ACK_CANCEL}      accessibility_id=passphrase_acknowledge_bottom_sheet_cancel
+${ACC_PASSPHRASE_ACK_ROW0}        accessibility_id=passphrase_acknowledge_bottom_sheet_row_0
+${ACC_PASSPHRASE_ACK_ROW1}        accessibility_id=passphrase_acknowledge_bottom_sheet_row_1
+${ACC_PASSPHRASE_ACK_ROW2}        accessibility_id=passphrase_acknowledge_bottom_sheet_row_2
+${ACC_PASSPHRASE_ACK_ROW3}        accessibility_id=passphrase_acknowledge_bottom_sheet_row_3
+${ACC_PASSPHRASE_GRID}            accessibility_id=view_passphrase_bottom_sheet_grid
+${ACC_PASSPHRASE_SHEET}           accessibility_id=view_passphrase_bottom_sheet
+${ACC_RENAME_NEW_NAME}            E2E Renamed
+${ACC_REMOVE_CONTINUE_LABEL}      xpath=//*[@name='Yes, continue' or @label='Yes, continue']
+${ACC_REMOVE_CANCEL_LABEL}        xpath=//*[@name='No, keep account' or @label='No, keep account' or @name='Cancel' or @label='Cancel']
 
 # --- Receive QR (shared with send/receive) ---
 ${ACC_RECEIVE_COPY_ADDRESS}       accessibility_id=receive_copy_address_button
