@@ -33,3 +33,9 @@ TX-04 Notifications Center Opens
     [Documentation]    Runs LAST on iOS: the Messages screen is a pushed screen and popping it back is
     ...                less reliable on iOS, so keeping it last prevents any cascade into other cases.
     Verify Notifications Center Opens
+
+TX-D1 Transaction Detail Opens From History
+    [Tags]    regression    needs-tx-testids    needs-funded-account    ExcludeFromCI
+    [Documentation]    PERA-4686 + funded: tap a transaction_row_* -> transaction detail screen.
+    ...                Needs the build (row testID) AND a funded account with history (iOS import walled).
+    Open First Transaction Detail

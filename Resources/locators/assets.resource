@@ -21,3 +21,12 @@ ${AST_OPT_IN_COPY_ID}             accessibility_id=opt_in_copy_id
 ${AST_ASSET_DETAILS_SCREEN}       accessibility_id=asset_details_screen
 ${AST_ALGO_ROW}                   xpath=//*[contains(@name,'Algo') or contains(@label,'Algo')]
 ${AST_BOTTOM_SHEET_BACKDROP}      xpath=//*[@label='Bottom sheet backdrop' or @name='Bottom sheet backdrop']
+
+# --- Manage sheet + sort/filter/remove (PERA-4686 manage button + existing inner testIDs; iOS accessibility_id) ---
+${AST_MANAGE_BUTTON}          accessibility_id=manage_assets_button
+${AST_MANAGE_SORT}            accessibility_id=manage_assets_sort
+${AST_MANAGE_FILTER}          accessibility_id=manage_assets_filter
+${AST_MANAGE_REMOVE}          accessibility_id=manage_assets_remove
+${AST_SORT_OPTION_ANY}        xpath=//*[starts-with(@name,'asset_sort_option_') or starts-with(@label,'asset_sort_option_')]
+${AST_FILTER_HIDE_ZERO}       accessibility_id=asset_filter_hide_zero_balance
+${AST_REMOVE_ASSETS_SCREEN}   accessibility_id=remove_assets_screen
