@@ -30,6 +30,10 @@ ${IOS_TX_DETAIL_FROM}      accessibility_id=transaction_detail_from
 ${IOS_TX_DETAIL_TO}        accessibility_id=transaction_detail_to
 ${IOS_TX_DETAIL_FEE}       accessibility_id=transaction_detail_fee
 ${IOS_BUNDLE_ID}           com.algorandllc.perarn.staging
+# NFTs / collectibles (KQB4 is opted into 3 testnet NFTs: Drizzy, PakTani@arc3, Algo Pixelboard).
+${IOS_NFT_TAB}             accessibility_id=tab_nfts
+${IOS_COLLECTIBLE_ROW_ANY}    xpath=//*[starts-with(@name,'collectible_row_') or starts-with(@label,'collectible_row_')]
+${IOS_COLLECTIBLE_DETAIL}     accessibility_id=collectible_detail_screen
 
 *** Keywords ***
 Reach Funded Watch Account

@@ -76,6 +76,17 @@ TX-D2 Payment Transaction Detail Shows Fields
     Page Should Contain Element    ${IOS_TX_DETAIL_FEE}
     Capture Page Screenshot
 
+NFT-D1 Collectible Detail Opens From NFTs Tab
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Documentation]    Funded (watch KQB4): NFTs tab -> tap a collectible_row_* -> collectible_detail_screen.
+    ...                KQB4 is opted into 3 testnet NFTs (Drizzy, PakTani@arc3, Algo Pixelboard). Read-only.
+    Wait Until Element Is Visible    ${IOS_NFT_TAB}    timeout=40s
+    Click Element    ${IOS_NFT_TAB}
+    Wait Until Page Contains Element    ${IOS_COLLECTIBLE_ROW_ANY}    timeout=30s
+    Click Element    ${IOS_COLLECTIBLE_ROW_ANY}
+    Wait Until Page Contains Element    ${IOS_COLLECTIBLE_DETAIL}    timeout=25s
+    Capture Page Screenshot
+
 TX-D3 Funded History Shows Real Transaction Rows
     [Tags]    regression    testnet-exec    ExcludeFromCI    wip
     [Documentation]    Funded (watch KQB4): the History tab renders real transaction_row_* rows (>=2)
