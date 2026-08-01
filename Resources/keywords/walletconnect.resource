@@ -90,6 +90,55 @@ Harness Should Be Connected
     ${r}=    Run    curl -s ${WC_HARNESS}/status
     Should Contain    ${r}    "connected":true
 
+Connect Then Open Sign Request
+    [Documentation]    Shared setup for WC-03/04 (iOS): approve a session, dismiss the success sheet,
+    ...                then have the dApp (harness) send an algo_signTxn so the signing sheet appears.
+    Approve WC Session
+    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Sleep    1s
+    # dApp sends ONE algo_signTxn (self, amount-0, on the wallet's active network); settle, then wait
+    # for the signing sheet. (Re-sending queues duplicate requests and suppresses the sheet.)
+    Run    curl -s -X POST -d 'mainnet' ${WC_HARNESS}/sign
+    Sleep    3s
+    Wait Until Page Contains Element    ${WC_SIGN_SHEET_ANY}    timeout=45s
+    Capture Page Screenshot
+
+Reject Sign Request
+    [Documentation]    WC-03: dApp requests a signature -> signing sheet -> Reject -> the signing sheet
+    ...                dismisses (WC v1 doesn't reliably relay a rejection back, so assert wallet-side).
+    ...                No chain write (the txn is a self amount-0 payment, never submitted).
+    Connect Then Open Sign Request
+    Click Element    ${WC_SIGN_REJECT}
+    Wait Until Page Does Not Contain Element    ${WC_SIGN_SHEET_ANY}    timeout=25s
+    Capture Page Screenshot
+
+Approve Sign Request
+    [Documentation]    WC-04: dApp requests a signature -> signing sheet -> slide-to-sign -> the wallet
+    ...                signs and returns the signature to the dApp (harness). Signing only, never
+    ...                submitted; self amount-0 payment -> no transfer, no on-chain send.
+    Connect Then Open Sign Request
+    Drag WC Sign Slide
+    Wait Until Keyword Succeeds    25s    2s    Harness Sign Done
+    Capture Page Screenshot
+
+Drag WC Sign Slide
+    [Documentation]    Drag the PWSlideToConfirm thumb left -> right (a tap does nothing).
+    ${loc}=    Get Element Location    ${WC_SIGN_SLIDE}
+    ${size}=   Get Element Size    ${WC_SIGN_SLIDE}
+    ${y}=      Evaluate    int(${loc}[y] + ${size}[height] / 2)
+    ${x1}=     Evaluate    int(${loc}[x] + ${size}[width] * 0.10)
+    ${x2}=     Evaluate    int(${loc}[x] + ${size}[width] * 0.95)
+    Swipe    start_x=${x1}    start_y=${y}    end_x=${x2}    end_y=${y}    duration=1500
+
+Harness Sign Rejected
+    ${r}=    Run    curl -s ${WC_HARNESS}/sign-result
+    Should Contain    ${r}    "rejected":true
+
+Harness Sign Done
+    ${r}=    Run    curl -s ${WC_HARNESS}/sign-result
+    Should Contain    ${r}    "done":true
+    Should Contain    ${r}    "rejected":false
+
 Reset WC State
     [Documentation]    Test teardown: WC-01 leaves the success sheet up + an active session, which
     ...                blocks the next test's fresh approval sheet. iOS has no back key, so terminate +
