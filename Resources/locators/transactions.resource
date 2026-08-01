@@ -11,7 +11,7 @@ ${TX_MORE_BUTTON}             accessibility_id=more_button
 # iOS material-top tabs expose a DOUBLED aggregated label ("History, History" — active+inactive
 # layer text, like the bottom PWTabBar), so match with contains, not exact.
 ${TX_OVERVIEW_TAB}            xpath=//*[contains(@name,'Overview') or contains(@label,'Overview')]
-${TX_NFTS_TAB}                xpath=//*[contains(@name,'NFTs') or contains(@label,'NFTs')]
+${TX_NFTS_TAB}                accessibility_id=tab_nfts
 ${TX_HISTORY_TAB}             accessibility_id=tab_history
 ${TX_HISTORY_EMPTY_TEXT}      xpath=//*[contains(@name,'No transactions found') or contains(@label,'No transactions found')]
 # NFT tab empty state — body "Welcome to your NFT Gallery! ..." (distinctive; title is just "NFTs").
