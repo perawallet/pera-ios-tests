@@ -9,7 +9,7 @@ Library           AppiumLibrary
 ${AST_ACCOUNT_SELECTION_BUTTON}   accessibility_id=account_selection_button
 ${AST_MORE_BUTTON}                accessibility_id=more_button
 # Add-asset "+" button — no testID; carries the visible label "Add Asset".
-${AST_ADD_ASSET_BUTTON}           xpath=//*[@name='Add Asset' or @label='Add Asset']
+${AST_ADD_ASSET_BUTTON}           accessibility_id=add_asset_button
 ${AST_SEARCH_INPUT}               accessibility_id=searchable-list-search-input
 # Add-asset result rows have no testID -> match the USDC result cell by its name/label.
 ${AST_USDC_RESULT}                xpath=//*[contains(@name,'USDC') or contains(@label,'USDC') or contains(@name,'USD Coin') or contains(@label,'USD Coin')]
