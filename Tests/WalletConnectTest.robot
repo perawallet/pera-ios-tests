@@ -5,8 +5,11 @@ Documentation     WalletConnect (v1) session flows — iOS. Mirrors the Android 
 ...               (mobile: deepLink, bundleId=com.algorandllc.perarn.staging) and drives the native
 ...               ConnectionView approval sheet via the PERA-4740/4741 testIDs.
 ...
-...               WC-01 approve + WC-02 reject are fund-free (a created wallet is enough). Sign-request
-...               cases (WC-03/04) mirror Android and are added once the /sign path is validated on iOS.
+...               WC-01 approve + WC-02 reject are fund-free (a created wallet is enough) and PASS.
+...               WC-03 sign-reject + WC-04 sign-approve are ported (parity with Android) but wip: the
+...               harness reliably SENDS the algo_signTxn (requested:true) yet the wallet's signing
+...               sheet renders only intermittently on BrowserStack (same ~1/7 app/bridge-side WC-v1
+...               delivery flakiness as Android — NOT a test/build issue; confirmed on the clean build).
 ...
 ...               VALIDATED 2026-08-01 — WC-01 approve + WC-02 reject PASS on device (BrowserStack).
 ...               The earlier "mobile:deepLink can't foreground a resigned IPA" finding was actually
@@ -31,6 +34,14 @@ WC-01 Approve Session From dApp
 WC-02 Reject Session From dApp
     [Tags]    regression    walletconnect    ExcludeFromCI
     Reject WC Session
+
+WC-03 Reject Transaction Sign Request
+    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    Reject Sign Request
+
+WC-04 Approve Transaction Sign Request
+    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    Approve Sign Request
 
 *** Keywords ***
 WC Suite Setup
