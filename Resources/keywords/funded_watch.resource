@@ -16,27 +16,31 @@ ${IOS_HOME_TAB}           xpath=//XCUIElementTypeButton[@name="Home"]
 # Funded read-only locators (testID -> accessibility_id on iOS).
 ${IOS_ACC_PORTFOLIO}         accessibility_id=account_portfolio
 ${IOS_ACC_PORTFOLIO_VALUE}   accessibility_id=portfolio_primary_value
+# ALGO holding row (asset id 0) — present only when the account holds ALGO (funded signal).
+${IOS_ALGO_ROW}             accessibility_id=asset_row_0
+${IOS_ASSET_DETAILS_SCREEN}    accessibility_id=asset_details_screen
+# History tab — the account-detail material-top tab exposes a stable testID (tab_history).
+${IOS_HISTORY_TAB}         accessibility_id=tab_history
+${IOS_TX_ROW_ANY}          xpath=//*[starts-with(@name,'transaction_row_') or starts-with(@label,'transaction_row_')]
+${IOS_TX_ROW_0}            accessibility_id=transaction_row_0
+${IOS_TX_ROW_1}            accessibility_id=transaction_row_1
+${IOS_TX_DETAILS_SCREEN}   accessibility_id=transaction_details_screen
+${IOS_TX_DETAIL_AMOUNT}    accessibility_id=transaction_detail_amount
+${IOS_TX_DETAIL_FROM}      accessibility_id=transaction_detail_from
+${IOS_TX_DETAIL_TO}        accessibility_id=transaction_detail_to
+${IOS_TX_DETAIL_FEE}       accessibility_id=transaction_detail_fee
+${IOS_BUNDLE_ID}           com.algorandllc.perarn.staging
 
 *** Keywords ***
 Reach Funded Watch Account
-    [Documentation]    Create a throwaway wallet (to enter the app), switch to Testnet, add a watch
-    ...                account of KQB4, and select it so the overview shows KQB4's funded testnet data.
+    [Documentation]    Create a throwaway wallet (via the proven Open Test Application flow) to enter
+    ...                the app, switch to Testnet, add a watch account of KQB4, and select it so the
+    ...                overview shows KQB4's funded testnet data.
     Set Suite Variable    ${WATCH_ACCOUNT_ADDRESS}    ${KQB4_WATCH_ADDRESS}
-    Open Test Application For Onboarding
-    Create Throwaway Wallet
+    Open Test Application
     Switch To Testnet Via Menu
     Add KQB4 Watch Account
     Select KQB4 Watch Account
-
-Create Throwaway Wallet
-    Wait Until Element Is Visible    ${CREATE_ACCOUNT_BUTTON}    timeout=45s
-    Click Element    ${CREATE_ACCOUNT_BUTTON}
-    Handle Terms Gate If Present
-    Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
-    Click Element    ${FINISH_BUTTON}
-    Run Keyword And Ignore Error    Dismiss Notification Prompt If Present
-    Run Keyword And Ignore Error    Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Switch To Testnet Via Menu
     [Documentation]    Menu -> Settings -> Developer -> Node -> Testnet, then back to the account home.
@@ -52,8 +56,13 @@ Switch To Testnet Via Menu
     Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
     Click Element    ${TESTNET_OPTION}
     Sleep    2s
-    # Back to the account home (Home tab; tolerant of it being off-screen mid-settings).
-    Run Keyword And Ignore Error    Click Element    ${IOS_HOME_TAB}
+    # Settings is a pushed screen that HIDES the tab bar (no Home tab to tap), so relaunch to get a
+    # clean home — the Testnet node setting persists across the relaunch.
+    Terminate Application    com.algorandllc.perarn.staging
+    Sleep    2s
+    Activate Application    com.algorandllc.perarn.staging
+    Sleep    3s
+    Run Keyword And Ignore Error    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Add KQB4 Watch Account
@@ -74,4 +83,15 @@ Select KQB4 Watch Account
     Run Keyword And Ignore Error    Click Element    xpath=//*[contains(@name,'KQB4') or contains(@label,'KQB4')]
     Sleep    2s
     Run Keyword And Ignore Error    Click Element    ${IOS_HOME_TAB}
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+
+Return To Funded Overview
+    [Documentation]    Test teardown for the shared funded session: relaunch to a clean KQB4 overview
+    ...                (the watch account + Testnet setting + last-selected account all persist). More
+    ...                reliable than back-navigation across pushed detail/history screens on iOS.
+    Terminate Application    ${IOS_BUNDLE_ID}
+    Sleep    2s
+    Activate Application    ${IOS_BUNDLE_ID}
+    Sleep    3s
+    Run Keyword And Ignore Error    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
