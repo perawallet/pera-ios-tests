@@ -13,15 +13,14 @@ Resource            ../keywords/common.resource
 *** Keywords ***
 Return To Account Home
     [Documentation]    Test teardown — deterministic navigation back to Home (NO relaunch). Clear a
-    ...                stray PIN prompt, dismiss any bottom sheet (backdrop), and if not on Home yet
+    ...                stray PIN prompt, dismiss every open bottom sheet, and if not on Home yet
     ...                tap the Home tab to return from the Menu/Settings tab. Never taps a
     ...                remove-confirm — dismissal is backdrop-only.
     ${pin}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_PIN_NOT_NOW}
     Run Keyword If    ${pin}    Run Keyword And Ignore Error    Click Element    ${ACC_PIN_NOT_NOW}
     # A remove/backup confirm sub-view (from ACC-R1) blocks the backdrop; cancel it first.
     Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CANCEL_LABEL}
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
-    Sleep    1s
+    Peel Open Bottom Sheets
     ${home}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_MORE_BUTTON}
     Return From Keyword If    ${home}
     # A pushed screen (Settings) hides the tab bar -> pop it with the iOS left-edge back swipe first.
@@ -34,6 +33,21 @@ Return To Account Home
     Run Keyword If    ${home_tab2}    Run Keyword And Ignore Error    Click Element    ${ACC_HOME_TAB}
     Sleep    1s
     Run Keyword And Ignore Error    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=10s
+
+Peel Open Bottom Sheets
+    [Documentation]    Dismiss every stacked bottom sheet, keyed on the backdrop being GONE.
+    ...
+    ...                Presence of Home controls does NOT mean the sheet closed, so the old single
+    ...                backdrop tap plus a more_button check returned "already Home" with a sheet
+    ...                still up and the next tap landed on the backdrop. ACC-R3 stacks two layers
+    ...                (options -> passphrase), so one tap can never be enough.
+    FOR    ${i}    IN RANGE    4
+        ${open}=    Run Keyword And Return Status
+        ...    Page Should Contain Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+        IF    not ${open}    BREAK
+        Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+        Sleep    1s
+    END
 
 Verify Account Detail Screen
     [Documentation]    ACC-01: the account detail (Home) renders with the account selector + action
@@ -202,6 +216,9 @@ View Passphrase Reveal
     Click Element    ${ACC_PASSPHRASE_ACK_REVEAL}
     Wait Until Page Contains Element    ${ACC_PASSPHRASE_GRID}    timeout=20s
     Capture Page Screenshot
+    # Self-close like every other sheet case in this suite; this one stacks two layers, and
+    # leaving them up is what sank ACC-P2-1 and ACC-P2-2.
+    Peel Open Bottom Sheets
 
 Add Account To Wallet
     [Documentation]    Phase-2 helper (iOS): create a new account inside the current wallet via the
