@@ -27,7 +27,7 @@ Return To Account Home
     # A pushed screen (Settings) hides the tab bar -> pop it with the iOS left-edge back swipe first.
     ${home_tab}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_HOME_TAB}
     IF    not ${home_tab}
-        Run Keyword And Ignore Error    Swipe    start_x=2    start_y=400    end_x=352    end_y=800    duration=400
+        Run Keyword And Ignore Error    Swipe    start_x=2    start_y=400    end_x=350    end_y=400    duration=400
         Sleep    1s
     END
     ${home_tab2}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_HOME_TAB}
@@ -69,6 +69,12 @@ Menu Navigates To Settings
 
 Open Account Switcher
     [Documentation]    Tap the top-left account selector to open the account menu bottom sheet.
+    ...                Idempotent: an earlier case whose backdrop dismissal was swallowed can leave
+    ...                the switcher open, and tapping the selector again then stacks a SECOND sheet —
+    ...                after which one close still leaves one open and the close assertion fails.
+    ${already_open}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${ACC_MENU_ADD_BUTTON}
+    Return From Keyword If    ${already_open}
     Wait Until Page Contains Element    ${ACC_SELECTION_BUTTON}    timeout=30s
     Click Element    ${ACC_SELECTION_BUTTON}
     Wait Until Page Contains Element    ${ACC_MENU_ADD_BUTTON}    timeout=15s
