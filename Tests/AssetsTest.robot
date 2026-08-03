@@ -4,9 +4,10 @@ Documentation     Assets — iOS. Mirrors the Android assets suite. Fund-indepen
 ...               a real opt-in needs ~0.1 ALGO MBR). One freshly created (ALGO-only) wallet covers
 ...               everything here.
 ...
-...               NOTE: the account-list "Manage" button (sort/filter/remove) is icon-only with no
-...               testID, and asset-detail needs a funded account (0-balance shows a deposit empty
-...               state) — staged under needs-assets-testids / needs-funded-account (see memory).
+...               NOTE: AST-M1..M4 (manage sheet / sort / filter / remove-assets screen) are validated
+...               on device and ACTIVE (the manage_assets_* / asset_sort_* / asset_filter_* testIDs are
+...               in main). Asset-detail needs a funded account (0-balance shows a deposit empty state)
+...               so AST-03 stays needs-funded-account.
 Library           AppiumLibrary
 Resource          ../Resources/keywords/common.resource
 Resource          ../Resources/keywords/assets.resource
@@ -32,18 +33,18 @@ AST-03 Asset Detail Opens For ALGO
     Open ALGO Asset Detail
 
 AST-M1 Manage Assets Sheet Opens
-    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    [Tags]    regression
     [Documentation]    PERA-4686: staged until a build carries manage_assets_button.
     Open Manage Assets Sheet
 
 AST-M2 Asset Sort Options Render
-    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    [Tags]    regression
     Verify Asset Sort Options
 
 AST-M3 Asset Filter Options Render
-    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    [Tags]    regression
     Verify Asset Filter Options
 
 AST-M4 Remove Assets Screen Opens
-    [Tags]    regression    needs-assets-testids    ExcludeFromCI
+    [Tags]    regression
     Open Remove Assets Screen
