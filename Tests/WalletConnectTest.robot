@@ -6,10 +6,13 @@ Documentation     WalletConnect (v1) session flows — iOS. Mirrors the Android 
 ...               ConnectionView approval sheet via the PERA-4740/4741 testIDs.
 ...
 ...               WC-01 approve + WC-02 reject are fund-free (a created wallet is enough) and PASS.
-...               WC-03 sign-reject + WC-04 sign-approve are ported (parity with Android) but wip: the
-...               harness reliably SENDS the algo_signTxn (requested:true) yet the wallet's signing
-...               sheet renders only intermittently on BrowserStack (same ~1/7 app/bridge-side WC-v1
-...               delivery flakiness as Android — NOT a test/build issue; confirmed on the clean build).
+...               WC-03 sign-reject + WC-04 sign-approve are ported (parity with Android) but the signing
+...               sheet renders only ~1/7 on BrowserStack. RESOLVED 2026-08-03 as NOT AN APP BUG: manual
+...               on-device testing (Pera Connect demo dApp, immediate + idle, many attempts) shows the
+...               Review-Transactions / Slide-To-Confirm sheet renders reliably every time. The ~1/7 is a
+...               BrowserStack automation-env artifact (Appium a11y polling doesn't keep the app's WC-v1
+...               socket warm; a socket-warmth probe didn't help either). Kept ExcludeFromCI as
+...               automation-env-limited — NOT chasing an app fix. See WC_SIGN_SHEET_TICKET.md.
 ...
 ...               VALIDATED 2026-08-01 — WC-01 approve + WC-02 reject PASS on device (BrowserStack).
 ...               The earlier "mobile:deepLink can't foreground a resigned IPA" finding was actually
@@ -36,11 +39,15 @@ WC-02 Reject Session From dApp
     Reject WC Session
 
 WC-03 Reject Transaction Sign Request
-    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    [Documentation]    NOT-A-BUG (2026-08-03): sheet renders reliably in manual on-device testing; the
+    ...                ~1/7 render on BrowserStack is an automation-env artifact. env-limited, not wip.
+    [Tags]    regression    walletconnect    ExcludeFromCI    env-limited
     Reject Sign Request
 
 WC-04 Approve Transaction Sign Request
-    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    [Documentation]    NOT-A-BUG (2026-08-03): sheet renders reliably in manual on-device testing; the
+    ...                ~1/7 render on BrowserStack is an automation-env artifact. env-limited, not wip.
+    [Tags]    regression    walletconnect    ExcludeFromCI    env-limited
     Approve Sign Request
 
 WC-05 Active Session Appears In Settings List And Disconnects
