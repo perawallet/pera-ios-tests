@@ -92,6 +92,36 @@ Verify Asset Filter Options
     Capture Page Screenshot
     Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
 
+Apply Asset Sort
+    [Documentation]    AST-P2-1 (iOS): manage -> sort -> pick option -> Apply (asset_sort_apply_button);
+    ...                the sheet closes and the account overview (manage button) is back. Asserts the
+    ...                manage button (overview header), not an ALGO row (fresh iOS wallet = deposit empty).
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
+    Click Element    ${AST_MANAGE_SORT}
+    Wait Until Page Contains Element    ${AST_SORT_OPTION_ANY}    timeout=15s
+    Click Element    ${AST_SORT_OPTION_ANY}
+    Wait Until Page Contains Element    ${AST_SORT_APPLY_BUTTON}    timeout=10s
+    Click Element    ${AST_SORT_APPLY_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=20s
+    Capture Page Screenshot
+
+Apply Asset Filter
+    [Documentation]    AST-P2-2 (iOS): manage -> filter -> toggle 'display NFTs' -> Apply
+    ...                (asset_filter_apply_button); the sheet closes and the overview is back. Uses the
+    ...                display-NFTs toggle (not hide-zero) so a fresh 0-ALGO wallet still has chrome to assert.
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
+    Click Element    ${AST_MANAGE_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_FILTER}    timeout=15s
+    Click Element    ${AST_MANAGE_FILTER}
+    Wait Until Page Contains Element    ${AST_FILTER_DISPLAY_NFTS}    timeout=15s
+    Click Element    ${AST_FILTER_DISPLAY_NFTS}
+    Wait Until Page Contains Element    ${AST_FILTER_APPLY_BUTTON}    timeout=10s
+    Click Element    ${AST_FILTER_APPLY_BUTTON}
+    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=20s
+    Capture Page Screenshot
+
 Open Remove Assets Screen
     [Documentation]    PERA-4686 (iOS): manage -> remove -> Remove Assets screen (empty state on a
     ...                fresh wallet). Popped via the iOS left-edge back swipe (offset-based).

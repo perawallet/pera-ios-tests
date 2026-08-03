@@ -194,3 +194,74 @@ View Passphrase Reveal
     Click Element    ${ACC_PASSPHRASE_ACK_REVEAL}
     Wait Until Page Contains Element    ${ACC_PASSPHRASE_GRID}    timeout=20s
     Capture Page Screenshot
+
+Add Account To Wallet
+    [Documentation]    Phase-2 helper (iOS): create a new account inside the current wallet via the
+    ...                switcher '+' (fund-free). The new account becomes active on Home.
+    Open Account Switcher
+    Click Element    ${ACC_MENU_ADD_BUTTON}
+    Wait Until Page Contains Element    ${ACC_ADD_ADD_BUTTON}    timeout=20s
+    Click Element    ${ACC_ADD_ADD_BUTTON}
+    Wait Until Page Contains Element    ${ACC_NAME_FINISH_BUTTON}    timeout=60s
+    Click Element    ${ACC_NAME_FINISH_BUTTON}
+    # Settle: dismiss the PIN prompt if it appears, then wait for Home. iOS sometimes leaves a
+    # post-create sheet/prompt covering the account selector, so if Home doesn't surface, relaunch
+    # to a guaranteed clean Home (the created account persists) — the repo's standard iOS recovery.
+    Run Keyword And Ignore Error    Click Element    accessibility_id=pin_security_prompt_dont_ask_button
+    Run Keyword And Ignore Error    Click Element    accessibility_id=pin_security_prompt_not_now_button
+    ${home}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${ACC_SELECTION_BUTTON}    timeout=30s
+    IF    not ${home}
+        Run Keyword And Ignore Error    Terminate Application    com.algorandllc.perarn.staging
+        Sleep    2s
+        Run Keyword And Ignore Error    Activate Application    com.algorandllc.perarn.staging
+        Run Keyword And Ignore Error    Click Element    accessibility_id=pin_security_prompt_dont_ask_button
+        Wait Until Page Contains Element    ${ACC_SELECTION_BUTTON}    timeout=45s
+    END
+
+Count Switcher Rows
+    [Documentation]    Open the switcher and return the count of testID'd per-account rows
+    ...                (account_switcher_row_<address>).
+    Open Account Switcher
+    ${rows}=    Get WebElements    ${ACC_SWITCHER_ROW_ANY}
+    ${n}=    Get Length    ${rows}
+    RETURN    ${n}
+
+Switch Account Via Switcher Row
+    [Documentation]    ACC-P2-1 (iOS): add a 2nd account, open the switcher, assert 2+ per-account rows
+    ...                (account_switcher_row_<address>), tap one to select it, and confirm the account
+    ...                home returns. Fund-free, non-destructive.
+    Add Account To Wallet
+    Open Account Switcher
+    ${rows}=    Get WebElements    ${ACC_SWITCHER_ROW_ANY}
+    ${n}=    Get Length    ${rows}
+    Should Be True    ${n} >= 2    Expected 2+ switcher rows, found ${n}
+    Capture Page Screenshot
+    Click Element    ${ACC_SWITCHER_ROW_ANY}
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=20s
+    Capture Page Screenshot
+
+Remove Account Executes
+    [Documentation]    ACC-P2-2 (iOS): add an account first (so a real removal never wipes the wallet),
+    ...                then remove the active account for real: more -> account_option_remove-account ->
+    ...                backup-warning Continue (remove_account_backup_continue_button) ->
+    ...                remove_account_confirm_button. Verify the switcher row count drops by one.
+    Add Account To Wallet
+    ${before}=    Count Switcher Rows
+    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    Sleep    1s
+    Open Account Options Panel
+    Scroll Options Sheet Until Visible    ${ACC_OPT_REMOVE}
+    Click Element    ${ACC_OPT_REMOVE}
+    ${warn}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${ACC_REMOVE_BACKUP_CONTINUE}    timeout=8s
+    IF    ${warn}
+        Click Element    ${ACC_REMOVE_BACKUP_CONTINUE}
+    END
+    Wait Until Page Contains Element    ${ACC_REMOVE_CONFIRM_BUTTON}    timeout=15s
+    Click Element    ${ACC_REMOVE_CONFIRM_BUTTON}
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=30s
+    ${after}=    Count Switcher Rows
+    Should Be True    ${after} == ${before} - 1    Removal did not drop the account count (${before} -> ${after})
+    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    Capture Page Screenshot

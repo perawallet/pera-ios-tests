@@ -46,6 +46,13 @@ ${ACC_PASSPHRASE_SHEET}           accessibility_id=view_passphrase_bottom_sheet
 ${ACC_RENAME_NEW_NAME}            E2E Renamed
 ${ACC_REMOVE_CONTINUE_LABEL}      xpath=//*[@name='Yes, continue' or @label='Yes, continue']
 ${ACC_REMOVE_CANCEL_LABEL}        xpath=//*[@name='No, keep account' or @label='No, keep account' or @name='Cancel' or @label='Cancel']
+# --- Phase-2 (PERA-4686) NEW testIDs: switcher-row select + remove-execute + add-account create ---
+${ACC_SWITCHER_ROW_ANY}           xpath=//*[starts-with(@name,'account_switcher_row_') or starts-with(@label,'account_switcher_row_')]
+${ACC_REMOVE_CANCEL_BUTTON}       accessibility_id=remove_account_cancel_button
+${ACC_REMOVE_BACKUP_CONTINUE}     accessibility_id=remove_account_backup_continue_button
+${ACC_REMOVE_BACKUP_CANCEL}       accessibility_id=remove_account_backup_cancel_button
+${ACC_ADD_ADD_BUTTON}             accessibility_id=add_account_add_button
+${ACC_NAME_FINISH_BUTTON}         accessibility_id=name_account_finish_button
 
 # --- Receive QR (shared with send/receive) ---
 ${ACC_RECEIVE_COPY_ADDRESS}       accessibility_id=receive_copy_address_button
