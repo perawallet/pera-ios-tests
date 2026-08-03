@@ -29,4 +29,13 @@ ${AST_MANAGE_FILTER}          accessibility_id=manage_assets_filter
 ${AST_MANAGE_REMOVE}          accessibility_id=manage_assets_remove
 ${AST_SORT_OPTION_ANY}        xpath=//*[starts-with(@name,'asset_sort_option_') or starts-with(@label,'asset_sort_option_')]
 ${AST_FILTER_HIDE_ZERO}       accessibility_id=asset_filter_hide_zero_balance
+${AST_FILTER_DISPLAY_NFTS}    accessibility_id=asset_filter_display_nfts
 ${AST_REMOVE_ASSETS_SCREEN}   accessibility_id=remove_assets_screen
+# --- Phase-2 (PERA-4686) NEW testIDs: sort/filter Apply + asset-detail action buttons + select-all ---
+${AST_SORT_APPLY_BUTTON}      accessibility_id=asset_sort_apply_button
+${AST_FILTER_APPLY_BUTTON}    accessibility_id=asset_filter_apply_button
+${AST_SELECT_ALL_BUTTON}      accessibility_id=remove_assets_select_all_button
+${AST_DETAIL_SWAP_BUTTON}     accessibility_id=asset_detail_swap_button
+${AST_DETAIL_SEND_BUTTON}     accessibility_id=asset_detail_send_button
+${AST_DETAIL_RECEIVE_BUTTON}  accessibility_id=asset_detail_receive_button
+${AST_DETAIL_COPY_BUTTON}     accessibility_id=asset_detail_copy_address_button

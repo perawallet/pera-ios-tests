@@ -48,3 +48,15 @@ AST-M3 Asset Filter Options Render
 AST-M4 Remove Assets Screen Opens
     [Tags]    regression
     Open Remove Assets Screen
+
+AST-P2-1 Apply Asset Sort
+    [Tags]    regression    needs-assets-p2-testids    ExcludeFromCI
+    [Documentation]    PERA-4686 Phase-2: manage -> sort -> pick option -> Apply
+    ...                (asset_sort_apply_button) -> back on the account overview. Needs the Phase-2 build.
+    Apply Asset Sort
+
+AST-P2-2 Apply Asset Filter
+    [Tags]    regression    needs-assets-p2-testids    ExcludeFromCI
+    [Documentation]    PERA-4686 Phase-2: manage -> filter -> toggle -> Apply
+    ...                (asset_filter_apply_button) -> back on the account overview. Needs the Phase-2 build.
+    Apply Asset Filter
