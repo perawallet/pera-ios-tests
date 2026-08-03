@@ -1,4 +1,5 @@
 import os
+from urllib.parse import quote
 
 BROWSERSTACK_USERNAME = os.getenv('BROWSERSTACK_USERNAME')
 BROWSERSTACK_ACCESS_KEY = os.getenv('BROWSERSTACK_ACCESS_KEY')
@@ -18,3 +19,28 @@ WDA_BUNDLE_ID = os.getenv(
     "com.algorandllc.WebDriverAgentRunner",
 )
 IOS_APP_PATH = os.getenv("IOS_APP_PATH", "")
+
+# Simulators need none of the real-device signing caps (xcodeOrgId / a re-signed
+# WebDriverAgent), and passing them makes XCUITest try to sign for a device.
+IOS_IS_SIMULATOR = os.getenv("IOS_IS_SIMULATOR", "0") not in ("0", "false", "False", "")
+
+# Expo development clients boot to their launcher, not the app, unless opened with
+# the Metro URL. Set EXPO_DEV_CLIENT_SCHEME (e.g. "exp+pera") to have the session
+# open that url via `simctl openurl` before attaching. Empty for release builds.
+EXPO_DEV_CLIENT_SCHEME = os.getenv("EXPO_DEV_CLIENT_SCHEME", "")
+EXPO_DEV_CLIENT_URL = (
+    f"{EXPO_DEV_CLIENT_SCHEME}://expo-development-client/"
+    f"?url={quote(EXPO_DEV_SERVER_URL, safe='')}"
+    if EXPO_DEV_CLIENT_SCHEME
+    else ""
+)
+EXPO_DEV_CLIENT_BOOT_WAIT = os.getenv("EXPO_DEV_CLIENT_BOOT_WAIT", "35s")
+# We open the dev client ourselves, so the session must attach rather than relaunch
+# it (which would drop the Metro url and land on the launcher).
+EXPO_AUTO_LAUNCH = not (EXPO_DEV_CLIENT_SCHEME and IOS_IS_SIMULATOR)
+
+# XCUITest truncates the accessibility tree at snapshotMaxDepth (default 50) and
+# the app's RN tree is deeper than that: on the account screen everything below the
+# header — the send/receive/swap/more panel and the asset list — collapsed into one
+# empty node, so locators failed on elements that were plainly on screen.
+IOS_SNAPSHOT_MAX_DEPTH = int(os.getenv("IOS_SNAPSHOT_MAX_DEPTH", "80"))

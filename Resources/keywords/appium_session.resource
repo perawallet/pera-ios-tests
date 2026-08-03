@@ -1,12 +1,35 @@
 *** Settings ***
-Library    AppiumLibrary
-Library    Process
-Variables    ../variables/config.py
+Library         AppiumLibrary
+Library         Process
+Variables       ../variables/config.py
+
 
 *** Keywords ***
 Launch iOS App Session
-    [Documentation]    Starts Appium against either a connected iPhone or BrowserStack.
-    IF    '${TEST_TARGET}' == 'local'
+    [Documentation]    Starts Appium against a simulator, a connected iPhone, or BrowserStack.
+    IF    '${TEST_TARGET}' != 'local'
+        Open Application    ${BROWSERSTACK_URL}
+        RETURN
+    END
+    Hide Dev Menu Fab
+    Launch Expo Dev Client At Metro
+    IF    ${IOS_IS_SIMULATOR}
+        # No signing caps on a simulator: xcodeOrgId / updatedWDABundleId make XCUITest
+        # try to re-sign WebDriverAgent for a device and the session never starts.
+        # autoLaunch=false so the dev client keeps the Metro url we just opened.
+        Open Application    ${APPIUM_SERVER_URL}
+        ...    platformName=iOS
+        ...    automationName=XCUITest
+        ...    udid=${IOS_DEVICE_UDID}
+        ...    bundleId=${IOS_BUNDLE_ID}
+        ...    autoLaunch=${EXPO_AUTO_LAUNCH}
+        ...    snapshotMaxDepth=${IOS_SNAPSHOT_MAX_DEPTH}
+        ...    wdaLaunchTimeout=${240000}
+        ...    wdaConnectionTimeout=${240000}
+        ...    newCommandTimeout=${300}
+        ...    noReset=${True}
+        ...    autoAcceptAlerts=${True}
+    ELSE
         Open Application    ${APPIUM_SERVER_URL}
         ...    platformName=iOS
         ...    automationName=XCUITest
@@ -16,16 +39,47 @@ Launch iOS App Session
         ...    xcodeSigningId=Apple Development
         ...    updatedWDABundleId=${WDA_BUNDLE_ID}
         ...    usePrebuiltWDA=${False}
+        ...    snapshotMaxDepth=${IOS_SNAPSHOT_MAX_DEPTH}
         ...    wdaLaunchTimeout=${240000}
         ...    wdaConnectionTimeout=${240000}
         ...    newCommandTimeout=${300}
         ...    noReset=${True}
         ...    autoAcceptAlerts=${True}
         ...    showXcodeLog=${True}
-        Prepare Expo Dev Client If Present
-    ELSE
-        Open Application    ${BROWSERSTACK_URL}
     END
+    Raise iOS Snapshot Depth
+    Prepare Expo Dev Client If Present
+
+Raise iOS Snapshot Depth
+    [Documentation]    Lifts XCUITest's accessibility-tree depth cap for this session.
+    ...
+    ...                snapshotMaxDepth defaults to 50 and the app's RN tree is deeper, so on the
+    ...                account screen everything below the header — the send/receive/swap/more panel
+    ...                and the asset list — collapsed into a single empty node and locators failed
+    ...                on elements that were plainly visible on screen.
+    ...
+    ...                It has to go through the settings endpoint: passing it as a capability is
+    ...                accepted and then ignored, and `mobile: setSettings` is not implemented by
+    ...                this driver, so POST it directly.
+    ${sid}=    Get Appium SessionId
+    ${body}=    Set Variable    {"settings":{"snapshotMaxDepth":${IOS_SNAPSHOT_MAX_DEPTH}}}
+    ${res}=    Run Process    curl    -s    -X    POST
+    ...    -H    Content-Type: application/json    -d    ${body}
+    ...    ${APPIUM_SERVER_URL}/session/${sid}/appium/settings    stderr=STDOUT
+    Log    snapshotMaxDepth -> ${IOS_SNAPSHOT_MAX_DEPTH}: ${res.stdout}
+
+Launch Expo Dev Client At Metro
+    [Documentation]    Opens the dev client on the Metro url before the session attaches, so it
+    ...                lands in the JS app rather than the launcher's project list. Simulator only
+    ...                (simctl); a physical device still uses the typed-URL path below.
+    ...                No-op unless EXPO_DEV_CLIENT_SCHEME is set.
+    IF    '${EXPO_DEV_CLIENT_SCHEME}' == '' or not ${IOS_IS_SIMULATOR}    RETURN
+    Run Process    xcrun    simctl    terminate    ${IOS_DEVICE_UDID}    ${IOS_BUNDLE_ID}
+    ...    stderr=STDOUT
+    Sleep    1s
+    Run Process    xcrun    simctl    openurl    ${IOS_DEVICE_UDID}    ${EXPO_DEV_CLIENT_URL}
+    ...    stderr=STDOUT
+    Sleep    ${EXPO_DEV_CLIENT_BOOT_WAIT}
 
 Prepare Expo Dev Client If Present
     [Documentation]    Local installs are often Expo development clients. Connect to Metro,
@@ -55,14 +109,34 @@ Dismiss Expo Dev Menu Overlay If Present
     Execute Script    mobile: tap    x=${x}    y=${y}
 
 Reset Local App To Welcome
-    [Documentation]    Reinstalls the signed app before fresh-state tests on a real device.
-    ...                BrowserStack remains controlled by its session capabilities.
-    IF    '${TEST_TARGET}' != 'local' or '${IOS_APP_PATH}' == ''
+    [Documentation]    Wipes app state before fresh-state tests. A simulator can be reset in place
+    ...                with `simctl uninstall`; a real device needs the signed build reinstalled,
+    ...                so it also needs IOS_APP_PATH. BrowserStack is controlled by its session
+    ...                capabilities and is left alone.
+    Return From Keyword If    '${TEST_TARGET}' != 'local'
+    IF    ${IOS_IS_SIMULATOR}
+        Run Process    xcrun    simctl    uninstall    ${IOS_DEVICE_UDID}    ${IOS_BUNDLE_ID}
+        ...    timeout=60s    stderr=STDOUT
+        Run Process    xcrun    simctl    install    ${IOS_DEVICE_UDID}    ${IOS_APP_PATH}
+        ...    timeout=120s    stderr=STDOUT
+        # The reinstall drops the dev-menu preferences, so re-apply them before the next launch.
+        Hide Dev Menu Fab
         RETURN
     END
+    Return From Keyword If    '${IOS_APP_PATH}' == ''
     Run Process    xcrun    devicectl    device    uninstall    app
     ...    --device    ${IOS_DEVICE_UDID}    ${IOS_BUNDLE_ID}
     ...    timeout=60s    stderr=STDOUT
     Run Process    xcrun    devicectl    device    install    app
     ...    --device    ${IOS_DEVICE_UDID}    ${IOS_APP_PATH}
     ...    timeout=120s    stderr=STDOUT
+
+Hide Dev Menu Fab
+    [Documentation]    Turns off expo-dev-menu's floating action button.
+    ...                It is an overlay window above the app; leaving it on both steals taps near
+    ...                the top-right header controls and adds a full-screen window to the
+    ...                accessibility tree. Simulator only — a real device has no defaults access.
+    Return From Keyword If    not ${IOS_IS_SIMULATOR}
+    Run Keyword And Ignore Error    Run Process    xcrun    simctl    spawn    ${IOS_DEVICE_UDID}
+    ...    defaults    write    ${IOS_BUNDLE_ID}    EXDevMenuShowFloatingActionButton    -bool
+    ...    false    stderr=STDOUT
