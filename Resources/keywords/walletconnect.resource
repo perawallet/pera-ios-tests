@@ -23,6 +23,20 @@ ${WC_CLOSE_TEXT}           xpath=//*[@name='Close' or @label='Close']
 ${WC_SIGN_REJECT}          accessibility_id=signing_reject_button
 ${WC_SIGN_SLIDE}           accessibility_id=signing-confirm-slide
 ${WC_SIGN_SHEET_ANY}       xpath=//*[@name='sign-request-view' or @name='signing_transaction_review' or @name='signing-confirm-slide' or @name='signing_reject_button' or @label='sign-request-view' or @label='signing-confirm-slide' or @label='signing_reject_button']
+# --- Settings -> WalletConnect session list (WC-05/06). On iOS a testID surfaces as the element's
+#     accessibilityIdentifier, so accessibility_id resolves each directly. Container PWScreens
+#     (wallet_connect_screen / _details_screen) are visible=false -> anchor on the row/buttons. ---
+${WC_MENU_TAB}             accessibility_id=tab_menu_button
+${WC_MENU_SETTINGS}        accessibility_id=menu_settings_button
+${WC_SETTINGS_ITEM}        accessibility_id=settings_item_walletconnect_sessions
+${WC_SESSION_ITEM}         accessibility_id=wallet_connect_session_item
+${WC_EMPTY_CONNECT}        accessibility_id=wallet_connect_connect_button
+${WC_CLEAR_ALL}           accessibility_id=wallet_connect_clear_all_button
+${WC_DETAILS_DELETE}      accessibility_id=wallet_connect_details_delete_button
+${WC_DETAILS_CONFIRM}     accessibility_id=wallet_connect_details_confirm_delete_button
+${WC_DETAILS_CANCEL}      accessibility_id=wallet_connect_details_cancel_button
+# The clear-all (delete all) confirm dialog is a native @rneui Dialog.Button with NO testID -> match label.
+${WC_DELETE_ALL_CONFIRM}  xpath=//*[@name='Delete' or @label='Delete']
 
 *** Keywords ***
 Start WC Harness
@@ -138,6 +152,62 @@ Harness Sign Done
     ${r}=    Run    curl -s ${WC_HARNESS}/sign-result
     Should Contain    ${r}    "done":true
     Should Contain    ${r}    "rejected":false
+
+Reach WC Settings List With Active Session
+    [Documentation]    WC-05/06 setup: approve a live WC session, dismiss the success sheet, then
+    ...                Menu -> Settings -> WalletConnect. With an active session the screen shows the
+    ...                session list (not the empty state), so assert the session row renders.
+    Approve WC Session
+    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Sleep    1s
+    Wait Until Page Contains Element    ${WC_MENU_TAB}    timeout=30s
+    Click Element    ${WC_MENU_TAB}
+    Wait Until Page Contains Element    ${WC_MENU_SETTINGS}    timeout=30s
+    Click Element    ${WC_MENU_SETTINGS}
+    Wait Until Page Contains Element    ${WC_SETTINGS_ITEM}    timeout=30s
+    Click Element    ${WC_SETTINGS_ITEM}
+    Wait Until Page Contains Element    ${WC_SESSION_ITEM}    timeout=30s
+    Capture Page Screenshot
+
+Open WC Session Details
+    [Documentation]    Tap the session row -> the WalletConnect session details screen (anchor on the
+    ...                accessible delete button; the details PWScreen container is visible=false).
+    Click Element    ${WC_SESSION_ITEM}
+    Wait Until Page Contains Element    ${WC_DETAILS_DELETE}    timeout=30s
+    Capture Page Screenshot
+
+Cancel WC Session Delete
+    [Documentation]    Open the delete confirmation dialog, then Cancel -> stays on the details screen
+    ...                with the session intact (delete button still present).
+    Click Element    ${WC_DETAILS_DELETE}
+    Wait Until Page Contains Element    ${WC_DETAILS_CANCEL}    timeout=20s
+    Click Element    ${WC_DETAILS_CANCEL}
+    Wait Until Page Contains Element    ${WC_DETAILS_DELETE}    timeout=20s
+    Capture Page Screenshot
+
+Disconnect WC Session From Details
+    [Documentation]    Delete -> confirm -> the session is removed and the list returns to the empty
+    ...                state (connect button shown, no session row). Leaves the wallet session-clean.
+    ...                The screen only pops back to the (now empty) list AFTER disconnect() resolves —
+    ...                a WC v1 bridge round-trip that is slow when the socket idled during navigation —
+    ...                so the empty-state wait is generous (90s), not a UI-render wait.
+    Click Element    ${WC_DETAILS_DELETE}
+    Wait Until Page Contains Element    ${WC_DETAILS_CONFIRM}    timeout=20s
+    Click Element    ${WC_DETAILS_CONFIRM}
+    Wait Until Page Contains Element    ${WC_EMPTY_CONNECT}    timeout=90s
+    Page Should Not Contain Element    ${WC_SESSION_ITEM}
+    Capture Page Screenshot
+
+Clear All WC Sessions
+    [Documentation]    From the populated list, Clear All -> confirm the delete-all dialog -> the list
+    ...                returns to the empty state. Leaves the wallet session-clean. deleteAllSessions()
+    ...                also does a per-session bridge disconnect, so the empty-state wait is generous.
+    Click Element    ${WC_CLEAR_ALL}
+    Wait Until Page Contains Element    ${WC_DELETE_ALL_CONFIRM}    timeout=20s
+    Click Element    ${WC_DELETE_ALL_CONFIRM}
+    Wait Until Page Contains Element    ${WC_EMPTY_CONNECT}    timeout=90s
+    Page Should Not Contain Element    ${WC_SESSION_ITEM}
+    Capture Page Screenshot
 
 Reset WC State
     [Documentation]    Test teardown: WC-01 leaves the success sheet up + an active session, which
