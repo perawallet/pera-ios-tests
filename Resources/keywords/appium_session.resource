@@ -5,12 +5,42 @@ Variables       ../variables/config.py
 
 
 *** Keywords ***
+Assert Simulator Can Reach Pera Api
+    [Documentation]    Fails the run up front when the Pera API hosts do not resolve.
+    ...
+    ...                A resolver that does not answer for these hosts leaves the app looking
+    ...                entirely healthy: it launches, every screen renders, and only the calls that
+    ...                need the chain fail — surfacing as a network error deep inside a test, or a
+    ...                panel that never leaves its loading state. That reads as a broken test rather
+    ...                than a broken environment, which is how the equivalent Android fault cost
+    ...                days on the multisig suites.
+    ...
+    ...                Resolved from THIS machine, which is the point: a simulator shares the host's
+    ...                network stack, so the host's answer is the simulator's answer. A physical
+    ...                iPhone has its own resolver that we cannot query, so the check is limited to
+    ...                simulator runs rather than pretending to cover a device.
+    IF    not ${NETWORK_PREFLIGHT}    RETURN
+    IF    not ${IOS_IS_SIMULATOR}    RETURN
+    FOR    ${host}    IN    @{NETWORK_PREFLIGHT_HOSTS}
+        ${resolved}=    Run Keyword And Return Status
+        ...    Evaluate    socket.getaddrinfo('${host}', 443)    modules=socket
+        IF    not ${resolved}
+            ${hint}=    Catenate
+            ...    ${host} does not resolve on this machine, so the simulator cannot reach it either
+            ...    and every chain-backed test will fail with a network error while the app still
+            ...    looks fine. Fix DNS on the host and re-run.
+            ...    Set NETWORK_PREFLIGHT=0 to skip this check.
+            Fail    ${hint}
+        END
+    END
+
 Launch iOS App Session
     [Documentation]    Starts Appium against a simulator, a connected iPhone, or BrowserStack.
     IF    '${TEST_TARGET}' != 'local'
         Open Application    ${BROWSERSTACK_URL}
         RETURN
     END
+    Assert Simulator Can Reach Pera Api
     Hide Dev Menu Fab
     Launch Expo Dev Client At Metro
     IF    ${IOS_IS_SIMULATOR}
