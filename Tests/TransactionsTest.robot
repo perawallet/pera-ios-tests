@@ -35,7 +35,7 @@ TX-04 Notifications Center Opens
     Verify Notifications Center Opens
 
 TX-D1 Transaction Detail Opens From History
-    [Tags]    regression    needs-tx-testids    needs-funded-account    ExcludeFromCI
+    [Tags]    regression    needs-funded-account    ExcludeFromCI
     [Documentation]    PERA-4686 + funded: tap a transaction_row_* -> transaction detail screen.
     ...                Needs the build (row testID) AND a funded account with history (iOS import walled).
     Open First Transaction Detail
