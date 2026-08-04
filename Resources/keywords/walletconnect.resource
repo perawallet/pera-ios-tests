@@ -23,6 +23,9 @@ ${WC_CLOSE_TEXT}           xpath=//*[@name='Close' or @label='Close']
 ${WC_SIGN_REJECT}          accessibility_id=signing_reject_button
 ${WC_SIGN_SLIDE}           accessibility_id=signing-confirm-slide
 ${WC_SIGN_SHEET_ANY}       xpath=//*[@name='sign-request-view' or @name='signing_transaction_review' or @name='signing-confirm-slide' or @name='signing_reject_button' or @label='sign-request-view' or @label='signing-confirm-slide' or @label='signing_reject_button']
+# WC-07/09 — distinct signing surfaces via algo_signData (arbitrary-data) + grouped algo_signTxn.
+${WC_ARBITRARY_SHEET}      xpath=//*[@name='arbitrary-data-confirm-slide' or @label='arbitrary-data-confirm-slide']
+${WC_GROUP_SHEET}          xpath=//*[@name='signing-confirm-slide' or @label='signing-confirm-slide' or @name='signing_reject_button' or @label='signing_reject_button' or @name='group_detail_screen' or @label='group_detail_screen']
 # --- Settings -> WalletConnect session list (WC-05/06). On iOS a testID surfaces as the element's
 #     accessibilityIdentifier, so accessibility_id resolves each directly. Container PWScreens
 #     (wallet_connect_screen / _details_screen) are visible=false -> anchor on the row/buttons. ---
@@ -115,6 +118,19 @@ Connect Then Open Sign Request
     Run    curl -s -X POST -d 'mainnet' ${WC_HARNESS}/sign
     Sleep    3s
     Wait Until Page Contains Element    ${WC_SIGN_SHEET_ANY}    timeout=45s
+    Capture Page Screenshot
+
+Connect Then Send Sign Kind
+    [Documentation]    Shared setup for WC-07/09 (iOS): approve a session, dismiss the success sheet,
+    ...                then have the dApp (harness) send a SPECIFIC sign request and wait for that
+    ...                request's signing sheet. Same WC v1 channel as WC-03/04, so env-limited (~1/7).
+    [Arguments]    ${endpoint}    ${sheet_locator}
+    Approve WC Session
+    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Sleep    1s
+    Run    curl -s -X POST -d 'mainnet' ${WC_HARNESS}${endpoint}
+    Sleep    3s
+    Wait Until Page Contains Element    ${sheet_locator}    timeout=45s
     Capture Page Screenshot
 
 Reject Sign Request

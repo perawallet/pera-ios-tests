@@ -69,6 +69,20 @@ WC-06 Clear All Sessions From Settings List
     Reach WC Settings List With Active Session
     Clear All WC Sessions
 
+WC-07 Arbitrary Data Sign Request Sheet
+    [Documentation]    dApp sends algo_signData (arbitrary-data array shape) -> the arbitrary-data
+    ...                signing sheet renders (arbitrary-data-confirm-slide). Distinct handler path from
+    ...                WC-03/04's payment sign. env-limited (same ~1/7 sheet render).
+    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    Connect Then Send Sign Kind    /sign-arbitrary    ${WC_ARBITRARY_SHEET}
+
+WC-09 Group Sign Request Sheet
+    [Documentation]    dApp sends a grouped algo_signTxn (2 self amount-0 txns, shared group id) -> the
+    ...                group signing review renders (signing-confirm-slide / group_detail_screen).
+    ...                Never submitted. env-limited (same ~1/7 sheet render).
+    [Tags]    regression    walletconnect    ExcludeFromCI    wip
+    Connect Then Send Sign Kind    /sign-group    ${WC_GROUP_SHEET}
+
 *** Keywords ***
 WC Suite Setup
     Start WC Harness
