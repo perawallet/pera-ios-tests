@@ -14,9 +14,9 @@ Return To Account Home From Tx
     ...                pop it with the iOS left-edge back swipe; else re-select the Overview tab.
     ${home}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_MORE_BUTTON}
     Return From Keyword If    ${home}
-    # iOS AppiumLibrary 2.x Swipe is OFFSET-based (start_x, start_y, offset_x, offset_y): swipe RIGHT
-    # from the left edge to pop a pushed screen (offset_y=0 -> horizontal, not diagonal).
-    Run Keyword And Ignore Error    Swipe    5    350    320    0    500
+    # AppiumLibrary 3.2.1 Swipe (absolute start/end): swipe RIGHT from the left edge (y constant) to
+    # pop a pushed screen. (Was a 2.x offset-based positional call — broke to a no-op after the 3.x bump.)
+    Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
     Sleep    1s
     ${still}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_MORE_BUTTON}
     Run Keyword If    not ${still}    Run Keyword And Ignore Error    Click Element    ${TX_OVERVIEW_TAB}
@@ -76,4 +76,4 @@ Open First Transaction Detail
     Click Element    ${TX_ROW_ANY}
     Wait Until Page Contains Element    ${TX_DETAILS_SCREEN}    timeout=20s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Swipe    5    350    320    0    500
+    Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
