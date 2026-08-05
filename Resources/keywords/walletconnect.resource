@@ -25,7 +25,10 @@ ${WC_SIGN_SLIDE}           accessibility_id=signing-confirm-slide
 ${WC_SIGN_SHEET_ANY}       xpath=//*[@name='sign-request-view' or @name='signing_transaction_review' or @name='signing-confirm-slide' or @name='signing_reject_button' or @label='sign-request-view' or @label='signing-confirm-slide' or @label='signing_reject_button']
 # WC-07/09 — distinct signing surfaces via algo_signData (arbitrary-data) + grouped algo_signTxn.
 ${WC_ARBITRARY_SHEET}      xpath=//*[@name='arbitrary-data-confirm-slide' or @label='arbitrary-data-confirm-slide']
+${WC_ARBITRARY_REJECT}     xpath=//*[@name='arbitrary-data-reject-button' or @label='arbitrary-data-reject-button']
 ${WC_GROUP_SHEET}          xpath=//*[@name='signing-confirm-slide' or @label='signing-confirm-slide' or @name='signing_reject_button' or @label='signing_reject_button' or @name='group_detail_screen' or @label='group_detail_screen']
+${WC_GROUP_ROW}            xpath=//*[@name='group_preview_item' or @label='group_preview_item']
+${WC_GROUP_DETAIL}         xpath=//*[@name='group_detail_screen' or @label='group_detail_screen']
 # --- Settings -> WalletConnect session list (WC-05/06). On iOS a testID surfaces as the element's
 #     accessibilityIdentifier, so accessibility_id resolves each directly. Container PWScreens
 #     (wallet_connect_screen / _details_screen) are visible=false -> anchor on the row/buttons. ---
@@ -132,6 +135,15 @@ Connect Then Send Sign Kind
     Sleep    3s
     Wait Until Page Contains Element    ${sheet_locator}    timeout=45s
     Capture Page Screenshot
+
+Drill Into Group Detail
+    [Documentation]    WC-09 drill-in (iOS): tap the group preview row (group_preview_item) and confirm it
+    ...                navigates to the group detail screen (group_detail_screen). Tolerant caller: the
+    ...                harness's 2 grouped txns may render as one group row or as separate rows depending
+    ...                on the signing pipeline, so callers wrap this in Run Keyword And Ignore Error.
+    Wait Until Page Contains Element    ${WC_GROUP_ROW}    timeout=8s
+    Click Element    ${WC_GROUP_ROW}
+    Wait Until Page Contains Element    ${WC_GROUP_DETAIL}    timeout=15s
 
 Reject Sign Request
     [Documentation]    WC-03: dApp requests a signature -> signing sheet -> Reject -> the signing sheet
