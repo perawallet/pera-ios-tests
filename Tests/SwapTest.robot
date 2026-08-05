@@ -1,16 +1,19 @@
 *** Settings ***
-Documentation     Swap (Tier 1 — no funds / no on-chain execution) — iOS.
-...               Mirrors the Android Swap Tier-1 suite: entry, form, quotes, providers, history, then
-...               configuration. Confirmation (S-F) is funds-gated → skip-guarded (Tier-2).
-...               Ordering note: the S-D configuration tests APPLY slippage / balance presets, which can
-...               leave the form in a sticky insufficient-balance state (a quote still shows but the
-...               provider row + Swap CTA vanish). To keep those mutations from polluting the quote /
-...               provider / confirmation tests, the S-D block runs LAST and each preset-applying test
-...               hard-resets the app via its own teardown.
-Resource          ../Resources/keywords/swap.resource
-Suite Setup       Swap Suite Setup
-Suite Teardown    Close Application
-Test Teardown     Return To Clean Swap Form
+Documentation       Swap (Tier 1 — no funds / no on-chain execution) — iOS.
+...                 Mirrors the Android Swap Tier-1 suite: entry, form, quotes, providers, history, then
+...                 configuration. Confirmation (S-F) is funds-gated → skip-guarded (Tier-2).
+...                 Ordering note: the S-D configuration tests APPLY slippage / balance presets, which can
+...                 leave the form in a sticky insufficient-balance state (a quote still shows but the
+...                 provider row + Swap CTA vanish). To keep those mutations from polluting the quote /
+...                 provider / confirmation tests, the S-D block runs LAST and each preset-applying test
+...                 hard-resets the app via its own teardown.
+
+Resource            ../Resources/keywords/swap.resource
+
+Suite Setup         Swap Suite Setup
+Suite Teardown      Close Application
+Test Teardown       Return To Clean Swap Form
+
 
 *** Test Cases ***
 S-A-01 Swap Screen Loads With Form

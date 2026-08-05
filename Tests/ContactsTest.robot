@@ -1,34 +1,37 @@
 *** Settings ***
-Documentation    Contacts section test suite — full lifecycle coverage.
-...              Suite Setup opens the app once, creates a fresh wallet, dismisses the
-...              PIN prompt, and navigates to the Contacts screen (empty state).
-...              Tests run in order and share state: early tests verify the empty state,
-...              a contact is added mid-suite, later tests operate on that contact,
-...              and the final test deletes it and restores the empty state.
-...              Suite Teardown closes the app.
-Resource    ../Resources/keywords/common_session.resource
-Resource    ../Resources/keywords/contacts.resource
-Suite Setup       Contacts Suite Setup
-Suite Teardown    Close app
+Documentation       Contacts section test suite — full lifecycle coverage.
+...                 Suite Setup opens the app once, creates a fresh wallet, dismisses the
+...                 PIN prompt, and navigates to the Contacts screen (empty state).
+...                 Tests run in order and share state: early tests verify the empty state,
+...                 a contact is added mid-suite, later tests operate on that contact,
+...                 and the final test deletes it and restores the empty state.
+...                 Suite Teardown closes the app.
+
+Resource            ../Resources/keywords/common_session.resource
+Resource            ../Resources/keywords/contacts.resource
+
+Suite Setup         Contacts Suite Setup
+Suite Teardown      Close app
+
 
 *** Variables ***
-${TEST_CONTACT_NAME}          AutoTestContact
-${TEST_CONTACT_NAME_EDITED}   AutoTestEdited
-${TEST_CONTACT_ADDRESS}       CBLWUBRWCWNKZ2Y2Q5HFKN7XISNBVAN47422MZOKH5OGCZ3H5JYLTDPLOA
+${TEST_CONTACT_NAME}            AutoTestContact
+${TEST_CONTACT_NAME_EDITED}     AutoTestEdited
+${TEST_CONTACT_ADDRESS}         CBLWUBRWCWNKZ2Y2Q5HFKN7XISNBVAN47422MZOKH5OGCZ3H5JYLTDPLOA
+
 
 *** Test Cases ***
-
 Test User should see empty state when no contacts exist
-    [Tags]    Contacts    EmptyState
     [Documentation]    After fresh wallet creation the contacts list is empty.
     ...                Verifies the "Add Contact" button in the empty view is visible.
+    [Tags]    Contacts    EmptyState
     Verify Contacts Empty State
 
 Test User should be able to navigate to Add Contact screen from empty state
-    [Tags]    Contacts    AddContact
     [Documentation]    Taps the Add Contact button in the empty state.
     ...                Verifies the Add Contact screen loads (form and save button visible),
     ...                then navigates back without saving.
+    [Tags]    Contacts    AddContact
     Navigate to Add Contact Screen From Empty State
     Wait Until Page Contains Element    ${CONTACT_NAME_INPUT}    timeout=15s
     Wait Until Page Contains Element    ${CONTACT_ADDRESS_INPUT}    timeout=10s
@@ -36,9 +39,9 @@ Test User should be able to navigate to Add Contact screen from empty state
     Verify Contacts Empty State
 
 Test User should be able to add a new contact
-    [Tags]    Contacts    AddContact
     [Documentation]    Navigates to Add Contact from empty state, fills name and address,
     ...                and saves. Verifies the contacts list screen appears (no longer empty).
+    [Tags]    Contacts    AddContact
     Navigate to Add Contact Screen From Empty State
     Fill Contact Form    ${TEST_CONTACT_NAME}    ${TEST_CONTACT_ADDRESS}
     Save Contact
@@ -47,17 +50,17 @@ Test User should be able to add a new contact
     Log    New contact saved successfully — contacts list is now visible.
 
 Test User should see the contact in the contacts list
-    [Tags]    Contacts    ContactList
     [Documentation]    Verifies the newly added contact row is visible in the list.
+    [Tags]    Contacts    ContactList
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
     Capture Page Screenshot
     Log    Contact row verified in contacts list.
 
 Test User should be able to search for a contact
-    [Tags]    Contacts    Search
     [Documentation]    Types the contact name into the search input and verifies the
     ...                matching contact row remains visible.
+    [Tags]    Contacts    Search
     Search Contacts    ${TEST_CONTACT_NAME}
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
@@ -65,8 +68,8 @@ Test User should be able to search for a contact
     Log    Contact found via search.
 
 Test User should be able to clear search and see full list
-    [Tags]    Contacts    Search
     [Documentation]    Clears the search field and verifies the contact row is still visible.
+    [Tags]    Contacts    Search
     Clear Contact Search
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
@@ -74,16 +77,16 @@ Test User should be able to clear search and see full list
     Log    Full contacts list restored after clearing search.
 
 Test User should be able to open View Contact screen by tapping a row
-    [Tags]    Contacts    ViewContact
     [Documentation]    Taps a contact row and verifies the View Contact screen loads
     ...                with share, edit, and QR action buttons in the header.
+    [Tags]    Contacts    ViewContact
     Tap Contact Row    ${TEST_CONTACT_ADDRESS}
     Verify View Contact Screen
 
 Test User should be able to open QR sheet from View Contact screen
-    [Tags]    Contacts    QR
     [Documentation]    Taps the QR icon on the View Contact screen to open the contact
     ...                QR sheet. Verifies the sheet with copy and share buttons, then closes.
+    [Tags]    Contacts    QR
     Wait Until Page Contains Element    ${VIEW_CONTACT_QR_BUTTON}    timeout=10s
     Click Element    ${VIEW_CONTACT_QR_BUTTON}
     Verify Contact QR Sheet
@@ -91,9 +94,9 @@ Test User should be able to open QR sheet from View Contact screen
     Wait Until Page Contains Element    ${VIEW_CONTACT_SHARE_BUTTON}    timeout=15s
 
 Test User should be able to open QR sheet from the contacts list row
-    [Tags]    Contacts    QR
     [Documentation]    Returns to the contacts list, then taps the QR icon button on the
     ...                contact row directly. Verifies the QR sheet and closes it.
+    [Tags]    Contacts    QR
     Click Element    ${BACK_BUTTON}
     Verify Contacts List Screen
     Tap Contact QR Button In Row    ${TEST_CONTACT_ADDRESS}
@@ -102,9 +105,9 @@ Test User should be able to open QR sheet from the contacts list row
     Verify Contacts List Screen
 
 Test User should be able to navigate to Edit Contact screen
-    [Tags]    Contacts    EditContact
     [Documentation]    Taps a contact row, then taps the edit button in the header.
     ...                Verifies the Edit Contact screen with Done and Delete buttons.
+    [Tags]    Contacts    EditContact
     Tap Contact Row    ${TEST_CONTACT_ADDRESS}
     Navigate to Edit Contact Screen
     Wait Until Page Contains Element    ${EDIT_CONTACT_DELETE_BUTTON}    timeout=10s
@@ -112,9 +115,9 @@ Test User should be able to navigate to Edit Contact screen
     Log    Edit Contact screen verified.
 
 Test User should be able to edit a contact name and save
-    [Tags]    Contacts    EditContact
     [Documentation]    Clears the name field, types a new name, and taps Done.
     ...                Verifies the View Contact screen is shown after saving.
+    [Tags]    Contacts    EditContact
     Wait Until Page Contains Element    ${CONTACT_NAME_INPUT}    timeout=10s
     Clear Text    ${CONTACT_NAME_INPUT}
     Input Text    ${CONTACT_NAME_INPUT}    ${TEST_CONTACT_NAME_EDITED}
@@ -123,23 +126,24 @@ Test User should be able to edit a contact name and save
     Log    Contact name edited to ${TEST_CONTACT_NAME_EDITED}.
 
 Test User should be able to cancel contact deletion
-    [Tags]    Contacts    DeleteContact
     [Documentation]    Navigates to Edit Contact, taps Delete, verifies the confirmation
     ...                sheet appears with confirm and cancel buttons, then cancels.
+    [Tags]    Contacts    DeleteContact
     Navigate to Edit Contact Screen
     Open Delete Contact Confirmation
     Cancel Delete Contact
     Log    Delete cancelled — contact still exists.
 
 Test User should be able to delete a contact
-    [Tags]    Contacts    DeleteContact
     [Documentation]    Navigates to Edit Contact, taps Delete, and confirms.
     ...                Verifies the contacts screen returns to empty state after deletion.
+    [Tags]    Contacts    DeleteContact
     Open Delete Contact Confirmation
     Confirm Delete Contact
     Verify Contacts Empty State
     Capture Page Screenshot
     Log    Contact deleted — contacts empty state restored.
+
 
 *** Keywords ***
 Contacts Suite Setup
@@ -155,11 +159,11 @@ Create New Wallet For Contacts Suite
     [Documentation]    Create a new wallet from onboarding, dismiss the PIN security
     ...                prompt, and confirm we are on the account screen ready to navigate.
     Wait Until Page Contains Element    accessibility_id=onboarding_create_wallet_button    timeout=30s
-    Click Element                       accessibility_id=onboarding_create_wallet_button
+    Click Element    accessibility_id=onboarding_create_wallet_button
     Handle Terms Gate If Present
     Wait Until Page Contains Element    accessibility_id=name_account_name_input    timeout=30s
-    Input Text                          accessibility_id=name_account_name_input    TestAccount
-    Click Element                       accessibility_id=name_account_finish_button
+    Input Text    accessibility_id=name_account_name_input    TestAccount
+    Click Element    accessibility_id=name_account_finish_button
     Log    New wallet created.
     Dismiss PIN Security Prompt If Present
 

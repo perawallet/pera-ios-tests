@@ -1,8 +1,10 @@
 *** Settings ***
-Resource    ../Resources/keywords/common.resource
-Resource    ../Resources/keywords/onboarding.resource
-Test Setup     Open Test Application For Onboarding
-Test Teardown  Close app
+Resource            ../Resources/keywords/common.resource
+Resource            ../Resources/keywords/onboarding.resource
+
+Test Setup          Open Test Application For Onboarding
+Test Teardown       Close app
+
 
 *** Test Cases ***
 Test UI should prompt the user to either "Create a new wallet" and "Import an account"
@@ -26,28 +28,28 @@ Test User should be able to choose from different ways to import an existing wal
     User should be able to choose from different ways to import an existing wallet
 
 Test User should be able to recover a Wallet by entering the Passphrase
-    [Tags]    mnemonic
     [Documentation]    Fresh user can recover a 24-word Universal wallet by entering the full passphrase
+    [Tags]    mnemonic
     User should be able to recover a Wallet by entering the Passphrase
 
 Test importing a wallet with rekeyed account
-    [Tags]    mnemonic
     [Documentation]    When importing an account that has rekeyed accounts, the UI should prompt to import those too
+    [Tags]    mnemonic
     Importing a Wallet with Rekeyed account    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
 
 Test scan for rekeyed accounts after importing an account
-    [Tags]    mnemonic
     [Documentation]    After import, the user can manually trigger a rescan to find rekeyed accounts
+    [Tags]    mnemonic
     Scan for rekeyed accounts after importing an account
 
 Test Scan for rekeyed accounts when earlier user has skipped rekeyed account import
-    [Tags]    mnemonic
     [Documentation]    If the user skipped rekeyed accounts during import, they can still rescan later
+    [Tags]    mnemonic
     Scan for rekeyed accounts when earlier user has skipped rekeyed account import
 
 Test After a successful wallet import verify the home content
-    [Tags]    mnemonic
     [Documentation]    After importing a 24-word wallet, Portfolio Value element must be visible on the home screen
+    [Tags]    mnemonic
     After a successful wallet import verify the home screen UI element
 
 Test User should be able to recover a Wallet by Create Watch Address
@@ -55,8 +57,8 @@ Test User should be able to recover a Wallet by Create Watch Address
     Recovering a wallet by creating a watch address
 
 Test User should be able to recover a Wallet by Importing via Algorand Secure Back Up
-    [Tags]    ExcludeFromCI
     [Documentation]    User can restore accounts from an Algorand Secure Backup (.asb) file
+    [Tags]    ExcludeFromCI
     Import via Algorand Secure Backup
 
 Test app launch and account creation test on Pera app
@@ -65,8 +67,8 @@ Test app launch and account creation test on Pera app
     Validate Create a new account in pera app
 
 Test Importing of account via 24 and 25 word recovery passphrases for Universal and Algo25 wallets
-    [Tags]    mnemonic
     [Documentation]    Import a 24-word Universal wallet then a 25-word Algo25 wallet in the same session
+    [Tags]    mnemonic
     Import an account via recovery passphrase
 
 Test Node change to Testnet
@@ -74,13 +76,13 @@ Test Node change to Testnet
     Changing Node to Testnet after creating a new wallet
 
 Test import accounts using Universal wallet passphrases
-    [Tags]    mnemonic
     [Documentation]    Fresh user can import a Universal wallet using a 24-word passphrase
+    [Tags]    mnemonic
     Import accounts using Universal wallet passphrases
 
 Test import accounts using Algo25 wallet passphrases
-    [Tags]    mnemonic
     [Documentation]    Fresh user can import an Algo25 wallet using a 25-word passphrase
+    [Tags]    mnemonic
     Import accounts using Algo25 wallet passphrases
 
 Test Add new account to existing HD wallet

@@ -1,11 +1,12 @@
 *** Settings ***
-Library    AppiumLibrary
+Library     AppiumLibrary
 Resource    ../locators/onboarding.resource
 Resource    ../variables/common.resource
-Library    Collections
-Library    String
-Library    DateTime
-Library    ${CURDIR}${/}IOSSlowType.py
+Library     Collections
+Library     String
+Library     DateTime
+Library     ${CURDIR}${/}IOSSlowType.py
+
 
 *** Keywords ***
 Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
@@ -77,11 +78,11 @@ User should be able to recover a Wallet by entering the Passphrase
 Importing a Wallet with Rekeyed account
     [Documentation]    If there are any accounts rekeyed to the accounts which is being imported, this should be displayed accordingly and the user should have the chance to import those rekeyed accounts as well
     [Arguments]    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
-    
+
     ${mnemonic_words}=    Split String    ${REKEYED_ACCOUNT_24_WORD_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
-    
+
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
     Click Element    ${IMPORT_AN_ACCOUNT}
     Handle Terms Gate If Present
@@ -96,7 +97,9 @@ Importing a Wallet with Rekeyed account
     Click Element    ${RECOVER_BUTTON}
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
-    ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    ${already_enabled}=    Run Keyword And Return Status
+    ...    Element Should Be Enabled
+    ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
         Sleep    1.5s
@@ -114,7 +117,9 @@ Importing a Wallet with Rekeyed account
         Wait Until Element Is Visible    ${SKIP_REKEYED_BUTTON}    timeout=60s
     END
     # ImportRekeyedAddressesScreen has no select-all; click first checkbox to enable Continue
-    Wait Until Page Contains Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]    timeout=30s
+    Wait Until Page Contains Element
+    ...    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
+    ...    timeout=30s
     Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
     Sleep    1s
     Wait Until Element Is Visible    ${CHOOSE_REKEYED_ACCOUNT}    timeout=30s
@@ -170,7 +175,7 @@ Importing a Wallet with Rekeyed account skiped earlier
 Import/Recover an account with rekeyed account skiped earlier
     [Documentation]    Import an existing account via secure passphrases
     [Arguments]    ${ACCOUNT_MNEMONIC}
-    
+
     ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
@@ -186,7 +191,9 @@ Import/Recover an account with rekeyed account skiped earlier
     Click Element    ${RECOVER_BUTTON}
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
-    ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    ${already_enabled}=    Run Keyword And Return Status
+    ...    Element Should Be Enabled
+    ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
         Sleep    1.5s
@@ -240,7 +247,10 @@ Create A New Wallet
 
 Dismiss PIN Security Prompt If Present
     [Documentation]    Dismisses the PIN security prompt by clicking "Don't ask again" (top-right corner).
-    ${pin_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${PIN_PROMPT_DONT_ASK_BUTTON}    timeout=8s
+    ${pin_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    ${PIN_PROMPT_DONT_ASK_BUTTON}
+    ...    timeout=8s
     IF    ${pin_visible}
         Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    2s
@@ -249,7 +259,7 @@ Dismiss PIN Security Prompt If Present
 Import/Recover an account
     [Documentation]    Import an existing account via secure passphrases
     [Arguments]    ${ACCOUNT_MNEMONIC}
-    
+
     ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
@@ -298,7 +308,9 @@ Handle Post Recovery Flow
     # HD wallet: SelectAddressesScreen — select all then continue
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
         # Accounts may be pre-selected — only click Select All if Continue is still disabled
-        ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        ${already_enabled}=    Run Keyword And Return Status
+        ...    Element Should Be Enabled
+        ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
         IF    not ${already_enabled}
             Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
             Sleep    1.5s
@@ -360,7 +372,11 @@ Handle Post Recovery Flow
             Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
             Sleep    2s
             ${element_found}=    Wait Until Any Element Is Visible
-            ...    ${Allow_Notification}    ${ACCOUNT_SELECTION_BUTTON}    ${CHOOSE_REKEYED_ACCOUNT}    ${SKIP_REKEYED_BUTTON}    timeout=90s
+            ...    ${Allow_Notification}
+            ...    ${ACCOUNT_SELECTION_BUTTON}
+            ...    ${CHOOSE_REKEYED_ACCOUNT}
+            ...    ${SKIP_REKEYED_BUTTON}
+            ...    timeout=90s
         END
     END
 
@@ -398,10 +414,8 @@ Wait Until Any Element Is Visible
 
     WHILE    True
         FOR    ${locator}    IN    @{locators}
-            ${status} =    Run Keyword And Return Status    Wait Until Page Contains Element    ${locator}    timeout=1s
-            IF    ${status}
-                RETURN    ${locator}
-            END
+            ${status}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${locator}    timeout=1s
+            IF    ${status}    RETURN    ${locator}
         END
         ${current_time}=    Get Time
         ${remaining}=    Subtract Date From Date    ${time_limit}    ${current_time}
@@ -429,26 +443,31 @@ Validate Create a new account in pera app
     Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
-    
+
 Import An Account
     [Documentation]    Import an existing account via either 24-word or 25-word secure passphrases
     [Arguments]    ${ACCOUNT_MNEMONIC}
-    
+
     ${mnemonic_words}=    Split String    ${ACCOUNT_MNEMONIC}
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
-    ${IMPORT_ACCOUNT_FOUND}=    Run Keyword And Return Status    Page Should Contain Element    ${IMPORT_ACCOUNT_XPATH}    timeout=90s
-    ${IMPORT_WALLET_FOUND}=    Run Keyword And Return Status    Page Should Contain Element    ${IMPORT_WALLET_BUTTON}    timeout=60s
+    ${IMPORT_ACCOUNT_FOUND}=    Run Keyword And Return Status
+    ...    Page Should Contain Element
+    ...    ${IMPORT_ACCOUNT_XPATH}
+    ...    timeout=90s
+    ${IMPORT_WALLET_FOUND}=    Run Keyword And Return Status
+    ...    Page Should Contain Element
+    ...    ${IMPORT_WALLET_BUTTON}
+    ...    timeout=60s
     IF    ${IMPORT_ACCOUNT_FOUND}
         Click Element    ${IMPORT_ACCOUNT_XPATH}
     ELSE IF    ${IMPORT_WALLET_FOUND}
         Click Element    ${IMPORT_WALLET_BUTTON}
     ELSE
         Fail    Neither Import Account nor Import Wallet button found on the page.
-        
     END
-    
+
     Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=60s
     Click Element    ${IMPORT_OPTION_RECOVER_WALLET}
 
@@ -459,15 +478,30 @@ Import An Account
     Wait Until Element Is Visible    ${RECOVER_BUTTON}    timeout=60s
     Click Element    ${RECOVER_BUTTON}
 
-    ${RECOVER_ACCOUNT_FOUND}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
-    ${NO_RECOVER_ACCOUNT}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${FINISH_BUTTON}    timeout=90s
+    ${RECOVER_ACCOUNT_FOUND}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element
+    ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
+    ...    timeout=90s
+    ${NO_RECOVER_ACCOUNT}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element
+    ...    ${FINISH_BUTTON}
+    ...    timeout=90s
     IF    ${RECOVER_ACCOUNT_FOUND}
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
         Click Element    ${FINISH_BUTTON}
 
-        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${Allow_Notification}    timeout=90s
-        ${REKEYED_ACCOUNT_FOUND}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${SELECT_REKEY_CHECKBOX}    timeout=90s
-        ${NO_REKEYED_ACCOUNT}=    Run Keyword And Return Status    Wait Until Page Contains Element    ${CONTINUE_NO_REKEY_BUTTON}    timeout=90s        
+        ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element
+        ...    ${Allow_Notification}
+        ...    timeout=90s
+        ${REKEYED_ACCOUNT_FOUND}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element
+        ...    ${SELECT_REKEY_CHECKBOX}
+        ...    timeout=90s
+        ${NO_REKEYED_ACCOUNT}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element
+        ...    ${CONTINUE_NO_REKEY_BUTTON}
+        ...    timeout=90s
         IF    ${ALLOW_NOTIFICATION}
             Click Element    ${Allow_Notification}
             Capture Page Screenshot
@@ -492,39 +526,42 @@ Import An Account
         ELSE
             Log    Account imported successfully.
         END
-
     ELSE IF    ${NO_RECOVER_ACCOUNT}
         Log    No recoverable accounts found. Proceeding to finish.
         Click Element    ${FINISH_BUTTON}
 
-        ${NOT_NOW_FOUND}=    Run Keyword And Return Status    Page Should Contain Element    ${NOT_NOW_PIN_BUTTON}    timeout=90s
-        ${CONTINUE_FOUND}=    Run Keyword And Return Status    Page Should Contain Element    ${CONTINUE_CONGRATULATIONS_BUTTON}    timeout=60s
+        ${NOT_NOW_FOUND}=    Run Keyword And Return Status
+        ...    Page Should Contain Element
+        ...    ${NOT_NOW_PIN_BUTTON}
+        ...    timeout=90s
+        ${CONTINUE_FOUND}=    Run Keyword And Return Status
+        ...    Page Should Contain Element
+        ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
+        ...    timeout=60s
         IF    ${NOT_NOW_FOUND}
             Click Element    ${NOT_NOW_PIN_BUTTON}
             Wait Until Element Is Visible    ${START_USING_PERA_BUTTON}    timeout=30s
             Click Element    ${START_USING_PERA_BUTTON}
-            ${ALLOW_BUTTON_FOUND}   Run Keyword And Return Status    Page Should Contain Element    ${Allow_Notification}    timeout=90s
+            ${ALLOW_BUTTON_FOUND}=    Run Keyword And Return Status
+            ...    Page Should Contain Element
+            ...    ${Allow_Notification}
+            ...    timeout=90s
             IF    ${ALLOW_BUTTON_FOUND}
                 Click Element    ${Allow_Notification}
                 Log    Account imported successfully
             END
-            Log    Account imported successfully       
-
+            Log    Account imported successfully
         ELSE IF    ${CONTINUE_FOUND}
             Click Element    ${CONTINUE_CONGRATULATIONS_BUTTON}
             Log    Account imported successfully
-
         ELSE
             Log    Account imported successfully.
-        
         END
-
     ELSE
         Fail    Neither recoverable accounts nor finish button found after recovery passphrase input.
     END
-    
+
 Fill Mnemonic Word Fields
-    [Arguments]    ${word_count}    @{mnemonic_words}
     [Documentation]    PARKED — iOS mnemonic entry on BrowserStack REAL DEVICES is not reliably
     ...                automatable in-test with the current app. Every viable path was exhausted
     ...                and verified against the live app this session:
@@ -547,7 +584,9 @@ Fill Mnemonic Word Fields
     ...                inject a full mnemonic in ONE event — e.g. a debug testID input wired to
     ...                updateWord(phrase, 0), or a test deeplink. Then this keyword pastes/injects
     ...                once and the existing flow proceeds. Tracked as the iOS recover/import blocker.
-    Skip    iOS recover/import word-entry is not automatable on BrowserStack real devices (no clipboard, char-by-char typing mangles the mnemonic, QR-only recover deeplink). Needs an app-side test affordance to inject a full mnemonic. See keyword docs.
+    [Arguments]    ${word_count}    @{mnemonic_words}
+    Skip
+    ...    iOS recover/import word-entry is not automatable on BrowserStack real devices (no clipboard, char-by-char typing mangles the mnemonic, QR-only recover deeplink). Needs an app-side test affordance to inject a full mnemonic. See keyword docs.
 
 Recover/Import 24 Words Universal Wallet
     [Arguments]    @{MNEMONIC_WORDS}
@@ -581,6 +620,7 @@ Import an account via recovery passphrase
     Import/Recover an account    ${25_WORD_MNEMONIC}
     Capture Page Screenshot
     Log    Both universal & algo25 accounts imported successfully
+
 Changing Node to Testnet after creating a new wallet
     [Documentation]    Change the node from Mainnet to Testnet in the Pera app, after creating a new wallet
     Wait Until Page Contains Element    ${CREATE_ACCOUNT_BUTTON}    timeout=30s
@@ -602,6 +642,7 @@ Changing Node to Testnet after creating a new wallet
     Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
     Click Element    ${TESTNET_OPTION}
     Log    Node changed to Testnet successfully
+
 Import accounts using Universal wallet passphrases
     [Documentation]   Importing an universal wallet only after fresh app launch
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
@@ -609,7 +650,7 @@ Import accounts using Universal wallet passphrases
     Handle Terms Gate If Present
     Import/Recover an account    ${24_WORD_MNEMONIC}
     Log    Universal wallet account imported successfully
-    
+
 Import accounts using Algo25 wallet passphrases
     [Documentation]   Importing an Algo25 wallet only after fresh app launch
     Wait Until Element Is Visible    ${IMPORT_AN_ACCOUNT}    timeout=30s
@@ -639,7 +680,10 @@ Recovering a wallet by creating a watch address
 
 Create a watch an wallet to recover the account
     [Documentation]    Create a watch account on the AddAccount screen (Watch is behind See Other Options toggle)
-    ${watch_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=8s
+    ${watch_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    ${ADD_ACCOUNT_WATCH_BUTTON}
+    ...    timeout=8s
     IF    not ${watch_visible}
         Wait Until Element Is Visible    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}    timeout=15s
         Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
@@ -669,10 +713,11 @@ Import via Algorand Secure Backup
 
 Dismiss Notification Prompt If Present
     [Documentation]    Dismisses notification permission prompt if it appears (safe no-op if not shown)
-    ${notification_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${Allow_Notification}    timeout=10s
-    IF    ${notification_visible}
-        Click Element    ${Allow_Notification}
-    END
+    ${notification_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    ${Allow_Notification}
+    ...    timeout=10s
+    IF    ${notification_visible}    Click Element    ${Allow_Notification}
 
 Navigate To Add Account Screen
     [Documentation]    Creates a fresh wallet then opens AddAccount screen via the account selection button
@@ -727,7 +772,10 @@ Close AddAccount Screen Returns To Home Screen
 Watch Address Using TestID Locators
     [Documentation]    Adds a watch account using testID locators and a direct Algorand address (no NFD)
     Navigate To Add Account Screen
-    ${watch_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    ${WATCH_AN_ADDRESS}    timeout=8s
+    ${watch_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    ${WATCH_AN_ADDRESS}
+    ...    timeout=8s
     IF    not ${watch_visible}
         Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
     END

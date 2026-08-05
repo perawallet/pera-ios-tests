@@ -1,11 +1,12 @@
 *** Settings ***
-Resource    ../Resources/keywords/multisig.resource
-Suite Setup     Setup Multisig Phase2 Test Suite
-Suite Teardown  Close Application
-Test Teardown   Navigate Back To Home
+Resource            ../Resources/keywords/multisig.resource
+
+Suite Setup         Setup Multisig Phase2 Test Suite
+Suite Teardown      Close Application
+Test Teardown       Navigate Back To Home
+
 
 *** Test Cases ***
-
 # ═══════════════════════════════════════════════════════════════════════════════
 # GROUP B — Import Tests
 # ═══════════════════════════════════════════════════════════════════════════════

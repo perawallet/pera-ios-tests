@@ -1,12 +1,14 @@
 *** Settings ***
-Library    AppiumLibrary
-Variables    ../variables/config.py
+Library         AppiumLibrary
+Variables       ../variables/config.py
+
 
 *** Variables ***
 # Terms & Conditions acceptance gate (PERA-4468) — bottom sheet shown after tapping Create/Import
 # on a fresh install. Defined here (not in onboarding locators) so every suite that reaches a
 # wallet via common setup keywords can resolve it. testID -> name/label on iOS.
-${TERMS_AGREE_BUTTON}    xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+${TERMS_AGREE_BUTTON}       xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+
 
 *** Keywords ***
 Handle Terms Gate If Present
@@ -39,7 +41,10 @@ Open Test Application For Onboarding
 
 Dismiss App Launch Notification Prompt
     [Documentation]    Dismisses the system notification permission dialog if shown at launch.
-    ${allow_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    xpath=//XCUIElementTypeButton[@name="Allow"]    timeout=8s
+    ${allow_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    xpath=//XCUIElementTypeButton[@name="Allow"]
+    ...    timeout=8s
     IF    ${allow_visible}
         Click Element    xpath=//XCUIElementTypeButton[@name="Allow"]
         Sleep    2s
@@ -47,10 +52,11 @@ Dismiss App Launch Notification Prompt
 
 Ensure Account Exists
     [Documentation]    If the welcome screen is showing, creates a wallet so non-onboarding tests have an account to work with.
-    ${welcome_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    accessibility_id=onboarding_create_wallet_button    timeout=10s
-    IF    ${welcome_visible}
-        Create Quick Test Wallet
-    END
+    ${welcome_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    accessibility_id=onboarding_create_wallet_button
+    ...    timeout=10s
+    IF    ${welcome_visible}    Create Quick Test Wallet
 
 Create Quick Test Wallet
     [Documentation]    Creates a wallet with the default auto-generated name for test setup purposes.
@@ -63,7 +69,10 @@ Create Quick Test Wallet
 
 Dismiss PIN Prompt If Showing
     [Documentation]    Dismisses the PIN security prompt that appears after first wallet creation in new app builds.
-    ${pin_visible}=    Run Keyword And Return Status    Wait Until Element Is Visible    accessibility_id=pin_security_prompt_not_now_button    timeout=8s
+    ${pin_visible}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    accessibility_id=pin_security_prompt_not_now_button
+    ...    timeout=8s
     IF    ${pin_visible}
         Click Element    accessibility_id=pin_security_prompt_not_now_button
         Sleep    2s

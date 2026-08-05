@@ -1,13 +1,15 @@
 *** Settings ***
-Library    AppiumLibrary
-Resource    ../variables/common.resource
-Resource    permission.resource
-Variables    ../variables/config.py
+Library         AppiumLibrary
+Resource        ../variables/common.resource
+Resource        permission.resource
+Variables       ../variables/config.py
+
 
 *** Variables ***
 # Terms & Conditions acceptance gate (PERA-4468) — bottom sheet shown after tapping Create/Import
 # on a fresh install. Defined here so the common_session suites (Contacts/Settings/Stake) resolve it.
-${TERMS_AGREE_BUTTON}    xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+${TERMS_AGREE_BUTTON}       xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+
 
 *** Keywords ***
 Handle Terms Gate If Present
@@ -34,17 +36,20 @@ Open Test Application
     Sleep    2s    # Wait for permissions to be processed
 
 Open Test Application Without Permissions
-    [Arguments]    ${platform}=auto
     [Documentation]    Opens the application without handling permissions (for testing).
+    [Arguments]    ${platform}=auto
     Log To Console    Attempting to open app for platform: ${platform}
     Open Application    ${BROWSERSTACK_URL}
 
 Setup Test Account
-    [Arguments]    ${account_type}=create    # Options: create, import
     [Documentation]    Creates or imports a test account and navigates to account screen
+    [Arguments]    ${account_type}=create    # Options: create, import
     Log To Console    Setting up test account with type: ${account_type} (Cross-Platform)...
     # Check if we're on welcome screen or already have an account
-    ${welcome_visible}=    Run Keyword And Return Status    Wait Until Page Contains Element    accessibility_id=create_wallet_button    timeout=10s
+    ${welcome_visible}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element
+    ...    accessibility_id=create_wallet_button
+    ...    timeout=10s
     Run Keyword If    ${welcome_visible} and '${account_type}' == 'create'    Create New Test Account
     Run Keyword If    ${welcome_visible} and '${account_type}' == 'import'    Import Test Account
     Run Keyword If    not ${welcome_visible}    Navigate To Account Screen
@@ -68,8 +73,8 @@ Navigate To Account Screen
     Log To Console    Already on account screen or navigated successfully.
 
 Open Test Application For Onboarding
-    [Arguments]    ${platform}=android
     [Documentation]    Opens the application for onboarding tests (without account setup).
+    [Arguments]    ${platform}=android
     Log To Console    Attempting to open app for onboarding tests: ${platform}
     Open Application    ${BROWSERSTACK_URL}
     Sleep    3s    # Wait for app to fully load

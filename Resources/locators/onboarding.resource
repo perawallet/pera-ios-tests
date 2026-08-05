@@ -1,93 +1,92 @@
 *** Settings ***
-Library    AppiumLibrary
+Library     AppiumLibrary
+
 
 *** Variables ***
-
 # ── Welcome Screen ────────────────────────────────────────────────────────────
-${CREATE_A_NEW_WALLET}               accessibility_id=onboarding_create_wallet_button
-${CREATE_ACCOUNT_BUTTON}             accessibility_id=onboarding_create_wallet_button
-${IMPORT_AN_ACCOUNT}                 accessibility_id=onboarding_import_account_button
+${CREATE_A_NEW_WALLET}                      accessibility_id=onboarding_create_wallet_button
+${CREATE_ACCOUNT_BUTTON}                    accessibility_id=onboarding_create_wallet_button
+${IMPORT_AN_ACCOUNT}                        accessibility_id=onboarding_import_account_button
 # TERMS_AGREE_BUTTON (PERA-4468 T&C gate) is defined in keywords/common.resource so it is
 # visible to every suite that calls Handle Terms Gate If Present (incl. non-onboarding setup).
 
 # ── Name Account Screen ────────────────────────────────────────────────────────
-${ACCOUNT_NAME_FIELD}                accessibility_id=name_account_name_input
-${FINISH_BUTTON}                     accessibility_id=name_account_finish_button
-${TEST_ACCOUNT_NAME}                 Ashish
+${ACCOUNT_NAME_FIELD}                       accessibility_id=name_account_name_input
+${FINISH_BUTTON}                            accessibility_id=name_account_finish_button
+${TEST_ACCOUNT_NAME}                        Ashish
 
 # ── Post-creation prompts ──────────────────────────────────────────────────────
-${PIN_PROMPT_DONT_ASK_BUTTON}        accessibility_id=pin_security_prompt_dont_ask_button
-${PIN_PROMPT_NOT_NOW_BUTTON}         accessibility_id=pin_security_prompt_not_now_button
-${Allow_Notification}                xpath=//XCUIElementTypeButton[@name="Allow"]
+${PIN_PROMPT_DONT_ASK_BUTTON}               accessibility_id=pin_security_prompt_dont_ask_button
+${PIN_PROMPT_NOT_NOW_BUTTON}                accessibility_id=pin_security_prompt_not_now_button
+${Allow_Notification}                       xpath=//XCUIElementTypeButton[@name="Allow"]
 
 # ── Home Screen ────────────────────────────────────────────────────────────────
-${ACCOUNT_SELECTION_BUTTON}          accessibility_id=account_selection_button
-${PORTFOLIO_VALUE}                   accessibility_id=Portfolio Value
-${CONFETTI_ANIMATION}                xpath=//XCUIElementTypeOther[@name="home.animation.confetti"]/XCUIElementTypeOther
-
+${ACCOUNT_SELECTION_BUTTON}                 accessibility_id=account_selection_button
+${PORTFOLIO_VALUE}                          accessibility_id=Portfolio Value
+${CONFETTI_ANIMATION}                       xpath=//XCUIElementTypeOther[@name="home.animation.confetti"]/XCUIElementTypeOther
 
 # ── Account Selection Bottom Sheet ────────────────────────────────────────────
-${ACCOUNT_MENU_ADD_BUTTON}           accessibility_id=account_menu_add_account_button
-${ADD_A_NEW_ACCOUNT}                 accessibility_id=account_menu_add_account_button
+${ACCOUNT_MENU_ADD_BUTTON}                  accessibility_id=account_menu_add_account_button
+${ADD_A_NEW_ACCOUNT}                        accessibility_id=account_menu_add_account_button
 
 # ── AddAccount Screen ──────────────────────────────────────────────────────────
-${ADD_ACCOUNT_ADD_BUTTON}            accessibility_id=add_account_add_button
-${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}  accessibility_id=add_account_see_other_options_button
-${ADD_ACCOUNT_CLOSE_BUTTON}          accessibility_id=add_account_close_button
-${ADD_ACCOUNT_IMPORT_BUTTON}         accessibility_id=add_account_import_button
-${ADD_ACCOUNT_WATCH_BUTTON}          accessibility_id=add_account_watch_button
-${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}  accessibility_id=add_account_create_algo25_button
+${ADD_ACCOUNT_ADD_BUTTON}                   accessibility_id=add_account_add_button
+${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}     accessibility_id=add_account_see_other_options_button
+${ADD_ACCOUNT_CLOSE_BUTTON}                 accessibility_id=add_account_close_button
+${ADD_ACCOUNT_IMPORT_BUTTON}                accessibility_id=add_account_import_button
+${ADD_ACCOUNT_WATCH_BUTTON}                 accessibility_id=add_account_watch_button
+${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}         accessibility_id=add_account_create_algo25_button
 
 # ── Watch Account Screen ───────────────────────────────────────────────────────
-${WATCH_AN_ADDRESS}                  accessibility_id=add_account_watch_button
-${WATCH_ADDRESS_INPUT}               accessibility_id=watch_account_address_input
-${WATCH_ADDRESS_SUBMIT}              accessibility_id=watch_account_submit_button
-${WATCH_ACCOUNT_ADDRESS}             UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
+${WATCH_AN_ADDRESS}                         accessibility_id=add_account_watch_button
+${WATCH_ADDRESS_INPUT}                      accessibility_id=watch_account_address_input
+${WATCH_ADDRESS_SUBMIT}                     accessibility_id=watch_account_submit_button
+${WATCH_ACCOUNT_ADDRESS}                    UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM
 # WatchInfoScreen "Create a Watch Account" button — no testID; TouchableOpacity without accessibilityRole renders as XCUIElementTypeOther
-${CREATE_WATCH_ACCOUNT_BUTTON}       xpath=//XCUIElementTypeOther[@name="Create a Watch Account"]
+${CREATE_WATCH_ACCOUNT_BUTTON}              xpath=//XCUIElementTypeOther[@name="Create a Watch Account"]
 
 # ── ImportAccountOptions Screen ────────────────────────────────────────────────
-${IMPORT_OPTION_RECOVER_WALLET}      accessibility_id=import_account_options_recover_wallet_button
-${IMPORT_OPTION_RECOVER_QR}          accessibility_id=import_account_options_recover_qr_button
-${IMPORT_OPTION_PAIR_LEDGER}         accessibility_id=import_account_options_pair_ledger_button
-${IMPORT_OPTION_PERA_WEB}            accessibility_id=import_account_options_pera_web_button
-${IMPORT_OPTION_ASB}                 accessibility_id=import_account_options_asb_button
-${RECOVER_AN_ACCOUNT}                accessibility_id=import_account_options_recover_wallet_button
-${RECOVER_AN_ACCOUNT_WITH_QR_CODE}   accessibility_id=import_account_options_recover_qr_button
-${PAIR_LEDGER_DEVICE}                accessibility_id=import_account_options_pair_ledger_button
-${IMPORT_FROM_PERA_WEB}              accessibility_id=import_account_options_pera_web_button
-${ALGORAND_SECURE_BACKUP}            accessibility_id=import_account_options_asb_button
+${IMPORT_OPTION_RECOVER_WALLET}             accessibility_id=import_account_options_recover_wallet_button
+${IMPORT_OPTION_RECOVER_QR}                 accessibility_id=import_account_options_recover_qr_button
+${IMPORT_OPTION_PAIR_LEDGER}                accessibility_id=import_account_options_pair_ledger_button
+${IMPORT_OPTION_PERA_WEB}                   accessibility_id=import_account_options_pera_web_button
+${IMPORT_OPTION_ASB}                        accessibility_id=import_account_options_asb_button
+${RECOVER_AN_ACCOUNT}                       accessibility_id=import_account_options_recover_wallet_button
+${RECOVER_AN_ACCOUNT_WITH_QR_CODE}          accessibility_id=import_account_options_recover_qr_button
+${PAIR_LEDGER_DEVICE}                       accessibility_id=import_account_options_pair_ledger_button
+${IMPORT_FROM_PERA_WEB}                     accessibility_id=import_account_options_pera_web_button
+${ALGORAND_SECURE_BACKUP}                   accessibility_id=import_account_options_asb_button
 
 # ── Recovery — Wallet Type Selection (bottom sheet after tapping Recover Wallet) ─
-${UNIVERSAL_WALLET_24}               accessibility_id=import_options_hd_wallet_button
-${ALGO25_WALLET}                     accessibility_id=import_options_algo25_button
+${UNIVERSAL_WALLET_24}                      accessibility_id=import_options_hd_wallet_button
+${ALGO25_WALLET}                            accessibility_id=import_options_algo25_button
 # Both wallet types land on the same ImportInfo screen with this recover button
-${RECOVER_UNIVERSAL_BUTTON}          accessibility_id=import_info_recover_button
-${RECOVER_ALGO25_BUTTON}             accessibility_id=import_info_recover_button
+${RECOVER_UNIVERSAL_BUTTON}                 accessibility_id=import_info_recover_button
+${RECOVER_ALGO25_BUTTON}                    accessibility_id=import_info_recover_button
 # "Import" button at end of passphrase entry on ImportAccountScreen
-${RECOVER_BUTTON}                    accessibility_id=import_account_import_button
+${RECOVER_BUTTON}                           accessibility_id=import_account_import_button
 
 # ── Recovery — Account Selection (ImportSelectAddressesScreen) ─────────────────
-${SELECT_ALL_ADDRESS_CHECKBOX}       accessibility_id=import_select_addresses_select_all_checkbox
-${SELECT_ALL_ACCOUNTS_BUTTON}        accessibility_id=import_select_addresses_select_all_checkbox
-${IMPORT_SELECT_CONTINUE_BUTTON}     accessibility_id=import_select_addresses_continue_button
+${SELECT_ALL_ADDRESS_CHECKBOX}              accessibility_id=import_select_addresses_select_all_checkbox
+${SELECT_ALL_ACCOUNTS_BUTTON}               accessibility_id=import_select_addresses_select_all_checkbox
+${IMPORT_SELECT_CONTINUE_BUTTON}            accessibility_id=import_select_addresses_continue_button
 # Rekeyed screen continue/skip — ImportRekeyedAddressesFooter
-${CONTINUE_NO_REKEY_BUTTON}          accessibility_id=import_rekeyed_addresses_continue_button
-${CONTINUE_CONGRATULATIONS_BUTTON}   accessibility_id=import_rekeyed_addresses_continue_button
-${CONTINUE_BUTTON}                   accessibility_id=import_rekeyed_addresses_continue_button
-${IMPORT_WALLET_BUTTON}              accessibility_id=Import a wallet
-${IMPORT_ACCOUNT_XPATH}              xpath=//XCUIElementTypeStaticText[@name="Import an account"]
-${START_USING_PERA_BUTTON}           xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
-${NOT_NOW_PIN_BUTTON}                xpath=//XCUIElementTypeButton[@name="Not now"]
+${CONTINUE_NO_REKEY_BUTTON}                 accessibility_id=import_rekeyed_addresses_continue_button
+${CONTINUE_CONGRATULATIONS_BUTTON}          accessibility_id=import_rekeyed_addresses_continue_button
+${CONTINUE_BUTTON}                          accessibility_id=import_rekeyed_addresses_continue_button
+${IMPORT_WALLET_BUTTON}                     accessibility_id=Import a wallet
+${IMPORT_ACCOUNT_XPATH}                     xpath=//XCUIElementTypeStaticText[@name="Import an account"]
+${START_USING_PERA_BUTTON}                  xpath=//XCUIElementTypeStaticText[@name="Start Using Pera Wallet"]
+${NOT_NOW_PIN_BUTTON}                       xpath=//XCUIElementTypeButton[@name="Not now"]
 
 # ── Rekeyed Accounts (ImportRekeyedAddressesScreen) ───────────────────────────
-${SELECT_REKEY_CHECKBOX}             accessibility_id=rescan-rekeyed-select-all-checkbox
-${CHOOSE_REKEYED_ACCOUNT}            accessibility_id=import_rekeyed_addresses_continue_button
-${SKIP_REKEYED_BUTTON}               accessibility_id=import_rekeyed_addresses_skip_button
-${RESCAN_REKEYED_ACCOUNTS}           accessibility_id=rescan-rekeyed-add
-${MORE_BUTTON}                       accessibility_id=more_button
-${SEE_WALLET_STRUCTURE_BUTTON}       accessibility_id=See wallet structure
-${SCAN_NEW_ADDRESSES_BUTTON}         xpath=//XCUIElementTypeOther[@name="Scan new addresses"]
+${SELECT_REKEY_CHECKBOX}                    accessibility_id=rescan-rekeyed-select-all-checkbox
+${CHOOSE_REKEYED_ACCOUNT}                   accessibility_id=import_rekeyed_addresses_continue_button
+${SKIP_REKEYED_BUTTON}                      accessibility_id=import_rekeyed_addresses_skip_button
+${RESCAN_REKEYED_ACCOUNTS}                  accessibility_id=rescan-rekeyed-add
+${MORE_BUTTON}                              accessibility_id=more_button
+${SEE_WALLET_STRUCTURE_BUTTON}              accessibility_id=See wallet structure
+${SCAN_NEW_ADDRESSES_BUTTON}                xpath=//XCUIElementTypeOther[@name="Scan new addresses"]
 
 # ── Recovery Passphrase Fields — use dynamic locator in keywords ───────────────
 # Pattern: accessibility_id=import_account_word_input_${index} where index is 0-based
@@ -95,20 +94,20 @@ ${SCAN_NEW_ADDRESSES_BUTTON}         xpath=//XCUIElementTypeOther[@name="Scan ne
 # Words 1-25 → import_account_word_input_0 … import_account_word_input_24
 
 # ── Settings / Navigation ──────────────────────────────────────────────────────
-${MENU_BUTTON}                       accessibility_id=tab_menu_button
-${SETTINGS_ICON}                     accessibility_id=menu_settings_button
-${DEVELOPER_SETTINGS_ITEM}           accessibility_id=settings_item_developer_settings
-${NODE_SETTINGS_ITEM}                accessibility_id=developer_settings_node_item
-${TESTNET_OPTION}                    accessibility_id=node_settings_testnet_radio
-${BACK_BUTTON}                       accessibility_id=icon back
-${HOME_BUTTON}                       xpath=//XCUIElementTypeButton[@name="Home"]
+${MENU_BUTTON}                              accessibility_id=tab_menu_button
+${SETTINGS_ICON}                            accessibility_id=menu_settings_button
+${DEVELOPER_SETTINGS_ITEM}                  accessibility_id=settings_item_developer_settings
+${NODE_SETTINGS_ITEM}                       accessibility_id=developer_settings_node_item
+${TESTNET_OPTION}                           accessibility_id=node_settings_testnet_radio
+${BACK_BUTTON}                              accessibility_id=icon back
+${HOME_BUTTON}                              xpath=//XCUIElementTypeButton[@name="Home"]
 
 # ── Algorand Secure Backup (ASB) ───────────────────────────────────────────────
-${ASB_XPATH}                         xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
-${ASB_SELECT_FILE_BUTTON}            xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther
-${FILES_BROWSE_BUTTON}               xpath=//XCUIElementTypeButton[@name="Browse"]
+${ASB_XPATH}                                xpath=//XCUIElementTypeStaticText[@name="Algorand Secure Backup"]
+${ASB_SELECT_FILE_BUTTON}                   xpath=//XCUIElementTypeScrollView/XCUIElementTypeOther/XCUIElementTypeOther
+${FILES_BROWSE_BUTTON}                      xpath=//XCUIElementTypeButton[@name="Browse"]
 
 # ── Account list (for rekeyed account rescan tests) ────────────────────────────
-${HOME_ACCOUNT_ITEM}                 xpath=//XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
-${SELECT_ACCOUNT}                    xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
-${SELECT_ACCOUNT1}                   xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]
+${HOME_ACCOUNT_ITEM}                        xpath=//XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
+${SELECT_ACCOUNT}                           xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[5]/XCUIElementTypeOther
+${SELECT_ACCOUNT1}                          xpath=//XCUIElementTypeApplication[@name="Pera Algo Wallet"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeCollectionView/XCUIElementTypeCell[6]/XCUIElementTypeOther/XCUIElementTypeOther[1]

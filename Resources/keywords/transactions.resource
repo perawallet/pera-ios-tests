@@ -1,10 +1,12 @@
 *** Settings ***
-Documentation     Keywords for Transactions/Activity + Notifications — iOS. Mirrors Android. Fund-free:
-...               a freshly created wallet renders the History empty-state and an empty notifications
-...               center. iOS dismissal uses the left-edge back swipe (no Android back key).
-Library           AppiumLibrary
-Resource          ../locators/transactions.resource
-Resource          ../keywords/common.resource
+Documentation       Keywords for Transactions/Activity + Notifications — iOS. Mirrors Android. Fund-free:
+...                 a freshly created wallet renders the History empty-state and an empty notifications
+...                 center. iOS dismissal uses the left-edge back swipe (no Android back key).
+
+Library             AppiumLibrary
+Resource            ../locators/transactions.resource
+Resource            ../keywords/common.resource
+
 
 *** Keywords ***
 Return To Account Home From Tx

@@ -1,12 +1,14 @@
 *** Settings ***
-Documentation     Keywords for the Accounts feature — iOS. Mirrors the Android accounts suite:
-...               account detail, account switcher, add-account entry, account-options sheet, receive
-...               QR, and the Menu tab. Fund-independent: a freshly created wallet is enough.
-...               iOS dismissal uses the sheet backdrop + Home tab (no Android back key). Each case
-...               self-closes what it opens so the teardown stays light.
-Library           AppiumLibrary
-Resource          ../locators/accounts.resource
-Resource          ../keywords/common.resource
+Documentation       Keywords for the Accounts feature — iOS. Mirrors the Android accounts suite:
+...                 account detail, account switcher, add-account entry, account-options sheet, receive
+...                 QR, and the Menu tab. Fund-independent: a freshly created wallet is enough.
+...                 iOS dismissal uses the sheet backdrop + Home tab (no Android back key). Each case
+...                 self-closes what it opens so the teardown stays light.
+
+Library             AppiumLibrary
+Resource            ../locators/accounts.resource
+Resource            ../keywords/common.resource
+
 
 *** Keywords ***
 Return To Account Home
@@ -255,9 +257,7 @@ Remove Account Executes
     Click Element    ${ACC_OPT_REMOVE}
     ${warn}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${ACC_REMOVE_BACKUP_CONTINUE}    timeout=8s
-    IF    ${warn}
-        Click Element    ${ACC_REMOVE_BACKUP_CONTINUE}
-    END
+    IF    ${warn}    Click Element    ${ACC_REMOVE_BACKUP_CONTINUE}
     Wait Until Page Contains Element    ${ACC_REMOVE_CONFIRM_BUTTON}    timeout=15s
     Click Element    ${ACC_REMOVE_CONFIRM_BUTTON}
     Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=30s
