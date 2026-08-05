@@ -27,7 +27,7 @@ Return To Account Home
     # A pushed screen (Settings) hides the tab bar -> pop it with the iOS left-edge back swipe first.
     ${home_tab}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_HOME_TAB}
     IF    not ${home_tab}
-        Run Keyword And Ignore Error    Swipe    2    400    350    400    400
+        Run Keyword And Ignore Error    Swipe    start_x=2    start_y=400    end_x=352    end_y=800    duration=400
         Sleep    1s
     END
     ${home_tab2}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_HOME_TAB}
@@ -133,12 +133,12 @@ Open Account Options Panel
 
 Scroll Options Sheet Until Visible
     [Documentation]    Management rows (rename/remove) sit below the fold; swipe the sheet up until the
-    ...                target is present + hittable (iOS offset-based Swipe, AppiumLibrary 2.1.0).
+    ...                target is present + hittable (AppiumLibrary 3.2.1 Swipe: absolute start/end coords).
     [Arguments]    ${locator}    ${max_swipes}=6
     FOR    ${i}    IN RANGE    ${max_swipes}
         ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
         Return From Keyword If    ${found}
-        Run Keyword And Ignore Error    Swipe    200    600    0    -350    800
+        Run Keyword And Ignore Error    Swipe    start_x=200    start_y=600    end_x=200    end_y=250    duration=800
         Sleep    1s
     END
     Wait Until Page Contains Element    ${locator}    timeout=10s

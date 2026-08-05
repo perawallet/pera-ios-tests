@@ -133,4 +133,4 @@ Open Remove Assets Screen
     Click Element    ${AST_MANAGE_REMOVE}
     Wait Until Page Contains Element    ${AST_REMOVE_ASSETS_SCREEN}    timeout=15s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Swipe    5    350    320    0    500
+    Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
