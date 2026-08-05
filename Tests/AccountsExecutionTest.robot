@@ -37,7 +37,7 @@ PORT-01 Funded Account Shows Portfolio And ALGO Holding
     ...                Read-only. NOTE: unlike Android, iOS can't read the exact value text — the testID
     ...                overrides the element's name/label/value with the identifier — so the funded
     ...                assertion uses the ALGO-holding row's presence rather than the value string.
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_ACC_PORTFOLIO}    timeout=40s
     Page Should Contain Element    ${IOS_ACC_PORTFOLIO_VALUE}
     Wait Until Element Is Visible    ${IOS_ALGO_ROW}    timeout=20s
@@ -46,7 +46,7 @@ PORT-01 Funded Account Shows Portfolio And ALGO Holding
 AF-03 Funded ALGO Asset Detail Opens
     [Documentation]    Funded (watch KQB4): tapping the ALGO row (asset_row_0) opens the
     ...                asset_details_screen. Read-only. Mirrors Android AF-03.
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_ALGO_ROW}    timeout=40s
     Click Element    ${IOS_ALGO_ROW}
     # asset_details_screen is a container (PWScreen) → visible=false on iOS; assert PRESENCE.
@@ -56,7 +56,7 @@ AF-03 Funded ALGO Asset Detail Opens
 TX-D1 Transaction Detail Opens From History
     [Documentation]    Funded (watch KQB4): History tab -> tap the first transaction_row_* -> the
     ...                transaction_details_screen. Read-only. Mirrors Android TX-D1.
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_HISTORY_TAB}    timeout=40s
     Click Element    ${IOS_HISTORY_TAB}
     Wait Until Page Contains Element    ${IOS_TX_ROW_ANY}    timeout=30s
@@ -68,7 +68,7 @@ TX-D2 Payment Transaction Detail Shows Fields
     [Documentation]    Funded (watch KQB4): open the first (payment) tx detail and assert the payment
     ...                field rows render — amount / from / to / fee (transaction_detail_* testIDs).
     ...                Read-only. Mirrors Android TX-D2 (presence, not value text — see PORT-01 note).
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_HISTORY_TAB}    timeout=40s
     Click Element    ${IOS_HISTORY_TAB}
     Wait Until Page Contains Element    ${IOS_TX_ROW_ANY}    timeout=30s
@@ -83,7 +83,7 @@ TX-D2 Payment Transaction Detail Shows Fields
 NFT-D1 Collectible Detail Opens From NFTs Tab
     [Documentation]    Funded (watch KQB4): NFTs tab -> tap a collectible_row_* -> collectible_detail_screen.
     ...                KQB4 is opted into 3 testnet NFTs (Drizzy, PakTani@arc3, Algo Pixelboard). Read-only.
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_NFT_TAB}    timeout=40s
     Click Element    ${IOS_NFT_TAB}
     Wait Until Page Contains Element    ${IOS_COLLECTIBLE_ROW_ANY}    timeout=30s
@@ -94,7 +94,7 @@ NFT-D1 Collectible Detail Opens From NFTs Tab
 TX-D3 Funded History Shows Real Transaction Rows
     [Documentation]    Funded (watch KQB4): the History tab renders real transaction_row_* rows (>=2)
     ...                — the populated counterpart to the fund-free empty-state. Mirrors Android TX-D3.
-    [Tags]    regression    testnet-exec    ExcludeFromCI    wip
+    [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_HISTORY_TAB}    timeout=40s
     Click Element    ${IOS_HISTORY_TAB}
     Wait Until Page Contains Element    ${IOS_TX_ROW_ANY}    timeout=40s

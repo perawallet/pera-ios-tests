@@ -24,7 +24,7 @@ Test User should be able to navigate to Staking screen and verify all sections
     [Documentation]    Verify that the Staking screen is open after Suite Setup and all core
     ...                elements are visible: screen container, subtitle text, help button in
     ...                the header, projects list, and at least one project card loaded.
-    [Tags]    Staking
+    [Tags]    Staking    p2    severity:minor    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Verify Staking Screen Elements
     Verify Staking Projects Loaded
@@ -33,7 +33,7 @@ Test User should be able to see first project card on the staking screen
     [Documentation]    Verify at least one staking project card is visible in the projects
     ...                list. Project card IDs are dynamic (from the API) so we use a
     ...                cross-platform XPath to match any card without hardcoding an ID.
-    [Tags]    Staking
+    [Tags]    Staking    p2    severity:minor    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Wait Until Page Contains Element    ${STAKING_FIRST_PROJECT_CARD}    timeout=30s
     Capture Page Screenshot
@@ -43,7 +43,7 @@ Test User should be able to open staking help sheet and verify content
     [Documentation]    Tap the help (?) button in the Staking screen header to open the
     ...                Staking Types help bottom sheet, verify the sheet appears, then
     ...                dismiss it by swiping down. Returns to staking-screen anchor state.
-    [Tags]    Staking    Help
+    [Tags]    Staking    Help    p2    severity:minor    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Open Staking Help Sheet
     Verify Staking Help Sheet Elements
@@ -55,7 +55,7 @@ Test User should see disclaimer on first project tap and accept button should re
     ...                2. Accept button is DISABLED before scrolling
     ...                3. Accept button becomes ENABLED after scrolling to the bottom
     ...                Dismiss without accepting to keep disclaimer state unset for the next test.
-    [Tags]    Staking    Disclaimer
+    [Tags]    Staking    Disclaimer    p1    severity:major    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Tap First Staking Project Card
     Verify Staking Disclaimer Appears
@@ -68,7 +68,7 @@ Test User should be able to accept staking disclaimer and open project
     [Documentation]    Tap a project card, scroll the disclaimer to the bottom, and accept it.
     ...                The app saves stakingDisclaimerAccepted=true and opens the project
     ...                webview. Navigate back to the staking screen after the webview opens.
-    [Tags]    Staking    Disclaimer
+    [Tags]    Staking    Disclaimer    p2    severity:minor    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Tap First Staking Project Card
     Verify Staking Disclaimer Appears
@@ -80,7 +80,7 @@ Test User should be able to open staking project directly after disclaimer is ac
     ...                tapping a project card must open the webview DIRECTLY without showing
     ...                the disclaimer sheet again. Verifies the preference is persisted within
     ...                the same session.
-    [Tags]    Staking    Disclaimer
+    [Tags]    Staking    Disclaimer    p2    severity:minor    reliability:stable
     [Setup]    Skip If Staking Unavailable
     Tap First Staking Project Card
     Wait Until Page Contains Element    ${BACK_BUTTON}    timeout=30s
