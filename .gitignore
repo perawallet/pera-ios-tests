@@ -36,7 +36,12 @@ interactive_console_output.xml
 *.gif
 local.log
 log/
-.pabotsuitenames
+
+# ── Test data / wallet backups (never commit — may hold wallet secrets) ────────
+# QR-recover images encode a mnemonic and ASB blobs are encrypted wallet backups;
+# both are provided out-of-band, not version-controlled.
+test_data/backups_files/
+*.backup
 
 # ── Mobile binaries ────────────────────────────────────────────────────────────
 *.apk

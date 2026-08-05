@@ -13,8 +13,9 @@ ${24_REKEYED_ACCOUNT_MNEMONIC}         %{MNEMONIC_24_REKEYED_ACCOUNT=}
 ${RESCAN_ACCOUNT_CHECK_MNEMONIC}       %{RESCAN_ACCOUNT_CHECK_MNEMONIC=}
 
 # ── Send/receive test configuration ──
-${TEST_RECIPIENT_ADDRESS}    %{TEST_RECIPIENT_ADDRESS=UUZB34HTTJ6GM2XB44YSL333AWASFH7K3HSAK7R2AOJ4POGUXQSZIUM5XM}
-${TEST_AMOUNT}               %{TEST_AMOUNT=0.001}
+# On-chain sends are self-sends to SR_SELF_ADDRESS (46BWX) with SR_SEND_AMOUNT only — never to a third
+# address. Former TEST_RECIPIENT_ADDRESS/TEST_AMOUNT vars here were dead (unreferenced) and named a
+# non-KQB4/46BWX recipient; removed to keep the two-account send rule enforceable by inspection.
 
 # ── Delays — underscore convention (multisig / onboarding) ──
 ${SHORTER_DELAY}             30s
