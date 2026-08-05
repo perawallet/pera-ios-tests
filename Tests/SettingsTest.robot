@@ -15,12 +15,12 @@ Suite Teardown      Close app
 *** Test Cases ***
 Test User should be able to navigate to Settings screen and verify all sections
     [Documentation]    Verify the Settings screen is open and all three sections are visible
-    [Tags]    Settings
+    [Tags]    Settings    p2    severity:minor    reliability:stable
     Verify Settings Screen Elements
 
 Test User should be able to navigate to Security Settings and verify all options
     [Documentation]    Verify security settings navigation and elements
-    [Tags]    Settings    Security
+    [Tags]    Settings    Security    p1    severity:blocker    reliability:stable
     Navigate to Security Settings
     Verify Security Settings Elements
     Go Back to Settings Screen
@@ -29,14 +29,14 @@ Test User should be able to toggle PIN security on/off
     [Documentation]    Tap PIN toggle to open the PIN entry bottom sheet, then dismiss via
     ...                the close button. Verifies the toggle opens the correct flow without
     ...                permanently enabling PIN (which would affect subsequent tests).
-    [Tags]    Settings    Security
+    [Tags]    Settings    Security    p1    severity:blocker    reliability:stable
     Navigate to Security Settings
     Toggle PIN Security And Dismiss
     Go Back to Settings Screen
 
 Test User should be able to navigate to Theme Settings and verify all options
     [Documentation]    Verify theme settings navigation and options
-    [Tags]    Settings    Theme
+    [Tags]    Settings    Theme    p1    severity:major    reliability:stable
     Navigate to Theme Settings
     Verify Theme Settings Elements
     Go Back to Settings Screen
@@ -44,7 +44,7 @@ Test User should be able to navigate to Theme Settings and verify all options
 Test User should be able to switch between different themes
     [Documentation]    Verify each theme radio button can be selected. Ends on System theme
     ...                to leave the app in a neutral state for subsequent tests.
-    [Tags]    Settings    Theme
+    [Tags]    Settings    Theme    p1    severity:major    reliability:stable
     Navigate to Theme Settings
     Select Light Theme
     Select Dark Theme
@@ -53,19 +53,19 @@ Test User should be able to switch between different themes
 
 Test User should be able to navigate to Notifications Settings
     [Documentation]    Verify notifications settings navigation
-    [Tags]    Settings    Notifications
+    [Tags]    Settings    Notifications    p1    severity:major    reliability:stable
     Navigate to Notifications Settings
     Go Back to Settings Screen
 
 Test User should be able to navigate to Passkeys Settings
     [Documentation]    Verify passkeys settings navigation
-    [Tags]    Settings    Passkeys
+    [Tags]    Settings    Passkeys    p1    severity:blocker    reliability:stable
     Navigate to Passkeys Settings
     Go Back to Settings Screen
 
 Test User should be able to navigate to Developer Settings and verify all options
     [Documentation]    Verify developer settings navigation and elements
-    [Tags]    Settings    Developer
+    [Tags]    Settings    Developer    p1    severity:major    reliability:stable
     Navigate to Developer Settings
     Verify Developer Settings Elements
     Go Back to Settings Screen
@@ -73,7 +73,7 @@ Test User should be able to navigate to Developer Settings and verify all option
 Test User should be able to navigate to Node Settings from Developer Settings
     [Documentation]    Navigate Developer Settings → Node Settings, verify both Mainnet and
     ...                Testnet radio buttons are visible, then return to Settings screen.
-    [Tags]    Settings    Developer    Node
+    [Tags]    Settings    Developer    Node    p1    severity:major    reliability:stable
     Navigate to Developer Settings
     Navigate to Node Settings
     Wait Until Page Contains Element    ${NODE_SETTINGS_MAINNET_RADIO}    timeout=30s
@@ -85,7 +85,7 @@ Test User should be able to navigate to Node Settings from Developer Settings
 Test User should be able to navigate to Currency Settings and verify screen loads
     [Documentation]    Navigate to Currency Settings and confirm the screen, search input,
     ...                and at least the USD item are visible. Works on Android and iOS.
-    [Tags]    Settings    Currency
+    [Tags]    Settings    Currency    p2    severity:minor    reliability:stable
     Navigate to Currency Settings
     Wait Until Page Contains Element    ${SETTINGS_CURRENCY_SEARCH_INPUT}    timeout=30s
     Wait Until Page Contains Element    ${SETTINGS_CURRENCY_ITEM_USD}    timeout=30s
@@ -94,7 +94,7 @@ Test User should be able to navigate to Currency Settings and verify screen load
 Test User should be able to search for a currency in Currency Settings
     [Documentation]    Type "EUR" in the currency search input and verify the EUR radio item
     ...                appears in the filtered results. Works on Android and iOS.
-    [Tags]    Settings    Currency
+    [Tags]    Settings    Currency    p1    severity:major    reliability:stable
     Navigate to Currency Settings
     Search Currency    EUR
     Wait Until Page Contains Element    ${SETTINGS_CURRENCY_ITEM_EUR}    timeout=30s
@@ -103,7 +103,7 @@ Test User should be able to search for a currency in Currency Settings
 Test User should be able to select a currency in Currency Settings
     [Documentation]    Select EUR in Currency Settings, go back, navigate back, then restore
     ...                to USD so subsequent tests start from a consistent state.
-    [Tags]    Settings    Currency
+    [Tags]    Settings    Currency    p1    severity:major    reliability:stable
     Navigate to Currency Settings
     Select Currency By ID    eur
     Go Back to Settings Screen
@@ -115,7 +115,7 @@ Test User should be able to select a currency in Currency Settings
 Test User should be able to expand Advanced Security panel and toggle Rekey Support
     [Documentation]    Expand the Advanced Security Settings panel and toggle Rekey Support
     ...                on then off to verify the control is interactive. Works on Android and iOS.
-    [Tags]    Settings    Security
+    [Tags]    Settings    Security    p1    severity:blocker    reliability:stable
     Navigate to Security Settings
     Expand Advanced Security Panel
     Toggle Rekey Support And Restore
@@ -124,7 +124,7 @@ Test User should be able to expand Advanced Security panel and toggle Rekey Supp
 Test User should be able to expand Advanced Security panel and toggle Asset Freeze Support
     [Documentation]    Expand the Advanced Security Settings panel and toggle Asset Freeze
     ...                Support on then off. Works on Android and iOS.
-    [Tags]    Settings    Security
+    [Tags]    Settings    Security    p1    severity:blocker    reliability:stable
     Navigate to Security Settings
     Expand Advanced Security Panel
     Toggle Asset Freeze Support And Restore
@@ -133,7 +133,7 @@ Test User should be able to expand Advanced Security panel and toggle Asset Free
 Test User should be able to navigate to Wallet Connect Settings and verify empty state
     [Documentation]    Navigate to Wallet Connect Settings and confirm the empty-state connect
     ...                button is visible (a fresh wallet has no active WC sessions).
-    [Tags]    Settings    WalletConnect
+    [Tags]    Settings    WalletConnect    p2    severity:minor    reliability:stable
     Navigate to Wallet Connect Settings
     Verify Wallet Connect Empty State
     Go Back to Settings Screen
@@ -141,7 +141,7 @@ Test User should be able to navigate to Wallet Connect Settings and verify empty
 Test User should be able to open the Rate App bottom sheet and dismiss it
     [Documentation]    Tap Rate Pera Wallet in the Support section to open the ratings bottom
     ...                sheet, verify the sheet is visible, then swipe to dismiss it.
-    [Tags]    Settings    Support
+    [Tags]    Settings    Support    p2    severity:minor    reliability:stable
     Open Rate App Bottom Sheet
     Dismiss Bottom Sheet By Swipe
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
@@ -149,7 +149,7 @@ Test User should be able to open the Rate App bottom sheet and dismiss it
 Test User should be able to open and cancel the Remove All Accounts confirmation
     [Documentation]    Tap Remove All Data and Logout, verify the confirmation bottom sheet
     ...                opens, then cancel via the "Keep it" button to abort the flow.
-    [Tags]    Settings    Support
+    [Tags]    Settings    Support    p2    severity:minor    reliability:stable
     Open Remove All Accounts Confirmation
     Cancel Remove All Accounts
 
@@ -157,7 +157,7 @@ Test User should be able to navigate to Passkeys Settings and verify screen stat
     [Documentation]    Navigate to Passkeys Settings and confirm the screen shows a valid
     ...                state — either disabled (no passkey provider) or empty (provider
     ...                available but no passkeys registered). Either is valid for a fresh device.
-    [Tags]    Settings    Passkeys
+    [Tags]    Settings    Passkeys    p2    severity:blocker    reliability:stable
     Navigate to Passkeys Settings
     Verify Passkeys Screen State
     Go Back to Settings Screen
@@ -165,14 +165,14 @@ Test User should be able to navigate to Passkeys Settings and verify screen stat
 Test User should be able to open the Terms of Service webview
     [Documentation]    Tap Terms and Services in the Support section to open the webview
     ...                bottom sheet, verify it opens, then swipe to close and return to Settings.
-    [Tags]    Settings    Support
+    [Tags]    Settings    Support    p2    severity:minor    reliability:stable
     Open Terms of Service
     Close WebView By Swipe
 
 Test User should be able to open the Privacy Policy webview
     [Documentation]    Tap Privacy Policy in the Support section to open the webview
     ...                bottom sheet, verify it opens, then swipe to close and return to Settings.
-    [Tags]    Settings    Support
+    [Tags]    Settings    Support    p2    severity:minor    reliability:stable
     Open Privacy Policy
     Close WebView By Swipe
 

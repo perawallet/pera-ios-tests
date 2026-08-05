@@ -13,4 +13,5 @@ Test Teardown       Navigate Back To Home
 F-03 Create Shared Account All Own Accounts
     [Documentation]    All participants are the user's own wallet accounts; creation succeeds
     ...                end-to-end (2-of-2, own account in both slots).
+    [Tags]    p1    severity:major    reliability:stable
     Create Shared Account All Own Accounts Test

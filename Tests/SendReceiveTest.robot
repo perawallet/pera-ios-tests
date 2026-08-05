@@ -24,19 +24,19 @@ Test Teardown       Close app
 # ─── RECEIVE ──────────────────────────────────────────────────────────────────
 Receive Flow Opens QR View
     [Documentation]    Tapping Receive on the account overview opens the QR view.
-    [Tags]    SendReceive    receive    smoke
+    [Tags]    SendReceive    receive    smoke    p0    severity:critical    reliability:stable    rc
     Open Receive Flow
     Verify Receive QR Displayed
 
 Receive Address Can Be Copied
     [Documentation]    The copy-address action on the receive QR view is usable.
-    [Tags]    SendReceive    receive    regression
+    [Tags]    SendReceive    receive    regression    p1    severity:major    reliability:stable
     Open Receive Flow
     Copy Receive Address
 
 Receive Address Can Be Shared
     [Documentation]    The share-address action opens the OS share sheet from the receive QR view.
-    [Tags]    SendReceive    receive    regression
+    [Tags]    SendReceive    receive    regression    p1    severity:major    reliability:stable
     Open Receive Flow
     Share Receive Address
 
