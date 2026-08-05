@@ -1,27 +1,34 @@
+# iOS test-automation dependencies — FULLY PINNED for reproducible CI.
+# Versions below are what a clean install resolves under Python 3.9 (the CI runtime, see
+# .github/workflows/main.yml); do not bump without a CI run to re-validate.
+#
+# NOTE ON ANDROID DIVERGENCE (intentional, do not "align" blindly): iOS pins robotframework 7.3.2 /
+# pabot 2.8.0 / browserstack-sdk 1.31.2 because the iOS suite was validated against them on Python 3.9;
+# Android (Python 3.11) runs 7.4.2 / 5.2.2 / 1.46.0. AppiumLibrary is matched at 3.2.1 on both.
+
 # Core test framework
 robotframework==7.3.2
-# AppiumLibrary 3.2.1 (was 2.1.0): the whole suite is written for the 3.x Swipe API
-# (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so every named Swipe
-# failed on CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18.
-# 3.2.1 matches pera-android-tests and the version the suite was validated against locally.
+# AppiumLibrary 3.2.1 (was 2.1.0): the whole suite targets the 3.x Swipe API
+# (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so named Swipe calls failed on
+# CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18. 3.2.1 matches Android.
 robotframework-appiumlibrary==3.2.1
 robotframework-pabot==2.8.0
-robotframework-seleniumlibrary
+robotframework-seleniumlibrary==6.8.0
 
 # BrowserStack SDK + integration
 browserstack-sdk==1.31.2
-robotframework-browserstack
+robotframework-browserstack==0.1.1
 
 # HTTP / utility libraries
-robotframework-requests
-requests
+robotframework-requests==0.9.7
+requests==2.32.5
 
-# Image processing (QR code scanning)
-opencv-python
-pillow
-pyzbar
-numpy
+# Image processing (QR code scanning for import tests)
+opencv-python==5.0.0.93
+pillow==11.3.0
+pyzbar==0.1.9
+numpy==2.0.2
 
 # Misc
-six
-python-dotenv
+six==1.17.0
+python-dotenv==1.2.1
