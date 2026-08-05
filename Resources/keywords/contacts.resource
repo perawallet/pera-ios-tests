@@ -1,13 +1,14 @@
 *** Settings ***
-Library    AppiumLibrary
-Library    OperatingSystem
-Library    Process
-Resource    ../locators/contacts.resource
-Resource    ../locators/settings.resource
-Resource    permission.resource
-Resource    common_session.resource
-Variables   ../variables/config.py
-Resource    ../variables/common.resource
+Library         AppiumLibrary
+Library         OperatingSystem
+Library         Process
+Resource        ../locators/contacts.resource
+Resource        ../locators/settings.resource
+Resource        permission.resource
+Resource        common_session.resource
+Variables       ../variables/config.py
+Resource        ../variables/common.resource
+
 
 *** Keywords ***
 Tap Menu Tab
@@ -179,7 +180,7 @@ Close Contact QR Sheet By Swipe
     ...                Tap the BottomSheetBackdrop scrim area (y=8%) to dismiss instead.
     ${platform}=    Get Platform
     Run Keyword If    '${platform}' == 'Android'    Swipe By Percent    50    40    50    90
-    Run Keyword If    '${platform}' == 'iOS'        Tap Sheet Backdrop On iOS
+    Run Keyword If    '${platform}' == 'iOS'    Tap Sheet Backdrop On iOS
     Sleep    1s
     Log    Dismissed QR sheet.
 

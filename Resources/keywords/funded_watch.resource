@@ -1,39 +1,42 @@
 *** Settings ***
-Documentation     iOS funded read-only via a WATCH account of KQB4. Full mnemonic import is walled on
-...               iOS (Appium Input Text truncates the 25-word phrase; setValue won't fire onChangeText),
-...               but the funded read-only cases only need the account's DATA, not its key — so a watch
-...               account of KQB4 (address-only) shows the same testnet balance / assets / tx history.
-...               Address entry is a single no-space token, so it does NOT hit the mnemonic-truncation
-...               bug (contacts enter addresses the same way). No sends — the KQB4<->46BWX-only rule holds.
-Library           AppiumLibrary
-Resource          ./common.resource
-Resource          ./onboarding.resource
+Documentation       iOS funded read-only via a WATCH account of KQB4. Full mnemonic import is walled on
+...                 iOS (Appium Input Text truncates the 25-word phrase; setValue won't fire onChangeText),
+...                 but the funded read-only cases only need the account's DATA, not its key — so a watch
+...                 account of KQB4 (address-only) shows the same testnet balance / assets / tx history.
+...                 Address entry is a single no-space token, so it does NOT hit the mnemonic-truncation
+...                 bug (contacts enter addresses the same way). No sends — the KQB4<->46BWX-only rule holds.
+
+Library             AppiumLibrary
+Resource            ./common.resource
+Resource            ./onboarding.resource
+
 
 *** Variables ***
 # KQB4 — the funded testnet account (address only; watch = read-only, no key on device).
-${KQB4_WATCH_ADDRESS}     KQB4IQTGUEICQYGBTUGCROPYEG5JPK25ACFUJUKWFPWFS3FUUZGCVHACII
-${IOS_HOME_TAB}           xpath=//XCUIElementTypeButton[@name="Home"]
+${KQB4_WATCH_ADDRESS}           KQB4IQTGUEICQYGBTUGCROPYEG5JPK25ACFUJUKWFPWFS3FUUZGCVHACII
+${IOS_HOME_TAB}                 xpath=//XCUIElementTypeButton[@name="Home"]
 # Funded read-only locators (testID -> accessibility_id on iOS).
-${IOS_ACC_PORTFOLIO}         accessibility_id=account_portfolio
-${IOS_ACC_PORTFOLIO_VALUE}   accessibility_id=portfolio_primary_value
+${IOS_ACC_PORTFOLIO}            accessibility_id=account_portfolio
+${IOS_ACC_PORTFOLIO_VALUE}      accessibility_id=portfolio_primary_value
 # ALGO holding row (asset id 0) — present only when the account holds ALGO (funded signal).
-${IOS_ALGO_ROW}             accessibility_id=asset_row_0
-${IOS_ASSET_DETAILS_SCREEN}    accessibility_id=asset_details_screen
+${IOS_ALGO_ROW}                 accessibility_id=asset_row_0
+${IOS_ASSET_DETAILS_SCREEN}     accessibility_id=asset_details_screen
 # History tab — the account-detail material-top tab exposes a stable testID (tab_history).
-${IOS_HISTORY_TAB}         accessibility_id=tab_history
-${IOS_TX_ROW_ANY}          xpath=//*[starts-with(@name,'transaction_row_') or starts-with(@label,'transaction_row_')]
-${IOS_TX_ROW_0}            accessibility_id=transaction_row_0
-${IOS_TX_ROW_1}            accessibility_id=transaction_row_1
-${IOS_TX_DETAILS_SCREEN}   accessibility_id=transaction_details_screen
-${IOS_TX_DETAIL_AMOUNT}    accessibility_id=transaction_detail_amount
-${IOS_TX_DETAIL_FROM}      accessibility_id=transaction_detail_from
-${IOS_TX_DETAIL_TO}        accessibility_id=transaction_detail_to
-${IOS_TX_DETAIL_FEE}       accessibility_id=transaction_detail_fee
-${IOS_BUNDLE_ID}           com.algorandllc.perarn.staging
+${IOS_HISTORY_TAB}              accessibility_id=tab_history
+${IOS_TX_ROW_ANY}               xpath=//*[starts-with(@name,'transaction_row_') or starts-with(@label,'transaction_row_')]
+${IOS_TX_ROW_0}                 accessibility_id=transaction_row_0
+${IOS_TX_ROW_1}                 accessibility_id=transaction_row_1
+${IOS_TX_DETAILS_SCREEN}        accessibility_id=transaction_details_screen
+${IOS_TX_DETAIL_AMOUNT}         accessibility_id=transaction_detail_amount
+${IOS_TX_DETAIL_FROM}           accessibility_id=transaction_detail_from
+${IOS_TX_DETAIL_TO}             accessibility_id=transaction_detail_to
+${IOS_TX_DETAIL_FEE}            accessibility_id=transaction_detail_fee
+${IOS_BUNDLE_ID}                com.algorandllc.perarn.staging
 # NFTs / collectibles (KQB4 is opted into 3 testnet NFTs: Drizzy, PakTani@arc3, Algo Pixelboard).
-${IOS_NFT_TAB}             accessibility_id=tab_nfts
-${IOS_COLLECTIBLE_ROW_ANY}    xpath=//*[starts-with(@name,'collectible_row_') or starts-with(@label,'collectible_row_')]
-${IOS_COLLECTIBLE_DETAIL}     accessibility_id=collectible_detail_screen
+${IOS_NFT_TAB}                  accessibility_id=tab_nfts
+${IOS_COLLECTIBLE_ROW_ANY}      xpath=//*[starts-with(@name,'collectible_row_') or starts-with(@label,'collectible_row_')]
+${IOS_COLLECTIBLE_DETAIL}       accessibility_id=collectible_detail_screen
+
 
 *** Keywords ***
 Reach Funded Watch Account

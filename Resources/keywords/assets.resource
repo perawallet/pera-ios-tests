@@ -1,10 +1,12 @@
 *** Settings ***
-Documentation     Keywords for the Assets feature — iOS. Mirrors Android: add-asset search + the
-...               opt-in CONFIRMATION sheet (asserted, never slid). A freshly created (ALGO-only)
-...               wallet is enough. iOS dismissal is backdrop-based (no Android back key).
-Library           AppiumLibrary
-Resource          ../locators/assets.resource
-Resource          ../keywords/common.resource
+Documentation       Keywords for the Assets feature — iOS. Mirrors Android: add-asset search + the
+...                 opt-in CONFIRMATION sheet (asserted, never slid). A freshly created (ALGO-only)
+...                 wallet is enough. iOS dismissal is backdrop-based (no Android back key).
+
+Library             AppiumLibrary
+Resource            ../locators/assets.resource
+Resource            ../keywords/common.resource
+
 
 *** Keywords ***
 Return To Account Home From Assets
@@ -31,7 +33,7 @@ Search Add Asset For USDC
         Input Text    ${AST_SEARCH_INPUT}    USDC
         ${found}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${AST_USDC_RESULT}    timeout=15s
-        Exit For Loop If    ${found}
+        IF    ${found}    BREAK
         Sleep    2s
     END
     Wait Until Page Contains Element    ${AST_USDC_RESULT}    timeout=15s

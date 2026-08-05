@@ -1,33 +1,37 @@
 *** Settings ***
-Documentation     WalletConnect (v1) session flows — iOS. Mirrors the Android WalletConnect suite. A
-...               host-side WC v1 dApp harness (wc-harness/, on localhost:8899) opens sessions on
-...               Pera's self-hosted bridge; the test deeplinks the wc: URI into Pera
-...               (mobile: deepLink, bundleId=com.algorandllc.perarn.staging) and drives the native
-...               ConnectionView approval sheet via the PERA-4740/4741 testIDs.
+Documentation       WalletConnect (v1) session flows — iOS. Mirrors the Android WalletConnect suite. A
+...                 host-side WC v1 dApp harness (wc-harness/, on localhost:8899) opens sessions on
+...                 Pera's self-hosted bridge; the test deeplinks the wc: URI into Pera
+...                 (mobile: deepLink, bundleId=com.algorandllc.perarn.staging) and drives the native
+...                 ConnectionView approval sheet via the PERA-4740/4741 testIDs.
 ...
-...               WC-01 approve + WC-02 reject are fund-free (a created wallet is enough) and PASS.
-...               WC-03 sign-reject + WC-04 sign-approve are ported (parity with Android) but the signing
-...               sheet renders only ~1/7 on BrowserStack. RESOLVED 2026-08-03 as NOT AN APP BUG: manual
-...               on-device testing (Pera Connect demo dApp, immediate + idle, many attempts) shows the
-...               Review-Transactions / Slide-To-Confirm sheet renders reliably every time. The ~1/7 is a
-...               BrowserStack automation-env artifact (Appium a11y polling doesn't keep the app's WC-v1
-...               socket warm; a socket-warmth probe didn't help either). Kept ExcludeFromCI as
-...               automation-env-limited — NOT chasing an app fix. See WC_SIGN_SHEET_TICKET.md.
+...                 WC-01 approve + WC-02 reject are fund-free (a created wallet is enough) and PASS.
+...                 WC-03 sign-reject + WC-04 sign-approve are ported (parity with Android) but the signing
+...                 sheet renders only ~1/7 on BrowserStack. RESOLVED 2026-08-03 as NOT AN APP BUG: manual
+...                 on-device testing (Pera Connect demo dApp, immediate + idle, many attempts) shows the
+...                 Review-Transactions / Slide-To-Confirm sheet renders reliably every time. The ~1/7 is a
+...                 BrowserStack automation-env artifact (Appium a11y polling doesn't keep the app's WC-v1
+...                 socket warm; a socket-warmth probe didn't help either). Kept ExcludeFromCI as
+...                 automation-env-limited — NOT chasing an app fix. See WC_SIGN_SHEET_TICKET.md.
 ...
-...               VALIDATED 2026-08-01 — WC-01 approve + WC-02 reject PASS on device (BrowserStack).
-...               The earlier "mobile:deepLink can't foreground a resigned IPA" finding was actually
-...               the app CRASHING ON LAUNCH (stale react-native-worklets native from the incremental
-...               build — the deeplink can't foreground a crashed app). A CLEAN iOS build (pod install
-...               + clear DerivedData + resolve SPM + fresh archive) fixes launch, and the deeplink
-...               then foregrounds Pera + surfaces the ConnectionView normally. Still ExcludeFromCI
-...               (needs the host WC harness + a build carrying the WC testIDs).
-Library           AppiumLibrary
-Resource          ../Resources/keywords/common.resource
-Resource          ../Resources/keywords/walletconnect.resource
-Suite Setup       WC Suite Setup
-Suite Teardown    WC Suite Teardown
-Test Teardown     Reset WC State
-Force Tags        WalletConnect
+...                 VALIDATED 2026-08-01 — WC-01 approve + WC-02 reject PASS on device (BrowserStack).
+...                 The earlier "mobile:deepLink can't foreground a resigned IPA" finding was actually
+...                 the app CRASHING ON LAUNCH (stale react-native-worklets native from the incremental
+...                 build — the deeplink can't foreground a crashed app). A CLEAN iOS build (pod install
+...                 + clear DerivedData + resolve SPM + fresh archive) fixes launch, and the deeplink
+...                 then foregrounds Pera + surfaces the ConnectionView normally. Still ExcludeFromCI
+...                 (needs the host WC harness + a build carrying the WC testIDs).
+
+Library             AppiumLibrary
+Resource            ../Resources/keywords/common.resource
+Resource            ../Resources/keywords/walletconnect.resource
+
+Suite Setup         WC Suite Setup
+Suite Teardown      WC Suite Teardown
+Test Teardown       Reset WC State
+
+Force Tags          WalletConnect
+
 
 *** Test Cases ***
 WC-01 Approve Session From dApp
@@ -93,6 +97,7 @@ WC-09 Group Sign Request Sheet
     Wait Until Page Contains Element    ${WC_SIGN_REJECT}    timeout=10s
     Run Keyword And Ignore Error    Drill Into Group Detail
     Capture Page Screenshot
+
 
 *** Keywords ***
 WC Suite Setup

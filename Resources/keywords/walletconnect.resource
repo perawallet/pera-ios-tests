@@ -1,55 +1,62 @@
 *** Settings ***
-Library    AppiumLibrary
-Library    Process
-Library    OperatingSystem
-Library    String
-Library    Collections
-Resource   ./common.resource
+Library     AppiumLibrary
+Library     Process
+Library     OperatingSystem
+Library     String
+Library     Collections
+Resource    ./common.resource
+
 
 *** Variables ***
-${WC_HARNESS}              http://localhost:8899
-${WC_HARNESS_DIR}          ${EXECDIR}${/}wc-harness
-${WC_BUNDLE_ID}            com.algorandllc.perarn.staging
+${WC_HARNESS}               http://localhost:8899
+${WC_HARNESS_DIR}           ${EXECDIR}${/}wc-harness
+${WC_BUNDLE_ID}             com.algorandllc.perarn.staging
 # #1072 + PERA-4741 testIDs. On iOS a testID surfaces as the element's name/label, so
 # accessibility_id resolves it directly; xpath name/label forms stay tolerant to either.
-${WC_CONNECT_BUTTON}       accessibility_id=wc_connect_button
-${WC_REJECT_BUTTON}        accessibility_id=wc_reject_button
-${WC_SUCCESS}              accessibility_id=wc_connection_success
+${WC_CONNECT_BUTTON}        accessibility_id=wc_connect_button
+${WC_REJECT_BUTTON}         accessibility_id=wc_reject_button
+${WC_SUCCESS}               accessibility_id=wc_connection_success
 # Account rows carry a per-address suffix (wc_account_row_<ADDRESS>), so match by prefix.
-${WC_ACCOUNT_ROW_ANY}      xpath=//*[starts-with(@name,'wc_account_row_') or starts-with(@label,'wc_account_row_')]
-${WC_CLOSE_TEXT}           xpath=//*[@name='Close' or @label='Close']
+${WC_ACCOUNT_ROW_ANY}       xpath=//*[starts-with(@name,'wc_account_row_') or starts-with(@label,'wc_account_row_')]
+${WC_CLOSE_TEXT}            xpath=//*[@name='Close' or @label='Close']
 # Signing-request sheet (PERA-4740 signing_reject_button + pre-existing sign-request-view /
 # signing-confirm-slide) — defined for WC-03/04 parity with Android; not exercised by WC-01/02.
-${WC_SIGN_REJECT}          accessibility_id=signing_reject_button
-${WC_SIGN_SLIDE}           accessibility_id=signing-confirm-slide
-${WC_SIGN_SHEET_ANY}       xpath=//*[@name='sign-request-view' or @name='signing_transaction_review' or @name='signing-confirm-slide' or @name='signing_reject_button' or @label='sign-request-view' or @label='signing-confirm-slide' or @label='signing_reject_button']
+${WC_SIGN_REJECT}           accessibility_id=signing_reject_button
+${WC_SIGN_SLIDE}            accessibility_id=signing-confirm-slide
+${WC_SIGN_SHEET_ANY}        xpath=//*[@name='sign-request-view' or @name='signing_transaction_review' or @name='signing-confirm-slide' or @name='signing_reject_button' or @label='sign-request-view' or @label='signing-confirm-slide' or @label='signing_reject_button']
 # WC-07/09 — distinct signing surfaces via algo_signData (arbitrary-data) + grouped algo_signTxn.
-${WC_ARBITRARY_SHEET}      xpath=//*[@name='arbitrary-data-confirm-slide' or @label='arbitrary-data-confirm-slide']
-${WC_ARBITRARY_REJECT}     xpath=//*[@name='arbitrary-data-reject-button' or @label='arbitrary-data-reject-button']
-${WC_GROUP_SHEET}          xpath=//*[@name='signing-confirm-slide' or @label='signing-confirm-slide' or @name='signing_reject_button' or @label='signing_reject_button' or @name='group_detail_screen' or @label='group_detail_screen']
-${WC_GROUP_ROW}            xpath=//*[@name='group_preview_item' or @label='group_preview_item']
-${WC_GROUP_DETAIL}         xpath=//*[@name='group_detail_screen' or @label='group_detail_screen']
+${WC_ARBITRARY_SHEET}       xpath=//*[@name='arbitrary-data-confirm-slide' or @label='arbitrary-data-confirm-slide']
+${WC_ARBITRARY_REJECT}      xpath=//*[@name='arbitrary-data-reject-button' or @label='arbitrary-data-reject-button']
+${WC_GROUP_SHEET}           xpath=//*[@name='signing-confirm-slide' or @label='signing-confirm-slide' or @name='signing_reject_button' or @label='signing_reject_button' or @name='group_detail_screen' or @label='group_detail_screen']
+${WC_GROUP_ROW}             xpath=//*[@name='group_preview_item' or @label='group_preview_item']
+${WC_GROUP_DETAIL}          xpath=//*[@name='group_detail_screen' or @label='group_detail_screen']
 # --- Settings -> WalletConnect session list (WC-05/06). On iOS a testID surfaces as the element's
-#     accessibilityIdentifier, so accessibility_id resolves each directly. Container PWScreens
-#     (wallet_connect_screen / _details_screen) are visible=false -> anchor on the row/buttons. ---
-${WC_MENU_TAB}             accessibility_id=tab_menu_button
-${WC_MENU_SETTINGS}        accessibility_id=menu_settings_button
-${WC_SETTINGS_ITEM}        accessibility_id=settings_item_walletconnect_sessions
-${WC_SESSION_ITEM}         accessibility_id=wallet_connect_session_item
-${WC_EMPTY_CONNECT}        accessibility_id=wallet_connect_connect_button
-${WC_CLEAR_ALL}           accessibility_id=wallet_connect_clear_all_button
-${WC_DETAILS_DELETE}      accessibility_id=wallet_connect_details_delete_button
-${WC_DETAILS_CONFIRM}     accessibility_id=wallet_connect_details_confirm_delete_button
-${WC_DETAILS_CANCEL}      accessibility_id=wallet_connect_details_cancel_button
+#    accessibilityIdentifier, so accessibility_id resolves each directly. Container PWScreens
+#    (wallet_connect_screen / _details_screen) are visible=false -> anchor on the row/buttons. ---
+${WC_MENU_TAB}              accessibility_id=tab_menu_button
+${WC_MENU_SETTINGS}         accessibility_id=menu_settings_button
+${WC_SETTINGS_ITEM}         accessibility_id=settings_item_walletconnect_sessions
+${WC_SESSION_ITEM}          accessibility_id=wallet_connect_session_item
+${WC_EMPTY_CONNECT}         accessibility_id=wallet_connect_connect_button
+${WC_CLEAR_ALL}             accessibility_id=wallet_connect_clear_all_button
+${WC_DETAILS_DELETE}        accessibility_id=wallet_connect_details_delete_button
+${WC_DETAILS_CONFIRM}       accessibility_id=wallet_connect_details_confirm_delete_button
+${WC_DETAILS_CANCEL}        accessibility_id=wallet_connect_details_cancel_button
 # The clear-all (delete all) confirm dialog is a native @rneui Dialog.Button with NO testID -> match label.
-${WC_DELETE_ALL_CONFIRM}  xpath=//*[@name='Delete' or @label='Delete']
+${WC_DELETE_ALL_CONFIRM}    xpath=//*[@name='Delete' or @label='Delete']
+
 
 *** Keywords ***
 Start WC Harness
     [Documentation]    Launch the host-side WC v1 dApp harness (localhost:8899) that opens sessions on
     ...                Pera's bridge. Host-side and platform-agnostic — the app reaches the public
     ...                bridge, the test reaches the harness over localhost. Waits until it answers.
-    ${proc}=    Start Process    node    harness.cjs    cwd=${WC_HARNESS_DIR}    stdout=/tmp/wc_harness_run_ios.log    stderr=STDOUT
+    ${proc}=    Start Process
+    ...    node
+    ...    harness.cjs
+    ...    cwd=${WC_HARNESS_DIR}
+    ...    stdout=/tmp/wc_harness_run_ios.log
+    ...    stderr=STDOUT
     Set Suite Variable    ${WC_HARNESS_PROC}    ${proc}
     Wait Until Keyword Succeeds    15s    1s    Harness Answers
 
@@ -166,10 +173,10 @@ Approve Sign Request
 Drag WC Sign Slide
     [Documentation]    Drag the PWSlideToConfirm thumb left -> right (a tap does nothing).
     ${loc}=    Get Element Location    ${WC_SIGN_SLIDE}
-    ${size}=   Get Element Size    ${WC_SIGN_SLIDE}
-    ${y}=      Evaluate    int(${loc}[y] + ${size}[height] / 2)
-    ${x1}=     Evaluate    int(${loc}[x] + ${size}[width] * 0.10)
-    ${x2}=     Evaluate    int(${loc}[x] + ${size}[width] * 0.95)
+    ${size}=    Get Element Size    ${WC_SIGN_SLIDE}
+    ${y}=    Evaluate    int(${loc}[y] + ${size}[height] / 2)
+    ${x1}=    Evaluate    int(${loc}[x] + ${size}[width] * 0.10)
+    ${x2}=    Evaluate    int(${loc}[x] + ${size}[width] * 0.95)
     Swipe    start_x=${x1}    start_y=${y}    end_x=${x2}    end_y=${y}    duration=1500
 
 Harness Sign Rejected

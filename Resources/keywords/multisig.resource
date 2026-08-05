@@ -1,12 +1,12 @@
 *** Settings ***
-Library    AppiumLibrary
-Resource    common.resource
-Resource    ../locators/multisig.resource
-Resource    ../locators/onboarding.resource
-Variables    ../variables/config.py
+Library         AppiumLibrary
+Resource        common.resource
+Resource        ../locators/multisig.resource
+Resource        ../locators/onboarding.resource
+Variables       ../variables/config.py
+
 
 *** Keywords ***
-
 Tap At Coordinates
     [Documentation]    Taps at the given screen coordinates. Use instead of deprecated Tap keyword.
     [Arguments]    ${x}    ${y}
@@ -123,9 +123,7 @@ Navigate Back To Home
     # home state. This breaks cascades where one stuck sheet fails every later test.
     ${home}=    Run Keyword And Return Status
     ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
-    IF    not ${home}
-        Recover To Home Via Relaunch
-    END
+    IF    not ${home}    Recover To Home Via Relaunch
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
 Recover To Home Via Relaunch
@@ -166,7 +164,7 @@ Open Participant Search
         Run Keyword And Ignore Error    Click Element    ${ADD_PARTICIPANT_BUTTON}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=12s
-        Exit For Loop If    ${opened}
+        IF    ${opened}    BREAK
         Sleep    1s
     END
     Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=10s
@@ -382,7 +380,7 @@ Threshold Increment Disabled At Max Test
     FOR    ${i}    IN RANGE    16
         ${enabled}=    Run Keyword And Return Status
         ...    Element Should Be Enabled    ${THRESHOLD_INCREMENT_BUTTON}
-        Exit For Loop If    not ${enabled}
+        IF    not ${enabled}    BREAK
         Click Element    ${THRESHOLD_INCREMENT_BUTTON}
         Sleep    0.3s
     END
@@ -483,9 +481,7 @@ Ensure Home Or Recover
     ...                relaunch to recover so the failure doesn't cascade into later tests.
     ${home}=    Run Keyword And Return Status
     ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
-    IF    not ${home}
-        Recover To Home Via Relaunch
-    END
+    IF    not ${home}    Recover To Home Via Relaunch
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
 Navigate To Shared Account Details
@@ -677,7 +673,9 @@ Remove Shared Account Test
     # Sheet dismissal confirms removal completed. No account_selection_button check —
     # this may be the only account in the wallet so the app returns to onboarding, not Home.
     Wait Until Page Does Not Contain Element    accessibility_id=remove_account_confirm_button    timeout=15s
-    Wait Until Page Does Not Contain Element    xpath=//*[contains(@label, '${PHASE2_SETUP_ACCOUNT_NAME}')]    timeout=15s
+    Wait Until Page Does Not Contain Element
+    ...    xpath=//*[contains(@label, '${PHASE2_SETUP_ACCOUNT_NAME}')]
+    ...    timeout=15s
 
 # ─── Phase 4 Suite Setup ─────────────────────────────────────────────────────
 

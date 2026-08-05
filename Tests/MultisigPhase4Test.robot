@@ -1,15 +1,15 @@
 *** Settings ***
-Library    AppiumLibrary
-Resource    ../Resources/keywords/multisig.resource
-Resource    ../Resources/locators/multisig.resource
-Variables    ../Resources/variables/config.py
+Library             AppiumLibrary
+Resource            ../Resources/keywords/multisig.resource
+Resource            ../Resources/locators/multisig.resource
+Variables           ../Resources/variables/config.py
 
-Suite Setup     Setup Multisig Phase4 Test Suite
-Suite Teardown  Close Application
-Test Teardown   Navigate Back To Home Phase4
+Suite Setup         Setup Multisig Phase4 Test Suite
+Suite Teardown      Close Application
+Test Teardown       Navigate Back To Home Phase4
+
 
 *** Test Cases ***
-
 B-01 Import Shared Account Screen Loads
     [Documentation]    Deeplink to a known multisig address opens the import screen with
     ...                Ignore and Add buttons visible.

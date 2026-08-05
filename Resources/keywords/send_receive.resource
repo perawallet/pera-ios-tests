@@ -1,16 +1,18 @@
 *** Settings ***
-Library       AppiumLibrary
-Library       String
-Resource      ../locators/send_receive.resource
-Resource      ../locators/onboarding.resource
-Resource      ../keywords/common.resource
-Resource      ../keywords/onboarding.resource
+Library     AppiumLibrary
+Library     String
+Resource    ../locators/send_receive.resource
+Resource    ../locators/onboarding.resource
+Resource    ../keywords/common.resource
+Resource    ../keywords/onboarding.resource
+
 
 *** Variables ***
 # Bare-minimum testnet send. Recipient = the test account's OWN address (self-send): it is
 # already funded so there is no recipient-below-MBR block, and only the ~0.001 ALGO fee is spent.
-${SR_SEND_AMOUNT}            0.001
-${SR_SELF_ADDRESS}           46BWXLZFDED36XGUVVYMIOREQ7XINWTKRZNGUT3MDDB2BEWKCPFJCKPHB4
+${SR_SEND_AMOUNT}       0.001
+${SR_SELF_ADDRESS}      46BWXLZFDED36XGUVVYMIOREQ7XINWTKRZNGUT3MDDB2BEWKCPFJCKPHB4
+
 
 *** Keywords ***
 # ─── Entry (import the funded account, land on overview ButtonPanel) ──────────
@@ -48,8 +50,12 @@ Reach Funded Account Overview
     Sleep    1s
     # Diagnostic (no secret printed): report ONLY length + word-count of the field's value so we
     # can tell whether Input Text delivered the full space-separated phrase to onChangeText.
-    ${val}=    Run Keyword And Ignore Error    Get Element Attribute    accessibility_id=debug_import_mnemonic_input    value
-    ${vinfo}=    Evaluate    (lambda v: f"len={len(v)} words={len(v.split())}" if isinstance(v,str) else "n/a")($val[1] if isinstance($val,(list,tuple)) else None)
+    ${val}=    Run Keyword And Ignore Error
+    ...    Get Element Attribute
+    ...    accessibility_id=debug_import_mnemonic_input
+    ...    value
+    ${vinfo}=    Evaluate
+    ...    (lambda v: f"len={len(v)} words={len(v.split())}" if isinstance(v,str) else "n/a")($val[1] if isinstance($val,(list,tuple)) else None)
     Log To Console    DEBUG_FIELD_${vinfo}
     # The keyboard can cover the Inject button; hide it (and let React commit the value) first.
     Run Keyword And Ignore Error    Hide Keyboard
@@ -89,6 +95,7 @@ Tap If Present
     END
 
 # ─── RECEIVE ─────────────────────────────────────────────────────────────────
+
 Open Receive Flow
     [Documentation]    Taps Receive on the account overview -> Receive QR view (account pre-seeded).
     Wait Until Page Contains Element    ${SR_RECEIVE_BUTTON}    timeout=30s
@@ -116,6 +123,7 @@ Share Receive Address
     Run Keyword And Ignore Error    Click Element    xpath=//XCUIElementTypeButton[@name='Close' or @name='Cancel']
 
 # ─── SEND ────────────────────────────────────────────────────────────────────
+
 Open Send Flow
     [Documentation]    Taps Send on the account overview. Generic send starts at asset selection.
     Wait Until Page Contains Element    ${SR_SEND_BUTTON}    timeout=30s
@@ -129,14 +137,12 @@ Select First Send Asset
     FOR    ${attempt}    IN RANGE    3
         ${on_sheet}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${SR_ASSET_ROW_ANY}    timeout=10s
-        IF    not ${on_sheet}
-            Open Send Flow
-        END
+        IF    not ${on_sheet}    Open Send Flow
         Sleep    1s
         Tap    ${SR_ASSET_ROW_ANY}
         ${reached}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${SR_INPUT_NEXT_BUTTON}    timeout=12s
-        Exit For Loop If    ${reached}
+        IF    ${reached}    BREAK
     END
     Wait Until Page Contains Element    ${SR_INPUT_NEXT_BUTTON}    timeout=15s
 
@@ -147,7 +153,10 @@ Enter Amount On Numpad
     [Arguments]    ${amount}
     @{chars}=    Split String To Characters    ${amount}
     FOR    ${c}    IN    @{chars}
-        ${loc}=    Set Variable If    '${c}' == '.'    accessibility_id=numpad_key_decimal    accessibility_id=numpad_key_${c}
+        ${loc}=    Set Variable If
+        ...    '${c}' == '.'
+        ...    accessibility_id=numpad_key_decimal
+        ...    accessibility_id=numpad_key_${c}
         Wait Until Page Contains Element    ${loc}    timeout=10s
         Tap    ${loc}
         Sleep    0.3s
