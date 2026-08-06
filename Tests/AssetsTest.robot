@@ -7,7 +7,7 @@ Documentation       Assets — iOS. Mirrors the Android assets suite. Fund-indep
 ...                 NOTE: AST-M1..M4 (manage sheet / sort / filter / remove-assets screen) are validated
 ...                 on device and ACTIVE (the manage_assets_* / asset_sort_* / asset_filter_* testIDs are
 ...                 in main). Asset-detail needs a funded account (0-balance shows a deposit empty state)
-...                 so AST-03 stays needs-funded-account.
+...                 so AST-03 stays needs-funded.
 
 Library             AppiumLibrary
 Resource            ../Resources/keywords/common.resource
@@ -34,7 +34,6 @@ AST-03 Asset Detail Opens For ALGO
     ...                tappable ALGO row. Needs a funded account; excluded from the default/CI run.
     ...                (iOS funded-account import is also walled — see memory.)
     [Tags]    regression
-    ...    needs-funded-account
     ...    ExcludeFromCI
     ...    p0
     ...    severity:blocker

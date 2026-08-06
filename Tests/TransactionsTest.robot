@@ -42,7 +42,6 @@ TX-D1 Transaction Detail Opens From History
     [Documentation]    PERA-4686 + funded: tap a transaction_row_* -> transaction detail screen.
     ...                Needs the build (row testID) AND a funded account with history (iOS import walled).
     [Tags]    regression
-    ...    needs-funded-account
     ...    ExcludeFromCI
     ...    p0
     ...    severity:blocker
