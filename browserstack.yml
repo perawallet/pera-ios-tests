@@ -11,6 +11,8 @@ buildName: "iOS Test RN Build"
 
 networkLogs: true
 debug: true
+# BrowserStack Test Observability dashboard (parity with Android) — richer run reporting + AI analysis.
+testObservability: true
 app: bs://d30b70f41e7afabb5a50428dcd01329731416207
 platforms:
   - platformName: ios
