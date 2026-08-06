@@ -69,7 +69,12 @@ Test User should be able to recover a Wallet by Importing via Algorand Secure Ba
 
 Test app launch and account creation test on Pera app
     [Documentation]    Smoke test: welcome screen visible, create wallet, add second account via HD flow
-    [Tags]    p1    severity:blocker    reliability:stable
+    # release-gate: the single case the RN release pipeline blocks on. Keep it
+    # the only one carrying that tag — a gate with more than one reason to be
+    # red stops being read as "the app is broken". rc/smoke added because no
+    # onboarding case was in the iOS RC set, so an RC run never proved the app
+    # could get past the welcome screen.
+    [Tags]    release-gate    smoke    rc    p1    severity:blocker    reliability:stable
     Validate app launch and 1st screen with text "Welcome to Pera Wallet", and options of "Create a new wallet" and "Import an account"
     Validate Create a new account in pera app
 
