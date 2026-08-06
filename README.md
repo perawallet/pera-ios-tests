@@ -26,11 +26,11 @@ App Automate. **19 suites / ~182 cases.** (Android lives in `pera-android-tests`
 │   ├── dependabot.yml · CODEOWNERS · PULL_REQUEST_TEMPLATE.md · ISSUE_TEMPLATE/
 ├── Tests/                         # 19 test suites (*.robot) — see docs/COVERAGE.md
 ├── Resources/
-│   ├── keywords/                  # 20 keyword files incl. iOS-specific:
+│   ├── keywords/                  # 18 keyword files (+ IOSSlowType.py) incl. iOS-specific:
 │   │                              #   common_session.resource (fresh-app session)
 │   │                              #   permission.resource (iOS permission prompts)
 │   │                              #   funded_watch.resource · IOSSlowType.py
-│   ├── locators/                  # 14 element-locator files (accessibility_id first)
+│   ├── locators/                  # 13 element-locator files (accessibility_id first)
 │   └── variables/                 # common.resource + env_handler.py (Secrets -> Robot vars)
 ├── wc-harness/                    # host-side WalletConnect v1 dApp harness (Node) for WC tests
 ├── scripts/                       # check_send_addresses.py (send-rule gate) · report_summary.py
