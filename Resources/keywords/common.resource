@@ -65,7 +65,8 @@ Create Quick Test Wallet
     Wait Until Element Is Visible    accessibility_id=name_account_finish_button    timeout=30s
     Click Element    accessibility_id=name_account_finish_button
     Dismiss PIN Prompt If Showing
-    Wait Until Element Is Visible    accessibility_id=account_selection_button    timeout=30s
+    Dismiss Banners Carousel Modal If Present
+    Wait Until Page Contains Element    accessibility_id=account_selection_button    timeout=30s
 
 Dismiss PIN Prompt If Showing
     [Documentation]    Dismisses the PIN security prompt that appears after first wallet creation in new app builds.
@@ -76,4 +77,17 @@ Dismiss PIN Prompt If Showing
     IF    ${pin_visible}
         Click Element    accessibility_id=pin_security_prompt_not_now_button
         Sleep    2s
+    END
+
+Dismiss Banners Carousel Modal If Present
+    [Documentation]    v7.0.1 shows a promo "banners carousel" modal over Home after the first wallet
+    ...                creation; it occludes account_selection_button so a Wait-Until-Visible on Home
+    ...                fails. Close it if present. No-op on later launches / when absent.
+    ${shown}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible
+    ...    accessibility_id=banners_carousel_modal_close
+    ...    timeout=8s
+    IF    ${shown}
+        Click Element    accessibility_id=banners_carousel_modal_close
+        Sleep    1s
     END

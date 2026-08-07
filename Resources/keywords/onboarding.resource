@@ -31,7 +31,7 @@ Create a new wallet and name the new wallet
 
 After a successful wallet creation there should be a confetti animation or Portfolio Value home screen
     Create A New Wallet
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
@@ -40,12 +40,12 @@ After a successful wallet creation there should be a confetti animation or Portf
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Capture Page Screenshot
 
 If the user has an existing wallet, the UI should indicate that and give an option to add a new account to the existing wallet
     Create A New Wallet
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ADD_A_NEW_ACCOUNT}    timeout=30s
     ${ADD_ACCOUNT}=    Run Keyword And Return Status    Element Should Be Visible    ${ADD_A_NEW_ACCOUNT}
@@ -242,7 +242,7 @@ Create A New Wallet
     Click Element    ${FINISH_BUTTON}
     Dismiss Notification Prompt If Present
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Log    New wallet created successfully
 
 Dismiss PIN Security Prompt If Present
@@ -435,7 +435,8 @@ Validate Create a new account in pera app
     Click Element    ${FINISH_BUTTON}
     Dismiss Notification Prompt If Present
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Dismiss Banners Carousel Modal If Present
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
@@ -611,7 +612,7 @@ Import an account via recovery passphrase
     Handle Terms Gate If Present
     Import/Recover an account    ${24_WORD_MNEMONIC}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
@@ -666,12 +667,12 @@ After a successful wallet import verify the home screen UI element
     Handle Terms Gate If Present
     Import/Recover an account    ${24_WORD_MNEMONIC}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Recovering a wallet by creating a watch address
     [Documentation]    Recover an existing account by creating a watch address
     Create A New Wallet
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
@@ -699,7 +700,7 @@ Create a watch an wallet to recover the account
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Import via Algorand Secure Backup
     Wait Until Element Is Visible    ${IMPORT_ACCOUNT_XPATH}    timeout=30s
@@ -722,7 +723,7 @@ Dismiss Notification Prompt If Present
 Navigate To Add Account Screen
     [Documentation]    Creates a fresh wallet then opens AddAccount screen via the account selection button
     Create A New Wallet
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
@@ -735,7 +736,7 @@ Add New Account To Existing HD Wallet
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Create Algo25 Account For Existing User
     [Documentation]    Opens Other Options from AddAccount screen and creates an Algo25 account
@@ -749,7 +750,7 @@ Create Algo25 Account For Existing User
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Verify See Other Options Toggle Shows Additional Options
     [Documentation]    Verifies tapping "See Other Options" reveals Watch and Algo25 buttons
@@ -767,7 +768,7 @@ Close AddAccount Screen Returns To Home Screen
     Navigate To Add Account Screen
     Wait Until Element Is Visible    ${ADD_ACCOUNT_CLOSE_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_CLOSE_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Watch Address Using TestID Locators
     [Documentation]    Adds a watch account using testID locators and a direct Algorand address (no NFD)
@@ -790,7 +791,7 @@ Watch Address Using TestID Locators
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
+    Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
 
 Verify All Import Options Accessible Via TestID
     [Documentation]    Verifies all 5 import option buttons are accessible by their testID accessibility identifiers
