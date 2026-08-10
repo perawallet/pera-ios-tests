@@ -7,13 +7,13 @@
 # Android (Python 3.11) runs 7.4.2 / 5.2.2 / 1.46.0. AppiumLibrary is matched at 3.2.1 on both.
 
 # Core test framework
-robotframework==7.3.2
+robotframework==7.4.2
 # AppiumLibrary 3.2.1 (was 2.1.0): the whole suite targets the 3.x Swipe API
 # (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so named Swipe calls failed on
 # CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18. 3.2.1 matches Android.
 robotframework-appiumlibrary==3.2.1
-robotframework-pabot==2.8.0
-robotframework-seleniumlibrary==6.8.0
+robotframework-pabot==5.2.2
+robotframework-seleniumlibrary==6.9.0
 
 # BrowserStack SDK + integration
 browserstack-sdk==1.31.2
