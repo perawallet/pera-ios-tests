@@ -200,6 +200,20 @@ Create New Wallet For Suite
     # Wait Until Page Contains Element    accessibility_id=account_screen    timeout=60s
     Log    New wallet created — on AccountScreen.
     Dismiss PIN Security Prompt If Present
+    Dismiss Banners Carousel Modal If Present For Suite
+
+Dismiss Banners Carousel Modal If Present For Suite
+    [Documentation]    v7.0.x shows a promo "banners carousel" modal over Home after the first
+    ...                wallet creation; it occludes the whole surface (including the bottom tab bar)
+    ...                so the next Menu-tab tap is swallowed and menu_settings_button never appears.
+    ...                This bespoke setup (unlike Create Quick Test Wallet) never dismissed it.
+    ...                Close it if present; no-op on later launches / when absent.
+    ${shown}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    accessibility_id=banners_carousel_modal_close    timeout=8s
+    IF    ${shown}
+        Click Element    accessibility_id=banners_carousel_modal_close
+        Sleep    1s
+    END
 
 Dismiss PIN Security Prompt If Present
     [Documentation]    Dismisses the PIN security prompt (appears 3s after AccountScreen via
