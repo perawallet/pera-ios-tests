@@ -631,6 +631,10 @@ Changing Node to Testnet after creating a new wallet
     Click Element    ${FINISH_BUTTON}
     Dismiss Notification Prompt If Present
     Dismiss PIN Security Prompt If Present
+    # v7.0.x promo 'banners carousel' modal occludes the whole surface (incl. the tab bar) after
+    # first creation, so the Menu-tab wait below fails as not-visible. Dismiss it first (same
+    # systemic fix as Contacts/Settings/Stake bespoke setups). Tolerant no-op when absent.
+    Dismiss Banners Carousel Modal If Present
     Wait Until Element Is Visible    ${MENU_BUTTON}    timeout=30s
     Click Element    ${MENU_BUTTON}
     Wait Until Element Is Visible    ${SETTINGS_ICON}    timeout=30s
