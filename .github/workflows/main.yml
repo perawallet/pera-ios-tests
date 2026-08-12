@@ -1,9 +1,16 @@
 name: Pera - iOS Tests
 
 on:
-  schedule:
-    # 00:00 UTC every Monday, Wednesday, Friday — full regression
-    - cron: '0 0 * * 1,3,5'
+  # NOTE: the unattended full-regression schedule is intentionally DISABLED while the whole iOS
+  # Home surface is blocked by an app-side FullWindowOverlay that absorbs Appium synthetic taps
+  # (PERA-4851, owned by rn-team). Until that lands, a nightly full run can only go red — it wastes
+  # ~2h of overlay-timeouts and produces no clean output.xml ("No results to summarise"). The signal
+  # "iOS is blocked" lives in PERA-4851, not in a recurring red email. The release gate still runs on
+  # every RC build via the repository_dispatch below, and anyone can re-check on demand via
+  # workflow_dispatch. RE-ENABLE this cron once PERA-4851 is fixed and a full run can pass.
+  # schedule:
+  #   # 00:00 UTC every Monday, Wednesday, Friday — full regression
+  #   - cron: '0 0 * * 1,3,5'
   workflow_dispatch:
     inputs:
       test_selection:
