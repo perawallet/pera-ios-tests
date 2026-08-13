@@ -78,6 +78,21 @@ jobs:
           BROWSERSTACK_APP: ${{ github.event.client_payload.app }}
         run: ./scripts/apply-browserstack-app.sh
 
+      # Announce the run in Slack BEFORE it starts, so the release channel sees
+      # "automation started against <build>" the moment a build triggers us — the
+      # other half of the loop from the finish notification below. No-op without a webhook.
+      - name: Notify Slack — started
+        if: always() && env.SLACK_WEBHOOK_URL != ''
+        continue-on-error: true
+        env:
+          RUN_LABEL: ${{ steps.select.outputs.label }}
+          PLATFORM: iOS
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BUILD_LABEL: ${{ github.event.client_payload.version }}${{ github.event.client_payload.build_number && format(' ({0})', github.event.client_payload.build_number) || '' }}
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/report_summary.py" start > start.json
+          curl -s -X POST -H 'Content-type: application/json' --data @start.json "$SLACK_WEBHOOK_URL" || true
+
       - name: Run tests on BrowserStack
         id: run1
         continue-on-error: true
@@ -148,6 +163,7 @@ jobs:
           PLATFORM: iOS
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_NUMBER: ${{ github.run_number }}
+          BUILD_LABEL: ${{ github.event.client_payload.version }}${{ github.event.client_payload.build_number && format(' ({0})', github.event.client_payload.build_number) || '' }}
         run: |
           python3 "$GITHUB_WORKSPACE/scripts/report_summary.py" slack > payload.json
           curl -s -X POST -H 'Content-type: application/json' --data @payload.json "$SLACK_WEBHOOK_URL" || true
