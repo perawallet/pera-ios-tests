@@ -68,8 +68,12 @@ Return To Clean Swap Form
     Run Keyword And Ignore Error    Activate Application    ${SWAP_STAGING_BUNDLE_ID}
     Sleep    3s
     Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
-    Run Keyword And Ignore Error
-    ...    Wait Until Page Contains Element    ${SWAP_TAB}    timeout=20s
+    # The promo "banners carousel" modal re-appears over Home after a relaunch and occludes the
+    # surface; without dismissing it the Swap-tab tap below is swallowed and the form never returns.
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    # Actually RESTORE the clean form. Previously this only confirmed the tab existed and left the app
+    # on Home, so every case after the first relaunch started off-form and the whole suite cascaded.
+    Run Keyword And Ignore Error    Navigate To Swap
 
 Reset Swap App By Relaunch
     [Documentation]    Test teardown for the config tests that APPLY a preset: those mutate persistent
@@ -80,8 +84,10 @@ Reset Swap App By Relaunch
     Run Keyword And Ignore Error    Activate Application    ${SWAP_STAGING_BUNDLE_ID}
     Sleep    3s
     Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
-    Run Keyword And Ignore Error
-    ...    Wait Until Page Contains Element    ${SWAP_TAB}    timeout=20s
+    # See Return To Clean Swap Form: dismiss the post-relaunch promo modal and re-navigate to the
+    # form so the next config test starts on a clean, present swap form (not just a confirmed tab).
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    Run Keyword And Ignore Error    Navigate To Swap
 
 Ensure Quote Or Skip
     [Documentation]    Enter a pay amount and wait generously for a live quote (receive amount) to come
