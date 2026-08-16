@@ -1,21 +1,23 @@
 # iOS test-automation dependencies — FULLY PINNED for reproducible CI.
-# Versions below are what a clean install resolves under Python 3.11 (the CI runtime, see
-# .github/workflows/main.yml); do not bump without a CI run to re-validate.
 #
-# Python 3.11 (was 3.9): 3.9 is EOL Oct 2025 and the dependency ecosystem has dropped it
-# (pabot/robotframework/seleniumlibrary/requests/dotenv newer releases need >=3.10). Moving iOS to
-# 3.11 aligns it with Android and unblocks those updates. numpy/pillow are held at their last
-# 3.11-safe pins on purpose: numpy 2.5.x needs >=3.12 and Pillow 12 removes deprecated APIs — bump
-# those only alongside a move to 3.12 + a QR-import run.
+# DUAL-COMPATIBLE (Python 3.9 AND 3.11) ON PURPOSE. Two consumers install this file on DIFFERENT
+# interpreters and BOTH must succeed:
+#   * .github/workflows/main.yml  — the scheduled/dispatch BrowserStack run, now on Python 3.11
+#   * pera-react-native tools/smoke-test.sh — the Bitrise release smoke gate, still on Python 3.9
+# So every pin below must resolve on 3.9 too. pabot had to move (2.8.0 has no 3.11 build); 5.2.2
+# supports >=3.6 so it is safe on both. robotframework 7.4.2 (>=3.8) is likewise dual-safe and
+# matches Android. seleniumlibrary/requests/python-dotenv are HELD at their last 3.9-compatible
+# pins — their newer releases need >=3.10 and would break the 3.9 smoke gate; bump them only once
+# smoke-test.sh also moves iOS to 3.11 (then numpy>=3.12 / Pillow 12 can follow with a QR-import run).
 
-# Core test framework (matched with Android on 3.11)
+# Core test framework (matched with Android)
 robotframework==7.4.2
 # AppiumLibrary 3.2.1 (was 2.1.0): the whole suite targets the 3.x Swipe API
 # (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so named Swipe calls failed on
 # CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18. 3.2.1 matches Android.
 robotframework-appiumlibrary==3.2.1
 robotframework-pabot==5.2.2
-robotframework-seleniumlibrary==6.9.0
+robotframework-seleniumlibrary==6.8.0
 
 # BrowserStack SDK + integration
 browserstack-sdk==1.51.2
@@ -23,9 +25,9 @@ robotframework-browserstack==0.1.1
 
 # HTTP / utility libraries
 robotframework-requests==0.9.7
-requests==2.34.2
+requests==2.32.5
 
-# Image processing (QR code scanning for import tests) — held at 3.11-safe pins (see header note)
+# Image processing (QR code scanning for import tests)
 opencv-python==5.0.0.93
 pillow==11.3.0
 pyzbar==0.1.9
@@ -33,4 +35,4 @@ numpy==2.0.2
 
 # Misc
 six==1.17.0
-python-dotenv==1.2.2
+python-dotenv==1.2.1
