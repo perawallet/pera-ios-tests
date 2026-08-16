@@ -16,7 +16,7 @@ robotframework-pabot==2.8.0
 robotframework-seleniumlibrary==6.8.0
 
 # BrowserStack SDK + integration
-browserstack-sdk==1.31.2
+browserstack-sdk==1.51.2
 robotframework-browserstack==0.1.1
 
 # HTTP / utility libraries
