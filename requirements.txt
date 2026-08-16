@@ -1,19 +1,21 @@
 # iOS test-automation dependencies — FULLY PINNED for reproducible CI.
-# Versions below are what a clean install resolves under Python 3.9 (the CI runtime, see
+# Versions below are what a clean install resolves under Python 3.11 (the CI runtime, see
 # .github/workflows/main.yml); do not bump without a CI run to re-validate.
 #
-# NOTE ON ANDROID DIVERGENCE (intentional, do not "align" blindly): iOS pins robotframework 7.3.2 /
-# pabot 2.8.0 / browserstack-sdk 1.31.2 because the iOS suite was validated against them on Python 3.9;
-# Android (Python 3.11) runs 7.4.2 / 5.2.2 / 1.46.0. AppiumLibrary is matched at 3.2.1 on both.
+# Python 3.11 (was 3.9): 3.9 is EOL Oct 2025 and the dependency ecosystem has dropped it
+# (pabot/robotframework/seleniumlibrary/requests/dotenv newer releases need >=3.10). Moving iOS to
+# 3.11 aligns it with Android and unblocks those updates. numpy/pillow are held at their last
+# 3.11-safe pins on purpose: numpy 2.5.x needs >=3.12 and Pillow 12 removes deprecated APIs — bump
+# those only alongside a move to 3.12 + a QR-import run.
 
-# Core test framework
-robotframework==7.3.2
+# Core test framework (matched with Android on 3.11)
+robotframework==7.4.2
 # AppiumLibrary 3.2.1 (was 2.1.0): the whole suite targets the 3.x Swipe API
 # (start_x/start_y/end_x/end_y). 2.1.0's Swipe uses offset_x/offset_y, so named Swipe calls failed on
 # CI with "expected 4 to 5 arguments, got 3", cascading MultisigTest A-07..A-18. 3.2.1 matches Android.
 robotframework-appiumlibrary==3.2.1
-robotframework-pabot==2.8.0
-robotframework-seleniumlibrary==6.8.0
+robotframework-pabot==5.2.2
+robotframework-seleniumlibrary==6.9.0
 
 # BrowserStack SDK + integration
 browserstack-sdk==1.51.2
@@ -21,9 +23,9 @@ robotframework-browserstack==0.1.1
 
 # HTTP / utility libraries
 robotframework-requests==0.9.7
-requests==2.32.5
+requests==2.34.2
 
-# Image processing (QR code scanning for import tests)
+# Image processing (QR code scanning for import tests) — held at 3.11-safe pins (see header note)
 opencv-python==5.0.0.93
 pillow==11.3.0
 pyzbar==0.1.9
@@ -31,4 +33,4 @@ numpy==2.0.2
 
 # Misc
 six==1.17.0
-python-dotenv==1.2.1
+python-dotenv==1.2.2
