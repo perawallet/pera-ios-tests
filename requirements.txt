@@ -28,6 +28,10 @@ robotframework-requests==0.9.7
 requests==2.32.5
 
 # Image processing (QR code scanning for import tests)
+# HELD 3.9-safe (see header): Pillow 12.x needs >=3.10 and numpy 2.5.x needs >=3.12 — the imaging
+# group bump (#18, f4ad3e1) broke BOTH consumers (numpy 2.5.2 has no 3.11 wheel, so it failed the CI
+# 3.11 install too, not just the 3.9 smoke gate). Reverted to the last dual-installable pins. Let the
+# imaging group advance only once smoke-test.sh moves iOS to 3.11 AND CI moves to >=3.12.
 opencv-python==5.0.0.93
 pillow==11.3.0
 pyzbar==0.1.9
