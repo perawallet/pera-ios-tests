@@ -44,3 +44,19 @@ EXPO_AUTO_LAUNCH = not (EXPO_DEV_CLIENT_SCHEME and IOS_IS_SIMULATOR)
 # header — the send/receive/swap/more panel and the asset list — collapsed into one
 # empty node, so locators failed on elements that were plainly on screen.
 IOS_SNAPSHOT_MAX_DEPTH = int(os.getenv("IOS_SNAPSHOT_MAX_DEPTH", "80"))
+
+# Hosts the app must be able to resolve for any chain-backed assertion to work. A
+# resolver that does not answer for these leaves the app looking healthy — it
+# launches and every screen renders — and only chain-backed assertions fail, which
+# reads as a broken test rather than a broken environment. See
+# `Assert Simulator Can Reach Pera Api`.
+NETWORK_PREFLIGHT_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "NETWORK_PREFLIGHT_HOSTS",
+        "mainnet.api.perawallet.app,mainnet-api.algonode.cloud",
+    ).split(",")
+    if host.strip()
+]
+# Set NETWORK_PREFLIGHT=0 for suites that never touch the chain, or to run offline.
+NETWORK_PREFLIGHT = os.getenv("NETWORK_PREFLIGHT", "1") not in ("0", "false", "False", "")
