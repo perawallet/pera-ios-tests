@@ -104,5 +104,6 @@ ${STAGING_BUNDLE_ID}                        com.algorandllc.perarn.staging
 # Phase2ShAccount address (P1+P3+P4, 3-of-3, threshold=3) — deterministic and
 # registered with the backend during Phase 2 creation runs.
 ${PHASE4_KNOWN_MSIG_ADDRESS}                XUYLM5AGYOJ2JDHUKZVQFSP47K447G54BS36MRAEHSILEMEX2CWW3SHU64
-# Staging bundle ID — required for mobile:deepLink on Appium 2.x
-${PHASE4_BUNDLE_ID}                         com.algorandllc.perarn.staging
+# Bundle ID for mobile:deepLink — follows the installed app (local device build is
+# com.algorandllc.perarn; BrowserStack staging overrides via IOS_BUNDLE_ID env).
+${PHASE4_BUNDLE_ID}                         ${IOS_BUNDLE_ID}

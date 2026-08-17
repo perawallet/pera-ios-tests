@@ -23,7 +23,10 @@ Setup Multisig Test Suite
     ...                session-hidden after Create Quick Test Wallet's "Not now"), and the rare
     ...                relaunch-recovery path in Navigate Back To Home already runs
     ...                Dismiss PIN Prompt If Present after any relaunch.
-    Open Application    ${BROWSERSTACK_URL}
+    # Launch iOS App Session, not a hardcoded BrowserStack URL: with TEST_TARGET=local this
+    # otherwise dials the cloud grid and every case in the suite dies on 'Authorization
+    # Required' before touching the device.
+    Launch iOS App Session
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
@@ -432,7 +435,10 @@ Default Name Is Shared Account Test
 Setup Multisig Phase2 Test Suite
     [Documentation]    Opens app, ensures wallet, creates the Phase 2 setup account (P1+P3+P4 3-of-3
     ...                named ${PHASE2_SETUP_ACCOUNT_NAME}) for use across D-01/E-01..E-04 tests.
-    Open Application    ${BROWSERSTACK_URL}
+    # Launch iOS App Session, not a hardcoded BrowserStack URL: with TEST_TARGET=local this
+    # otherwise dials the cloud grid and every case in the suite dies on 'Authorization
+    # Required' before touching the device.
+    Launch iOS App Session
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
@@ -572,7 +578,10 @@ Setup Multisig Phase3 Test Suite
     ...                (own wallet account + P1 + P2, 3-of-3, canSign=true).
     ...                Used by D-04: canSign=true means 'Rekey to Shared Account'
     ...                appears while standard rekey options are absent.
-    Open Application    ${BROWSERSTACK_URL}
+    # Launch iOS App Session, not a hardcoded BrowserStack URL: with TEST_TARGET=local this
+    # otherwise dials the cloud grid and every case in the suite dies on 'Authorization
+    # Required' before touching the device.
+    Launch iOS App Session
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
@@ -685,7 +694,10 @@ Setup Multisig Phase4 Test Suite
     ...                on every relaunch/home-return and sits on top of deeplink navigation,
     ...                blocking the import screen. "Don't ask again" persists the suppression
     ...                via setPreference (MMKV), so it survives the teardown terminate+activate.
-    Open Application    ${BROWSERSTACK_URL}
+    # Launch iOS App Session, not a hardcoded BrowserStack URL: with TEST_TARGET=local this
+    # otherwise dials the cloud grid and every case in the suite dies on 'Authorization
+    # Required' before touching the device.
+    Launch iOS App Session
     Sleep    5s
     Dismiss App Launch Notification Prompt
     Ensure Account Exists

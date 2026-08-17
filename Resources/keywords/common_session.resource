@@ -2,13 +2,16 @@
 Library         AppiumLibrary
 Resource        ../variables/common.resource
 Resource        permission.resource
+Resource        appium_session.resource
 Variables       ../variables/config.py
 
 
 *** Variables ***
 # Terms & Conditions acceptance gate (PERA-4468) — bottom sheet shown after tapping Create/Import
 # on a fresh install. Defined here so the common_session suites (Contacts/Settings/Stake) resolve it.
-${TERMS_AGREE_BUTTON}       xpath=//*[@name='terms_agree_button' or @label='terms_agree_button' or @name='I Agree' or @label='I Agree']
+# accessibility_id, not a wildcard xpath: the T&C sheet renders the whole legal document and
+# an //*[...] scan over that tree does not resolve, so the gate silently stayed up.
+${TERMS_AGREE_BUTTON}       accessibility_id=terms_agree_button
 
 
 *** Keywords ***
@@ -28,9 +31,10 @@ Close app
     Close Application
 
 Open Test Application
-    [Documentation]    Opens the application with BrowserStack capabilities and handles permissions.
+    [Documentation]    Opens a fresh-state session locally or the configured BrowserStack session.
     Log To Console    Attempting to open app...
-    Open Application    ${BROWSERSTACK_URL}
+    Reset Local App To Welcome
+    Launch iOS App Session
     Sleep    3s    # Wait for app to fully load
     Handle Notification Permission    10s    # Handle all permission pop-ups
     Sleep    2s    # Wait for permissions to be processed
@@ -39,7 +43,7 @@ Open Test Application Without Permissions
     [Documentation]    Opens the application without handling permissions (for testing).
     [Arguments]    ${platform}=auto
     Log To Console    Attempting to open app for platform: ${platform}
-    Open Application    ${BROWSERSTACK_URL}
+    Launch iOS App Session
 
 Setup Test Account
     [Documentation]    Creates or imports a test account and navigates to account screen
@@ -76,7 +80,8 @@ Open Test Application For Onboarding
     [Documentation]    Opens the application for onboarding tests (without account setup).
     [Arguments]    ${platform}=android
     Log To Console    Attempting to open app for onboarding tests: ${platform}
-    Open Application    ${BROWSERSTACK_URL}
+    Reset Local App To Welcome
+    Launch iOS App Session
     Sleep    3s    # Wait for app to fully load
     Handle All Permissions    10s    # Handle all permission pop-ups
     Sleep    2s    # Wait for permissions to be processed
