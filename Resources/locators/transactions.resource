@@ -21,6 +21,11 @@ ${TX_NFT_EMPTY_TEXT}        xpath=//*[contains(@name,'NFT Gallery') or contains(
 ${TX_NOTIFICATIONS_ICON}    accessibility_id=notifications_icon
 ${TX_INBOX_SCREEN}          accessibility_id=inbox_screen
 ${TX_INBOX_EMPTY}           accessibility_id=inbox_empty_state
+# v7.0.1: Messages is a material-top tab pager (Inbox | Notifications). The default tab can be
+# Notifications when there are unread notifications, which pushes inbox_screen off-screen (dropped
+# from the iOS a11y tree). Tap tab_inbox to bring it on-screen. Tab bar is always present.
+${TX_INBOX_TAB}             accessibility_id=tab_inbox
+${TX_NOTIF_TAB}             accessibility_id=tab_notifications
 ${TX_NOTIF_EMPTY_TEXT}      xpath=//*[contains(@name,'No current notifications') or contains(@label,'No current notifications')]
 ${TX_MESSAGES_ANY}          xpath=//*[@name='inbox_screen' or @name='inbox_empty_state' or contains(@name,'Notifications') or contains(@name,'Inbox') or contains(@label,'Inbox')]
 

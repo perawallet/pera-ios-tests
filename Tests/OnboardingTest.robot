@@ -68,7 +68,9 @@ Test User should be able to recover a Wallet by Importing via Algorand Secure Ba
     Import via Algorand Secure Backup
 
 Test app launch and account creation test on Pera app
-    [Documentation]    Smoke test: welcome screen visible, create wallet, add second account via HD flow
+    [Documentation]    Release gate: welcome screen visible, create a wallet, and reach Home.
+    ...                Scoped to launch+create+home only (no second-account add — that taps the
+    ...                overlay-blocked switcher, PERA-4851, which is a regression concern not a launch gate).
     # release-gate: the single case the RN release pipeline blocks on. Keep it
     # the only one carrying that tag — a gate with more than one reason to be
     # red stops being read as "the app is broken". rc/smoke added because no

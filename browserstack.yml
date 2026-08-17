@@ -13,7 +13,7 @@ networkLogs: true
 debug: true
 # BrowserStack Test Observability dashboard (parity with Android) — richer run reporting + AI analysis.
 testObservability: true
-app: bs://d30b70f41e7afabb5a50428dcd01329731416207
+app: bs://a32ac238276ebcf6976f3d8548c8e10322cbefac
 platforms:
   - platformName: ios
     platformVersion: 17
@@ -30,5 +30,6 @@ appiumVersion: "2.6.0"
 appiumLogs: true
 deviceLogs: true
 video: true
-selfHeal: true
+# selfHeal stays off: substituting a locator at runtime can turn a broken
+# signing or threshold flow green, and a false pass is worse than a red here.
 aiAuthoring: true

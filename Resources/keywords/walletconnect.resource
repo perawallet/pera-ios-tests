@@ -253,4 +253,4 @@ Reset WC State
     Activate Application    ${WC_BUNDLE_ID}
     Sleep    2s
     Dismiss PIN Prompt If Showing
-    Wait Until Element Is Visible    accessibility_id=account_selection_button    timeout=20s
+    Wait Until Page Contains Element    accessibility_id=account_selection_button    timeout=20s

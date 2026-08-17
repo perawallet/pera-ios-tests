@@ -166,6 +166,20 @@ Create New Wallet For Contacts Suite
     Click Element    accessibility_id=name_account_finish_button
     Log    New wallet created.
     Dismiss PIN Security Prompt If Present
+    Dismiss Banners Carousel Modal If Present For Contacts Suite
+
+Dismiss Banners Carousel Modal If Present For Contacts Suite
+    [Documentation]    v7.0.x shows a promo "banners carousel" modal over Home after the first
+    ...                wallet creation; it occludes the whole surface (including the bottom tab bar)
+    ...                so the very next Menu-tab tap is swallowed and menu_contacts_button never
+    ...                appears (this suite's own setup path, unlike Create Quick Test Wallet, never
+    ...                dismissed it). Close it if present; no-op on later launches / when absent.
+    ${shown}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    accessibility_id=banners_carousel_modal_close    timeout=8s
+    IF    ${shown}
+        Click Element    accessibility_id=banners_carousel_modal_close
+        Sleep    1s
+    END
 
 Dismiss PIN Security Prompt If Present
     [Documentation]    Dismisses the PIN security prompt (appears 3s after AccountScreen via
