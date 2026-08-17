@@ -14,7 +14,10 @@ ${AST_MORE_BUTTON}                  accessibility_id=more_button
 ${AST_ADD_ASSET_BUTTON}             accessibility_id=add_asset_button
 ${AST_SEARCH_INPUT}                 accessibility_id=searchable-list-search-input
 # Add-asset result rows have no testID -> match the USDC result cell by its name/label.
-${AST_USDC_RESULT}                  xpath=//*[contains(@name,'USDC') or contains(@label,'USDC') or contains(@name,'USD Coin') or contains(@label,'USD Coin')]
+# AssetItemView renders testID `asset_row_<assetId>` on the pressable row — target that instead
+# of matching on the asset's display text, which hits label-bearing descendants rather than the
+# row itself. First row after a USDC search; tapping the row requests the opt-in confirmation.
+${AST_USDC_RESULT}                  xpath=(//*[starts-with(@name,'asset_row_')])[1]
 # Opt-in confirmation sheet (real testIDs -> accessibility_id on iOS).
 ${AST_OPT_IN_CONFIRM}               accessibility_id=opt_in_confirm
 ${AST_OPT_IN_FEE}                   accessibility_id=opt_in_fee

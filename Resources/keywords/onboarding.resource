@@ -455,14 +455,19 @@ Import An Account
     ${word_count}=    Get Length    ${mnemonic_words}
     Log To Console    Word count: ${word_count}
 
+    # Mutually-exclusive entry points: wait once for the screen to settle, then probe
+    # the alternative instantly — never wait a second full timeout for the branch that
+    # can't be present once the other is showing.
     ${IMPORT_ACCOUNT_FOUND}=    Run Keyword And Return Status
-    ...    Page Should Contain Element
+    ...    Wait Until Page Contains Element
     ...    ${IMPORT_ACCOUNT_XPATH}
-    ...    timeout=90s
-    ${IMPORT_WALLET_FOUND}=    Run Keyword And Return Status
-    ...    Page Should Contain Element
-    ...    ${IMPORT_WALLET_BUTTON}
-    ...    timeout=60s
+    ...    timeout=20s
+    ${IMPORT_WALLET_FOUND}=    Set Variable    ${False}
+    IF    not ${IMPORT_ACCOUNT_FOUND}
+        ${IMPORT_WALLET_FOUND}=    Run Keyword And Return Status
+        ...    Page Should Contain Element
+        ...    ${IMPORT_WALLET_BUTTON}
+    END
     IF    ${IMPORT_ACCOUNT_FOUND}
         Click Element    ${IMPORT_ACCOUNT_XPATH}
     ELSE IF    ${IMPORT_WALLET_FOUND}
@@ -484,27 +489,35 @@ Import An Account
     ${RECOVER_ACCOUNT_FOUND}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element
     ...    ${SELECT_ALL_ACCOUNTS_BUTTON}
-    ...    timeout=90s
-    ${NO_RECOVER_ACCOUNT}=    Run Keyword And Return Status
-    ...    Wait Until Page Contains Element
-    ...    ${FINISH_BUTTON}
-    ...    timeout=90s
+    ...    timeout=30s
+    ${NO_RECOVER_ACCOUNT}=    Set Variable    ${False}
+    IF    not ${RECOVER_ACCOUNT_FOUND}
+        ${NO_RECOVER_ACCOUNT}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element
+        ...    ${FINISH_BUTTON}
+        ...    timeout=10s
+    END
     IF    ${RECOVER_ACCOUNT_FOUND}
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
         Click Element    ${FINISH_BUTTON}
 
+        # First of these three outcomes to appear wins; the rest are probed instantly.
         ${ALLOW_NOTIFICATION}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element
         ...    ${Allow_Notification}
-        ...    timeout=90s
-        ${REKEYED_ACCOUNT_FOUND}=    Run Keyword And Return Status
-        ...    Wait Until Page Contains Element
-        ...    ${SELECT_REKEY_CHECKBOX}
-        ...    timeout=90s
-        ${NO_REKEYED_ACCOUNT}=    Run Keyword And Return Status
-        ...    Wait Until Page Contains Element
-        ...    ${CONTINUE_NO_REKEY_BUTTON}
-        ...    timeout=90s
+        ...    timeout=20s
+        ${REKEYED_ACCOUNT_FOUND}=    Set Variable    ${False}
+        ${NO_REKEYED_ACCOUNT}=    Set Variable    ${False}
+        IF    not ${ALLOW_NOTIFICATION}
+            ${REKEYED_ACCOUNT_FOUND}=    Run Keyword And Return Status
+            ...    Page Should Contain Element
+            ...    ${SELECT_REKEY_CHECKBOX}
+            IF    not ${REKEYED_ACCOUNT_FOUND}
+                ${NO_REKEYED_ACCOUNT}=    Run Keyword And Return Status
+                ...    Page Should Contain Element
+                ...    ${CONTINUE_NO_REKEY_BUTTON}
+            END
+        END
         IF    ${ALLOW_NOTIFICATION}
             Click Element    ${Allow_Notification}
             Capture Page Screenshot
@@ -534,21 +547,23 @@ Import An Account
         Click Element    ${FINISH_BUTTON}
 
         ${NOT_NOW_FOUND}=    Run Keyword And Return Status
-        ...    Page Should Contain Element
+        ...    Wait Until Page Contains Element
         ...    ${NOT_NOW_PIN_BUTTON}
-        ...    timeout=90s
-        ${CONTINUE_FOUND}=    Run Keyword And Return Status
-        ...    Page Should Contain Element
-        ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
-        ...    timeout=60s
+        ...    timeout=20s
+        ${CONTINUE_FOUND}=    Set Variable    ${False}
+        IF    not ${NOT_NOW_FOUND}
+            ${CONTINUE_FOUND}=    Run Keyword And Return Status
+            ...    Page Should Contain Element
+            ...    ${CONTINUE_CONGRATULATIONS_BUTTON}
+        END
         IF    ${NOT_NOW_FOUND}
             Click Element    ${NOT_NOW_PIN_BUTTON}
             Wait Until Element Is Visible    ${START_USING_PERA_BUTTON}    timeout=30s
             Click Element    ${START_USING_PERA_BUTTON}
             ${ALLOW_BUTTON_FOUND}=    Run Keyword And Return Status
-            ...    Page Should Contain Element
+            ...    Wait Until Page Contains Element
             ...    ${Allow_Notification}
-            ...    timeout=90s
+            ...    timeout=10s
             IF    ${ALLOW_BUTTON_FOUND}
                 Click Element    ${Allow_Notification}
                 Log    Account imported successfully

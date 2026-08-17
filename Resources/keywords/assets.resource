@@ -126,7 +126,7 @@ Apply Asset Filter
 
 Open Remove Assets Screen
     [Documentation]    PERA-4686 (iOS): manage -> remove -> Remove Assets screen (empty state on a
-    ...                fresh wallet). Popped via the iOS left-edge back swipe (offset-based).
+    ...                fresh wallet). Popped via the iOS left-edge back swipe.
     Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
     Click Element    ${AST_MANAGE_BUTTON}
     Wait Until Page Contains Element    ${AST_MANAGE_REMOVE}    timeout=15s

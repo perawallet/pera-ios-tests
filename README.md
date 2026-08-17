@@ -18,6 +18,7 @@ App Automate. **19 suites / ~182 cases.** (Android lives in `pera-android-tests`
 
 ## Project Structure
 
+
 ```
 .
 ├── .github/
@@ -49,6 +50,21 @@ pre-commit install
 ```
 
 ## Running tests
+
+For a connected iPhone, start Appium, export the local variables above, then use
+Robot Framework directly:
+
+```bash
+env/bin/python -m robot --outputdir results Tests/OnboardingTest.robot
+```
+
+To validate imports and keyword syntax without opening a device session:
+
+```bash
+env/bin/python -m robot --dryrun --output NONE --report NONE --log NONE Tests/
+```
+
+### Run all test suites
 
 ```bash
 browserstack-sdk robot --outputdir results --exclude ExcludeFromCI Tests/   # full regression
