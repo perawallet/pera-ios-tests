@@ -160,6 +160,8 @@ Dismiss Overlay If Present
     IF    ${present}
         Run Keyword And Ignore Error    Click Element    ${locator}
         Sleep    0.3s
+    END
+
 Dismiss Banners Carousel Modal If Present
     [Documentation]    v7.0.1 shows a promo "banners carousel" modal over Home after the first wallet
     ...                creation; it occludes account_selection_button so a Wait-Until-Visible on Home
