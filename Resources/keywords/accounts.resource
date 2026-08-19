@@ -89,9 +89,7 @@ Open Account Switcher
     ${already_open}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${ACC_MENU_ADD_BUTTON}
     Return From Keyword If    ${already_open}
-    Wait Until Page Contains Element    ${ACC_SELECTION_BUTTON}    timeout=30s
-    Click Element    ${ACC_SELECTION_BUTTON}
-    Wait Until Page Contains Element    ${ACC_MENU_ADD_BUTTON}    timeout=15s
+    Robust Tap    ${ACC_SELECTION_BUTTON}    ${ACC_MENU_ADD_BUTTON}    timeout=15s
 
 Verify Account Switcher Controls
     [Documentation]    ACC-04: the open switcher exposes the add-account, search and close controls.
