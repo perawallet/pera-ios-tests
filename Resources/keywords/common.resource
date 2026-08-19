@@ -174,3 +174,83 @@ Dismiss Banners Carousel Modal If Present
         Click Element    accessibility_id=banners_carousel_modal_close
         Sleep    1s
     END
+
+Diagnose Touch Blocking Overlay
+    [Documentation]    Turns the PERA-4851 failure mode into an immediate, self-explaining
+    ...                error instead of a bare 15s "element did not appear" timeout.
+    ...
+    ...                Signature (measured on the 07-Aug build, iPhone 15 Pro / iOS 17): an
+    ...                unnamed full-screen XCUIElementTypeOther is rendered as a SIBLING after
+    ...                account_screen, so it paints on top; controls beneath it report
+    ...                visible="false" while still present and enabled. Taps land on the
+    ...                overlay, so every delivery method no-ops - verified across Click
+    ...                Element, includeNonModalElements, W3C pointer actions and mobile:tap by
+    ...                coordinates, and it survives terminate+relaunch.
+    ...
+    ...                Discriminator is the TAP TARGET's own visibility, deliberately NOT
+    ...                account_screen: account_screen legitimately reports visible=false
+    ...                whenever any bottom sheet is open, which made an earlier version of
+    ...                this keyword fire on healthy builds. Window count is useless too - a
+    ...                healthy iOS tree also reports 2 windows.
+    ...
+    ...                Visibility is sampled BEFORE the first tap and passed in: once a rung
+    ...                succeeds in opening a sheet, the target is legitimately covered, so
+    ...                sampling afterwards reports visible=false on a perfectly healthy app.
+    ...                All three traps were caught by running this against a known-good build
+    ...                before trusting it.
+    [Arguments]    ${locator}    ${visible}    ${enabled}
+    IF    '${visible}' == 'false' and '${enabled}' == 'true'
+        ${hint}=    Catenate
+        ...    TOUCH-BLOCKING OVERLAY DETECTED (PERA-4851 signature):
+        ...    ${locator} is present and enabled but reports visible=false, so a full-screen
+        ...    element is painted above it and every synthetic tap is absorbed. This is NOT a
+        ...    locator or timing fault - no tap strategy can bypass it. Check whether the app
+        ...    build predates the fix for the orphaned prompt window.
+        Fail    ${hint}
+    END
+    ${hint2}=    Catenate
+    ...    ${locator} reports visible=${visible} enabled=${enabled} yet every tap delivery
+    ...    method failed to produce the expected result. Not the PERA-4851 overlay signature -
+    ...    investigate as a genuine app or test-logic failure.
+    Fail    ${hint2}
+
+Robust Tap
+    [Documentation]    Taps ${locator} and verifies ${expected} actually appears, escalating
+    ...                through progressively lower-level delivery methods. Each rung is
+    ...                verified by its post-condition, so a silently-swallowed tap is never
+    ...                reported as success.
+    ...
+    ...                Rungs: element click -> coordinate click -> mobile:tap. If all fail,
+    ...                Diagnose Touch Blocking Overlay explains why rather than timing out.
+    [Arguments]    ${locator}    ${expected}    ${timeout}=10s
+    Wait Until Page Contains Element    ${locator}    timeout=30s
+    # Sample BEFORE tapping: a successful rung can open a sheet that legitimately
+    # covers the target, which would otherwise look identical to the overlay fault.
+    ${v}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    visible
+    ${e}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    enabled
+    ${pre_visible}=    Set Variable    ${v}[1]
+    ${pre_enabled}=    Set Variable    ${e}[1]
+
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    ${done}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+    Return From Keyword If    ${done}
+
+    ${rect}=    Get Element Rect    ${locator}
+    # $rect (no braces) passes the real Python object into Evaluate; ${rect}['x']
+    # stringifies the dict first and fails with "has no key 'x'". Only the fallback
+    # rungs hit this, so a green suite never exercises it - it took a run on a
+    # genuinely blocked build to surface.
+    ${cx}=    Evaluate    int($rect['x'] + $rect['width'] / 2)
+    ${cy}=    Evaluate    int($rect['y'] + $rect['height'] / 2)
+    Run Keyword And Ignore Error    Click Element At Coordinates    ${cx}    ${cy}
+    ${done}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+    Return From Keyword If    ${done}
+
+    Run Keyword And Ignore Error    Execute Script    mobile: tap    {"x": ${cx}, "y": ${cy}}
+    ${done}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+    Return From Keyword If    ${done}
+
+    Diagnose Touch Blocking Overlay    ${locator}    ${pre_visible}    ${pre_enabled}
