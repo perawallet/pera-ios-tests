@@ -42,3 +42,13 @@ ${RK_LDG_INTRO_START}               accessibility_id=rekey-to-ledger-intro-start
 # undo-rekey
 ${RK_UNDO_CONFIRM_SCREEN}           xpath=//*[@name='undo-rekey-confirm-screen' or @label='undo-rekey-confirm-screen']
 ${RK_UNDO_CONFIRM_CTA}              accessibility_id=undo-rekey-confirm-cta
+# rescan-rekeyed (RK-05/06/07) — the rescan keyword references these RK_ names but only the legacy
+# REK_ scan vars were defined, so RK-05/06/07 died on 'Variable not found'. Mirror Android's shared
+# testIDs: accessible buttons by accessibility_id; visible=false screen containers by @name/@label.
+${RK_OPT_SCAN_REKEYED}              accessibility_id=account_option_scan-rekeyed
+${RK_SCAN_SELECT_SCREEN}            xpath=//*[@name='rescan-rekeyed-select-screen' or @label='rescan-rekeyed-select-screen']
+${RK_SCAN_SELECT_ALL}               accessibility_id=rescan-rekeyed-select-all-checkbox
+${RK_SCAN_ADD}                      accessibility_id=rescan-rekeyed-add
+${RK_SCAN_SKIP}                     accessibility_id=rescan-rekeyed-skip
+${RK_SCAN_EMPTY}                    xpath=//*[@name='rescan-rekeyed-empty' or @label='rescan-rekeyed-empty']
+${RK_SCAN_ERROR}                    xpath=//*[@name='rescan-rekeyed-error' or @label='rescan-rekeyed-error']
