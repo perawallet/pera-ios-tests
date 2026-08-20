@@ -174,6 +174,23 @@ Dismiss Banners Carousel Modal If Present
         Click Element    accessibility_id=banners_carousel_modal_close
         Sleep    1s
     END
+    # v7.1.0-rc.2 adds an in-page banner strip on Home (home_banners_strip) carrying a
+    # BannerPrompt (banner_prompt_close) and/or a BannerCard (banner_card_dismiss, a
+    # dynamic `${testID}_dismiss`). Neither matches the carousel close id, so they were
+    # never dismissed and sat over account_selection_button - which is why the multisig
+    # suite setups timed out on "account_selection_button not visible" while Home looked
+    # perfectly healthy. Diagnosed from the Android page source captured at failure
+    # (same RN components, same testIDs on both platforms).
+    FOR    ${closer}    IN
+    ...    accessibility_id=banner_prompt_close
+    ...    accessibility_id=banner_card_dismiss
+        ${present}=    Run Keyword And Return Status
+        ...    Wait Until Element Is Visible    ${closer}    timeout=5s
+        IF    ${present}
+            Run Keyword And Ignore Error    Click Element    ${closer}
+            Sleep    1s
+        END
+    END
 
 Diagnose Touch Blocking Overlay
     [Documentation]    Turns the PERA-4851 failure mode into an immediate, self-explaining
