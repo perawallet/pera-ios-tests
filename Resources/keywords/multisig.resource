@@ -216,6 +216,9 @@ Complete Creation With Default Name
     [Documentation]    Taps Finish on NameMultisigScreen without entering a name. Returns to Home.
     Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
     Dismiss PIN Prompt If Showing
+    # v7 banners-carousel covers account_selection_button after the first account is created; dismiss
+    # it or the Home wait times out (same bespoke-setup banner bug as the standard create/import flows).
+    Dismiss Banners Carousel Modal If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Complete Creation With Custom Name
@@ -227,6 +230,10 @@ Complete Creation With Custom Name
     Input Text    ${NAME_ACCOUNT_INPUT}    ${name}
     Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
     Dismiss PIN Prompt If Showing
+    # v7 pops the promo "banners carousel" over Home after the first account is created; it covers
+    # account_selection_button, so this bespoke multisig-creation setup times out at 0/N without
+    # dismissing it (same bespoke-setup banner bug fixed for the standard create/import flows).
+    Dismiss Banners Carousel Modal If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 # ─── Group A Test Keywords ─────────────────────────────────────────────────────

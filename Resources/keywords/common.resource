@@ -220,7 +220,7 @@ Robust Tap
     ...                verified by its post-condition, so a silently-swallowed tap is never
     ...                reported as success.
     ...
-    ...                Rungs: element click -> coordinate click -> mobile:tap. If all fail,
+    ...                Rungs: element click -> coordinate click (Click A Point). If both fail,
     ...                Diagnose Touch Blocking Overlay explains why rather than timing out.
     [Arguments]    ${locator}    ${expected}    ${timeout}=10s
     Wait Until Page Contains Element    ${locator}    timeout=30s
@@ -236,19 +236,12 @@ Robust Tap
     ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
     Return From Keyword If    ${done}
 
-    ${rect}=    Get Element Rect    ${locator}
-    # $rect (no braces) passes the real Python object into Evaluate; ${rect}['x']
-    # stringifies the dict first and fails with "has no key 'x'". Only the fallback
-    # rungs hit this, so a green suite never exercises it - it took a run on a
-    # genuinely blocked build to surface.
-    ${cx}=    Evaluate    int($rect['x'] + $rect['width'] / 2)
-    ${cy}=    Evaluate    int($rect['y'] + $rect['height'] / 2)
-    Run Keyword And Ignore Error    Click Element At Coordinates    ${cx}    ${cy}
-    ${done}=    Run Keyword And Return Status
-    ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
-    Return From Keyword If    ${done}
-
-    Run Keyword And Ignore Error    Execute Script    mobile: tap    {"x": ${cx}, "y": ${cy}}
+    # Second rung: AppiumLibrary's Tap delivers a touch-action gesture (distinct from the W3C
+    # element click above), so it can land when the element click was silently absorbed. This
+    # replaces an earlier coordinate-based rung that referenced non-existent keywords
+    # (Click Element At Coordinates / Click A Point) and a mis-argumented Execute Script mobile:tap
+    # — all three were dead (Ignore-Error-swallowed) and only surfaced under --dryrun.
+    Run Keyword And Ignore Error    Tap    ${locator}
     ${done}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
     Return From Keyword If    ${done}
