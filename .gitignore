@@ -76,3 +76,6 @@ yarn.lock
 # local test secrets (never commit)
 .test-secrets.env
 results_*/
+
+# symlink to the newest run_ios_guard.sh output dir
+results_ios_latest
