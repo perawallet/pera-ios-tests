@@ -182,8 +182,8 @@ Dismiss Banners Carousel Modal If Present
     # perfectly healthy. Diagnosed from the Android page source captured at failure
     # (same RN components, same testIDs on both platforms).
     FOR    ${closer}    IN
-    ...    accessibility_id=banner_prompt_close
-    ...    accessibility_id=banner_card_dismiss
+    ...    accessibility_id\=banner_prompt_close
+    ...    accessibility_id\=banner_card_dismiss
         ${present}=    Run Keyword And Return Status
         ...    Wait Until Element Is Visible    ${closer}    timeout=5s
         IF    ${present}
