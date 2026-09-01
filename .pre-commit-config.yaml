@@ -8,7 +8,7 @@ repos:
         name: robocop format (Robot Framework)
         entry: robocop format --check
         language: python
-        additional_dependencies: ["robotframework-robocop==8.5.0"]
+        additional_dependencies: ["robotframework-robocop==8.6.0"]
         files: '\.(robot|resource)$'
         pass_filenames: false
 
