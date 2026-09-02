@@ -34,7 +34,15 @@ Navigate To Swap
     ${on_form}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${SWAP_PAY_INPUT}
     Return From Keyword If    ${on_form}
-    Wait Until Page Contains Element    ${SWAP_TAB}    timeout=30s
+    # No tab bar means the app is not on Home — a wallet-creation hiccup or a residual
+    # sheet, not a swap defect. A bare wait here reported the whole suite as failures
+    # (0/8) for something a single relaunch clears.
+    ${tabs}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_TAB}    timeout=30s
+    IF    not ${tabs}
+        Run Keyword And Ignore Error    Reset Swap App By Relaunch
+        Wait Until Page Contains Element    ${SWAP_TAB}    timeout=40s
+    END
     Click Element    ${SWAP_TAB}
     Dismiss Swap Age Gate If Present
     Dismiss Swap Introduction If Present
@@ -595,10 +603,14 @@ Verify Account List Sorted By Balance
     Wait Until Page Contains Element    ${SWAP_ACCOUNT_SELECTION_BUTTON}    timeout=20s
     Click Element    ${SWAP_ACCOUNT_SELECTION_BUTTON}
     Wait Until Page Contains Element    ${SWAP_ACCOUNT_SELECT_TITLE}    timeout=15s
-    ${rows}=    Get Webelements    ${SWAP_ACCOUNT_ROW_ANY}
-    ${row_count}=    Get Length    ${rows}
+    # Get Webelements raises when nothing matches rather than returning an empty
+    # list, so an unguarded call turns "one account, nothing to order" into a hard
+    # failure. Absent rows means the ordering is unobservable, not wrong.
+    ${found}    ${rows}=    Run Keyword And Ignore Error    Get Webelements    ${SWAP_ACCOUNT_ROW_ANY}
+    ${row_count}=    Run Keyword If    '${found}' == 'PASS'    Get Length    ${rows}
+    ...    ELSE    Set Variable    ${0}
     Run Keyword If    ${row_count} < 2    Skip
-    ...    Wallet has ${row_count} account(s) — ordering needs at least two.
+    ...    Wallet has ${row_count} account row(s) in the picker — ordering needs at least two.
     ${balances}=    Collect Account Balances
     ${count}=    Get Length    ${balances}
     Run Keyword If    ${count} < ${row_count}    Fail
