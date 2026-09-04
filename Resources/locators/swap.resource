@@ -99,3 +99,7 @@ ${SWAP_CONFIG_BALANCE_ERROR}            xpath=//*[contains(@name,'Balance percen
 
 # Account-selection rows, for the balance-sort assertion.
 ${SWAP_ACCOUNT_ROW_ANY}                 xpath=//*[starts-with(@name,'account_switcher_row_')]
+
+# USDC (mainnet 31566704) is verified and pooled against ALGO — a stable probe for the
+# receive picker listing trusted, in-pool assets.
+${SWAP_USDC_RECEIVE_ROW}                xpath=//*[@name='swap-asset-item-31566704' or @name='asset-list-item-31566704']
