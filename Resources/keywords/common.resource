@@ -92,6 +92,27 @@ Ensure Account Exists
     ...    timeout=10s
     IF    ${welcome_visible}    Create Quick Test Wallet
 
+Ensure On Home Or Relaunch
+    [Documentation]    Land on Home, recovering once by relaunch if the first attempt misses.
+    ...
+    ...                A bare wait on account_selection_button fails the case for the app being
+    ...                somewhere else — a residual sheet, a PIN prompt, a slow render — rather than
+    ...                for the behaviour under test. Suites that open from Home lost whole blocks
+    ...                of cases that way.
+    Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    ${ok}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    IF    not ${ok}
+        Run Keyword And Ignore Error    Terminate Application    ${BUNDLE_ID}
+        Sleep    2s
+        Run Keyword And Ignore Error    Activate Application    ${BUNDLE_ID}
+        Sleep    4s
+        Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
+        Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+        Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    END
+
 Navigate To Known State
     [Documentation]    Bounded recovery from screens or sheets left by an earlier local test.
     FOR    ${i}    IN RANGE    8
