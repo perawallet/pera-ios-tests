@@ -785,6 +785,15 @@ Get Top Pair Row Text
     [Documentation]    Concatenate the visible text of the first top-pair row. The row's own name is
     ...                the testID, so the rank/label/volume have to be read from its descendant
     ...                static-text nodes.
+    # An accessible:true row collapses its children on iOS, so the descendant static texts are
+    # not queryable and the row's own label carries the combined text. Read that first.
+    ${lab}=    Run Keyword And Ignore Error
+    ...    Get Element Attribute
+    ...    xpath=(//*[starts-with(@name,'swap-top-pair-')])[1]
+    ...    label
+    ${status}    ${text}=    Set Variable    ${lab}[0]    ${lab}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
     ${parts}=    Create List
     # Get Webelements raises on no match rather than returning an empty list, so an
     # absent row crashed the case instead of reporting nothing to read.
@@ -946,6 +955,13 @@ Get Displayed Amount
     ${status}    ${text}=    Set Variable    ${l}[0]    ${l}[1]
     Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
     ...    Return From Keyword    ${text}
+    # Fall back to a descendant static text: when the node is a plain container the number
+    # lives in a child, and Get Text on the container returns its `name` — the testID — which
+    # is what made this assert on the literal string "swap-receive-amount".
+    ${d}=    Run Keyword And Ignore Error    Get Text    ${locator}/XCUIElementTypeStaticText[1]
+    ${status}    ${text}=    Set Variable    ${d}[0]    ${d}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
     ${t}=    Run Keyword And Ignore Error    Get Text    ${locator}
     ${status}    ${text}=    Set Variable    ${t}[0]    ${t}[1]
     Run Keyword If    '${status}' == 'PASS'    Return From Keyword    ${text}
@@ -1027,6 +1043,15 @@ Open Local Currency Toggle And Tap
 Get Provider Row Text
     [Documentation]    Concatenate the visible text of the first non-auto provider row; the row's own
     ...                name is its testID, so the amount lives in a descendant static-text node.
+    # An accessible:true row collapses its children on iOS, so the descendant static texts are
+    # not queryable and the row's own label carries the combined text. Read that first.
+    ${lab}=    Run Keyword And Ignore Error
+    ...    Get Element Attribute
+    ...    xpath=(//*[starts-with(@name,'swap-provider-option-') and @name!='swap-provider-option-auto'])[1]
+    ...    label
+    ${status}    ${text}=    Set Variable    ${lab}[0]    ${lab}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
     ${parts}=    Create List
     # Get Webelements raises on no match rather than returning an empty list, so an
     # absent row crashed the case instead of reporting nothing to read.
