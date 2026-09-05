@@ -786,8 +786,11 @@ Get Top Pair Row Text
     ...                the testID, so the rank/label/volume have to be read from its descendant
     ...                static-text nodes.
     ${parts}=    Create List
-    ${els}=    Get Webelements
+    # Get Webelements raises on no match rather than returning an empty list, so an
+    # absent row crashed the case instead of reporting nothing to read.
+    ${ok}    ${els}=    Run Keyword And Ignore Error    Get Webelements
     ...    xpath=(//*[starts-with(@name,'swap-top-pair-')])[1]//XCUIElementTypeStaticText
+    Run Keyword If    '${ok}' != 'PASS'    Return From Keyword    ${EMPTY}
     FOR    ${el}    IN    @{els}
         ${ok}    ${t}=    Run Keyword And Ignore Error    Get Text    ${el}
         Run Keyword If    '${ok}' == 'PASS'    Append To List    ${parts}    ${t}
@@ -926,6 +929,28 @@ Open Swap History Row Summary
     Swipe Back From Pushed Screen
 # ─── PERA-2795 remaining checklist coverage ─────────────────────────────────
 
+Get Displayed Amount
+    [Documentation]    Read the number a value element actually shows on iOS.
+    ...
+    ...                Get Text on these returns the element's `name`, which is the testID — so a
+    ...                case asserting on the amount received the literal string
+    ...                "swap-receive-amount" and failed for the wrong reason. The rendered number
+    ...                lives in `value`/`label`, or in a descendant static text when the node is a
+    ...                container.
+    [Arguments]    ${locator}
+    ${v}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    value
+    ${status}    ${text}=    Set Variable    ${v}[0]    ${v}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
+    ${l}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    label
+    ${status}    ${text}=    Set Variable    ${l}[0]    ${l}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
+    ${t}=    Run Keyword And Ignore Error    Get Text    ${locator}
+    ${status}    ${text}=    Set Variable    ${t}[0]    ${t}[1]
+    Run Keyword If    '${status}' == 'PASS'    Return From Keyword    ${text}
+    RETURN    ${EMPTY}
+
 Receive Amount Renders Decimal Precision
     [Documentation]    S-B-09 (PERA-2795, Entering Amounts): assets are quoted to several decimal
     ...                places, so the receive amount must render a fractional part rather than a
@@ -933,7 +958,7 @@ Receive Amount Renders Decimal Precision
     ...                pair worth quoting.
     Navigate To Swap
     Ensure Quote Or Skip    0.1
-    ${raw}=    Get Text    ${SWAP_RECEIVE_AMOUNT}
+    ${raw}=    Get Displayed Amount    ${SWAP_RECEIVE_AMOUNT}
     ${num}=    Extract First Number    ${raw}
     Run Keyword If    $num is None    Fail    Receive amount is not a readable number: ${raw}
     Should Contain    ${raw}    .
@@ -970,13 +995,13 @@ Local Currency Toggle Reverts
     ...                where a state-free tap-twice check would pass even if the toggle did nothing.
     Navigate To Swap
     Ensure Quote Or Skip    1
-    ${before}=    Get Text    ${SWAP_RECEIVE_AMOUNT}
+    ${before}=    Get Displayed Amount    ${SWAP_RECEIVE_AMOUNT}
     Open Local Currency Toggle And Tap
-    ${toggled}=    Get Text    ${SWAP_RECEIVE_AMOUNT}
+    ${toggled}=    Get Displayed Amount    ${SWAP_RECEIVE_AMOUNT}
     Run Keyword If    '${before}' == '${toggled}'    Skip
     ...    Display did not change on the first toggle (no fiat rate on this run) — a revert cannot be asserted.
     Open Local Currency Toggle And Tap
-    ${after}=    Get Text    ${SWAP_RECEIVE_AMOUNT}
+    ${after}=    Get Displayed Amount    ${SWAP_RECEIVE_AMOUNT}
     Should Be Equal    ${before}    ${after}
     ...    Display did not revert: started "${before}", now "${after}".
     Capture Page Screenshot
@@ -1003,8 +1028,12 @@ Get Provider Row Text
     [Documentation]    Concatenate the visible text of the first non-auto provider row; the row's own
     ...                name is its testID, so the amount lives in a descendant static-text node.
     ${parts}=    Create List
-    ${els}=    Get Webelements
+    # Get Webelements raises on no match rather than returning an empty list, so an
+    # absent row crashed the case instead of reporting nothing to read.
+    ${ok}    ${els}=    Run Keyword And Ignore Error
+    ...    Get Webelements
     ...    xpath=(//*[starts-with(@name,'swap-provider-option-') and @name!='swap-provider-option-auto'])[1]//XCUIElementTypeStaticText
+    Run Keyword If    '${ok}' != 'PASS'    Return From Keyword    ${EMPTY}
     FOR    ${el}    IN    @{els}
         ${ok}    ${t}=    Run Keyword And Ignore Error    Get Text    ${el}
         Run Keyword If    '${ok}' == 'PASS'    Append To List    ${parts}    ${t}
