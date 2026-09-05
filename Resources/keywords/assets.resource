@@ -50,8 +50,23 @@ Opt In Confirmation Sheet Shows
     ...                slide-to-confirm). Asserts the sheet only — never slides opt_in_confirm (a real
     ...                opt-in costs the MBR and needs funds). Backs out clean.
     Search Add Asset For USDC
-    Click Element    ${AST_USDC_RESULT}
-    Wait Until Page Contains Element    ${AST_OPT_IN_CONFIRM}    timeout=20s
+    ${has_row}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${AST_USDC_RESULT}    timeout=30s
+    Run Keyword If    not ${has_row}    Skip
+    ...    Asset search returned no USDC row on this run (backend) — nothing to open the sheet from.
+    # A single tap is not enough on iOS: the row sits under the sheet layer, which swallows
+    # synthetic taps, so the press silently does nothing and the sheet never opens. Retry
+    # until the sheet is actually up rather than asserting on one tap that may not have landed.
+    ${opened}=    Set Variable    ${FALSE}
+    FOR    ${attempt}    IN RANGE    3
+        Run Keyword And Ignore Error    Click Element    ${AST_USDC_RESULT}
+        ${opened}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element    ${AST_OPT_IN_CONFIRM}    timeout=10s
+        IF    ${opened}    BREAK
+        Sleep    1s
+    END
+    Should Be True    ${opened}
+    ...    Tapping the searched USDC row did not open the opt-in confirmation sheet.
     Page Should Contain Element    ${AST_OPT_IN_FEE}
     Capture Page Screenshot
     Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
