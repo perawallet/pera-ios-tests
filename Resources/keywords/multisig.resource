@@ -62,8 +62,10 @@ Navigate To Multisig Introduction Dialog
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
-    Wait Until Page Does Not Contain Element    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=10s
-    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    timeout=15s
+    # Wait for the destination, not for the origin to vanish. The account menu became a drawer
+    # that stays mounted, so the add button no longer reliably disappears; on Android the same
+    # wait took two whole suites down.
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    timeout=25s
     Click Element    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}
     Wait Until Element Is Visible    ${MULTISIG_INTRO_DIALOG}    timeout=30s
 
