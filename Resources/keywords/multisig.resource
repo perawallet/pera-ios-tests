@@ -58,7 +58,7 @@ Navigate To Multisig Introduction Dialog
     ...                After clicking the add button, wait until it disappears before interacting with
     ...                AddAccountScreen — prevents tapping a stale accessibility node while the account
     ...                menu sheet is still animating closed.
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    common.Ensure On Home Or Relaunch
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
