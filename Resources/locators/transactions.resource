@@ -10,9 +10,10 @@ Library             AppiumLibrary
 *** Variables ***
 ${TX_ACCOUNT_SELECTION}     accessibility_id=account_selection_button
 ${TX_MORE_BUTTON}           accessibility_id=more_button
-# iOS material-top tabs expose a DOUBLED aggregated label ("History, History" — active+inactive
-# layer text, like the bottom PWTabBar), so match with contains, not exact.
-${TX_OVERVIEW_TAB}          xpath=//*[contains(@name,'Overview') or contains(@label,'Overview')]
+# Account tabs are a PWPager, which derives each tab's id as tab_<key lowercased>. Matching the
+# visible label instead broke when the navigator was replaced: the other two tabs were moved to
+# the id and Overview was left behind on text.
+${TX_OVERVIEW_TAB}          accessibility_id=tab_overview
 ${TX_NFTS_TAB}              accessibility_id=tab_nfts
 ${TX_HISTORY_TAB}           accessibility_id=tab_history
 ${TX_HISTORY_EMPTY_TEXT}    xpath=//*[contains(@name,'No transactions found') or contains(@label,'No transactions found')]
