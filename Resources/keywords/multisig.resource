@@ -61,11 +61,21 @@ Navigate To Multisig Introduction Dialog
     common.Ensure On Home Or Relaunch
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
-    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
-    # Wait for the destination, not for the origin to vanish. The account menu became a drawer
-    # that stays mounted, so the add button no longer reliably disappears; on Android the same
-    # wait took two whole suites down.
-    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    timeout=25s
+    # Visible is not settled: the drawer's contents keep moving after the button first becomes
+    # visible, so a tap issued then lands where it used to be — on Android that dismissed the
+    # drawer instead, reproduced by hand with identical coordinates hitting either outcome
+    # depending on timing. Settle, then verify the tap actually arrived.
+    ${arrived}=    Set Variable    ${FALSE}
+    FOR    ${attempt}    IN RANGE    3
+        Sleep    2s
+        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+        ${arrived}=    Run Keyword And Return Status
+        ...    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    timeout=15s
+        IF    ${arrived}    BREAK
+        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    END
+    Should Be True    ${arrived}
+    ...    Tapping Add in the account drawer did not reach the add-account screen.
     Click Element    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}
     Wait Until Element Is Visible    ${MULTISIG_INTRO_DIALOG}    timeout=30s
 
