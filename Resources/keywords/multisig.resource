@@ -231,7 +231,9 @@ Complete Creation With Default Name
     # v7 banners-carousel covers account_selection_button after the first account is created; dismiss
     # it or the Home wait times out (same bespoke-setup banner bug as the standard create/import flows).
     Dismiss Banners Carousel Modal If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    # Creation is a chain operation, so Home can be slow to return. 30s turned a slow success
+    # into a failure; Android already waits generously here.
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=120s
 
 Complete Creation With Custom Name
     [Documentation]    Clears the prefilled name, types the custom one, taps Finish, waits for Home.
@@ -260,7 +262,9 @@ Complete Creation With Custom Name
     # account_selection_button, so this bespoke multisig-creation setup times out at 0/N without
     # dismissing it (same bespoke-setup banner bug fixed for the standard create/import flows).
     Dismiss Banners Carousel Modal If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    # Creation is a chain operation, so Home can be slow to return. 30s turned a slow success
+    # into a failure; Android already waits generously here.
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=120s
 
 # ─── Group A Test Keywords ─────────────────────────────────────────────────────
 
