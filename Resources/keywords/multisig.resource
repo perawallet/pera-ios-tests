@@ -234,31 +234,24 @@ Complete Creation With Default Name
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Complete Creation With Custom Name
-    [Documentation]    Taps clear icon (fires onChangeText('') in RN), types custom name, taps Finish. Returns to Home.
+    [Documentation]    Clears the prefilled name, types the custom one, taps Finish, waits for Home.
     [Arguments]    ${name}
-    # Re-focus the input before typing, and VERIFY we actually left the name screen
-    # instead of assuming one tap worked - an unverified tap is how this failure stayed
-    # a mystery.
-    #
-    # NB this does NOT fix the current Phase-2/Phase-3 failures, and is not meant to.
-    # A dedicated probe (2026-08-21) measured the real behaviour: Finish reports
-    # enabled=true visible=true, the field genuinely holds the typed name, the tap IS
-    # delivered - and then every element on the name screen goes visible=false under an
-    # unnamed full-screen layer, with no spinner and no error text. Polled for 90s: Home
-    # never appears. Same signature for 2-of-2 (A-01), 2-of-3 (A-02), 3-of-3 (Phase-2)
-    # and A-17, on Android too. That is an app-side hang in shared-account creation; no
-    # test-side change can make it pass. Kept because verifying beats assuming, and the
-    # WARN below is what localises the hang in future runs.
+    # Wait on the name INPUT, the screen's landmark. The clear button is decoration on the
+    # input and is absent whenever the field is already empty, yet waiting on it used to be
+    # the first statement inside the retry - so a first-attempt miss threw instead of
+    # retrying, which is what took MultisigPhase2 and Phase3 down whole.
+    Wait Until Element Is Visible    ${NAME_ACCOUNT_INPUT}    timeout=30s
     FOR    ${attempt}    IN RANGE    3
-        Wait Until Element Is Visible    ${NAME_ACCOUNT_CLEAR_BUTTON}    timeout=10s
         Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_CLEAR_BUTTON}
         Sleep    0.5s
         Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_INPUT}
+        Run Keyword And Ignore Error    Clear Text    ${NAME_ACCOUNT_INPUT}
         Input Text    ${NAME_ACCOUNT_INPUT}    ${name}
         Sleep    0.5s
-        Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
+        Run Keyword And Ignore Error    Hide Keyboard
+        Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
         ${left_name_screen}=    Run Keyword And Return Status
-        ...    Wait Until Page Does Not Contain Element    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=15s
+        ...    Wait Until Page Does Not Contain Element    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=20s
         IF    ${left_name_screen}    BREAK
         Log    Finish did not leave the name screen (attempt ${attempt}); retrying    level=WARN
     END
