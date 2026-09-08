@@ -164,7 +164,9 @@ Dismiss PIN Prompt If Showing
     ...    accessibility_id=pin_security_prompt_not_now_button
     ...    timeout=8s
     IF    ${pin_visible}
-        Click Element    accessibility_id=pin_security_prompt_not_now_button
+        # Tolerate the click: the prompt can auto-dismiss between the check above and the tap,
+        # and a vanished prompt is the outcome this keyword wanted anyway.
+        Run Keyword And Ignore Error    Click Element    accessibility_id=pin_security_prompt_not_now_button
         Sleep    2s
     END
 
