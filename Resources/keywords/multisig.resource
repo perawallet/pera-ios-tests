@@ -152,6 +152,20 @@ Recover To Home Via Relaunch
     Dismiss PIN Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
 
+Close Account Menu
+    [Documentation]    Closes the account menu sheet and confirms Home. Falls back to the sheet
+    ...                swipe when the close icon is missing from the hierarchy, which it
+    ...                intermittently is: the icon is a PWIcon, so it can be absent from the
+    ...                accessibility snapshot even while the sheet is plainly open.
+    ${closed}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ACCOUNT_MENU_CLOSE_BUTTON}    timeout=10s
+    IF    ${closed}
+        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
+    END
+    ${home}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    IF    not ${home}    Dismiss Modal Sheet And Return Home
+
 Dismiss Modal Sheet And Return Home
     [Documentation]    Closes a size='modal' bottom sheet (e.g. AccountOptions) and returns Home.
     ...                The drag-handle swipe is absorbed by the sheet's ScrollView intermittently,
@@ -453,8 +467,7 @@ Custom Name Persists On Home Screen Test
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Wait Until Page Contains    ${SHARED_ACCOUNT_CUSTOM_NAME}    timeout=15s
-    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    Close Account Menu
 
 Default Name Is Shared Account Test
     Navigate To Create Multisig Screen
@@ -569,8 +582,7 @@ Shared Account Visible And Selectable Test
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_MENU_ADD_BUTTON}    timeout=15s
     Wait Until Page Contains    ${PHASE2_SETUP_ACCOUNT_NAME}    timeout=10s
-    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+    Close Account Menu
 
 Shared Account Detail Shows M Of N Test
     Open Account Options For Account    ${PHASE2_SETUP_ACCOUNT_NAME}
