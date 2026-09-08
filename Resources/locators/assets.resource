@@ -17,7 +17,11 @@ ${AST_SEARCH_INPUT}                 accessibility_id=searchable-list-search-inpu
 # AssetItemView renders testID `asset_row_<assetId>` on the pressable row — target that instead
 # of matching on the asset's display text, which hits label-bearing descendants rather than the
 # row itself. First row after a USDC search; tapping the row requests the opt-in confirmation.
-${AST_USDC_RESULT}                  xpath=(//*[starts-with(@name,'asset_row_')])[1]
+# Target USDC by its asset id (mainnet 31566704). Taking the first asset_row_ on screen was
+# wrong: the add-asset list can show other rows above the search hit, so the tap landed on
+# a different asset and the opt-in sheet for USDC never opened.
+${AST_USDC_RESULT}                  xpath=//*[@name='asset_row_31566704']
+${AST_ASSET_ROW_ANY}                xpath=(//*[starts-with(@name,'asset_row_')])[1]
 # Opt-in confirmation sheet (real testIDs -> accessibility_id on iOS).
 ${AST_OPT_IN_CONFIRM}               accessibility_id=opt_in_confirm
 ${AST_OPT_IN_FEE}                   accessibility_id=opt_in_fee
