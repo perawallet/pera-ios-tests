@@ -13,7 +13,7 @@ networkLogs: true
 debug: true
 # BrowserStack Test Observability dashboard (parity with Android) — richer run reporting + AI analysis.
 testObservability: true
-app: bs://f8013b65a0079613b183e28e71c1ec4158933bc4
+app: bs://0ff55787904e300690395e1eabacb652a2b73c9d
 platforms:
   - platformName: ios
     platformVersion: 17
