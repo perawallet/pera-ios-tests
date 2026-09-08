@@ -152,6 +152,24 @@ Recover To Home Via Relaunch
     Dismiss PIN Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
 
+Assert Device Registration Not Blocked
+    [Documentation]    Fails fast, with the actual cause, when the build cannot register its device.
+    ...                handleFinish returns early when deviceId is null and shows the generic
+    ...                'An error occurred' toast. deviceId is null because POST /api/v3/devices
+    ...                returns 401: the app only sends X-API-Key when backendAPIKey is non-empty,
+    ...                and a build made without BACKEND_API_KEY has it empty. Of the four toasts
+    ...                handleFinish can raise this is the only one using the generic title, so the
+    ...                match is unambiguous. Without this the suite instead spends three retries
+    ...                and a 120s Home wait before failing on a timeout that reads like a product
+    ...                hang - which is exactly how it was misread before.
+    ${blocked}=    Run Keyword And Return Status    Page Should Contain Text    An error occurred
+    IF    ${blocked}
+        Fail    Shared-account creation is blocked by the BUILD, not by this test: the app showed
+        ...    'An error occurred', meaning deviceId was null after POST /api/v3/devices returned
+        ...    401 (no X-API-Key sent). Rebuild with PERA_BACKEND_API_KEY set in
+        ...    pera-react-native/.env, or check the BrowserStack device log for the 401 to confirm.
+    END
+
 Close Account Menu
     [Documentation]    Closes the account menu sheet and confirms Home. Falls back to the sheet
     ...                swipe when the close icon is missing from the hierarchy, which it
@@ -269,6 +287,7 @@ Complete Creation With Custom Name
         ${left_name_screen}=    Run Keyword And Return Status
         ...    Wait Until Page Does Not Contain Element    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=20s
         IF    ${left_name_screen}    BREAK
+        Assert Device Registration Not Blocked
         Log    Finish did not leave the name screen (attempt ${attempt}); retrying    level=WARN
     END
     Dismiss PIN Prompt If Showing
