@@ -259,6 +259,10 @@ Proceed To Name Screen
 Complete Creation With Default Name
     [Documentation]    Taps Finish on NameMultisigScreen without entering a name. Returns to Home.
     Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
+    # Check for the block BEFORE the PIN wait below: that wait can burn 8s, and the toast is
+    # transient, so checking after it can miss a toast that was there.
+    Sleep    2s
+    Assert Device Registration Not Blocked
     Dismiss PIN Prompt If Showing
     # v7 banners-carousel covers account_selection_button after the first account is created; dismiss
     # it or the Home wait times out (same bespoke-setup banner bug as the standard create/import flows).
