@@ -590,6 +590,13 @@ Invalid Deeplink Import Shows Error Test
     Dismiss PIN Prompt If Present
     Wait Until Page Contains Element    ${IMPORT_SHARED_ACCOUNT_RETRY}    timeout=20s
     Capture Page Screenshot
+    # Leave the app at Home. The deeplink opens the import screen as its own surface and its
+    # error state offers Retry but no back affordance, so without this the suite teardown
+    # cannot reach Home and the case fails in teardown having already passed its assertion.
+    Run Keyword And Ignore Error    Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    ${home}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    IF    not ${home}    Recover To Home Via Relaunch
 
 # ─── Group D Test Keywords ────────────────────────────────────────────────────
 
