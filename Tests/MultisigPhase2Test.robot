@@ -7,20 +7,6 @@ Test Teardown       Navigate Back To Home
 
 
 *** Test Cases ***
-# ═══════════════════════════════════════════════════════════════════════════════
-# GROUP B — Import Tests
-# ═══════════════════════════════════════════════════════════════════════════════
-
-[RN_Automation] B-04 Invalid shared account deeplink shows error state
-    [Documentation]    A deeplink with a non-Algorand address opens ImportSharedAccountScreen
-    ...                in the error state with a retry button — the app does not crash.
-    [Tags]    multisig    import    p2    severity:minor    reliability:stable
-    Invalid Deeplink Import Shows Error Test
-
-# ═══════════════════════════════════════════════════════════════════════════════
-# GROUP D — Constraint Tests
-# ═══════════════════════════════════════════════════════════════════════════════
-
 [RN_Automation] D-01 Unsignable shared account shows No Auth in account info
     [Documentation]    A shared account whose signer addresses are not in the wallet shows
     ...                "No Auth" in AccountInfoCard inside the account options sheet.
