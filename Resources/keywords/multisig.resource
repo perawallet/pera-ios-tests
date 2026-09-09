@@ -148,9 +148,13 @@ Recover To Home Via Relaunch
     Terminate Application    ${STAGING_BUNDLE_ID}
     Sleep    2s
     Activate Application    ${STAGING_BUNDLE_ID}
-    Sleep    2s
+    # A cold relaunch on a loaded BrowserStack device needs more than 2s to render Home, and v7
+    # raises the promo banners carousel on the way in - it covers account_selection_button, so
+    # this recovery reported "not visible" while sitting on a perfectly healthy Home screen.
+    Sleep    6s
     Dismiss PIN Prompt If Present
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=45s
 
 Assert Device Registration Not Blocked
     [Documentation]    Fails fast, with the actual cause, when the build cannot register its device.
