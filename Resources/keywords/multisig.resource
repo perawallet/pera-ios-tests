@@ -788,6 +788,10 @@ Setup Multisig Phase4 Test Suite
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
     Suppress PIN Prompt Permanently
+    # F-04 asserts a duplicate import is blocked, which only means anything once B-02 has
+    # actually saved the account. B-02 sets this to True on success, so F-04 can tell "B-02
+    # never saved it" (skip) from "it saved but the duplicate was not detected" (a real bug).
+    Set Suite Variable    ${B02_ACCOUNT_SAVED}    ${False}
 
 Suppress PIN Prompt Permanently
     [Documentation]    Persists PIN-prompt suppression so it never blocks a deeplink again.
@@ -905,8 +909,13 @@ Import Tap Add Saves Account Test
     Click Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=15s
     Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
+    # The import path reaches the same handleFinish as creation, so it needs the same guard:
+    # this case has its own inline Finish rather than going through Complete Creation.
+    Sleep    2s
+    Assert Device Registration Not Blocked
     Dismiss PIN Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    Set Suite Variable    ${B02_ACCOUNT_SAVED}    ${True}
 
 # ─── Group F Phase 4 Test Keywords ───────────────────────────────────────────
 
@@ -924,6 +933,12 @@ Import Duplicate Already In Wallet Test
     ...                the button present but sets isAddDisabled via isAlreadyImported (it
     ...                does not remove it). Ignore dismisses back to Home.
     ...                Depends on B-02 having saved the account first.
+    IF    not ${B02_ACCOUNT_SAVED}
+        ${why}=    Catenate
+        ...    F-04 needs the account B-02 imports, and B-02 did not save it on this build
+        ...    (see its skip reason) - so there is no duplicate to detect.
+        Skip    ${why}
+    END
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
     Element Should Be Disabled    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
