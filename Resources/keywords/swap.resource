@@ -414,8 +414,15 @@ High Price Impact Warning For Large Amount
     Click Element    ${SWAP_BUTTON}
     ${opened}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${SWAP_CONFIRM_SLIDE}    timeout=20s
+    # A tap on a present Swap CTA must produce something: the confirmation, or a visible quote
+    # error when the backend rejects the amount. Neither means the tap silently did nothing,
+    # which is a defect - and skipping on it reported that silence as a healthy run.
+    ${rejected}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${SWAP_QUOTE_ERROR}    timeout=8s
+    Run Keyword If    not ${opened} and not ${rejected}    Fail
+    ...    Swap CTA opened neither the confirmation nor a quote error — the tap did nothing.
     Run Keyword If    not ${opened}    Skip
-    ...    Confirmation did not open for the large amount (funds-gated / quote rejected — Tier-2).
+    ...    Backend rejected the large amount with a quote error (funds-gated — Tier-2).
     ${warn}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${SWAP_CONFIRM_WARNING}    timeout=8s
     Run Keyword If    not ${warn}    Skip    Price impact below the warning threshold for this pair/amount.
