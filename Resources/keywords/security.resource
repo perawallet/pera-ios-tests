@@ -120,6 +120,15 @@ Complete Duress Unlock
     ...    Wait Until Page Does Not Contain Element    ${PIN_LOGGING_IN}    timeout=120s
     Wait Until Page Does Not Contain Element    ${PIN_VERIFY_TITLE}    timeout=60s
     Settle On Home After Unlock
+    # Relaunch once the wipe has finished. performDuressWipe clears every store and then
+    # provisions a decoy account, so the tree is still rebuilding when Home first appears —
+    # measured on Android: account_selection_button is present but the Menu tab's contents are
+    # not, and navigating to Settings times out on a wallet that is actually fine.
+    Run Keyword And Ignore Error    Terminate Application    ${STAGING_BUNDLE_ID}
+    Sleep    2s
+    Run Keyword And Ignore Error    Activate Application    ${STAGING_BUNDLE_ID}
+    Sleep    5s
+    Settle On Home After Unlock
 
 Settle On Home After Unlock
     [Documentation]    Waits out the post-unlock transition and clears what can sit over Home.
