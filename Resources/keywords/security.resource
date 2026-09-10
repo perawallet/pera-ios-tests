@@ -187,14 +187,14 @@ Settle On Home After Unlock
         # terms_agree_button and "I Agree" ON TOP of a perfectly normal Home — the Menu tab is
         # present but the sheet swallows the tap, which is why navigating to Settings kept timing
         # out after a wipe. Clear the gate, not just the banners.
-        Run Keyword And Ignore Error    Handle Terms Gate If Present
+        Run Keyword And Ignore Error    common.Handle Terms Gate If Present
         Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
         Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
         ${home}=    Run Keyword And Return Status
         ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=10s
         IF    ${home}    BREAK
     END
-    Run Keyword And Ignore Error    Handle Terms Gate If Present
+    Run Keyword And Ignore Error    common.Handle Terms Gate If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Ensure Security Screen With Regular Pin
