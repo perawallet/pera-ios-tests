@@ -83,8 +83,7 @@ TC-06 The Wipe Survives An App Restart
     Assert Duress Feature Available
     Set Duress Pin    ${DURESS_PIN}
     Lock App
-    Unlock With Pin    ${DURESS_PIN}
-    Wait Until Page Does Not Contain Element    ${PIN_VERIFY_TITLE}    timeout=60s
+    Complete Duress Unlock    ${DURESS_PIN}
     Terminate Application    ${STAGING_BUNDLE_ID}
     Sleep    3s
     Activate Application    ${STAGING_BUNDLE_ID}
