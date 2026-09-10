@@ -56,6 +56,7 @@ ${SETTINGS_SECURITY_SHAKE_TOGGLE}                   accessibility_id=settings_se
 ${PIN_SETUP_TITLE}                                  xpath=//*[contains(@name,'Choose your') or contains(@label,'Choose your')]
 ${PIN_CONFIRM_TITLE}                                xpath=//*[contains(@name,'Re-enter your') or contains(@label,'Re-enter your')]
 ${PIN_VERIFY_TITLE}                                 xpath=//*[contains(@name,'Enter your PIN') or contains(@label,'Enter your PIN')]
+${PIN_LOGGING_IN}                                   xpath=//*[contains(@name,'Logging in') or contains(@label,'Logging in')]
 ${PIN_CHANGE_OLD_TITLE}                             xpath=//*[contains(@name,'Enter your old') or contains(@label,'Enter your old')]
 ${DURESS_MATCHES_REGULAR_ERROR}                     xpath=//*[contains(@name,'must be different from your regular PIN') or contains(@label,'must be different from your regular PIN')]
 # Close button inside the PIN entry bottom sheet (cross icon, top-left)
