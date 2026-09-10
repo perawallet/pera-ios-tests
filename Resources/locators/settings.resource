@@ -43,6 +43,21 @@ ${SETTINGS_SECURITY_ADVANCED_PANEL_HEADER}          xpath=//*[@content-desc='Adv
 ${SETTINGS_SECURITY_REKEY_TOGGLE}                   accessibility_id=settings_security_rekey_toggle
 ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}            accessibility_id=settings_security_asset_freeze_toggle
 ${SETTINGS_SECURITY_PIN_EDIT_VIEW}                  accessibility_id=settings_security_pin_edit_view
+
+# ─── PERA-4283 Duress PIN / shake-to-lock ────────────────────────────────────
+# Both toggles sit behind the Firebase Remote Config flag `enable_duress_pin` (local
+# default false), so their ABSENCE means the flag is off for this build rather than a
+# stale locator — the keywords must distinguish the two.
+${SETTINGS_SECURITY_DURESS_TOGGLE}                  accessibility_id=settings_security_duress_pin_toggle
+${SETTINGS_SECURITY_SHAKE_TOGGLE}                   accessibility_id=settings_security_shake_to_lock_toggle
+# The PIN sheet carries one testID for the whole view and none per step, so the step is
+# identified by its title. iOS exposes text as name/label (not @text), and the titles
+# contain a newline ("Choose your\n6-digit PIN"), so match the first line only.
+${PIN_SETUP_TITLE}                                  xpath=//*[contains(@name,'Choose your') or contains(@label,'Choose your')]
+${PIN_CONFIRM_TITLE}                                xpath=//*[contains(@name,'Re-enter your') or contains(@label,'Re-enter your')]
+${PIN_VERIFY_TITLE}                                 xpath=//*[contains(@name,'Enter your PIN') or contains(@label,'Enter your PIN')]
+${PIN_CHANGE_OLD_TITLE}                             xpath=//*[contains(@name,'Enter your old') or contains(@label,'Enter your old')]
+${DURESS_MATCHES_REGULAR_ERROR}                     xpath=//*[contains(@name,'must be different from your regular PIN') or contains(@label,'must be different from your regular PIN')]
 # Close button inside the PIN entry bottom sheet (cross icon, top-left)
 # PWIcon renders SVG — bare testID only sets accessibilityIdentifier on iOS, not accessibilityLabel.
 # XPath @name/@content-desc works once PinEditContent.tsx uses getTestProps('close-button').

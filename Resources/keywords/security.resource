@@ -1,0 +1,190 @@
+*** Settings ***
+Documentation       PERA-4283 Duress PIN keywords (iOS).
+...
+...                 The PIN sheet is a small state machine: `setup` takes six digits and advances
+...                 to `confirm`; `confirm` takes six more and calls the save handler. A rejected
+...                 save (duress equal to the regular PIN, or a mismatched confirmation) returns
+...                 the sheet to `setup` rather than closing it — which is what the negative cases
+...                 assert.
+...
+...                 iOS reads a switch through its `value` ("1"/"0"), where Android uses `checked`
+...                 ("true"/"false"). Get Toggle State normalises that so the cases read the same
+...                 on both platforms.
+
+Library             AppiumLibrary
+Resource            ../locators/settings.resource
+Resource            ./common.resource
+Resource            ./settings.resource
+
+
+*** Keywords ***
+Get Toggle State
+    [Documentation]    Returns ${True}/${False} for a switch. iOS exposes "1"/"0" via `value`.
+    [Arguments]    ${locator}
+    ${raw}=    Get Element Attribute    ${locator}    value
+    ${state}=    Evaluate    str($raw).strip().lower() in ('1', 'true')
+    RETURN    ${state}
+
+Assert Duress Feature Available
+    [Documentation]    Duress PIN is gated behind the Firebase Remote Config flag
+    ...                `enable_duress_pin`, whose built-in default is false. An absent toggle means
+    ...                the feature is off for this build — a real reason to skip. But the Security
+    ...                screen must still be on display: if the rest of the Advanced Security panel
+    ...                is gone too, we are not where we think we are, and that is a broken test,
+    ...                not a disabled feature.
+    Wait Until Page Contains Element    ${SETTINGS_SECURITY_PIN_TOGGLE}    timeout=30s
+    Run Keyword And Ignore Error    Expand Advanced Security Panel
+    ${duress}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    IF    not ${duress}
+        ${anchored}=    Run Keyword And Return Status
+        ...    Page Should Contain Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}
+        Run Keyword If
+        ...    not ${anchored}
+        ...    Fail
+        ...    Advanced Security panel is not showing its toggles — navigation broke, the feature flag is not the cause.
+        ${why}=    Catenate
+        ...    Duress PIN is not exposed on this build: the Firebase Remote Config flag
+        ...    enable_duress_pin is off (its built-in default is false). The rest of the
+        ...    Advanced Security panel renders, so this is the flag, not a stale locator.
+        Skip    ${why}
+    END
+
+Enter Pin Digits
+    [Documentation]    Types a 6-digit PIN on the numpad. The sheet advances by itself on the
+    ...                sixth digit — there is no confirm button to press.
+    [Arguments]    ${pin}
+    FOR    ${digit}    IN    @{{ list($pin) }}
+        Wait Until Element Is Visible    accessibility_id=numpad_key_${digit}    timeout=15s
+        Click Element    accessibility_id=numpad_key_${digit}
+        Sleep    0.2s
+    END
+    Sleep    1s
+
+Set Regular Pin
+    [Documentation]    Turns the regular PIN on and sets it (setup then confirm).
+    [Arguments]    ${pin}
+    Wait Until Element Is Visible    ${SETTINGS_SECURITY_PIN_TOGGLE}    timeout=30s
+    Click Element    ${SETTINGS_SECURITY_PIN_TOGGLE}
+    Wait Until Element Is Visible    ${PIN_SETUP_TITLE}    timeout=20s
+    Enter Pin Digits    ${pin}
+    Wait Until Element Is Visible    ${PIN_CONFIRM_TITLE}    timeout=20s
+    Enter Pin Digits    ${pin}
+    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=20s
+
+Start Duress Pin Setup
+    [Documentation]    Taps the duress toggle and waits for the setup step of the PIN sheet.
+    Click Element    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    Wait Until Element Is Visible    ${PIN_SETUP_TITLE}    timeout=20s
+
+Set Duress Pin
+    [Documentation]    Full happy-path duress setup: setup digits, confirm digits, sheet closes.
+    [Arguments]    ${pin}
+    Start Duress Pin Setup
+    Enter Pin Digits    ${pin}
+    Wait Until Element Is Visible    ${PIN_CONFIRM_TITLE}    timeout=20s
+    Enter Pin Digits    ${pin}
+    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=20s
+
+Lock App
+    [Documentation]    Backgrounds the app long enough for the auto-lock to expire, then asserts
+    ...                the lock screen (by its title — the overlay carries no testID).
+    ...
+    ...                125s is not padding: AUTO_LOCK_TIMEOUT_MS is 2 minutes
+    ...                (packages/security/src/constants.ts), and usePinCode only reports the lock
+    ...                as expired when the elapsed background time EXCEEDS it. Measured on Android:
+    ...                3s and 12s backgrounds do not lock at all. Each call therefore costs just
+    ...                over two minutes of wall clock — the reason this suite is split in two.
+    Background Application    125
+    Wait Until Element Is Visible    ${PIN_VERIFY_TITLE}    timeout=45s
+
+Unlock With Pin
+    [Documentation]    Enters a PIN at the lock screen. Does not assert the outcome — the caller
+    ...                decides whether it expects Home, a wipe, or a rejection.
+    [Arguments]    ${pin}
+    Wait Until Element Is Visible    ${PIN_VERIFY_TITLE}    timeout=30s
+    Enter Pin Digits    ${pin}
+
+Settle On Home After Unlock
+    [Documentation]    Waits out the post-unlock transition and clears what can sit over Home.
+    ...                A successful unlock does not land on Home instantly — the overlay tears
+    ...                down, and on the wipe path a decoy account is provisioned first — so a
+    ...                bare wait for account_selection_button times out on a perfectly healthy
+    ...                app. Dismiss while polling instead.
+    FOR    ${i}    IN RANGE    6
+        Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
+        Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+        ${home}=    Run Keyword And Return Status
+        ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=10s
+        IF    ${home}    BREAK
+    END
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+
+Ensure Security Screen With Regular Pin
+    [Documentation]    Idempotent test anchor: unlock if locked, reach the Security screen, and
+    ...                guarantee a regular PIN is set. Must be idempotent because the duress cases
+    ...                wipe preferences — after one runs, the PIN is gone and the next case has to
+    ...                re-establish it rather than fail on state its predecessor destroyed.
+    [Arguments]    ${pin}
+    ${locked}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${PIN_VERIFY_TITLE}
+    IF    ${locked}
+        Enter Pin Digits    ${pin}
+        Sleep    2s
+    END
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    Navigate to Settings Screen
+    Navigate to Security Settings
+    ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
+    IF    not ${pin_on}    Set Regular Pin    ${pin}
+    # Normalise the duress toggle to OFF as well. Tapping it is context-sensitive: OFF opens the
+    # setup flow, ON opens the disable flow. Leaving it ON from a previous case means the next
+    # case taps for "setup" and gets "verify", then waits for a title that never comes.
+    Ensure Duress Pin Disabled    ${pin}
+
+Close Pin Sheet If Open
+    [Documentation]    The PIN sheet sets enablePanDownToClose and enableCloseOnBackdropPress to
+    ...                false, so its close button is the only way out. A negative case that leaves
+    ...                the sheet standing would strand every case after it.
+    ${open}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}
+    IF    ${open}
+        Run Keyword And Ignore Error    Click Element    ${SETTINGS_SECURITY_PIN_EDIT_CLOSE}
+        Run Keyword And Ignore Error
+        ...    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=10s
+    END
+
+Ensure Duress Pin Disabled
+    [Documentation]    Leaves the duress toggle OFF. Disabling is gated on the regular PIN, so the
+    ...                verify step has to be answered before the toggle actually clears.
+    [Arguments]    ${pin}
+    ${present}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    Return From Keyword If    not ${present}
+    ${on}=    Get Toggle State    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    Return From Keyword If    not ${on}
+    Click Element    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    ${verify}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${PIN_VERIFY_TITLE}    timeout=15s
+    IF    ${verify}
+        Enter Pin Digits    ${pin}
+        Run Keyword And Ignore Error
+        ...    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=20s
+    END
+    Run Keyword And Ignore Error    Close Pin Sheet If Open
+
+Assert Regular Pin Is Still Set
+    [Documentation]    Proves no wipe occurred. A duress wipe clears preferences, so the PIN would
+    ...                be gone; asserting it is still on is stronger than "we reached Home", which
+    ...                is equally true after a wipe — the decoy wallet lands on Home too.
+    ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
+    Should Be True    ${pin_on}
+    ...    msg=Regular PIN is no longer set — preferences were cleared, so a wipe ran when it should not have.
+
+Assert Wallet Was Wiped
+    [Documentation]    Proves the duress wipe ran, using state this suite owns. The wipe clears
+    ...                preferences, so the regular PIN must be gone. Reading account addresses
+    ...                would prove nothing: the decoy wallet also lands on Home with an account.
+    ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
+    Should Not Be True    ${pin_on}
+    ...    msg=Regular PIN survived the duress PIN entry — the wipe did not run.
