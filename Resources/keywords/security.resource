@@ -21,6 +21,11 @@ Resource            ./settings.resource
 # Single source of truth for the PIN fixtures. These live here, not only in the suites, because
 # the keywords take them as argument defaults — a default that referenced a suite variable broke
 # the keyword for any suite that did not happen to define it. Suites may still override.
+# The bundle id lives here, not borrowed from locators/multisig.resource: that file is not
+# imported by this one, so ${DURESS_BUNDLE_ID} silently resolved to nothing and every
+# Terminate/Activate in this file was a no-op inside Run Keyword And Ignore Error — the relaunch
+# recovery never actually relaunched.
+${DURESS_BUNDLE_ID}     com.algorandllc.perarn.staging
 ${REGULAR_PIN}          123456
 ${DURESS_PIN}           654321
 ${OTHER_PIN}            112233
@@ -195,9 +200,9 @@ Complete Duress Unlock
     # provisions a decoy account, so the tree is still rebuilding when Home first appears —
     # measured on Android: account_selection_button is present but the Menu tab's contents are
     # not, and navigating to Settings times out on a wallet that is actually fine.
-    Run Keyword And Ignore Error    Terminate Application    ${STAGING_BUNDLE_ID}
+    Run Keyword And Ignore Error    Terminate Application    ${DURESS_BUNDLE_ID}
     Sleep    2s
-    Run Keyword And Ignore Error    Activate Application    ${STAGING_BUNDLE_ID}
+    Run Keyword And Ignore Error    Activate Application    ${DURESS_BUNDLE_ID}
     Sleep    5s
     Settle On Home After Unlock
 
@@ -255,13 +260,15 @@ Ensure Security Screen With Regular Pin
         ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
         IF    ${home}    BREAK
         Run Keyword And Ignore Error    Close Pin Sheet If Open
-        Run Keyword And Ignore Error    Terminate Application    ${STAGING_BUNDLE_ID}
+        Run Keyword And Ignore Error    Terminate Application    ${DURESS_BUNDLE_ID}
         Sleep    2s
-        Run Keyword And Ignore Error    Activate Application    ${STAGING_BUNDLE_ID}
+        Run Keyword And Ignore Error    Activate Application    ${DURESS_BUNDLE_ID}
         Sleep    5s
         Run Keyword And Ignore Error    Unlock If Locked    ${pin}
         Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
     END
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+    ...    error=Never reached Home, so Settings cannot be opened — the Menu tab only exists on a tabbed screen.
     Navigate to Settings Screen
     Navigate to Security Settings
     ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
