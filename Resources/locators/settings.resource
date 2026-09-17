@@ -57,6 +57,11 @@ ${PIN_SETUP_TITLE}                                  xpath=//*[contains(@name,'Ch
 ${PIN_CONFIRM_TITLE}                                xpath=//*[contains(@name,'Re-enter your') or contains(@label,'Re-enter your')]
 ${PIN_VERIFY_TITLE}                                 xpath=//*[contains(@name,'Enter your PIN') or contains(@label,'Enter your PIN')]
 ${PIN_LOGGING_IN}                                   xpath=//*[contains(@name,'Logging in') or contains(@label,'Logging in')]
+# After MAX_PIN_ATTEMPTS_BEFORE_LOCKOUT (5) wrong PINs the app swaps the PIN pad for a
+# LockoutView — so the unlock title is GONE during a lockout, and asserting it there is
+# asserting the wrong screen.
+${PIN_LOCKOUT_VIEW}                                 xpath=//*[contains(@name,'Too many incorrect PIN attempts') or contains(@label,'Too many incorrect PIN attempts')]
+${PIN_LOCKOUT_RESET_BUTTON}                         xpath=//*[contains(@name,'Reset All Data') or contains(@label,'Reset All Data')]
 ${PIN_CHANGE_OLD_TITLE}                             xpath=//*[contains(@name,'Enter your old') or contains(@label,'Enter your old')]
 ${DURESS_MATCHES_REGULAR_ERROR}                     xpath=//*[contains(@name,'must be different from your regular PIN') or contains(@label,'must be different from your regular PIN')]
 # Close button inside the PIN entry bottom sheet (cross icon, top-left)
