@@ -84,9 +84,9 @@ TC-06 The Wipe Survives An App Restart
     Set Duress Pin    ${DURESS_PIN}
     Lock App
     Complete Duress Unlock    ${DURESS_PIN}
-    Terminate Application    ${STAGING_BUNDLE_ID}
+    Terminate Application    ${DURESS_BUNDLE_ID}
     Sleep    3s
-    Activate Application    ${STAGING_BUNDLE_ID}
+    Activate Application    ${DURESS_BUNDLE_ID}
     Sleep    5s
     Navigate to Settings Screen
     Navigate to Security Settings
