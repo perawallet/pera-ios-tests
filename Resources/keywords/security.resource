@@ -159,6 +159,16 @@ Lock App
     # trusting one hop — measured on Android, the same keyword locks on some runs and not others.
     Wait Until Element Is Visible    ${PIN_VERIFY_TITLE}    timeout=40s
 
+Unlock If Locked
+    [Documentation]    Enters the PIN when the lock screen is up; a no-op otherwise.
+    [Arguments]    ${pin}
+    ${locked}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${PIN_VERIFY_TITLE}
+    IF    ${locked}
+        Enter Pin Digits    ${pin}
+        Sleep    3s
+    END
+
 Unlock With Pin
     [Documentation]    Enters a PIN at the lock screen. Does not assert the outcome — the caller
     ...                decides whether it expects Home, a wipe, or a rejection.
@@ -273,6 +283,35 @@ Ensure Duress Pin Disabled
         Enter Pin Digits    ${pin}
         Run Keyword And Ignore Error
         ...    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=20s
+    END
+    Run Keyword And Ignore Error    Close Pin Sheet If Open
+
+Restore Regular Pin
+    [Documentation]    Changes the regular PIN back after a case that altered it, so the suite
+    ...                returns to the state every other case and the shared anchor assume. A test
+    ...                that changes global state and leaves it changed breaks its successors, not
+    ...                itself — which is exactly how this showed up: the next case failed in setup.
+    [Arguments]    ${current}    ${target}
+    Run Keyword And Ignore Error    Unlock If Locked    ${current}
+    Run Keyword And Ignore Error    Close Pin Sheet If Open
+    ${on_security}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${SETTINGS_SECURITY_CHANGE_PIN_BUTTON}
+    IF    not ${on_security}
+        Run Keyword And Ignore Error    Ensure Security Screen With Regular Pin    ${current}
+    END
+    Run Keyword And Ignore Error    Click Element    ${SETTINGS_SECURITY_CHANGE_PIN_BUTTON}
+    ${asked}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${PIN_CHANGE_OLD_TITLE}    timeout=20s
+    IF    ${asked}
+        Enter Pin Digits    ${current}
+        Run Keyword And Ignore Error
+        ...    Wait Until Page Contains Element    ${PIN_SETUP_TITLE}    timeout=20s
+        Enter Pin Digits    ${target}
+        Run Keyword And Ignore Error
+        ...    Wait Until Page Contains Element    ${PIN_CONFIRM_TITLE}    timeout=20s
+        Enter Pin Digits    ${target}
+        Run Keyword And Ignore Error
+        ...    Wait Until Page Does Not Contain Element    ${PIN_EDIT_VIEW}    timeout=20s
     END
     Run Keyword And Ignore Error    Close Pin Sheet If Open
 
