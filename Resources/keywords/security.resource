@@ -246,6 +246,22 @@ Ensure Security Screen With Regular Pin
         Sleep    2s
     END
     Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    # Get back to Home BEFORE navigating. Navigate to Settings Screen starts from the Menu tab,
+    # which only exists on a tabbed screen — so once a case ends on the Security screen (or any
+    # pushed screen), every later setup failed on tab_menu_button. Android's anchor already did
+    # this; iOS's did not, which is why the first case passed and the rest died in setup.
+    FOR    ${i}    IN RANGE    3
+        ${home}=    Run Keyword And Return Status
+        ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
+        IF    ${home}    BREAK
+        Run Keyword And Ignore Error    Close Pin Sheet If Open
+        Run Keyword And Ignore Error    Terminate Application    ${STAGING_BUNDLE_ID}
+        Sleep    2s
+        Run Keyword And Ignore Error    Activate Application    ${STAGING_BUNDLE_ID}
+        Sleep    5s
+        Run Keyword And Ignore Error    Unlock If Locked    ${pin}
+        Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    END
     Navigate to Settings Screen
     Navigate to Security Settings
     ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
