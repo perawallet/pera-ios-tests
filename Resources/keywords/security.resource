@@ -25,12 +25,15 @@ Resource            ./settings.resource
 # imported by this one, so ${DURESS_BUNDLE_ID} silently resolved to nothing and every
 # Terminate/Activate in this file was a no-op inside Run Keyword And Ignore Error — the relaunch
 # recovery never actually relaunched.
-${DURESS_BUNDLE_ID}     com.algorandllc.perarn.staging
-${REGULAR_PIN}          123456
-${DURESS_PIN}           654321
-${OTHER_PIN}            112233
-${NEW_REGULAR_PIN}      445566
-${NEW_DURESS_PIN}       778899
+${DURESS_BUNDLE_ID}             com.algorandllc.perarn.staging
+# Home's anchor. Defined here for the same reason as the bundle id: it lives in
+# locators/multisig.resource, which this file does not import, so it resolved to nothing.
+${ACCOUNT_SELECTION_BUTTON}     accessibility_id=account_selection_button
+${REGULAR_PIN}                  123456
+${DURESS_PIN}                   654321
+${OTHER_PIN}                    112233
+${NEW_REGULAR_PIN}              445566
+${NEW_DURESS_PIN}               778899
 
 
 *** Keywords ***
@@ -334,7 +337,7 @@ Restore Regular Pin
         ...    Wait Until Page Contains Element    ${PIN_CONFIRM_TITLE}    timeout=20s
         Enter Pin Digits    ${target}
         Run Keyword And Ignore Error
-        ...    Wait Until Page Does Not Contain Element    ${PIN_EDIT_VIEW}    timeout=20s
+        ...    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=20s
     END
     Run Keyword And Ignore Error    Close Pin Sheet If Open
 
