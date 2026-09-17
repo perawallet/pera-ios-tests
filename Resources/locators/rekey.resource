@@ -46,6 +46,28 @@ ${RK_UNDO_CONFIRM_CTA}              accessibility_id=undo-rekey-confirm-cta
 # REK_ scan vars were defined, so RK-05/06/07 died on 'Variable not found'. Mirror Android's shared
 # testIDs: accessible buttons by accessibility_id; visible=false screen containers by @name/@label.
 ${RK_OPT_SCAN_REKEYED}              accessibility_id=account_option_scan-rekeyed
+# ── Unified rekey menu (PERA-4971, app 2026-08-25) ────────────────────────────
+# The per-target rows above were replaced by ONE 'rekey-account' entry that opens a
+# target-type sheet. Builds older than 2026-08-25 still show the old rows, so both
+# shapes are kept and the keyword tries the new one first.
+${RK_OPT_REKEY_ACCOUNT}             accessibility_id=account_option_rekey-account
+${RK_TYPE_STANDARD}                 accessibility_id=rekey_option_standard
+${RK_TYPE_LEDGER}                   accessibility_id=rekey_option_ledger
+# Quantum is gated on the enable_quantum_accounts remote-config flag (default false), so
+# its ABSENCE means the flag is off — not that the locator is stale.
+${RK_TYPE_QUANTUM}                  accessibility_id=rekey_option_quantum
+
+# ── Rekey to quantum ──────────────────────────────────────────────────────────
+${RK_QTM_INTRO_SCREEN}              accessibility_id=rekey-to-quantum-intro-screen
+${RK_QTM_INTRO_START}               accessibility_id=rekey-to-quantum-intro-start
+${RK_QTM_SELECT_TARGET_SCREEN}      accessibility_id=rekey-to-quantum-select-target-screen
+${RK_QTM_CONFIRM_SCREEN}            accessibility_id=rekey-to-quantum-confirm-screen
+${RK_QTM_CONFIRM_CTA}               accessibility_id=rekey-to-quantum-confirm-cta
+${RK_QTM_UNDERFUNDED_NOTICE}        accessibility_id=rekey-to-quantum-underfunded-notice
+
+# ── Warning sheets (previously untested) ──────────────────────────────────────
+${RK_STD_PREV_REKEY_WARNING}        accessibility_id=rekey-to-standard-previous-rekey-warning-sheet
+${RK_QUANTUM_DOWNGRADE_WARNING}     accessibility_id=quantum-downgrade-warning-sheet
 ${RK_SCAN_SELECT_SCREEN}            xpath=//*[@name='rescan-rekeyed-select-screen' or @label='rescan-rekeyed-select-screen']
 ${RK_SCAN_SELECT_ALL}               accessibility_id=rescan-rekeyed-select-all-checkbox
 ${RK_SCAN_ADD}                      accessibility_id=rescan-rekeyed-add
