@@ -61,6 +61,11 @@ Assert Duress Feature Available
         Skip    ${why}
     END
 
+Get Duress Toggle State
+    [Documentation]    Reads the duress switch. iOS exposes it through `value` ("1"/"0").
+    ${state}=    Get Toggle State    ${SETTINGS_SECURITY_DURESS_TOGGLE}
+    RETURN    ${state}
+
 Enter Pin Digits
     [Documentation]    Types a 6-digit PIN on the numpad. The sheet advances by itself on the
     ...                sixth digit — there is no confirm button to press.
