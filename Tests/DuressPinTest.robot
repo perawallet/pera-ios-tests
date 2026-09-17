@@ -52,15 +52,25 @@ TC-02 Duress Pin Matching The Regular Pin Is Rejected
     Wait Until Page Contains Element    ${PIN_SETUP_TITLE}    timeout=20s
 
 TC-03 Mismatched Confirmation Does Not Save A Duress Pin
-    [Documentation]    Confirming with a different PIN must not save anything; the sheet returns
-    ...                to the first step.
+    [Documentation]    Confirming with a different PIN must not save anything. The sheet stays on
+    ...                the confirm step and flags an error rather than dropping back to setup.
     [Tags]    Security    duress    p1    severity:major    reliability:stable
     Assert Duress Feature Available
     Start Duress Pin Setup
     Enter Pin Digits    ${DURESS_PIN}
     Wait Until Page Contains Element    ${PIN_CONFIRM_TITLE}    timeout=20s
     Enter Pin Digits    ${OTHER_PIN}
-    Wait Until Page Contains Element    ${PIN_SETUP_TITLE}    timeout=20s
+    # A mismatched confirmation keeps the sheet ON the confirm step and flags an error — it does
+    # NOT drop back to setup. (usePinEditView: the 'confirm' branch only calls setHasError(true)
+    # when the PINs differ; returning to setup happens solely when the SAVE HANDLER rejects,
+    # which is TC-02's duress-equals-regular case.) Asserting a return to setup was wrong about
+    # the app, not a flaky wait.
+    Wait Until Page Contains Element    ${PIN_CONFIRM_TITLE}    timeout=20s
+    Close Pin Sheet If Open
+    # Nothing may have been saved: the toggle must still be off.
+    ${on}=    Get Duress Toggle State
+    Should Not Be True    ${on}
+    ...    msg=A mismatched confirmation saved a duress PIN — the toggle is on.
 
 TC-01 Duress Pin Can Be Enabled
     [Documentation]    Happy path: setup completes, the sheet closes, and the regular PIN still
