@@ -10,6 +10,9 @@ Resource        ../locators/onboarding.resource
 
 
 *** Variables ***
+# The launch splash. Named here rather than in a feature locator file because the launch guard
+# that uses it runs before any feature's setup.
+${SPLASH_SCREEN_LOGO}       accessibility_id=SplashScreenLogo
 # Terms & Conditions acceptance gate (PERA-4468) — bottom sheet shown after tapping Create/Import
 # on a fresh install. Defined here (not in onboarding locators) so every suite that reaches a
 # wallet via common setup keywords can resolve it. testID -> name/label on iOS.
@@ -66,9 +69,26 @@ Open Test Application
     [Documentation]    Opens the app and creates/navigates to an account for non-onboarding tests.
     Launch iOS App Session
     Sleep    5s
+    Wait For App To Leave Splash
     Dismiss App Launch Notification Prompt
     Ensure Account Exists
     Dismiss Random Overlays
+
+Wait For App To Leave Splash
+    [Documentation]    Fail once, here, when the build does not finish launching.
+    ...
+    ...                The fixed sleep above is not a guarantee: a build that hangs on the splash
+    ...                screen leaves every case in the suite to fail on its own element wait, which
+    ...                produces a page of identical 30s timeouts naming whichever locator each case
+    ...                wanted and saying nothing about the cause. Waiting here turns that into one
+    ...                failure that names it.
+    [Arguments]    ${timeout}=120s
+    ${gone}=    Run Keyword And Return Status
+    ...    Wait Until Page Does Not Contain Element    ${SPLASH_SCREEN_LOGO}    timeout=${timeout}
+    Run Keyword If
+    ...    not ${gone}
+    ...    Fail
+    ...    The app never left the splash screen within ${timeout}: this build does not finish launching on this device, so nothing below is a test failure.
 
 Open Test Application For Onboarding
     [Documentation]    Opens the app on a clean welcome screen when running locally.
