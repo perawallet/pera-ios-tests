@@ -312,3 +312,14 @@ Robust Tap
     Return From Keyword If    ${done}
 
     Diagnose Touch Blocking Overlay    ${locator}    ${pre_visible}    ${pre_enabled}
+
+Swipe Back From Pushed Screen
+    [Documentation]    Pop a pushed screen with the iOS left-edge back swipe, falling back to the
+    ...                nav-bar back button. iOS has no hardware back, and the swipe is the more
+    ...                reliable of the two across pushed detail screens.
+    ${tapped}=    Run Keyword And Return Status
+    ...    Click Element    accessibility_id=navigation_back_button
+    IF    not ${tapped}
+        Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
+    END
+    Sleep    1s
