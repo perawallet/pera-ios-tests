@@ -82,17 +82,21 @@ Open ALGO Asset Detail
 
 Open Manage Assets Sheet
     [Documentation]    PERA-4686 (iOS): manage button -> manage-assets sheet (sort/filter/remove).
+    ...                Leaves the sheet OPEN: every caller needs it open, and the settle below is
+    ...                what clears a stale one.
+    # Settle first. A sheet an earlier case left open swallows this tap, and because a covered
+    # element drops out of the iOS accessibility tree the failure surfaces as a missing sort row
+    # rather than as the missed tap it really is.
+    Ensure On Home Or Relaunch
     Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
     Click Element    ${AST_MANAGE_BUTTON}
     Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
     Page Should Contain Element    ${AST_MANAGE_FILTER}
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
 
 Verify Asset Sort Options
     [Documentation]    PERA-4686 (iOS): manage -> sort -> options render.
-    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
-    Click Element    ${AST_MANAGE_BUTTON}
+    Open Manage Assets Sheet
     Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
     Click Element    ${AST_MANAGE_SORT}
     Wait Until Page Contains Element    ${AST_SORT_OPTION_ANY}    timeout=15s
@@ -101,8 +105,7 @@ Verify Asset Sort Options
 
 Verify Asset Filter Options
     [Documentation]    PERA-4686 (iOS): manage -> filter -> toggles render.
-    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
-    Click Element    ${AST_MANAGE_BUTTON}
+    Open Manage Assets Sheet
     Wait Until Page Contains Element    ${AST_MANAGE_FILTER}    timeout=15s
     Click Element    ${AST_MANAGE_FILTER}
     Wait Until Page Contains Element    ${AST_FILTER_HIDE_ZERO}    timeout=15s
@@ -113,8 +116,7 @@ Apply Asset Sort
     [Documentation]    AST-P2-1 (iOS): manage -> sort -> pick option -> Apply (asset_sort_apply_button);
     ...                the sheet closes and the account overview (manage button) is back. Asserts the
     ...                manage button (overview header), not an ALGO row (fresh iOS wallet = deposit empty).
-    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
-    Click Element    ${AST_MANAGE_BUTTON}
+    Open Manage Assets Sheet
     Wait Until Page Contains Element    ${AST_MANAGE_SORT}    timeout=15s
     Click Element    ${AST_MANAGE_SORT}
     Wait Until Page Contains Element    ${AST_SORT_OPTION_ANY}    timeout=15s
@@ -128,8 +130,7 @@ Apply Asset Filter
     [Documentation]    AST-P2-2 (iOS): manage -> filter -> toggle 'display NFTs' -> Apply
     ...                (asset_filter_apply_button); the sheet closes and the overview is back. Uses the
     ...                display-NFTs toggle (not hide-zero) so a fresh 0-ALGO wallet still has chrome to assert.
-    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
-    Click Element    ${AST_MANAGE_BUTTON}
+    Open Manage Assets Sheet
     Wait Until Page Contains Element    ${AST_MANAGE_FILTER}    timeout=15s
     Click Element    ${AST_MANAGE_FILTER}
     Wait Until Page Contains Element    ${AST_FILTER_DISPLAY_NFTS}    timeout=15s
@@ -142,8 +143,7 @@ Apply Asset Filter
 Open Remove Assets Screen
     [Documentation]    PERA-4686 (iOS): manage -> remove -> Remove Assets screen (empty state on a
     ...                fresh wallet). Popped via the iOS left-edge back swipe.
-    Wait Until Page Contains Element    ${AST_MANAGE_BUTTON}    timeout=30s
-    Click Element    ${AST_MANAGE_BUTTON}
+    Open Manage Assets Sheet
     Wait Until Page Contains Element    ${AST_MANAGE_REMOVE}    timeout=15s
     Click Element    ${AST_MANAGE_REMOVE}
     Wait Until Page Contains Element    ${AST_REMOVE_ASSETS_SCREEN}    timeout=15s
