@@ -7,13 +7,13 @@ acceptInsecureCerts: true
 idleTimeout: 600
 
 projectName: "Pera Algo Wallet iOS"
-buildName: "iOS Test: RN RC v7.1.0-rc.2"
+buildName: "iOS Test: RN v7.1.6-alpha.8-d823b64"
 
 networkLogs: true
 debug: true
 # BrowserStack Test Observability dashboard (parity with Android) — richer run reporting + AI analysis.
 testObservability: true
-app: bs://0ff55787904e300690395e1eabacb652a2b73c9d
+app: bs://3fd5a3cb59930efa1651b1968394a75cb15e2441
 platforms:
   - platformName: ios
     platformVersion: 17
