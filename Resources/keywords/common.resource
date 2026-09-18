@@ -2,6 +2,11 @@
 Library         AppiumLibrary
 Variables       ../variables/config.py
 Resource        appium_session.resource
+# Ensure On Home Or Relaunch anchors on ACCOUNT_SELECTION_BUTTON, which is defined here. Without
+# this import the keyword resolved only in suites that already imported the onboarding locators
+# and failed at run time everywhere else — which a dry run cannot catch, because Robot resolves
+# variables when the keyword runs.
+Resource        ../locators/onboarding.resource
 
 
 *** Variables ***
@@ -104,9 +109,9 @@ Ensure On Home Or Relaunch
     ${ok}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
     IF    not ${ok}
-        Run Keyword And Ignore Error    Terminate Application    ${BUNDLE_ID}
+        Run Keyword And Ignore Error    Terminate Application    ${IOS_BUNDLE_ID}
         Sleep    2s
-        Run Keyword And Ignore Error    Activate Application    ${BUNDLE_ID}
+        Run Keyword And Ignore Error    Activate Application    ${IOS_BUNDLE_ID}
         Sleep    4s
         Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
         Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
