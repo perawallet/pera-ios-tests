@@ -12,7 +12,7 @@ ln -sfn "$OUT" results_ios_latest
 STALL_SECS=480
 HARDCAP_SECS=3600
 # foundational/quick first, big suites (Swap, Onboarding, Multisig) later
-SUITES="AccountsTest ContactsTest AssetsTest DiscoverTest OnrampTest SendReceiveTest StakeTest TransactionsTest SettingsTest RekeyTest OnboardingTest MultisigTest MultisigPhase2Test MultisigPhase3Test MultisigPhase4Test SwapTest"
+SUITES="${SUITES:-AccountsTest ContactsTest AssetsTest DiscoverTest OnrampTest SendReceiveTest StakeTest TransactionsTest SettingsTest RekeyTest RekeyPart2Test OnboardingTest MultisigTest MultisigPhase2Test MultisigPhase3Test MultisigPhase4Test SwapFormTest SwapAssetConfigTest SwapProviderHistoryTest}"
 for s in $SUITES; do
   log="$OUT/$s.log"
   echo "=== $s START $(date +%H:%M:%S) ==="
