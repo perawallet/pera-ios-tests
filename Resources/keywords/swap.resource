@@ -567,17 +567,6 @@ Dismiss Open Bottom Sheet
     Run Keyword And Ignore Error    Swipe    start_x=196    start_y=300    end_x=196    end_y=780    duration=500
     Sleep    1s
 
-Swipe Back From Pushed Screen
-    [Documentation]    Pop a pushed screen with the iOS left-edge back swipe, falling back to the
-    ...                nav-bar back button. iOS has no hardware back, and the swipe is the more
-    ...                reliable of the two across pushed detail screens.
-    ${tapped}=    Run Keyword And Return Status
-    ...    Click Element    accessibility_id=navigation_back_button
-    IF    not ${tapped}
-        Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
-    END
-    Sleep    1s
-
 Extract First Number
     [Documentation]    Pull the first number out of a display string, tolerating thousands
     ...                separators and a currency prefix. Returns None when there is none.
