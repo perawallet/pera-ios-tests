@@ -32,3 +32,14 @@ ${QM_LEGACY_PROMPT}             accessibility_id=legacy_quantum_prompt
 ${QM_NAME_INPUT}                accessibility_id=name_account_name_input
 ${QM_NAME_FINISH_BUTTON}        accessibility_id=name_account_finish_button
 ${QM_ADD_CLOSE_BUTTON}          accessibility_id=add_account_close_button
+
+# ── Identification (no testID on the type text; the app renders the i18n label) ──
+${QM_TYPE_LABEL}                xpath=//*[@name='Quantum Account' or @label='Quantum Account']
+
+# ── Passphrase (a quantum mnemonic is 25 words, an ed25519 one 24) ──
+${QM_PASSPHRASE_GRID}           accessibility_id=view_passphrase_bottom_sheet_grid
+${QM_PASSPHRASE_WORD_ANY}       xpath=//*[@name='view_passphrase_bottom_sheet_grid']//XCUIElementTypeStaticText
+
+# ── Signing restrictions (NOT flag-gated themselves; they need a quantum signer) ──
+${QM_ARBITRARY_BLOCKED}         accessibility_id=arbitrary-data-quantum-blocked
+${QM_ARC60_BLOCKED}             accessibility_id=arc60-quantum-blocked
