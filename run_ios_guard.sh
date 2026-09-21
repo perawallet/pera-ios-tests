@@ -13,8 +13,13 @@ STALL_SECS=480
 HARDCAP_SECS=3600
 # foundational/quick first, big suites (Swap, Onboarding, Multisig) later
 SUITES="${SUITES:-AccountsTest ContactsTest AssetsTest DiscoverTest OnrampTest SendReceiveTest StakeTest TransactionsTest SettingsTest RekeyTest RekeyPart2Test OnboardingTest MultisigTest MultisigPhase2Test MultisigPhase3Test MultisigPhase4Test SwapFormTest SwapAssetConfigTest SwapProviderHistoryTest}"
-for s in $SUITES; do
-  log="$OUT/$s.log"
+# Run several suites at once. One at a time, a full run is most of a night while the median suite
+# is under half an hour — the wall clock was idle waiting, not working. PARALLEL defaults to 3
+# rather than the 5 BrowserStack allows, because that pool is shared with the rest of the team.
+PARALLEL="${PARALLEL:-3}"
+
+run_suite() {
+  s="$1"; log="$OUT/$s.log"
   echo "=== $s START $(date +%H:%M:%S) ==="
   browserstack-sdk robot --outputdir "$OUT/$s" --exclude ExcludeFromCI "Tests/$s.robot" > "$log" 2>&1 &
   pid=$!
@@ -31,5 +36,15 @@ for s in $SUITES; do
   done
   wait "$pid" 2>/dev/null
   echo "=== $s END $(date +%H:%M:%S) ==="
+}
+
+# Longest suites first so the tail is short suites filling the last slots.
+ORDERED=$(for s in $SUITES; do printf '%s %s\n' "$(wc -l < "Tests/$s.robot" 2>/dev/null || echo 0)" "$s"; done | sort -rn | awk '{print $2}')
+
+for s in $ORDERED; do
+  while [ "$(jobs -rp | wc -l)" -ge "$PARALLEL" ]; do sleep 10; done
+  run_suite "$s" &
+  sleep 5
 done
+wait
 echo "ALL IOS SUITES DONE $(date +%H:%M:%S)"
