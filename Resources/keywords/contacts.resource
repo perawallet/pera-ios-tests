@@ -208,3 +208,61 @@ Go Back to Contacts List
     Wait Until Page Contains Element    ${CONTACTS_SEARCH_INPUT}    timeout=15s
     Capture Page Screenshot
     Log    Returned to Contacts list screen.
+
+Ensure On Contacts List
+    [Documentation]    Cheap precondition guard for this suite's narrative chain. In the normal
+    ...                case it is a single source read that returns immediately and changes
+    ...                nothing; it only re-navigates when a previous case left the app elsewhere.
+    ...
+    ...                This is NOT a Test Teardown and must not become one. On the Android twin of
+    ...                this suite a teardown was measured at ~20s per case and took it from 13/13
+    ...                to 8/13, because the cases deliberately hand screens to each other.
+    ...
+    ...                Why it exists: on 2026-10-06 the Android run of this same suite lost a
+    ...                BrowserStack session for 466 seconds between case 6 and case 7 (median
+    ...                inter-test gap that run: 8s; the three preceding green runs: 3-4s). The app
+    ...                was no longer on the contacts list when it resumed, and because every later
+    ...                case assumed that state, ONE environmental stall became SEVEN red cases.
+    ...                iOS shares the structure, so it shares the exposure.
+    ${ok}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${CONTACTS_SEARCH_INPUT}
+    IF    ${ok}    RETURN
+    Log    Contacts list anchor missing - recovering before the test body runs.    level=WARN
+    Recover To Contacts List
+
+Recover To Contacts List
+    [Documentation]    Backs out of whatever screen or sheet we were left on until the Menu tab is
+    ...                reachable, then re-enters Contacts. Bounded, so a genuinely broken app fails
+    ...                the case with a real error instead of looping.
+    FOR    ${i}    IN RANGE    4
+        ${home}=    Run Keyword And Return Status
+        ...    Page Should Contain Element    ${MENU_TAB_IOS}
+        IF    ${home}    BREAK
+        ${back}=    Run Keyword And Return Status    Click Element    ${BACK_BUTTON}
+        IF    not ${back}    Swipe By Percent    50    50    95    50
+        Sleep    0.5s
+    END
+    Wait Until Page Contains Element    ${MENU_TAB_IOS}    timeout=20s
+    Navigate to Contacts Screen
+    Wait Until Page Contains Element    ${CONTACTS_SEARCH_INPUT}    timeout=20s
+
+Ensure On View Contact Screen
+    [Documentation]    One level deeper in the chain - see `Ensure On Contacts List`. Recovery is
+    ...                keyed on the contact ADDRESS, which is stable for the whole suite: the NAME
+    ...                changes at "edit a contact name and save", so a name-keyed recovery would
+    ...                silently stop working after that case.
+    ${ok}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${VIEW_CONTACT_SHARE_BUTTON}
+    IF    ${ok}    RETURN
+    Log    View Contact anchor missing - recovering before the test body runs.    level=WARN
+    Ensure On Contacts List
+    Tap Contact Row    ${TEST_CONTACT_ADDRESS}
+
+Ensure On Edit Contact Screen
+    [Documentation]    Deepest link of the chain - see `Ensure On Contacts List` for the rationale.
+    ${ok}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${EDIT_CONTACT_DELETE_BUTTON}
+    IF    ${ok}    RETURN
+    Log    Edit Contact anchor missing - recovering before the test body runs.    level=WARN
+    Ensure On View Contact Screen
+    Navigate to Edit Contact Screen
