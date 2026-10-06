@@ -52,6 +52,7 @@ Test User should be able to add a new contact
 Test User should see the contact in the contacts list
     [Documentation]    Verifies the newly added contact row is visible in the list.
     [Tags]    Contacts    ContactList    p2    severity:minor    reliability:stable
+    Ensure On Contacts List
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
     Capture Page Screenshot
@@ -61,6 +62,7 @@ Test User should be able to search for a contact
     [Documentation]    Types the contact name into the search input and verifies the
     ...                matching contact row remains visible.
     [Tags]    Contacts    Search    p1    severity:major    reliability:stable
+    Ensure On Contacts List
     Search Contacts    ${TEST_CONTACT_NAME}
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
@@ -70,6 +72,7 @@ Test User should be able to search for a contact
 Test User should be able to clear search and see full list
     [Documentation]    Clears the search field and verifies the contact row is still visible.
     [Tags]    Contacts    Search    p2    severity:minor    reliability:stable
+    Ensure On Contacts List
     Clear Contact Search
     ${contact_row}=    Set Variable    accessibility_id=contact_row_${TEST_CONTACT_ADDRESS}
     Wait Until Page Contains Element    ${contact_row}    timeout=15s
@@ -80,6 +83,7 @@ Test User should be able to open View Contact screen by tapping a row
     [Documentation]    Taps a contact row and verifies the View Contact screen loads
     ...                with share, edit, and QR action buttons in the header.
     [Tags]    Contacts    ViewContact    p2    severity:blocker    reliability:stable
+    Ensure On Contacts List
     Tap Contact Row    ${TEST_CONTACT_ADDRESS}
     Verify View Contact Screen
 
@@ -87,6 +91,7 @@ Test User should be able to open QR sheet from View Contact screen
     [Documentation]    Taps the QR icon on the View Contact screen to open the contact
     ...                QR sheet. Verifies the sheet with copy and share buttons, then closes.
     [Tags]    Contacts    QR    p2    severity:minor    reliability:stable
+    Ensure On View Contact Screen
     Wait Until Page Contains Element    ${VIEW_CONTACT_QR_BUTTON}    timeout=10s
     Click Element    ${VIEW_CONTACT_QR_BUTTON}
     Verify Contact QR Sheet
@@ -97,6 +102,7 @@ Test User should be able to open QR sheet from the contacts list row
     [Documentation]    Returns to the contacts list, then taps the QR icon button on the
     ...                contact row directly. Verifies the QR sheet and closes it.
     [Tags]    Contacts    QR    p2    severity:minor    reliability:stable
+    Ensure On View Contact Screen
     Click Element    ${BACK_BUTTON}
     Verify Contacts List Screen
     Tap Contact QR Button In Row    ${TEST_CONTACT_ADDRESS}
@@ -108,6 +114,7 @@ Test User should be able to navigate to Edit Contact screen
     [Documentation]    Taps a contact row, then taps the edit button in the header.
     ...                Verifies the Edit Contact screen with Done and Delete buttons.
     [Tags]    Contacts    EditContact    p2    severity:minor    reliability:stable
+    Ensure On Contacts List
     Tap Contact Row    ${TEST_CONTACT_ADDRESS}
     Navigate to Edit Contact Screen
     Wait Until Page Contains Element    ${EDIT_CONTACT_DELETE_BUTTON}    timeout=10s
@@ -118,6 +125,7 @@ Test User should be able to edit a contact name and save
     [Documentation]    Clears the name field, types a new name, and taps Done.
     ...                Verifies the View Contact screen is shown after saving.
     [Tags]    Contacts    EditContact    p1    severity:major    reliability:stable
+    Ensure On Edit Contact Screen
     Wait Until Page Contains Element    ${CONTACT_NAME_INPUT}    timeout=10s
     Clear Text    ${CONTACT_NAME_INPUT}
     Input Text    ${CONTACT_NAME_INPUT}    ${TEST_CONTACT_NAME_EDITED}
@@ -129,6 +137,7 @@ Test User should be able to cancel contact deletion
     [Documentation]    Navigates to Edit Contact, taps Delete, verifies the confirmation
     ...                sheet appears with confirm and cancel buttons, then cancels.
     [Tags]    Contacts    DeleteContact    p1    severity:major    reliability:stable
+    Ensure On View Contact Screen
     Navigate to Edit Contact Screen
     Open Delete Contact Confirmation
     Cancel Delete Contact
@@ -138,6 +147,7 @@ Test User should be able to delete a contact
     [Documentation]    Navigates to Edit Contact, taps Delete, and confirms.
     ...                Verifies the contacts screen returns to empty state after deletion.
     [Tags]    Contacts    DeleteContact    p1    severity:major    reliability:stable
+    Ensure On Edit Contact Screen
     Open Delete Contact Confirmation
     Confirm Delete Contact
     Verify Contacts Empty State
