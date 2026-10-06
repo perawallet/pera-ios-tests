@@ -41,8 +41,8 @@ Resource            ../Resources/keywords/common.resource
 Resource            ../Resources/locators/contacts.resource
 Resource            ../Resources/keywords/backup.resource
 
-Suite Setup         Open Test Application
-Suite Teardown      Close app
+Suite Setup         common.Open Test Application
+Suite Teardown      common.Close app
 
 
 *** Test Cases ***
