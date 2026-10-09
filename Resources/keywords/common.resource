@@ -323,3 +323,24 @@ Swipe Back From Pushed Screen
         Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
     END
     Sleep    1s
+
+Scroll Until Element Present
+    [Documentation]    Swipes up until ${locator} ENTERS the accessibility tree.
+    ...
+    ...                Different problem from waiting for an element that is merely off-screen: on
+    ...                a virtualised list the rows below the fold are not in the tree AT ALL, so a
+    ...                plain wait can never succeed however long it runs. Ported from the Android
+    ...                suite, where settings_app_version and the Cloud Backup quiz options both
+    ...                behaved this way.
+    ...
+    ...                iOS has no Bring Element Onscreen; Robust Tap already verifies its own
+    ...                post-condition, so this only has to get the element into the tree.
+    [Arguments]    ${locator}    ${max_swipes}=8
+    FOR    ${i}    IN RANGE    ${max_swipes}
+        ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+        IF    ${found}    RETURN    ${True}
+        Swipe By Percent    50    75    50    35
+        Sleep    0.6s
+    END
+    Wait Until Page Contains Element    ${locator}    timeout=10s
+    RETURN    ${True}
