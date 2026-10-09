@@ -105,7 +105,7 @@ Answer Cloud Backup Verify Quiz
         ${item}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}']
         common.Scroll Until Element Present    ${item}
         ${label}=    Get Text
-        ...    xpath=(//*[@name='cloud_backup_verify_item_${i}']/following-sibling::XCUIElementTypeStaticText)[1]
+        ...    xpath=(//*[@name='cloud_backup_verify_item_${i}']/following-sibling::XCUIElementTypeStaticText[starts-with(@label,'Select word')])[1]
         ${n}=    Extract Word Position    ${label}
         ${zero_based}=    Evaluate    ${n} - 1
         ${word}=    Get From List    ${words}    ${zero_based}
@@ -137,7 +137,7 @@ Pick A Wrong Option For First Quiz Item
     ${item}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_0']
     common.Scroll Until Element Present    ${item}
     ${label}=    Get Text
-    ...    xpath=(//*[@name='cloud_backup_verify_item_0']/following-sibling::XCUIElementTypeStaticText)[1]
+    ...    xpath=(//*[@name='cloud_backup_verify_item_0']/following-sibling::XCUIElementTypeStaticText[starts-with(@label,'Select word')])[1]
     ${n}=    Extract Word Position    ${label}
     ${zero_based}=    Evaluate    ${n} - 1
     ${correct}=    Get From List    ${words}    ${zero_based}
