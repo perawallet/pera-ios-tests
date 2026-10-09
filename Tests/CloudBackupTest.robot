@@ -6,6 +6,13 @@ Documentation       Cloud Backup - PERA-5849 (iOS).
 ...                 green on device; do not read a green badge here as evidence until a real iOS
 ...                 run exists.
 ...
+...                 The store-key and wrong-answer cases are ALSO parked here, for an
+...                 Android-proven product reason rather than an iOS one: a CORRECT quiz answer
+...                 calls registerBackup, which needs a deviceId from POST /api/v3/devices, and
+...                 that returns 401 on any build without BACKEND_API_KEY. The flow then never
+...                 leaves the verify screen, so everything downstream of registration is
+...                 unreachable. Same blocker as shared-account creation.
+...
 ...                 The SECOND of the two features called "backup", and the one that can actually
 ...                 be automated. Confirmed with product (2026-10-07): the red "You need to backup
 ...                 the recovery passphrase" banner is a DIFFERENT feature, shown only when an
@@ -143,7 +150,7 @@ CB-09 A Wrong Word Is Rejected On Submit
     ...                button and failed against correct app behaviour. Correctness is checked when
     ...                Proceed is pressed: the app shows "Incorrect selection. Please try again."
     ...                and stays on the verify screen.
-    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable    ExcludeFromCI    needs-backend-key
     ${wrong}=    Pick A Wrong Option For First Quiz Item    @{CB_PASSPHRASE}
     common.Robust Tap    ${CB_VERIFY_PROCEED}    ${CB_VERIFY_SCREEN}    timeout=10s
     Sleep    2s
@@ -165,7 +172,7 @@ CB-10 Storing The Encryption Key Requires Acknowledgement
     ...                Stops short of tapping Enable: that writes to Google Drive / iCloud, which
     ...                BrowserStack devices have no session for. The GATING is testable without a
     ...                cloud account; the upload is not, and stays under PERA-5851.
-    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable    ExcludeFromCI    needs-backend-key
     Answer Cloud Backup Verify Quiz    @{CB_PASSPHRASE}
     common.Robust Tap    ${CB_VERIFY_PROCEED}    ${CB_STORE_KEY_SCREEN}    timeout=25s
     Wait Until Page Contains Element    ${CB_STORE_KEY_SCREEN}    timeout=25s
