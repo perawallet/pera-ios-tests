@@ -71,6 +71,9 @@ Open Test Application
     Sleep    5s
     Wait For App To Leave Splash
     Dismiss App Launch Notification Prompt
+    # Names a non-launching build HERE, instead of letting every case below fail on its own
+    # locator and look like testID drift.
+    Assert App Reached A First Screen
     Ensure Account Exists
     Dismiss Random Overlays
 
@@ -344,3 +347,28 @@ Scroll Until Element Present
     END
     Wait Until Page Contains Element    ${locator}    timeout=10s
     RETURN    ${True}
+
+Assert App Reached A First Screen
+    [Documentation]    Fail ONCE, here, when a build launches but never renders anything usable.
+    ...
+    ...                Wait For App To Leave Splash is not enough on its own. On the iOS rc.3 run
+    ...                of 2026-10-11 the whole repo scored 0/200: fourteen suites failed with the
+    ...                splash message, but the rest left splash and then failed on whichever
+    ...                locator their first case happened to want - SettingsTest and ContactsTest
+    ...                reported "onboarding_create_wallet_button did not appear", which reads like
+    ...                a stale testID and is nothing of the kind. That is exactly the page of
+    ...                misleading timeouts the splash guard exists to prevent, reappearing one step
+    ...                later.
+    ...
+    ...                A launched app is on ONE of two screens: onboarding (no wallet yet) or Home
+    ...                (wallet exists). Neither present means the build did not finish rendering,
+    ...                and no locator below this point is worth reading.
+    [Arguments]    ${timeout}=45s
+    ${onboarding}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${CREATE_A_NEW_WALLET}    timeout=${timeout}
+    IF    ${onboarding}    RETURN    onboarding
+    ${home}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${ACCOUNT_SELECTION_BUTTON}
+    IF    ${home}    RETURN    home
+    Fail
+    ...    The app left the splash screen but rendered neither the onboarding screen nor Home within ${timeout}. This build does not finish launching on this device, so nothing below is a test failure - check the build before any locator.
