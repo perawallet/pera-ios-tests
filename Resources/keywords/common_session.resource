@@ -42,6 +42,7 @@ Open Test Application
     # than common.resource, so a guard that lives only there never runs for them: on 2026-10-11
     # the iOS repo scored 0/200 and only 14 of 32 suites said why, the rest reporting whichever
     # locator their first case wanted - which reads like testID drift and is nothing of the kind.
+    Run Keyword And Ignore Error    Dismiss Session Blocking Overlays
     Assert Session App Reached A First Screen
 
 Open Test Application Without Permissions
@@ -160,3 +161,26 @@ Assert Session App Reached A First Screen
     IF    ${home}    RETURN    home
     Fail
     ...    The app launched but rendered neither the onboarding screen nor Home within ${timeout}. This build does not finish launching on this device, so nothing below is a test failure - check the build before any locator.
+
+Dismiss Session Blocking Overlays
+    [Documentation]    Local copy of the generic overlay sweep. Duplicated rather than imported:
+    ...                common.resource defines Open Test Application, Close app and Handle Terms
+    ...                Gate If Present under the same names as this file, so importing it breaks
+    ...                every suite with "Multiple keywords with name ... found".
+    [Arguments]    ${rounds}=3
+    FOR    ${i}    IN RANGE    ${rounds}
+        ${hit}=    Set Variable    ${False}
+        FOR    ${suffix}    IN    _decline_button    _close    _dismiss    _skip
+            ${loc}=    Set Variable
+            ...    xpath=//*[substring(@name, string-length(@name) - string-length('${suffix}') + 1) = '${suffix}']
+            ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${loc}
+            IF    ${found}
+                ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
+                IF    ${tapped}
+                    ${hit}=    Set Variable    ${True}
+                    Sleep    1s
+                END
+            END
+        END
+        IF    not ${hit}    BREAK
+    END

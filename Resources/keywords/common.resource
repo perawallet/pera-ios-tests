@@ -372,3 +372,35 @@ Assert App Reached A First Screen
     IF    ${home}    RETURN    home
     Fail
     ...    The app left the splash screen but rendered neither the onboarding screen nor Home within ${timeout}. This build does not finish launching on this device, so nothing below is a test failure - check the build before any locator.
+
+Dismiss Blocking Overlays
+    [Documentation]    Dismiss ANY first-run overlay sitting over Home, including ones that do not
+    ...                exist yet.
+    ...
+    ...                Every release adds one - the banners carousel in v7.0, the T&C gate in
+    ...                PERA-4468, the analytics consent prompt in v7.2.0 - and each time the suite
+    ...                broke until someone wrote another bespoke keyword. On Android v7.2.0-alpha.1
+    ...                that cost 154 failures naming menu_contacts_button, menu_settings_button and
+    ...                swap-pay-input, none of which had changed.
+    ...
+    ...                Matches the SHAPE of a dismissal rather than one known id: anything ending
+    ...                _decline_button, _close, _dismiss or _skip is a way out of a prompt whatever
+    ...                the prompt is called. Decline over accept on purpose - a test run must never
+    ...                opt a device into analytics, and decline leaves no state behind.
+    [Arguments]    ${rounds}=3
+    FOR    ${i}    IN RANGE    ${rounds}
+        ${hit}=    Set Variable    ${False}
+        FOR    ${suffix}    IN    _decline_button    _close    _dismiss    _skip
+            ${loc}=    Set Variable
+            ...    xpath=//*[substring(@name, string-length(@name) - string-length('${suffix}') + 1) = '${suffix}']
+            ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${loc}
+            IF    ${found}
+                ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
+                IF    ${tapped}
+                    ${hit}=    Set Variable    ${True}
+                    Sleep    1s
+                END
+            END
+        END
+        IF    not ${hit}    BREAK
+    END
