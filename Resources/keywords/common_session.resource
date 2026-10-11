@@ -38,6 +38,11 @@ Open Test Application
     Sleep    3s    # Wait for app to fully load
     Handle Notification Permission    10s    # Handle all permission pop-ups
     Sleep    2s    # Wait for permissions to be processed
+    # Name a build that does not finish launching HERE, once. Most suites import this file rather
+    # than common.resource, so a guard that lives only there never runs for them: on 2026-10-11
+    # the iOS repo scored 0/200 and only 14 of 32 suites said why, the rest reporting whichever
+    # locator their first case wanted - which reads like testID drift and is nothing of the kind.
+    Assert Session App Reached A First Screen
 
 Open Test Application Without Permissions
     [Documentation]    Opens the application without handling permissions (for testing).
@@ -127,3 +132,31 @@ Import Test Account Android
     Click Element    accessibility_id=import_account_import_button
     Wait Until Page Contains Element    accessibility_id=finish_button    timeout=30s
     Click Element    accessibility_id=finish_button
+
+Assert Session App Reached A First Screen
+    [Documentation]    Fail ONCE, here, when a build launches but renders nothing usable.
+    ...
+    ...                Deliberately duplicated rather than imported from common.resource: that file
+    ...                defines Open Test Application, Close app and Handle Terms Gate If Present
+    ...                under the same names as this one, so importing it makes every suite that
+    ...                uses either file fail with "Multiple keywords with name ... found".
+    ...
+    ...                A launched app is on ONE of two screens: onboarding when there is no wallet,
+    ...                Home when there is. Neither present means the build did not finish
+    ...                rendering, and no locator below is worth reading. Without this, the iOS run
+    ...                of 2026-10-11 reported 200 failures naming 30 different locators for one
+    ...                cause.
+    ...
+    ...                Locators are LITERAL, not variables: this file is imported by suites that do
+    ...                not import onboarding.resource, and a CREATE_A_NEW_WALLET variable here resolved
+    ...                to nothing for ContactsTest - the variable-scope gate caught it before it
+    ...                shipped. A guard that fails on an undefined variable is worse than no guard.
+    [Arguments]    ${timeout}=45s
+    ${onboarding}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    accessibility_id=onboarding_create_wallet_button    timeout=${timeout}
+    IF    ${onboarding}    RETURN    onboarding
+    ${home}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    accessibility_id=account_selection_button
+    IF    ${home}    RETURN    home
+    Fail
+    ...    The app launched but rendered neither the onboarding screen nor Home within ${timeout}. This build does not finish launching on this device, so nothing below is a test failure - check the build before any locator.
