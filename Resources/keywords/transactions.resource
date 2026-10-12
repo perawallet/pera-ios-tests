@@ -19,7 +19,7 @@ Return To Account Home From Tx
     Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
     Sleep    1s
     ${still}=    Run Keyword And Return Status    Page Should Contain Element    ${TX_MORE_BUTTON}
-    Run Keyword If    not ${still}    Run Keyword And Ignore Error    Click Element    ${TX_OVERVIEW_TAB}
+    Run Keyword If    not ${still}    common.Click If Present    ${TX_OVERVIEW_TAB}
     Run Keyword And Ignore Error    Wait Until Page Contains Element    ${TX_MORE_BUTTON}    timeout=10s
 
 Open History Tab
@@ -67,7 +67,7 @@ Open Notifications Center
     ${inbox_tab}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${TX_INBOX_TAB}    timeout=8s
     IF    ${inbox_tab}
-        Run Keyword And Ignore Error    Click Element    ${TX_INBOX_TAB}
+        common.Click If Present    ${TX_INBOX_TAB}
         Sleep    1s
     END
 

@@ -12,7 +12,7 @@ Resource            ../keywords/common.resource
 Return To Account Home From Assets
     [Documentation]    Test teardown — dismiss any bottom sheet (backdrop) and confirm the account
     ...                detail (more_button) is back. No relaunch.
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${AST_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     Run Keyword And Ignore Error    Wait Until Page Contains Element    ${AST_MORE_BUTTON}    timeout=10s
 
@@ -43,7 +43,7 @@ Add Asset Search Finds USDC
     ...                not balance-based — works on a fresh wallet). Retries the remote search.
     Search Add Asset For USDC
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${AST_BOTTOM_SHEET_BACKDROP}
 
 Opt In Confirmation Sheet Shows
     [Documentation]    AST-02: selecting a searched ASA opens the opt-in CONFIRMATION sheet (fee +
@@ -59,7 +59,7 @@ Opt In Confirmation Sheet Shows
     # until the sheet is actually up rather than asserting on one tap that may not have landed.
     ${opened}=    Set Variable    ${FALSE}
     FOR    ${attempt}    IN RANGE    3
-        Run Keyword And Ignore Error    Click Element    ${AST_USDC_RESULT}
+        common.Click If Present    ${AST_USDC_RESULT}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${AST_OPT_IN_CONFIRM}    timeout=10s
         IF    ${opened}    BREAK
@@ -69,7 +69,7 @@ Opt In Confirmation Sheet Shows
     ...    Tapping the searched USDC row did not open the opt-in confirmation sheet.
     Page Should Contain Element    ${AST_OPT_IN_FEE}
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${AST_BOTTOM_SHEET_BACKDROP}
 
 Open ALGO Asset Detail
     [Documentation]    AST-03 (fund-dependent): tapping the ALGO row opens the asset-detail screen.
@@ -101,7 +101,7 @@ Verify Asset Sort Options
     Click Element    ${AST_MANAGE_SORT}
     Wait Until Page Contains Element    ${AST_SORT_OPTION_ANY}    timeout=15s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${AST_BOTTOM_SHEET_BACKDROP}
 
 Verify Asset Filter Options
     [Documentation]    PERA-4686 (iOS): manage -> filter -> toggles render.
@@ -110,7 +110,7 @@ Verify Asset Filter Options
     Click Element    ${AST_MANAGE_FILTER}
     Wait Until Page Contains Element    ${AST_FILTER_HIDE_ZERO}    timeout=15s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${AST_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${AST_BOTTOM_SHEET_BACKDROP}
 
 Apply Asset Sort
     [Documentation]    AST-P2-1 (iOS): manage -> sort -> pick option -> Apply (asset_sort_apply_button);

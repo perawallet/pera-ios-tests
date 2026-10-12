@@ -86,10 +86,10 @@ Select KQB4 Watch Account
     ...                otherwise open the switcher and tap the row whose label carries the KQB4 prefix.
     ${on_kqb4}=    Run Keyword And Return Status    Page Should Contain Element    ${IOS_ACC_PORTFOLIO}
     Return From Keyword If    ${on_kqb4}
-    Run Keyword And Ignore Error    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+    Click If Present    ${ACCOUNT_SELECTION_BUTTON}
     Run Keyword And Ignore Error    Click Element    xpath=//*[contains(@name,'KQB4') or contains(@label,'KQB4')]
     Sleep    2s
-    Run Keyword And Ignore Error    Click Element    ${IOS_HOME_TAB}
+    Click If Present    ${IOS_HOME_TAB}
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Return To Funded Overview
@@ -102,3 +102,19 @@ Return To Funded Overview
     Sleep    3s
     Run Keyword And Ignore Error    Dismiss PIN Security Prompt If Present
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}

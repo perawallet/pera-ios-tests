@@ -404,3 +404,20 @@ Dismiss Blocking Overlays
         END
         IF    not ${hit}    BREAK
     END
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` on a missing element is NOT
+    ...                free: Click Element honours the Appium implicit timeout, so every blind
+    ...                click on an absent element pays the full wait before being ignored. Ignoring
+    ...                the error hides the failure, not the cost.
+    ...
+    ...                Measured on Android 2026-10-12: three such calls in one teardown accounted
+    ...                for 1855 of ~2300 seconds in a 21-test run - 80% of the wall clock spent
+    ...                waiting for things that were deliberately optional.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}
