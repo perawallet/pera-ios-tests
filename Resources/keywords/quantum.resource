@@ -29,9 +29,9 @@ Open Add Account Screen
 
 Close Add Account Screen
     [Documentation]    Dismiss the Add Account screen and the switcher behind it.
-    Run Keyword And Ignore Error    Click Element    ${QM_ADD_CLOSE_BUTTON}
+    Click If Present    ${QM_ADD_CLOSE_BUTTON}
     Sleep    1s
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     Run Keyword And Ignore Error    Return To Account Home
 
@@ -140,7 +140,7 @@ Verify Quantum Account Type Reads As Quantum
     ${is_quantum}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${QM_TYPE_LABEL}    timeout=10s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Run Keyword If
     ...    not ${is_quantum}
     ...    Fail
@@ -182,3 +182,19 @@ Verify Quantum Passphrase Is 25 Words
     Capture Page Screenshot
     Should Be Equal As Integers    ${words}    25
     ...    A quantum passphrase must be 25 words (an ed25519 one is 24); the grid showed ${words}.
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}

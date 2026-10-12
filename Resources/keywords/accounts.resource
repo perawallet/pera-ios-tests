@@ -17,9 +17,9 @@ Return To Account Home
     ...                tap the Home tab to return from the Menu/Settings tab. Never taps a
     ...                remove-confirm — dismissal is backdrop-only.
     ${pin}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_PIN_NOT_NOW}
-    Run Keyword If    ${pin}    Run Keyword And Ignore Error    Click Element    ${ACC_PIN_NOT_NOW}
+    Run Keyword If    ${pin}    common.Click If Present    ${ACC_PIN_NOT_NOW}
     # A remove/backup confirm sub-view (from ACC-R1) blocks the backdrop; cancel it first.
-    Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CANCEL_LABEL}
+    common.Click If Present    ${ACC_REMOVE_CANCEL_LABEL}
     Peel Open Bottom Sheets
     ${home}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_MORE_BUTTON}
     Return From Keyword If    ${home}
@@ -30,7 +30,7 @@ Return To Account Home
         Sleep    1s
     END
     ${home_tab2}=    Run Keyword And Return Status    Page Should Contain Element    ${ACC_HOME_TAB}
-    Run Keyword If    ${home_tab2}    Run Keyword And Ignore Error    Click Element    ${ACC_HOME_TAB}
+    Run Keyword If    ${home_tab2}    common.Click If Present    ${ACC_HOME_TAB}
     Sleep    1s
     Run Keyword And Ignore Error    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=10s
 
@@ -45,7 +45,7 @@ Peel Open Bottom Sheets
         ${open}=    Run Keyword And Return Status
         ...    Page Should Contain Element    ${ACC_BOTTOM_SHEET_BACKDROP}
         IF    not ${open}    BREAK
-        Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+        common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
         Sleep    1s
     END
 
@@ -60,7 +60,7 @@ Verify Account Detail Screen
 Open Menu Tab
     [Documentation]    Tap the Menu bottom tab (tab_menu_button). Clear any lingering backdrop first
     ...                so it can't swallow the tap. Anchors on menu_settings_button.
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     Wait Until Page Contains Element    ${ACC_MENU_TAB}    timeout=30s
     Click Element    ${ACC_MENU_TAB}
@@ -99,7 +99,7 @@ Verify Account Switcher Controls
     Page Should Contain Element    ${ACC_MENU_SEARCH_BUTTON}
     Page Should Contain Element    ${ACC_MENU_CLOSE_BUTTON}
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Close Account Switcher Returns Home
     [Documentation]    ACC-05: the close control dismisses the switcher (its add-account control, a
@@ -117,9 +117,9 @@ Open Add Account From Switcher
     Click Element    ${ACC_MENU_ADD_BUTTON}
     Wait Until Page Contains Element    ${ACC_ADD_SEE_OTHER_BUTTON}    timeout=20s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_ADD_CLOSE_BUTTON}
+    common.Click If Present    ${ACC_ADD_CLOSE_BUTTON}
     Sleep    1s
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Open Account Options Sheet
     [Documentation]    ACC-07: the account-detail "more" opens the account-options sheet (the
@@ -128,7 +128,7 @@ Open Account Options Sheet
     Click Element    ${ACC_MORE_BUTTON}
     Wait Until Page Contains Element    ${ACC_TYPE_INFO_BUTTON}    timeout=15s
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Open Receive QR From Panel
     [Documentation]    ACC-08: the Receive action opens the receive QR view (copy + share address).
@@ -138,7 +138,7 @@ Open Receive QR From Panel
     Wait Until Page Contains Element    ${ACC_RECEIVE_COPY_ADDRESS}    timeout=20s
     Page Should Contain Element    ${ACC_RECEIVE_SHARE_ADDRESS}
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Open Account Options Panel
     [Documentation]    PERA-4686 (iOS): open the account-options sheet and LEAVE it open (unlike
@@ -151,7 +151,7 @@ Open Account Options Panel
     FOR    ${attempt}    IN RANGE    3
         Run Keyword And Ignore Error    Peel Open Bottom Sheets
         Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=40s
-        Run Keyword And Ignore Error    Click Element    ${ACC_MORE_BUTTON}
+        common.Click If Present    ${ACC_MORE_BUTTON}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${ACC_OPT_COPY_ADDRESS}    timeout=10s
         IF    ${opened}    BREAK
@@ -189,9 +189,9 @@ Remove Account Shows Confirmation
     END
     Page Should Contain Element    ${ACC_REMOVE_CONFIRM_BUTTON}
     Capture Page Screenshot
-    Run Keyword And Ignore Error    Click Element    ${ACC_REMOVE_CANCEL_LABEL}
+    common.Click If Present    ${ACC_REMOVE_CANCEL_LABEL}
     Sleep    1s
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Rename Account Updates Name
     [Documentation]    PERA-4686 activation (iOS): Rename via account_option_rename-account →
@@ -283,7 +283,7 @@ Remove Account Executes
     ...                remove_account_confirm_button. Verify the switcher row count drops by one.
     Add Account To Wallet
     ${before}=    Count Switcher Rows
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     Open Account Options Panel
     Scroll Options Sheet Until Visible    ${ACC_OPT_REMOVE}
@@ -296,5 +296,5 @@ Remove Account Executes
     Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=30s
     ${after}=    Count Switcher Rows
     Should Be True    ${after} == ${before} - 1    Removal did not drop the account count (${before} -> ${after})
-    Run Keyword And Ignore Error    Click Element    ${ACC_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Capture Page Screenshot

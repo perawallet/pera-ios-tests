@@ -68,11 +68,11 @@ Navigate To Multisig Introduction Dialog
     ${arrived}=    Set Variable    ${FALSE}
     FOR    ${attempt}    IN RANGE    3
         Sleep    2s
-        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
+        Click If Present    ${ACCOUNT_MENU_ADD_BUTTON}
         ${arrived}=    Run Keyword And Return Status
         ...    Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_MULTISIG_BUTTON}    timeout=15s
         IF    ${arrived}    BREAK
-        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_SELECTION_BUTTON}
+        Click If Present    ${ACCOUNT_SELECTION_BUTTON}
     END
     Should Be True    ${arrived}
     ...    Tapping Add in the account drawer did not reach the add-account screen.
@@ -127,9 +127,9 @@ Navigate Back To Home
     Sleep    0.5s
     Run Keyword And Ignore Error    Click Element    accessibility_id=navigation_back_button
     Sleep    0.5s
-    Run Keyword And Ignore Error    Click Element    ${ADD_ACCOUNT_CLOSE_BUTTON}
+    Click If Present    ${ADD_ACCOUNT_CLOSE_BUTTON}
     Sleep    0.5s
-    Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
+    Click If Present    ${ACCOUNT_MENU_CLOSE_BUTTON}
     Sleep    0.5s
     Run Keyword And Ignore Error    Swipe    start_x=200    start_y=400    end_x=200    end_y=800    duration=300
     Sleep    0.5s
@@ -188,9 +188,7 @@ Close Account Menu
     ...                accessibility snapshot even while the sheet is plainly open.
     ${closed}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${ACCOUNT_MENU_CLOSE_BUTTON}    timeout=10s
-    IF    ${closed}
-        Run Keyword And Ignore Error    Click Element    ${ACCOUNT_MENU_CLOSE_BUTTON}
-    END
+    IF    ${closed}    Click If Present    ${ACCOUNT_MENU_CLOSE_BUTTON}
     ${home}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
     IF    not ${home}    Dismiss Modal Sheet And Return Home
@@ -219,7 +217,7 @@ Open Participant Search
     ...                it scrolls below the fold (reports not-visible) yet is still tappable
     ...                (XCUITest scrolls to it), so gating on visibility wrongly failed A-13.
     FOR    ${i}    IN RANGE    3
-        Run Keyword And Ignore Error    Click Element    ${ADD_PARTICIPANT_BUTTON}
+        Click If Present    ${ADD_PARTICIPANT_BUTTON}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Element Is Visible    ${ADDRESS_SEARCH_INPUT}    timeout=12s
         IF    ${opened}    BREAK
@@ -291,14 +289,14 @@ Complete Creation With Custom Name
     # retrying, which is what took MultisigPhase2 and Phase3 down whole.
     Wait Until Element Is Visible    ${NAME_ACCOUNT_INPUT}    timeout=30s
     FOR    ${attempt}    IN RANGE    3
-        Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_CLEAR_BUTTON}
+        Click If Present    ${NAME_ACCOUNT_CLEAR_BUTTON}
         Sleep    0.5s
-        Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_INPUT}
+        Click If Present    ${NAME_ACCOUNT_INPUT}
         Run Keyword And Ignore Error    Clear Text    ${NAME_ACCOUNT_INPUT}
         Input Text    ${NAME_ACCOUNT_INPUT}    ${name}
         Sleep    0.5s
         Run Keyword And Ignore Error    Hide Keyboard
-        Run Keyword And Ignore Error    Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
+        Click If Present    ${NAME_ACCOUNT_FINISH_BUTTON}
         ${left_name_screen}=    Run Keyword And Return Status
         ...    Wait Until Page Does Not Contain Element    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=20s
         IF    ${left_name_screen}    BREAK
@@ -597,7 +595,7 @@ Invalid Deeplink Import Shows Error Test
     # Leave the app at Home. The deeplink opens the import screen as its own surface and its
     # error state offers Retry but no back affordance, so without this the suite teardown
     # cannot reach Home and the case fails in teardown having already passed its assertion.
-    Run Keyword And Ignore Error    Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    Click If Present    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     ${home}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
     IF    not ${home}    Recover To Home Via Relaunch
@@ -948,3 +946,19 @@ Import Duplicate Already In Wallet Test
     Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}

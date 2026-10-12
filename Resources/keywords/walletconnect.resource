@@ -121,7 +121,7 @@ Connect Then Open Sign Request
     [Documentation]    Shared setup for WC-03/04 (iOS): approve a session, dismiss the success sheet,
     ...                then have the dApp (harness) send an algo_signTxn so the signing sheet appears.
     Approve WC Session
-    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Click If Present    ${WC_CLOSE_TEXT}
     Sleep    1s
     # dApp sends ONE algo_signTxn (self, amount-0, on the wallet's active network); settle, then wait
     # for the signing sheet. (Re-sending queues duplicate requests and suppresses the sheet.)
@@ -136,7 +136,7 @@ Connect Then Send Sign Kind
     ...                request's signing sheet. Same WC v1 channel as WC-03/04, so env-limited (~1/7).
     [Arguments]    ${endpoint}    ${sheet_locator}
     Approve WC Session
-    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Click If Present    ${WC_CLOSE_TEXT}
     Sleep    1s
     Run    curl -s -X POST -d 'mainnet' ${WC_HARNESS}${endpoint}
     Sleep    3s
@@ -193,7 +193,7 @@ Reach WC Settings List With Active Session
     ...                Menu -> Settings -> WalletConnect. With an active session the screen shows the
     ...                session list (not the empty state), so assert the session row renders.
     Approve WC Session
-    Run Keyword And Ignore Error    Click Element    ${WC_CLOSE_TEXT}
+    Click If Present    ${WC_CLOSE_TEXT}
     Sleep    1s
     Wait Until Page Contains Element    ${WC_MENU_TAB}    timeout=30s
     Click Element    ${WC_MENU_TAB}
@@ -254,3 +254,19 @@ Reset WC State
     Sleep    2s
     Dismiss PIN Prompt If Showing
     Wait Until Page Contains Element    accessibility_id=account_selection_button    timeout=20s
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}

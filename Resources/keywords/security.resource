@@ -288,7 +288,7 @@ Close Pin Sheet If Open
     ${open}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}
     IF    ${open}
-        Run Keyword And Ignore Error    Click Element    ${SETTINGS_SECURITY_PIN_EDIT_CLOSE}
+        Click If Present    ${SETTINGS_SECURITY_PIN_EDIT_CLOSE}
         Run Keyword And Ignore Error
         ...    Wait Until Page Does Not Contain Element    ${SETTINGS_SECURITY_PIN_EDIT_VIEW}    timeout=10s
     END
@@ -325,7 +325,7 @@ Restore Regular Pin
     IF    not ${on_security}
         Run Keyword And Ignore Error    Ensure Security Screen With Regular Pin    ${current}
     END
-    Run Keyword And Ignore Error    Click Element    ${SETTINGS_SECURITY_CHANGE_PIN_BUTTON}
+    Click If Present    ${SETTINGS_SECURITY_CHANGE_PIN_BUTTON}
     ${asked}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${PIN_CHANGE_OLD_TITLE}    timeout=20s
     IF    ${asked}
@@ -356,3 +356,19 @@ Assert Wallet Was Wiped
     ${pin_on}=    Get Toggle State    ${SETTINGS_SECURITY_PIN_TOGGLE}
     Should Not Be True    ${pin_on}
     ...    msg=Regular PIN survived the duress PIN entry — the wipe did not run.
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}

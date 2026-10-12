@@ -62,7 +62,7 @@ Return To Clean Swap Form
         RETURN
     END
     # A sheet is covering the form — try to dismiss it without disturbing the form underneath.
-    Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${SWAP_BOTTOM_SHEET_BACKDROP}
     Run Keyword And Ignore Error    Swipe    start_x=196    start_y=520    end_x=196    end_y=780    duration=500
     Sleep    1s
     ${on_form}=    Run Keyword And Return Status
@@ -180,7 +180,7 @@ Invalid Amount Shows No Swap CTA
 Dismiss Asset Picker
     [Documentation]    Close the asset-selection bottom sheet and return to the swap form. Tries the
     ...                backdrop + a pan-down from the sheet area; the teardown is the safety net.
-    Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${SWAP_BOTTOM_SHEET_BACKDROP}
     Run Keyword And Ignore Error    Swipe    start_x=196    start_y=300    end_x=196    end_y=780    duration=500
     Sleep    1s
 
@@ -293,7 +293,7 @@ Tap Configure Until Sheet Opens
     Wait Until Page Contains Element    ${SWAP_CONFIGURE_BUTTON}    timeout=20s
     ${opened}=    Set Variable    ${FALSE}
     FOR    ${i}    IN RANGE    3
-        Run Keyword And Ignore Error    Click Element    ${SWAP_CONFIGURE_BUTTON}
+        common.Click If Present    ${SWAP_CONFIGURE_BUTTON}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${SWAP_CONFIG_APPLY}    timeout=10s
         IF    ${opened}    BREAK
@@ -375,15 +375,15 @@ Open Provider Sheet And Apply Auto
     # the sheet still won't open we Skip (the provider row itself is already covered by S-E-01).
     ${opened}=    Set Variable    ${FALSE}
     FOR    ${i}    IN RANGE    2
-        Run Keyword And Ignore Error    Click Element    ${SWAP_PROVIDER_ROW}
+        common.Click If Present    ${SWAP_PROVIDER_ROW}
         ${opened}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${SWAP_PROVIDER_OPTION_AUTO}    timeout=10s
         IF    ${opened}    BREAK
     END
     Run Keyword If    not ${opened}    Skip
     ...    Provider options sheet did not open on this iOS device run (provider row covered by S-E-01).
-    Run Keyword And Ignore Error    Click Element    ${SWAP_PROVIDER_OPTION_AUTO}
-    Run Keyword And Ignore Error    Click Element    ${SWAP_PROVIDER_APPLY}
+    common.Click If Present    ${SWAP_PROVIDER_OPTION_AUTO}
+    common.Click If Present    ${SWAP_PROVIDER_APPLY}
     Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
     Capture Page Screenshot
 
@@ -563,7 +563,7 @@ Verify Choose An Asset Empty State
 Dismiss Open Bottom Sheet
     [Documentation]    Close any open @gorhom sheet (asset picker, provider, config) and return to
     ...                the form: tap the backdrop, then pan down; the teardown is the safety net.
-    Run Keyword And Ignore Error    Click Element    ${SWAP_BOTTOM_SHEET_BACKDROP}
+    common.Click If Present    ${SWAP_BOTTOM_SHEET_BACKDROP}
     Run Keyword And Ignore Error    Swipe    start_x=196    start_y=300    end_x=196    end_y=780    duration=500
     Sleep    1s
 
@@ -1070,7 +1070,7 @@ Open Local Currency Toggle And Tap
     Wait Until Page Contains Element    ${SWAP_LOCAL_CURRENCY_TOGGLE}    timeout=15s
     Click Element    ${SWAP_LOCAL_CURRENCY_TOGGLE}
     Sleep    1s
-    Run Keyword And Ignore Error    Click Element    ${SWAP_CONFIG_APPLY}
+    common.Click If Present    ${SWAP_CONFIG_APPLY}
     Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
     Sleep    2s
 

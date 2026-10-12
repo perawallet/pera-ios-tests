@@ -121,7 +121,7 @@ Reload Staking Screen Via Menu
     Run Keyword If    ${tab_visible}    Click Element    ${menu_tab}
     ${on_menu}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${MENU_STAKING_BUTTON}    timeout=6s
-    Run Keyword If    not ${on_menu}    Run Keyword And Ignore Error    Click Element    ${BACK_BUTTON}
+    Run Keyword If    not ${on_menu}    Click If Present    ${BACK_BUTTON}
     ${menu_visible}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${MENU_STAKING_BUTTON}    timeout=10s
     Run Keyword If    not ${menu_visible}    Log    WARNING: Could not reach Menu screen — skipping staking reload.
@@ -312,3 +312,19 @@ Click Staking Retry Button
     Click Element    ${STAKING_RETRY_BUTTON}
     Capture Page Screenshot
     Log    Staking retry button tapped.
+
+Click If Present
+    [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
+    ...                Local copy: this file does not import common.resource, and adding that
+    ...                import pulls in Open Test Application / Close app which collide with
+    ...                common_session.resource and break every suite on ambiguity.
+    ...
+    ...                `Run Keyword And Ignore Error  Click Element` is NOT free on a missing
+    ...                element: Click Element honours the Appium implicit timeout, so the blind
+    ...                call pays the full wait before being ignored. Measured on Android: 1855 of
+    ...                ~2300 seconds in a 21-test run.
+    [Arguments]    ${locator}
+    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    IF    not ${present}    RETURN    ${False}
+    ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    RETURN    ${ok}
