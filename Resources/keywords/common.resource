@@ -392,7 +392,7 @@ Dismiss Blocking Overlays
         ${hit}=    Set Variable    ${False}
         FOR    ${suffix}    IN    _decline_button    _close    _dismiss    _skip
             ${loc}=    Set Variable
-            ...    xpath=//*[substring(@name, string-length(@name) - string-length('${suffix}') + 1) = '${suffix}']
+            ...    xpath=//*[contains(@name,'_decline_button') or contains(@name,'_dont_ask_button') or contains(@name,'_not_now_button') or contains(@name,'_dismiss')]
             ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${loc}
             IF    ${found}
                 ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
