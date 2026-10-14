@@ -102,10 +102,13 @@ Open Test Application For Onboarding
 
 Dismiss App Launch Notification Prompt
     [Documentation]    Dismisses the system notification permission dialog if shown at launch.
-    ${allow_visible}=    Run Keyword And Return Status
-    ...    Wait Until Element Is Visible
-    ...    xpath=//XCUIElementTypeButton[@name="Allow"]
-    ...    timeout=8s
+    # Polled rather than waited on: the blocking 8s is paid IN FULL on every launch that raises
+    # no dialog at all, which is most of them, and this runs in the setup of every suite.
+    FOR    ${i}    IN RANGE    8
+        ${allow_visible}=    Element Is Visible Now    xpath=//XCUIElementTypeButton[@name="Allow"]
+        IF    ${allow_visible}    BREAK
+        Sleep    1s
+    END
     IF    ${allow_visible}
         Click Element    xpath=//XCUIElementTypeButton[@name="Allow"]
         Sleep    2s
@@ -187,10 +190,11 @@ Create Quick Test Wallet
 
 Dismiss PIN Prompt If Showing
     [Documentation]    Dismisses the PIN security prompt that appears after first wallet creation in new app builds.
-    ${pin_visible}=    Run Keyword And Return Status
-    ...    Wait Until Element Is Visible
-    ...    accessibility_id=pin_security_prompt_not_now_button
-    ...    timeout=8s
+    FOR    ${i}    IN RANGE    8
+        ${pin_visible}=    Element Is Visible Now    accessibility_id=pin_security_prompt_not_now_button
+        IF    ${pin_visible}    BREAK
+        Sleep    1s
+    END
     IF    ${pin_visible}
         # Tolerate the click: the prompt can auto-dismiss between the check above and the tap,
         # and a vanished prompt is the outcome this keyword wanted anyway.
@@ -207,7 +211,7 @@ Dismiss Random Overlays
 
 Dismiss Overlay If Present
     [Arguments]    ${locator}
-    ${present}=    Run Keyword And Return Status    Element Should Be Visible    ${locator}
+    ${present}=    Element Is Visible Now    ${locator}
     IF    ${present}
         Run Keyword And Ignore Error    Click Element    ${locator}
         Sleep    0.3s
@@ -217,12 +221,13 @@ Dismiss Banners Carousel Modal If Present
     [Documentation]    v7.0.1 shows a promo "banners carousel" modal over Home after the first wallet
     ...                creation; it occludes account_selection_button so a Wait-Until-Visible on Home
     ...                fails. Close it if present. No-op on later launches / when absent.
-    ${shown}=    Run Keyword And Return Status
-    ...    Wait Until Element Is Visible
-    ...    accessibility_id=banners_carousel_modal_close
-    ...    timeout=8s
+    FOR    ${i}    IN RANGE    5
+        ${shown}=    Element Is Visible Now    accessibility_id=banners_carousel_modal_close
+        IF    ${shown}    BREAK
+        Sleep    1s
+    END
     IF    ${shown}
-        Click Element    accessibility_id=banners_carousel_modal_close
+        Run Keyword And Ignore Error    Click Element    accessibility_id=banners_carousel_modal_close
         Sleep    1s
     END
     # v7.1.0-rc.2 adds an in-page banner strip on Home (home_banners_strip) carrying a
@@ -235,8 +240,7 @@ Dismiss Banners Carousel Modal If Present
     FOR    ${closer}    IN
     ...    accessibility_id\=banner_prompt_close
     ...    accessibility_id\=banner_card_dismiss
-        ${present}=    Run Keyword And Return Status
-        ...    Wait Until Element Is Visible    ${closer}    timeout=5s
+        ${present}=    Element Is Visible Now    ${closer}
         IF    ${present}
             Run Keyword And Ignore Error    Click Element    ${closer}
             Sleep    1s
@@ -387,23 +391,98 @@ Dismiss Blocking Overlays
     ...                _decline_button, _close, _dismiss or _skip is a way out of a prompt whatever
     ...                the prompt is called. Decline over accept on purpose - a test run must never
     ...                opt a device into analytics, and decline leaves no state behind.
+    ...
+    ...                ONE combined query, not one per suffix. The suffix loop that used to be here
+    ...                built the SAME locator on every pass - it ignored its loop variable entirely
+    ...                - so it ran four identical queries per round and up to twelve per call,
+    ...                each paying the implicit timeout on the common case where no prompt is up. The
+    ...                fast probe makes the "nothing to dismiss" answer cost about a second.
     [Arguments]    ${rounds}=3
     FOR    ${i}    IN RANGE    ${rounds}
-        ${hit}=    Set Variable    ${False}
-        FOR    ${suffix}    IN    _decline_button    _close    _dismiss    _skip
-            ${loc}=    Set Variable
-            ...    xpath=//*[contains(@name,'_decline_button') or contains(@name,'_dont_ask_button') or contains(@name,'_not_now_button') or contains(@name,'_dismiss')]
-            ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${loc}
-            IF    ${found}
-                ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
-                IF    ${tapped}
-                    ${hit}=    Set Variable    ${True}
-                    Sleep    1s
-                END
-            END
-        END
-        IF    not ${hit}    BREAK
+        ${loc}=    Set Variable
+        ...    xpath=//*[contains(@name,'_decline_button') or contains(@name,'_dont_ask_button') or contains(@name,'_not_now_button') or contains(@name,'_dismiss') or contains(@name,'_skip')]
+        ${found}=    Element Is Present    ${loc}
+        IF    not ${found}    BREAK
+        ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
+        IF    not ${tapped}    BREAK
+        Sleep    1s
     END
+
+Element Is Visible Now
+    [Documentation]    Fast visibility probe: True/False in about a second, whatever the answer.
+    ...
+    ...                Element Should Be Visible resolves the element through the same finder as
+    ...                every other assertion, so it honours the implicit timeout and a NEGATIVE
+    ...                answer costs the full wait. Dropping the timeout for the probe and restoring
+    ...                it afterwards makes "no prompt is up" - by far the common case in a launch
+    ...                sweep - cost the same as "one is".
+    ...
+    ...                Also suppresses the on-failure screenshot for the duration of the probe.
+    ...                AppiumLibrary runs `Capture Page Screenshot` on EVERY keyword failure, and a
+    ...                probe whose answer is "no" IS a failure - caught by Run Keyword And Return
+    ...                Status, but only after the screenshot has been taken. Measured on the Android
+    ...                18-case Cloud Backup run of 2026-10-14: 161 screenshots, 613 seconds, 37% of
+    ...                a 27-minute run, almost none from a case that actually failed.
+    [Arguments]    ${locator}    ${probe_timeout}=1
+    ${old}=    Get Appium Timeout
+    ${prev_failure_kw}=    Register Keyword To Run On Failure    No Operation
+    Set Appium Timeout    ${probe_timeout}
+    ${visible}=    Run Keyword And Return Status    Element Should Be Visible    ${locator}
+    Set Appium Timeout    ${old}
+    Register Keyword To Run On Failure    ${prev_failure_kw}
+    RETURN    ${visible}
+
+Element Is Present
+    [Documentation]    Fast presence probe: True/False in about a second, whatever the answer.
+    ...
+    ...                Both AppiumLibrary assertions pay the implicit timeout on the UNWANTED
+    ...                outcome. `Page Should Contain Element` waits the full timeout when the
+    ...                element is absent; `Page Should Not Contain Element` waits it when the
+    ...                element is present. Wrapping either in Run Keyword And Return Status hides
+    ...                the error, never the wait - which is why "cheap" probes dominate the clock.
+    ...
+    ...                Restores the previous timeout even when the probe throws, so a missing
+    ...                element can never leave the suite running on a 1s timeout.
+    [Arguments]    ${locator}    ${probe_timeout}=1
+    ${old}=    Get Appium Timeout
+    ${prev_failure_kw}=    Register Keyword To Run On Failure    No Operation
+    Set Appium Timeout    ${probe_timeout}
+    ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    Set Appium Timeout    ${old}
+    Register Keyword To Run On Failure    ${prev_failure_kw}
+    RETURN    ${found}
+
+Element Is Absent
+    [Documentation]    Inverse of Element Is Present, and just as fast. Prefer this over
+    ...                `Page Should Not Contain Element` in loops: that assertion pays the full
+    ...                implicit timeout every time the element is still there, which is exactly the
+    ...                case a dismissal loop keeps hitting.
+    [Arguments]    ${locator}    ${probe_timeout}=1
+    ${found}=    Element Is Present    ${locator}    ${probe_timeout}
+    ${absent}=    Evaluate    not ${found}
+    RETURN    ${absent}
+
+Tap Until Screen Changes
+    [Documentation]    Tap ${trigger} until ${expected} appears, clearing prompts between attempts.
+    ...
+    ...                Clearing an overlay is not enough on its own: the tap that happened WHILE
+    ...                the prompt was up did nothing, so dismissing it afterwards and waiting again
+    ...                waits on a screen the app never left. Measured on Android v7.2.0 - the PIN
+    ...                security prompt appears right after the menu tab is tapped, swallows that
+    ...                tap, and the destination then never arrives however long the wait or however
+    ...                thoroughly the prompt is dismissed. The tap has to be REPEATED once the way
+    ...                is clear. Ported from the Android repo, where it took ContactsTest from
+    ...                0/13 to 13/13 in 4.2 minutes.
+    [Arguments]    ${trigger}    ${expected}    ${attempts}=3    ${timeout}=12s
+    FOR    ${i}    IN RANGE    ${attempts}
+        Run Keyword And Ignore Error    Dismiss Blocking Overlays
+        Run Keyword And Ignore Error    Click Element    ${trigger}
+        ${ok}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+        IF    ${ok}    RETURN    ${True}
+    END
+    Wait Until Page Contains Element    ${expected}    timeout=10s
+    RETURN    ${True}
 
 Click If Present
     [Documentation]    Click ${locator} only when it is already in the tree, and never wait for it.
@@ -417,7 +496,11 @@ Click If Present
     ...                for 1855 of ~2300 seconds in a 21-test run - 80% of the wall clock spent
     ...                waiting for things that were deliberately optional.
     [Arguments]    ${locator}
-    ${present}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    ${present}=    Element Is Present    ${locator}
     IF    not ${present}    RETURN    ${False}
+    # Same reason as the probe: a click that loses a race to a disappearing prompt is a TOLERATED
+    # failure, and AppiumLibrary still takes an on-failure screenshot on the way out.
+    ${prev_failure_kw}=    Register Keyword To Run On Failure    No Operation
     ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
+    Register Keyword To Run On Failure    ${prev_failure_kw}
     RETURN    ${ok}

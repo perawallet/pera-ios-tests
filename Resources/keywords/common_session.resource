@@ -167,20 +167,35 @@ Dismiss Session Blocking Overlays
     ...                common.resource defines Open Test Application, Close app and Handle Terms
     ...                Gate If Present under the same names as this file, so importing it breaks
     ...                every suite with "Multiple keywords with name ... found".
+    ...
+    ...                ONE combined query, not one per suffix. The suffix loop that used to be here
+    ...                built the SAME locator on every pass - it ignored its loop variable entirely
+    ...                - so it ran four identical queries per round and up to twelve per call,
+    ...                each paying the implicit timeout on the common case where no prompt is up.
     [Arguments]    ${rounds}=3
     FOR    ${i}    IN RANGE    ${rounds}
-        ${hit}=    Set Variable    ${False}
-        FOR    ${suffix}    IN    _decline_button    _close    _dismiss    _skip
-            ${loc}=    Set Variable
-            ...    xpath=//*[contains(@name,'_decline_button') or contains(@name,'_dont_ask_button') or contains(@name,'_not_now_button') or contains(@name,'_dismiss')]
-            ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${loc}
-            IF    ${found}
-                ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
-                IF    ${tapped}
-                    ${hit}=    Set Variable    ${True}
-                    Sleep    1s
-                END
-            END
-        END
-        IF    not ${hit}    BREAK
+        ${loc}=    Set Variable
+        ...    xpath=//*[contains(@name,'_decline_button') or contains(@name,'_dont_ask_button') or contains(@name,'_not_now_button') or contains(@name,'_dismiss') or contains(@name,'_skip')]
+        ${found}=    Session Element Is Present    ${loc}
+        IF    not ${found}    BREAK
+        ${tapped}=    Run Keyword And Return Status    Click Element    ${loc}
+        IF    not ${tapped}    BREAK
+        Sleep    1s
     END
+
+Session Element Is Present
+    [Documentation]    Fast presence probe. Duplicated from common.resource for the same reason as
+    ...                everything else in this file: importing that file collides on three keyword
+    ...                names and breaks every suite that uses either.
+    ...
+    ...                Page Should Contain Element pays the implicit timeout when the element is
+    ...                ABSENT, which is the answer an overlay sweep gets almost every time.
+    ...                Restores the previous timeout even when the probe throws.
+    [Arguments]    ${locator}    ${probe_timeout}=1
+    ${old}=    Get Appium Timeout
+    ${prev_failure_kw}=    Register Keyword To Run On Failure    No Operation
+    Set Appium Timeout    ${probe_timeout}
+    ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
+    Set Appium Timeout    ${old}
+    Register Keyword To Run On Failure    ${prev_failure_kw}
+    RETURN    ${found}
