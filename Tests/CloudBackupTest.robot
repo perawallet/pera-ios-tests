@@ -275,13 +275,13 @@ CB-15 The Accounts Row Opens The Account List And Offers This Device's Wallet
 
 CB-16 The Contacts Row Opens The Contact List
     [Tags]    CloudBackup    p2    severity:major    reliability:stable
-    common.Robust Back
+    common.Swipe Back From Pushed Screen
     Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
     common.Tap Until Screen Changes    ${CB_OVERVIEW_CONTACTS}    ${CB_CONTACTS_SCREEN}
 
 CB-17 The Passkeys Row Opens The Passkey List
     [Tags]    CloudBackup    p2    severity:major    reliability:stable
-    common.Robust Back
+    common.Swipe Back From Pushed Screen
     Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
     common.Tap Until Screen Changes    ${CB_OVERVIEW_PASSKEYS}    ${CB_PASSKEYS_SCREEN}
 
@@ -295,7 +295,7 @@ CB-18 The Overview Survives Leaving And Re-Entering The Feature
     ...                Runs last: it leaves the feature and comes back, so nothing after it can
     ...                depend on where the previous case stopped.
     [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
-    common.Robust Back
+    common.Swipe Back From Pushed Screen
     Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
     Reach Home From Cloud Backup
     Re-Enter Cloud Backup From Settings
