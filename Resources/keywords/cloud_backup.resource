@@ -159,7 +159,7 @@ Read Quiz Challenge
     ${pairs}=    Create Dictionary
     FOR    ${attempt}    IN RANGE    4
         FOR    ${j}    IN RANGE    4
-            common.Swipe By Percent    50    35    50    75
+            Swipe By Percent    50    35    50    75
             Sleep    0.4s
         END
         ${src}=    Get Source
@@ -237,7 +237,7 @@ Re-Enter Cloud Backup From Settings
     ...                the backup is configured the same row opens the OVERVIEW, so re-using that
     ...                keyword would fail on correct app behaviour - and the flag is already on by
     ...                this point, so there is nothing to toggle either.
-    common.Reach Home Or Relaunch
+    common.Ensure On Home Or Relaunch
     Settings.Navigate To Settings Screen
     common.Scroll Until Element Present    ${CB_SETTINGS_ROW}
     common.Robust Tap    ${CB_SETTINGS_ROW}    ${CB_OVERVIEW_SCREEN}    timeout=20s
@@ -250,7 +250,7 @@ Reach Home From Cloud Backup
     FOR    ${i}    IN RANGE    6
         ${home}=    common.Element Is Present    ${ACCOUNT_SELECTION_BUTTON}
         IF    ${home}    BREAK
-        Run Keyword And Ignore Error    common.Robust Back
+        Run Keyword And Ignore Error    common.Swipe Back From Pushed Screen
         Sleep    1s
     END
-    common.Reach Home Or Relaunch
+    common.Ensure On Home Or Relaunch
