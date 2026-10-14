@@ -8,6 +8,7 @@ Documentation       Keywords for Cloud Backup (PERA-5849), iOS.
 
 Library             AppiumLibrary
 Library             Collections
+Library             ../libraries/QuizParser.py
 Library             String
 Resource            ../locators/cloud_backup.resource
 Resource            ../locators/backup.resource
@@ -84,70 +85,139 @@ Collect Cloud Backup Passphrase
     RETURN    @{words}
 
 Answer Cloud Backup Verify Quiz
-    [Documentation]    Answers every verify item from the passphrase the app itself displayed.
+    [Documentation]    Answers the quiz until the app itself reports it filled.
     ...
-    ...                Each item is labelled "Select word #N" and each option carries its word in
-    ...                its own id (cloud_backup_verify_item_<i>_option_<word>), so the correct
-    ...                option is addressable directly once N is known - no guessing which of the
-    ...                distractors is right.
+    ...                One pass is not enough after a WRONG submission. The app re-rolls on a wrong
+    ...                answer (useCloudBackupVerifyScreen.onWrong calls reroll()), which re-samples
+    ...                which positions are asked about AND clears every selection. A pass that read
+    ...                a label just before that rebuild computes a word the new challenge does not
+    ...                offer, skips that item, and leaves the quiz part-filled - Proceed then stays
+    ...                disabled and the failure reads "the verify step stayed blocked after every
+    ...                word was answered", blaming the app for the test's stale read. Measured on
+    ...                Android alpha.2: nine failures from one stale label.
+    ...
+    ...                Proceed's enabled state IS the app's own isFilled, so looping until it turns
+    ...                true asks the app whether the quiz is answered instead of assuming it.
+    ...                Bounded at three passes, so a quiz that genuinely cannot be filled still
+    ...                fails the caller's assertion rather than spinning.
     [Arguments]    @{words}
-    @{items}=    Get WebElements    ${CB_VERIFY_ITEM_ANY}
-    ${count}=    Get Length    ${items}
+    FOR    ${pass}    IN RANGE    3
+        Answer Cloud Backup Verify Quiz Once    @{words}
+        ${enabled}=    Get Element Attribute    ${CB_VERIFY_PROCEED}    enabled
+        IF    '${enabled}' == 'true'    RETURN
+        Log    Quiz still not filled after pass ${pass}; the challenge re-rolled mid-pass. Re-reading it.    level=WARN
+        Sleep    1s
+    END
+
+Answer Cloud Backup Verify Quiz Once
+    [Documentation]    ONE pass over the items, pairing each item with its OWN "Select word #N"
+    ...                label by document order over a single page source.
+    ...
+    ...                The previous version asked each item for its label with a
+    ...                `following-sibling::XCUIElementTypeStaticText[...]` query taking the FIRST
+    ...                match. That is correct only while every item's own label is in the tree. The
+    ...                quiz is a virtualised list: once the screen has been scrolled - which the
+    ...                wrong-answer case does - rows above the viewport are dropped and item 0's
+    ...                query returns ITEM 1's label. Measured on Android v7.2.0-alpha.2,
+    ...                2026-10-14: items 0 and 1 both read "Select word #4" while item 2 read "#8".
+    ...                pickDistinctIndexes guarantees distinct positions, so two items sharing one
+    ...                is proof the PAIRING was wrong, not the app - and it cost nine failures that
+    ...                read as "the verify step stayed blocked after every word was answered".
+    ...
+    ...                Reading one source and walking it in order cannot make that mistake, and an
+    ...                item with no label is reported rather than given its neighbour's.
+    [Arguments]    @{words}
+    ${pairs}=    Read Quiz Challenge
+    ${count}=    Get Length    ${pairs}
     Should Be True    ${count} > 0
     ...    msg=The verify screen rendered no items, so nothing is actually checked before the backup key is accepted.
-    FOR    ${i}    IN RANGE    ${count}
-        # The label is a SIBLING, not a child. Android flattens the tree, so the item container's
-        # own text is "" and "Select word #N" is the FIRST following TextView. Verified on device:
-        #    [2] id=cloud_backup_verify_item_0    text=''
-        #    [3] text='Select word #6'    <- the label
-        #    [5] id=cloud_backup_verify_item_0_option_absent
-        # Note [1] here, not [2]: the passphrase cells carry a position number first, these do not.
-        ${item}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}']
-        common.Scroll Until Element Present    ${item}
-        ${label}=    Get Text
-        ...    xpath=(//*[@name='cloud_backup_verify_item_${i}']/following-sibling::XCUIElementTypeStaticText[starts-with(@label,'Select word')])[1]
-        ${n}=    Extract Word Position    ${label}
+    FOR    ${i}    IN    @{pairs}
+        ${n}=    Get From Dictionary    ${pairs}    ${i}
         ${zero_based}=    Evaluate    ${n} - 1
         ${word}=    Get From List    ${words}    ${zero_based}
-        # Scroll the option INTO the tree before tapping. The quiz is a scrollable list and later
-        # items are not rendered until reached - items 0 and 1 tapped fine while item 2's option
-        # reported "not present at all" on device, with the word mapping verified correct
-        # (#5->video, #1->stairs, #12->near all resolved from the displayed passphrase).
-        ${option}=    Set Variable
-        ...    xpath=//*[@name='cloud_backup_verify_item_${i}_option_${word}']
-        # Tolerant: CB-09 leaves item 0 holding a WRONG selection, and re-answering must work.
-        # A missing option here means the quiz re-rolled its words, not that the tap failed.
+        ${option}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}_option_${word}']
+        # Tolerant: a missing option means the challenge re-rolled under this pass, which the
+        # caller's loop handles by reading it again.
         ${found}=    Run Keyword And Return Status
         ...    common.Scroll Until Element Present    ${option}
         IF    ${found}
             common.Robust Tap    ${option}    ${CB_VERIFY_PROCEED}
         ELSE
-            Log    Option ${word} not offered for item ${i}; the quiz re-rolled its challenge.    level=WARN
+            Log
+            ...    Option ${word} not offered for item ${i} (asked for word #${n}); re-reading the challenge.
+            ...    level=WARN
         END
     END
 
-Pick A Wrong Option For First Quiz Item
-    [Documentation]    Selects a deliberately INCORRECT word for quiz item 0 and returns the word
-    ...                chosen, so the caller can assert the quiz refuses it.
+Read Quiz Challenge
+    [Documentation]    Returns {item index: word position} for the quiz as it stands, scrolling the
+    ...                list back to the top first so every item's label is in the tree.
     ...
-    ...                The correct word is derived from the passphrase the app displayed, then any
-    ...                OTHER offered option is chosen. Picking by elimination rather than hardcoding
-    ...                keeps this honest whatever key the app generates on the run.
-    [Arguments]    @{words}
-    ${item}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_0']
-    common.Scroll Until Element Present    ${item}
-    ${label}=    Get Text
-    ...    xpath=(//*[@name='cloud_backup_verify_item_0']/following-sibling::XCUIElementTypeStaticText[starts-with(@label,'Select word')])[1]
-    ${n}=    Extract Word Position    ${label}
-    ${zero_based}=    Evaluate    ${n} - 1
-    ${correct}=    Get From List    ${words}    ${zero_based}
-    @{options}=    Get WebElements
-    ...    xpath=//*[starts-with(@name,'cloud_backup_verify_item_0_option_')]
+    ...                Retries while the pairing is incomplete: a virtualised list can report fewer
+    ...                labels than items, and answering on a partial reading is exactly the failure
+    ...                this keyword exists to prevent.
+    ${pairs}=    Create Dictionary
+    FOR    ${attempt}    IN RANGE    4
+        FOR    ${j}    IN RANGE    4
+            common.Swipe By Percent    50    35    50    75
+            Sleep    0.4s
+        END
+        ${src}=    Get Source
+        ${pairs}=    Parse Quiz Challenge    ${src}
+        @{items}=    Get WebElements    ${CB_VERIFY_ITEM_ANY}
+        ${n_items}=    Get Length    ${items}
+        ${n_pairs}=    Get Length    ${pairs}
+        IF    ${n_pairs} >= ${n_items} and ${n_pairs} > 0    RETURN    ${pairs}
+        Log
+        ...    Quiz pairing incomplete (${n_pairs} labels for ${n_items} items); scrolling back and re-reading.
+        ...    level=WARN
+    END
+    RETURN    ${pairs}
+
+Answer Cloud Backup Verify Quiz With One Wrong Word
+    [Documentation]    Answers the quiz exactly as the correct-answer path does, except that ONE
+    ...                item is given a deliberately incorrect word. Returns the wrong word used.
+    ...
+    ...                Fills the wrong answer FIRST rather than answering correctly and then
+    ...                replacing one selection. Selection state is a STYLE only (BackupQuizItem
+    ...                sets no accessibilityState and no selected attribute), so a replacement that
+    ...                silently failed is indistinguishable from the app accepting a wrong answer -
+    ...                one a test bug, the other a p0. One tap per item removes the question.
+    [Arguments]    ${wrong_index}    @{words}
+    ${pairs}=    Read Quiz Challenge
+    ${count}=    Get Length    ${pairs}
+    Should Be True    ${count} > 0
+    ...    msg=The verify screen rendered no items, so nothing is actually checked before the backup key is accepted.
+    ${wrong_word}=    Set Variable    ${EMPTY}
+    FOR    ${i}    IN    @{pairs}
+        ${n}=    Get From Dictionary    ${pairs}    ${i}
+        ${zero_based}=    Evaluate    ${n} - 1
+        ${correct}=    Get From List    ${words}    ${zero_based}
+        IF    ${i} == ${wrong_index}
+            ${word}=    Pick A Distractor For Quiz Item    ${i}    ${correct}
+            ${wrong_word}=    Set Variable    ${word}
+        ELSE
+            ${word}=    Set Variable    ${correct}
+        END
+        ${option}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}_option_${word}']
+        common.Scroll Until Element Present    ${option}
+        common.Robust Tap    ${option}    ${CB_VERIFY_PROCEED}
+    END
+    Should Not Be Empty
+    ...    ${wrong_word}
+    ...    msg=No wrong word was placed: item ${wrong_index} was never reached, so this case would have submitted a fully CORRECT quiz and passed for the wrong reason.
+    RETURN    ${wrong_word}
+
+Pick A Distractor For Quiz Item
+    [Documentation]    Returns an option offered for ${index} that is NOT ${correct}, WITHOUT
+    ...                tapping anything. Chosen by elimination from what the app actually rendered,
+    ...                so it stays honest whatever key is generated on the run.
+    [Arguments]    ${index}    ${correct}
+    ${src}=    Get Source
+    ${by_item}=    Parse Quiz Options    ${src}
+    ${options}=    Get From Dictionary    ${by_item}    ${index}
     ${wrong}=    Set Variable    ${EMPTY}
-    FOR    ${opt}    IN    @{options}
-        # iOS exposes the testID as `name`, Android as `resource-id`.
-        ${rid}=    Get Element Attribute    ${opt}    name
-        ${word}=    Evaluate    "${rid}".split("_option_")[-1]
+    FOR    ${word}    IN    @{options}
         IF    "${word}" != "${correct}"
             ${wrong}=    Set Variable    ${word}
             BREAK
@@ -155,8 +225,32 @@ Pick A Wrong Option For First Quiz Item
     END
     Should Not Be Empty
     ...    ${wrong}
-    ...    msg=Every option offered for quiz item 0 was the correct word "${correct}" - the quiz offers no distractors, so answering it proves nothing.
-    common.Robust Tap
-    ...    xpath=//*[@name='cloud_backup_verify_item_0_option_${wrong}']
-    ...    ${CB_VERIFY_PROCEED}
+    ...    msg=Every option offered for quiz item ${index} was the correct word "${correct}" - the quiz offers no distractors, so answering it proves nothing.
     RETURN    ${wrong}
+
+Re-Enter Cloud Backup From Settings
+    [Documentation]    Leaves the feature entirely and walks back in from Settings, WITHOUT
+    ...                assuming where it lands.
+    ...
+    ...                Enable Cloud Backup And Open It cannot be reused for this: it ends by
+    ...                waiting for the INTRO screen, which is only correct before activation. Once
+    ...                the backup is configured the same row opens the OVERVIEW, so re-using that
+    ...                keyword would fail on correct app behaviour - and the flag is already on by
+    ...                this point, so there is nothing to toggle either.
+    common.Reach Home Or Relaunch
+    Settings.Navigate To Settings Screen
+    common.Scroll Until Element Present    ${CB_SETTINGS_ROW}
+    common.Robust Tap    ${CB_SETTINGS_ROW}    ${CB_OVERVIEW_SCREEN}    timeout=20s
+
+Reach Home From Cloud Backup
+    [Documentation]    Backs out of however deep the Cloud Backup stack currently is, then settles
+    ...                on Home. Bounded: Back is attempted a fixed number of times and the relaunch
+    ...                in Reach Home Or Relaunch is the backstop, so a screen Back cannot leave
+    ...                never turns into an unbounded loop.
+    FOR    ${i}    IN RANGE    6
+        ${home}=    common.Element Is Present    ${ACCOUNT_SELECTION_BUTTON}
+        IF    ${home}    BREAK
+        Run Keyword And Ignore Error    common.Robust Back
+        Sleep    1s
+    END
+    common.Reach Home Or Relaunch

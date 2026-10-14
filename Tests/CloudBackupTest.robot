@@ -150,10 +150,22 @@ CB-09 A Wrong Word Is Rejected On Submit
     ...                button and failed against correct app behaviour. Correctness is checked when
     ...                Proceed is pressed: the app shows "Incorrect selection. Please try again."
     ...                and stays on the verify screen.
-    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable    ExcludeFromCI    needs-backend-key
-    ${wrong}=    Pick A Wrong Option For First Quiz Item    @{CB_PASSPHRASE}
+    ...
+    ...                Fills the whole quiz fresh with ONE wrong word rather than replacing an
+    ...                already-correct selection: selection state is a STYLE only, so a replacement
+    ...                that silently failed would be indistinguishable from the app accepting a
+    ...                wrong answer. That ambiguity is exactly what bit the Android run on alpha.2.
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    ${wrong}=    Answer Cloud Backup Verify Quiz With One Wrong Word    0    @{CB_PASSPHRASE}
     common.Robust Tap    ${CB_VERIFY_PROCEED}    ${CB_VERIFY_SCREEN}    timeout=10s
     Sleep    2s
+    # Two assertions, and the toast is the positive one. "Still on the verify screen" alone also
+    # describes a submit that never fired at all, which is how this case passed on a build where
+    # registration could not succeed and the flow was physically incapable of leaving verify.
+    ${rejected}=    common.Element Is Present    ${CB_VERIFY_WRONG_TOAST}    probe_timeout=5
+    Should Be True
+    ...    ${rejected}
+    ...    msg=Submitting a WRONG word ("${wrong}") produced no "Incorrect selection" feedback, so the quiz did not refuse it.
     Page Should Contain Element
     ...    ${CB_VERIFY_SCREEN}
     ...    message=Submitting a WRONG word ("${wrong}") left the verify screen, so the quiz accepted an answer it should have refused - anyone can pass the encryption-key check without holding the key.
@@ -169,10 +181,13 @@ CB-10 Storing The Encryption Key Requires Acknowledgement
     ...                unrecoverable - so Enable must stay disabled until acknowledged. Asserted in
     ...                BOTH directions so a build that removed the gate fails.
     ...
-    ...                Stops short of tapping Enable: that writes to Google Drive / iCloud, which
-    ...                BrowserStack devices have no session for. The GATING is testable without a
-    ...                cloud account; the upload is not, and stays under PERA-5851.
-    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable    ExcludeFromCI    needs-backend-key
+    ...
+    ...                Does not tap Enable - CB-11 does. Reading useActivateCloudBackupMutation
+    ...                settled that Enable performs NO upload: it persists the key material to the
+    ...                keystore and resets navigation to the overview. The older note here claimed
+    ...                it writes to Drive/iCloud and used that to stop the suite at this screen,
+    ...                which is what kept eight reachable cases unwritten.
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
     Answer Cloud Backup Verify Quiz    @{CB_PASSPHRASE}
     common.Robust Tap    ${CB_VERIFY_PROCEED}    ${CB_STORE_KEY_SCREEN}    timeout=25s
     Wait Until Page Contains Element    ${CB_STORE_KEY_SCREEN}    timeout=25s
@@ -186,3 +201,105 @@ CB-10 Storing The Encryption Key Requires Acknowledgement
     ${after}=    Get Element Attribute    ${CB_STORE_KEY_ENABLE}    enabled
     Should Be Equal    ${after}    true
     ...    msg=Enable stayed disabled after the acknowledgement was ticked, so the flow cannot be completed at all.
+
+CB-11 Enabling The Backup Completes And Reaches The Overview
+    [Documentation]    The activation step itself. Everything before this only proves the user was
+    ...                ASKED for the key; this proves the app accepted it and the backup is on.
+    ...
+    ...                Tapping Enable is safe on a device with no iCloud session.
+    ...                useActivateCloudBackupMutation persists the key material to the keystore,
+    ...                marks the store configured and resets navigation to CloudBackupOverview - no
+    ...                upload happens here.
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    common.Robust Tap    ${CB_STORE_KEY_ENABLE}    ${CB_OVERVIEW_SCREEN}    timeout=30s
+    Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=30s
+
+CB-12 The Overview Lists Every Category Of Protected Data
+    [Documentation]    Accounts, contacts and passkeys are the three things the backup protects. A
+    ...                build that dropped one row would leave that data silently unprotected while
+    ...                the feature still reported itself as on.
+    [Tags]    CloudBackup    p1    severity:major    reliability:stable
+    Page Should Contain Element
+    ...    ${CB_OVERVIEW_ACCOUNTS}
+    ...    message=The overview offers no Accounts row, so there is no way to see or change which accounts are in the backup.
+    Page Should Contain Element    ${CB_OVERVIEW_CONTACTS}
+    ...    message=The overview offers no Contacts row.
+    Page Should Contain Element    ${CB_OVERVIEW_PASSKEYS}
+    ...    message=The overview offers no Passkeys row.
+
+CB-13 The Overview Names The Credential The Backup Is Keyed To
+    [Documentation]    The backup is bound to one credential address. Without it on screen a user
+    ...                restoring on another device has no way to tell which identity to use.
+    [Tags]    CloudBackup    p2    severity:major    reliability:stable
+    Page Should Contain Element    ${CB_OVERVIEW_CREDENTIAL_ADDRESS}
+    ...    message=The overview does not show the credential address the backup is keyed to.
+
+CB-14 The Overview Offers Both Lifecycle Controls
+    [Documentation]    Sync-to-another-device and turn-off are the two exits from the feature. A
+    ...                backup that cannot be turned off is a data-retention problem, not a missing
+    ...                button.
+    [Tags]    CloudBackup    p2    severity:major    reliability:stable
+    common.Scroll Until Element Present    ${CB_OVERVIEW_SYNC_DEVICES}
+    Page Should Contain Element    ${CB_OVERVIEW_SYNC_DEVICES}
+    ...    message=The overview offers no way to sync the backup to another device.
+    common.Scroll Until Element Present    ${CB_OVERVIEW_TURN_OFF}
+    Page Should Contain Element
+    ...    ${CB_OVERVIEW_TURN_OFF}
+    ...    message=The overview offers no way to turn the backup off, so a user cannot withdraw data they have already backed up.
+
+CB-15 The Accounts Row Opens The Account List And Offers This Device's Wallet
+    [Documentation]    The assertion that matters is the ROW, not the screen. A screen that opens
+    ...                empty looks healthy and means the wallet this suite just created is not
+    ...                being offered for backup at all - the exact failure a user would only
+    ...                discover when a restore came back without their account.
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    common.Tap Until Screen Changes    ${CB_OVERVIEW_ACCOUNTS}    ${CB_ACCOUNTS_SCREEN}
+    Page Should Contain Element
+    ...    ${CB_ACCOUNT_ROW_ANY}
+    ...    message=The cloud-backup account list rendered no account rows, so the wallet on this device is not offered for backup.
+    # The row must declare a DEFINITE state. "Neither" is the dangerous outcome: a user reading that
+    # screen would have no way to tell whether their account is protected.
+    ${backed_up}=    common.Element Is Present    ${CB_ACCOUNT_BACKED_UP}
+    ${not_backed_up}=    common.Element Is Present    ${CB_ACCOUNT_NOT_BACKED_UP}
+    Should Be True
+    ...    ${backed_up} or ${not_backed_up}
+    ...    msg=The account row shows neither the backed-up nor the not-backed-up indicator, so the screen does not say whether this account is protected.
+    # And when it says NOT backed up, it must offer the way to fix that. The button is deliberately
+    # absent once the account is covered, so asserting it unconditionally would fail against correct
+    # app behaviour.
+    IF    ${not_backed_up}
+        Page Should Contain Element
+        ...    ${CB_ACCOUNT_BACK_UP}
+        ...    message=The account is marked NOT backed up but the row offers no Back Up action, so it can never be added to the backup.
+    END
+
+CB-16 The Contacts Row Opens The Contact List
+    [Tags]    CloudBackup    p2    severity:major    reliability:stable
+    common.Robust Back
+    Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
+    common.Tap Until Screen Changes    ${CB_OVERVIEW_CONTACTS}    ${CB_CONTACTS_SCREEN}
+
+CB-17 The Passkeys Row Opens The Passkey List
+    [Tags]    CloudBackup    p2    severity:major    reliability:stable
+    common.Robust Back
+    Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
+    common.Tap Until Screen Changes    ${CB_OVERVIEW_PASSKEYS}    ${CB_PASSKEYS_SCREEN}
+
+CB-18 The Overview Survives Leaving And Re-Entering The Feature
+    [Documentation]    Activation is persisted state, not screen state. Re-entering Cloud Backup
+    ...                from Settings must land on the OVERVIEW, not back at the intro - landing on
+    ...                the intro would mean the activation never persisted and the user would be
+    ...                walked through generating a second encryption key, orphaning the first
+    ...                backup.
+    ...
+    ...                Runs last: it leaves the feature and comes back, so nothing after it can
+    ...                depend on where the previous case stopped.
+    [Tags]    CloudBackup    p1    severity:blocker    reliability:stable
+    common.Robust Back
+    Wait Until Page Contains Element    ${CB_OVERVIEW_SCREEN}    timeout=20s
+    Reach Home From Cloud Backup
+    Re-Enter Cloud Backup From Settings
+    Wait Until Page Contains Element
+    ...    ${CB_OVERVIEW_SCREEN}
+    ...    timeout=30s
+    ...    error=Re-entering Cloud Backup landed somewhere other than the overview, so the activation this suite completed did not persist (the intro screen here would mean a user is walked through generating a SECOND encryption key, orphaning the first backup).
