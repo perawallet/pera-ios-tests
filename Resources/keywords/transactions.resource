@@ -26,7 +26,7 @@ Open History Tab
     [Documentation]    Tap the account-detail "History" tab (tapped by label).
     Wait Until Page Contains Element    ${TX_MORE_BUTTON}    timeout=30s
     Wait Until Page Contains Element    ${TX_HISTORY_TAB}    timeout=20s
-    Click Element    ${TX_HISTORY_TAB}
+    common.Tap Until Screen Changes    ${TX_HISTORY_TAB}    ${TX_HISTORY_EMPTY_TEXT}    timeout=20s
     Sleep    2s
 
 Verify History Empty State
@@ -51,7 +51,7 @@ Verify NFTs Empty State
     [Documentation]    TX-04: on a fresh (no-NFT) account the NFTs tab shows the "NFT Gallery" empty
     ...                state. Tab tapped by label.
     Wait Until Page Contains Element    ${TX_NFTS_TAB}    timeout=30s
-    Click Element    ${TX_NFTS_TAB}
+    common.Tap Until Screen Changes    ${TX_NFTS_TAB}    ${TX_NFT_EMPTY_TEXT}    timeout=20s
     # NFTs is a lazy tab that renders a LoadingView spinner before the empty state settles; allow a
     # longer wait to poll through it (same gating as the History empty state, TX-01).
     Wait Until Page Contains Element    ${TX_NFT_EMPTY_TEXT}    timeout=45s
@@ -62,7 +62,7 @@ Open Notifications Center
     ...                Messages is a tab pager (Inbox | Notifications) that may default to the
     ...                Notifications tab; tap tab_inbox to bring inbox_screen on-screen when present.
     Wait Until Page Contains Element    ${TX_NOTIFICATIONS_ICON}    timeout=30s
-    Click Element    ${TX_NOTIFICATIONS_ICON}
+    common.Tap Until Screen Changes    ${TX_NOTIFICATIONS_ICON}    ${TX_MESSAGES_ANY}
     Wait Until Page Contains Element    ${TX_MESSAGES_ANY}    timeout=20s
     ${inbox_tab}=    Run Keyword And Return Status
     ...    Wait Until Page Contains Element    ${TX_INBOX_TAB}    timeout=8s

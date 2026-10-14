@@ -24,10 +24,32 @@ Dismiss Onramp Introduction If Present
 Open Fund Tab
     [Documentation]    Tap the Fund (Buy/onramp) tab, then clear the age gate + one-time intro so the
     ...                buy surface is reached. Default network is Mainnet, where the buy form renders.
+    ...
+    ...                Re-taps and sweeps, and does BOTH. Measured on Android v7.2.0-alpha.2: a
+    ...                device probe showed pin_security_prompt over Home from the first tab tap
+    ...                onwards, still there three taps and thirty seconds later - it does not
+    ...                auto-dismiss. Clearing it is not enough on its own (the tap that happened
+    ...                while it was up did nothing) and re-tapping is not enough either (every
+    ...                repeat hits the same prompt). It took Onramp to 0/3 and Discover to 0/2.
+    ...
+    ...                An explicit loop rather than common.Tap Until Screen Changes: the buy
+    ...                surface sits BEHIND the age gate, and that keyword ends in a hard wait for
+    ...                the destination, so it would raise on a gate this keyword is about to clear.
+    ...                Its sweep could not clear it either - the age gate is an ACCEPT, and the
+    ...                sweep only ever taps dismissals, deliberately, so a test run can never agree
+    ...                to something on the user's behalf.
     Wait Until Page Contains Element    ${ONRAMP_FUND_TAB}    timeout=40s
-    Click Element    ${ONRAMP_FUND_TAB}
-    Dismiss Onramp Age Gate If Present
-    Dismiss Onramp Introduction If Present
+    FOR    ${i}    IN RANGE    3
+        Run Keyword And Ignore Error    common.Dismiss PIN Prompt If Showing
+        Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
+        Run Keyword And Ignore Error    Click Element    ${ONRAMP_FUND_TAB}
+        Dismiss Onramp Age Gate If Present
+        Dismiss Onramp Introduction If Present
+        ${reached}=    common.Element Is Present    ${ONRAMP_TAB_FUND}    probe_timeout=5
+        IF    ${reached}    RETURN
+        Log    Fund tab did not open on attempt ${i}; a prompt swallowed the tap. Retrying.    level=WARN
+    END
+    Wait Until Page Contains Element    ${ONRAMP_TAB_FUND}    timeout=20s
 
 Verify Onramp Buy Screen Loads
     [Documentation]    ONR-01: opening the Fund tab reaches the Buy surface. The Fund header tab is

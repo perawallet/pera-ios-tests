@@ -17,9 +17,21 @@ Open Discover Tab
     [Documentation]    Tap the Discover tab (always in the bottom tab bar, regardless of current
     ...                screen) + clear the age gate. Does NOT gate on a Home element (the full-screen
     ...                Discover WebView hides Home, which broke re-navigation in D-03).
+    ...
+    ...                Same shape as Open Fund Tab, for the same reason: the WebView is behind the
+    ...                age gate, and v7.2.0's pin_security_prompt comes up over Home on the first
+    ...                tab tap and never auto-dismisses, so without the sweep every later tap lands
+    ...                on it.
     Wait Until Page Contains Element    ${DISCOVER_TAB}    timeout=40s
-    Click Element    ${DISCOVER_TAB}
-    Dismiss Discover Age Gate If Present
+    FOR    ${i}    IN RANGE    3
+        Run Keyword And Ignore Error    common.Dismiss PIN Prompt If Showing
+        Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
+        Run Keyword And Ignore Error    Click Element    ${DISCOVER_TAB}
+        Dismiss Discover Age Gate If Present
+        ${reached}=    common.Element Is Present    ${DISCOVER_WEBVIEW}    probe_timeout=5
+        IF    ${reached}    RETURN
+        Log    Discover did not open on attempt ${i}; a prompt swallowed the tap. Retrying.    level=WARN
+    END
 
 Verify Discover WebView Loaded
     [Documentation]    D-01: the Discover tab mounts the full-screen WebView (remote Pera discover site).
