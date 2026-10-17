@@ -44,6 +44,21 @@ Unlock Debug Tools
     ${y}=    Evaluate    int($loc['y']) + int($size['height']) // 2
     Rapid Tap    ${x}    ${y}    taps=10    interval_ms=120
     Sleep    2s
+    # Ten taps land as nine. A device probe on 2026-10-17 caught the app still showing
+    # "Debug tools will enable in 1 taps" after a ten-tap burst - the first pointer_down of a
+    # W3C sequence does not always register as a tap on iOS. Rather than hardcode eleven and
+    # hope, read what the app is asking for and give it exactly that: the counter is on screen,
+    # and over-tapping restarts it toward a second unlock, leaving a toast that can cover the
+    # next target.
+    FOR    ${attempt}    IN RANGE    3
+        ${short}=    common_session.Session Element Is Present    ${DEBUG_TOOLS_COUNTDOWN}
+        IF    not ${short}    BREAK
+        ${text}=    Get Text    ${DEBUG_TOOLS_COUNTDOWN}
+        ${remaining}=    Evaluate    int(__import__('re').search(r'(\d+)', '''${text}''').group(1))
+        Log    App reports ${remaining} more tap(s) needed: "${text}"    level=WARN
+        Rapid Tap    ${x}    ${y}    taps=${remaining}    interval_ms=120
+        Sleep    2s
+    END
     Capture Page Screenshot
 
 Open Feature Flags Screen
