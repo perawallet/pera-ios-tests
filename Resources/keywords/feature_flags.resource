@@ -30,6 +30,9 @@ Unlock Debug Tools
 Open Feature Flags Screen
     [Documentation]    Settings -> Developer -> Debug Tools -> Feature Flags.
     Unlock Debug Tools
+    # Developer Settings sits near the bottom of a long list, so it can be in the tree and
+    # below the fold at once - the state in which every tap silently fails.
+    common.Scroll Until Element Present    ${SETTINGS_ITEM_DEVELOPER}
     common.Robust Tap    ${SETTINGS_ITEM_DEVELOPER}    ${FF_DEBUG_TOOLS_ITEM}
     common.Robust Tap    ${FF_DEBUG_TOOLS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
     Wait Until Page Contains Element    ${FF_FEATURE_FLAGS_ITEM}    timeout=20s

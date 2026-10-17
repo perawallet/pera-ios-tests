@@ -342,10 +342,27 @@ Scroll Until Element Present
     ...
     ...                iOS has no Bring Element Onscreen; Robust Tap already verifies its own
     ...                post-condition, so this only has to get the element into the tree.
+    ...
+    ...                Also brings it into the VIEWPORT, which presence does not imply. An element
+    ...                can sit in the tree reporting visible and enabled while lying below the
+    ...                fold, and a tap there lands on nothing the app owns. Measured 2026-10-17:
+    ...                settings_item_developer_settings reported visible=true enabled=true and
+    ...                every tap delivery method failed, which took CloudBackupTest to 0/18 — CB-01
+    ...                died on that tap and the other seventeen are a chained suite behind it.
+    ...                The earlier note here said Robust Tap's post-condition made this unnecessary;
+    ...                it does not, because retrying a tap that lands off-viewport changes nothing.
     [Arguments]    ${locator}    ${max_swipes}=8
+    ${h}=    Get Window Height
     FOR    ${i}    IN RANGE    ${max_swipes}
         ${found}=    Run Keyword And Return Status    Page Should Contain Element    ${locator}
-        IF    ${found}    RETURN    ${True}
+        IF    ${found}
+            ${loc}=    Get Element Location    ${locator}
+            ${size}=    Get Element Size    ${locator}
+            ${bottom}=    Evaluate    ${loc}[y] + ${size}[height]
+            ${onscreen}=    Evaluate    ${loc}[y] >= 0 and ${bottom} <= ${h}
+            IF    ${onscreen}    RETURN    ${True}
+            Log    ${locator} sits at y=${loc}[y]..${bottom} on a ${h}px screen; scrolling.    level=WARN
+        END
         Swipe By Percent    50    75    50    35
         Sleep    0.6s
     END
