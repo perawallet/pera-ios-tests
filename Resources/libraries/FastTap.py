@@ -11,6 +11,10 @@ Settings is the live example: `AppVersion.tsx` sets
 A Robot loop of `Click Element` or `Tap With Positions` cannot satisfy that against a remote grid,
 because every keyword is its own HTTP round trip to the device. Measured on BrowserStack
 (Samsung Galaxy S24, 2026-10-07): each tap took 0.73s-1.94s, and 2 of 10 gaps exceeded a second.
+The same thing bit iOS on 2026-10-17, once a patched build let the suites run at all: ten
+sequential Click Element calls never reached the counter, Debug Tools never appeared, and
+CloudBackupTest and FeatureFlagsTest both reported it as the Developer Settings tap failing --
+an accusation against a tap that had actually landed.
 Two resets are enough that the counter never reaches 10, so the unlock could never fire no matter
 how many times the suite retried. The same sequence works first time on a local emulator, where the
 round trip is ~50ms -- which is exactly the trap: this is a harness-latency problem that looks like
