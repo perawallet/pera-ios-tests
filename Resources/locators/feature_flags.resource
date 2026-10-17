@@ -22,3 +22,7 @@ ${FF_DEBUG_TOOLS_ITEM}      accessibility_id=developer_settings_debug_tools_item
 ${FF_DEBUG_TOOLS_SCREEN}    accessibility_id=debug_tools_screen
 ${FF_FEATURE_FLAGS_ITEM}    accessibility_id=debug_tools_feature_flags_item
 ${FF_CLOUD_BACKUP_KEY}      enable_cloud_backup
+# The app's own "Debug tools will enable in N taps" counter. Matched on text because it carries no
+# id; it is the only reliable statement of how many taps the unlock still needs, and a device probe
+# showed a ten-tap burst landing as nine.
+${DEBUG_TOOLS_COUNTDOWN}    xpath=//*[contains(@name,'Debug tools will enable') or contains(@label,'Debug tools will enable') or contains(@value,'Debug tools will enable')]
