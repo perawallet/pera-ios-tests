@@ -3,6 +3,7 @@ Documentation       Turning a remote-config flag on from the device, for suites 
 ...                 flag-gated off by default.
 
 Library             AppiumLibrary
+Library             ../libraries/FastTap.py
 Resource            ../locators/feature_flags.resource
 Resource            ../locators/settings.resource
 Resource            ../keywords/common.resource
@@ -19,12 +20,30 @@ Unlock Debug Tools
     ...                Deliberately taps the exact count the app asks for rather than "plenty":
     ...                the counter resets once it fires, so an over-tap starts a second run toward
     ...                a second unlock and leaves a toast on screen that can cover the next target.
+    ...
+    ...                The ten taps go in ONE round trip. A Robot loop of Click Element cannot meet
+    ...                the app's 1000ms window against a remote grid: each call is its own HTTP
+    ...                round trip, measured on BrowserStack at 0.73s-1.94s, so the counter resets
+    ...                long before it reaches ten and the unlock can never fire however many times
+    ...                the suite retries. It passes on a local simulator (~50ms), which is exactly
+    ...                the trap - harness latency wearing an app bug's clothes.
+    ...
+    ...                Measured on iOS 2026-10-17, once a patched build let these suites run:
+    ...                CloudBackupTest 0/18 and FeatureFlagsTest 0/4, both reporting
+    ...                "settings_item_developer_settings ... every tap delivery method failed".
+    ...                That tap was landing. Debug Tools simply was not there to open, because the
+    ...                unlock above it had never happened.
     settings.Navigate To Settings Screen
+    common.Scroll Until Element Present    ${SETTINGS_APP_VERSION}
     Wait Until Page Contains Element    ${SETTINGS_APP_VERSION}    timeout=30s
-    FOR    ${i}    IN RANGE    10
-        Click Element    ${SETTINGS_APP_VERSION}
-    END
-    Sleep    1s
+    ${loc}=    Get Element Location    ${SETTINGS_APP_VERSION}
+    ${size}=    Get Element Size    ${SETTINGS_APP_VERSION}
+    # $loc / $size without braces: with ${loc}[x] Robot does its own item lookup first and the key
+    # becomes the literal "'x'".
+    ${x}=    Evaluate    int($loc['x']) + int($size['width']) // 2
+    ${y}=    Evaluate    int($loc['y']) + int($size['height']) // 2
+    Rapid Tap    ${x}    ${y}    taps=10    interval_ms=120
+    Sleep    2s
     Capture Page Screenshot
 
 Open Feature Flags Screen
