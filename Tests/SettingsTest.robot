@@ -10,6 +10,7 @@ Resource            ../Resources/keywords/settings.resource
 
 Suite Setup         Settings Suite Setup
 Suite Teardown      Close app
+Test Setup          Ensure On Settings Root
 
 
 *** Test Cases ***

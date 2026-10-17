@@ -527,3 +527,34 @@ Verify Passkeys Screen State
     ...    WARNING: Passkeys registered state on iOS device — neither disabled nor empty state shown (device has passkeys)
     Capture Page Screenshot
     Log    Passkeys screen state verified — platform=${platform} disabled=${disabled} empty=${empty}
+
+Ensure On Settings Root
+    [Documentation]    Test Setup for SettingsTest: start every case on the Settings list, whatever
+    ...                the last one left behind.
+    ...
+    ...                The suite has no Test Setup, so each case assumes its predecessor returned.
+    ...                One that dies mid-screen strands every case after it. Measured on the first
+    ...                real iOS run, 2026-10-17: the Node Settings case failed inside Developer →
+    ...                Node and never ran its two Go Back steps, and the eleven cases after it all
+    ...                failed on settings_item_* rows that were simply not on screen. Eight passed,
+    ...                twelve failed, and the twelve were consecutive.
+    ...
+    ...                A guard, not a teardown. Measured on the Android harness, a teardown of this
+    ...                shape cost ~20s per test and took a suite from 13/13 to 8/13; this returns
+    ...                after a single fast probe when the state is already right, which is the
+    ...                common case.
+    ${here}=    common_session.Session Element Is Present    ${SETTINGS_ITEM_SECURITY}
+    IF    ${here}    RETURN
+    Log    Not on the Settings list; recovering before the test body runs.    level=WARN
+    FOR    ${i}    IN RANGE    5
+        # The nav-bar back button, which this file already uses everywhere, with the iOS
+        # left-edge swipe behind it: a sheet or webview may offer no back button at all.
+        ${tapped}=    Run Keyword And Return Status    Click Element    ${BACK_BUTTON}
+        IF    not ${tapped}
+            Run Keyword And Ignore Error    Swipe    start_x=5    start_y=350    end_x=325    end_y=350    duration=500
+        END
+        ${back}=    common_session.Session Element Is Present    ${SETTINGS_ITEM_SECURITY}
+        IF    ${back}    RETURN
+    END
+    # Back alone cannot leave a webview or a sheet that swallowed it; re-enter from the tab bar.
+    Run Keyword And Ignore Error    Navigate to Settings Screen

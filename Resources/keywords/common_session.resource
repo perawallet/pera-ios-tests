@@ -239,10 +239,30 @@ Scroll Until In View
     ...
     ...                Returns quietly when the element is already there, so it is safe to put in
     ...                front of any row lookup. Leaves the caller's own wait to do the asserting.
+    ...
+    ...                Presence is NOT enough, and that distinction is the whole point. An element
+    ...                can sit in the tree and report visible and enabled while lying below the
+    ...                viewport, where a tap lands on nothing the app owns. Measured 2026-10-17:
+    ...                settings_item_developer_settings reported visible=true enabled=true and
+    ...                every tap delivery method failed, which took CloudBackupTest to 0/18 - CB-01
+    ...                died on that tap and the other seventeen are a chained suite behind it. An
+    ...                earlier version of this keyword returned as soon as the element was PRESENT
+    ...                and so changed nothing for exactly this case.
+    ...
+    ...                Compare the element's own bounds against the window height instead, as the
+    ...                Android harness does.
     [Arguments]    ${locator}    ${max_swipes}=8
+    ${h}=    Get Window Height
     FOR    ${i}    IN RANGE    ${max_swipes}
         ${found}=    Session Element Is Present    ${locator}
-        IF    ${found}    RETURN    ${True}
+        IF    ${found}
+            ${loc}=    Get Element Location    ${locator}
+            ${size}=    Get Element Size    ${locator}
+            ${bottom}=    Evaluate    ${loc}[y] + ${size}[height]
+            ${onscreen}=    Evaluate    ${loc}[y] >= 0 and ${bottom} <= ${h}
+            IF    ${onscreen}    RETURN    ${True}
+            Log    ${locator} sits at y=${loc}[y]..${bottom} on a ${h}px screen; scrolling.    level=WARN
+        END
         Swipe By Percent    50    75    50    35
         Sleep    0.5s
     END
