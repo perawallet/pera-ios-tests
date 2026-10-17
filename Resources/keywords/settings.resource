@@ -38,6 +38,7 @@ Navigate to Settings Screen
     common_session.Tap Until Screen Changes    ${menu}    ${MENU_SETTINGS_BUTTON}
     Wait Until Page Contains Element    ${MENU_SETTINGS_BUTTON}    timeout=30s
     Click Element    ${MENU_SETTINGS_BUTTON}
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Capture Page Screenshot
     Log    Successfully navigated to settings screen.
@@ -52,6 +53,7 @@ Unlock Developer Mode
     FOR    ${i}    IN RANGE    10
         Click Element    ${SETTINGS_APP_VERSION}
     END
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_DEVELOPER}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_DEVELOPER}    timeout=15s
     Log    Developer mode unlocked — settings_item_developer_settings is now visible.
 
@@ -61,8 +63,11 @@ Verify Settings Screen Elements
     ...                invisible to Android accessibility tree. Verify via accessible items instead:
     ...                Security item (Account section) and Theme item (App Preferences section).
     [Tags]    Settings
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_NOTIFICATIONS}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_NOTIFICATIONS}    timeout=30s
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_THEME}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_THEME}    timeout=30s
     Capture Page Screenshot
     Log    Settings screen items verified (Security, Notifications, Theme all visible).
@@ -72,6 +77,7 @@ Navigate to Security Settings
     ...                Waits for PIN toggle (PWSwitch, accessible:true) not settings_security_screen
     ...                (PWScreen/PWView, accessible:false — invisible on Android).
     [Tags]    Settings    Security
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Click Element    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_PIN_TOGGLE}    timeout=30s
@@ -114,6 +120,7 @@ Navigate to Theme Settings
     ...                Waits for system radio button (accessible:true) not settings_theme_screen
     ...                (PWScreen/PWView, accessible:false — invisible on Android).
     [Tags]    Settings    Theme
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_THEME}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_THEME}    timeout=30s
     Click Element    ${SETTINGS_ITEM_THEME}
     Wait Until Page Contains Element    ${SETTINGS_THEME_SYSTEM_RADIO}    timeout=30s
@@ -159,6 +166,7 @@ Navigate to Notifications Settings
     ...                settings_notifications_screen (PWScreen) is accessible:false — no accessible
     ...                element with a testID exists on this screen. Use Sleep to let navigation settle.
     [Tags]    Settings    Notifications
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_NOTIFICATIONS}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_NOTIFICATIONS}    timeout=30s
     Click Element    ${SETTINGS_ITEM_NOTIFICATIONS}
     Sleep    2s
@@ -171,6 +179,7 @@ Navigate to Passkeys Settings
     ...                settings_passkeys_empty_state are all PWView with accessible:false.
     ...                No accessible testID elements exist on this screen — use Sleep.
     [Tags]    Settings    Passkeys
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_PASSKEYS}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_PASSKEYS}    timeout=30s
     Click Element    ${SETTINGS_ITEM_PASSKEYS}
     Sleep    2s
@@ -185,6 +194,7 @@ Navigate to Developer Settings
     ...                (PWScreen/PWView, accessible:false — invisible on Android).
     [Tags]    Settings    Developer
     Swipe By Percent    50    75    50    25
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_DEVELOPER}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_DEVELOPER}    timeout=30s
     Click Element    ${SETTINGS_ITEM_DEVELOPER}
     Wait Until Page Contains Element    ${DEVELOPER_SETTINGS_NODE_ITEM}    timeout=30s
@@ -283,6 +293,7 @@ Go Back to Settings Screen
     Sleep    0.5s
     Swipe By Percent    50    30    50    80
     Swipe By Percent    50    30    50    80
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Capture Page Screenshot
     Log    Returned to Settings screen.
@@ -300,6 +311,7 @@ Navigate to Currency Settings
     ...                Waits for search input (accessible:true) not settings_currency_screen
     ...                (PWScreen/PWView, accessible:false — invisible on Android).
     [Tags]    Settings    Currency
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_CURRENCY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_CURRENCY}    timeout=30s
     Click Element    ${SETTINGS_ITEM_CURRENCY}
     Wait Until Page Contains Element    ${SETTINGS_CURRENCY_SEARCH_INPUT}    timeout=30s
@@ -333,6 +345,7 @@ Navigate to Wallet Connect Settings
     ...                (PWScreen/PWView, accessible:false — invisible on Android).
     ...                Uses connect button (empty state) — fresh wallet has no active sessions.
     [Tags]    Settings    WalletConnect
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_WALLET_CONNECT}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_WALLET_CONNECT}    timeout=30s
     Click Element    ${SETTINGS_ITEM_WALLET_CONNECT}
     Wait Until Page Contains Element    ${WALLET_CONNECT_CONNECT_BUTTON}    timeout=30s
@@ -392,6 +405,7 @@ Open Rate App Bottom Sheet
     ...                to let the bottom sheet animate in after tapping.
     [Tags]    Settings    Support
     Swipe By Percent    50    75    50    25
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_RATE_APP}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_RATE_APP}    timeout=30s
     Click Element    ${SETTINGS_ITEM_RATE_APP}
     Sleep    2s
@@ -412,6 +426,7 @@ Dismiss Bottom Sheet By Swipe
     Sleep    1s
     Swipe By Percent    50    30    50    80
     Swipe By Percent    50    30    50    80
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Capture Page Screenshot
     Log    Rate App sheet dismissed and Settings list scrolled to top.
@@ -447,6 +462,7 @@ Cancel Remove All Accounts
     Sleep    0.5s
     Swipe By Percent    50    30    50    80
     Swipe By Percent    50    30    50    80
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Capture Page Screenshot
     Log    Remove All Accounts cancelled — back on Settings screen.
@@ -455,6 +471,7 @@ Open Terms of Service
     [Documentation]    Scroll down and tap Terms and Services to open the webview bottom sheet.
     [Tags]    Settings    Support
     Swipe By Percent    50    75    50    25
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_TERMS}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_TERMS}    timeout=30s
     Click Element    ${SETTINGS_ITEM_TERMS}
     Sleep    2s
@@ -465,6 +482,7 @@ Open Privacy Policy
     [Documentation]    Scroll down and tap Privacy Policy to open the webview bottom sheet.
     [Tags]    Settings    Support
     Swipe By Percent    50    75    50    25
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_PRIVACY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_PRIVACY}    timeout=30s
     Click Element    ${SETTINGS_ITEM_PRIVACY}
     Sleep    2s
@@ -483,6 +501,7 @@ Close WebView By Swipe
     Sleep    1s
     Swipe By Percent    50    30    50    80
     Swipe By Percent    50    30    50    80
+    common_session.Scroll Until In View    ${SETTINGS_ITEM_SECURITY}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s
     Capture Page Screenshot
     Log    WebView closed via close button — back on Settings screen.

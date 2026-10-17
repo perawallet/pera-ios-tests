@@ -225,3 +225,34 @@ Tap Until Screen Changes
     END
     Wait Until Page Contains Element    ${expected}    timeout=10s
     RETURN    ${True}
+
+Scroll Until In View
+    [Documentation]    Swipe the screen until ${locator} ENTERS the accessibility tree, then return.
+    ...
+    ...                Different problem from waiting for something slow. Settings is a virtualised
+    ...                list: a row below the fold is not in the tree AT ALL, so no timeout can ever
+    ...                find it. Measured on the first real iOS run against a patched build,
+    ...                2026-10-17: SettingsTest 8/20, every failure naming a settings_item_* that
+    ...                sits further down the list - currency, passkeys, walletconnect-sessions,
+    ...                rate-pera-wallet, terms. The suite waited 30s each time for rows that were
+    ...                never going to render where it was looking.
+    ...
+    ...                Returns quietly when the element is already there, so it is safe to put in
+    ...                front of any row lookup. Leaves the caller's own wait to do the asserting.
+    [Arguments]    ${locator}    ${max_swipes}=8
+    FOR    ${i}    IN RANGE    ${max_swipes}
+        ${found}=    Session Element Is Present    ${locator}
+        IF    ${found}    RETURN    ${True}
+        Swipe By Percent    50    75    50    35
+        Sleep    0.5s
+    END
+    RETURN    ${False}
+
+Scroll Settings To Top
+    [Documentation]    Settings rows are reached by swiping down the list, so a case that left it
+    ...                scrolled strands the next one on a row it can no longer see. Cheap to do
+    ...                before looking for anything near the top.
+    FOR    ${i}    IN RANGE    4
+        Swipe By Percent    50    35    50    75
+        Sleep    0.3s
+    END
