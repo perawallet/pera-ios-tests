@@ -31,7 +31,11 @@ Navigate to Settings Screen
     ...                Waits for menu_settings_button (PWTouchableOpacity, accessible:true) not
     ...                menu_screen (PWScreen/PWView, accessible:false — invisible on Android).
     [Tags]    Settings
-    Tap Menu Tab
+    # See Navigate to Contacts Screen: a blind Menu tap is lost whenever a prompt is up, and
+    # the wait then fails on an element that only exists once the tap has landed.
+    ${platform}=    Get Platform
+    ${menu}=    Set Variable If    '${platform}' == 'Android'    ${MENU_TAB_ANDROID}    ${MENU_TAB_IOS}
+    common_session.Tap Until Screen Changes    ${menu}    ${MENU_SETTINGS_BUTTON}
     Wait Until Page Contains Element    ${MENU_SETTINGS_BUTTON}    timeout=30s
     Click Element    ${MENU_SETTINGS_BUTTON}
     Wait Until Page Contains Element    ${SETTINGS_ITEM_SECURITY}    timeout=30s

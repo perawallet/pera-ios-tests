@@ -199,3 +199,29 @@ Session Element Is Present
     Set Appium Timeout    ${old}
     Register Keyword To Run On Failure    ${prev_failure_kw}
     RETURN    ${found}
+
+Tap Until Screen Changes
+    [Documentation]    Tap ${trigger} until ${expected} appears, clearing prompts between attempts.
+    ...
+    ...                Duplicated from common.resource for the reason the rest of this file is:
+    ...                importing that file collides on three keyword names and breaks every suite
+    ...                using either. The suites that navigate through the Menu tab import THIS file.
+    ...
+    ...                Clearing an overlay is not enough on its own: the tap that happened WHILE the
+    ...                prompt was up did nothing, so dismissing it afterwards and waiting again waits
+    ...                on a screen the app never left. Measured on the first real iOS run against a
+    ...                BrowserStack-patched build, 2026-10-17: CloudBackupTest 0/18 and ContactsTest
+    ...                0/13, every leaf naming menu_settings_button or menu_contacts_button - items
+    ...                that only exist once the Menu tap has actually landed. The same shape took
+    ...                four Android suites to zero the week before.
+    [Arguments]    ${trigger}    ${expected}    ${attempts}=3    ${timeout}=12s
+    FOR    ${i}    IN RANGE    ${attempts}
+        Run Keyword And Ignore Error    Dismiss Session Blocking Overlays
+        Run Keyword And Ignore Error    Click Element    ${trigger}
+        ${ok}=    Run Keyword And Return Status
+        ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+        IF    ${ok}    RETURN    ${True}
+        Log    ${trigger} did not reach ${expected} on attempt ${i}; a prompt swallowed the tap.    level=WARN
+    END
+    Wait Until Page Contains Element    ${expected}    timeout=10s
+    RETURN    ${True}
