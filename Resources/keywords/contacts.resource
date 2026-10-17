@@ -32,7 +32,12 @@ Navigate to Contacts Screen
     [Documentation]    Taps Menu tab → waits for contacts button (accessible:true) → taps it.
     ...                menu_screen (PWScreen/PWView, accessible:false) is invisible on Android —
     ...                wait for menu_contacts_button instead.
-    Tap Menu Tab
+    # Tap Menu Tab on its own is a blind Click: when a first-run prompt is up the tap does
+    # nothing, menu_contacts_button never renders, and the wait below fails naming an element
+    # that was never going to appear. Measured 2026-10-17: this took the suite to 0/13.
+    ${platform}=    Get Platform
+    ${menu}=    Set Variable If    '${platform}' == 'Android'    ${MENU_TAB_ANDROID}    ${MENU_TAB_IOS}
+    common_session.Tap Until Screen Changes    ${menu}    ${MENU_CONTACTS_BUTTON}
     Wait Until Page Contains Element    ${MENU_CONTACTS_BUTTON}    timeout=30s
     Click Element    ${MENU_CONTACTS_BUTTON}
     Capture Page Screenshot
