@@ -17,7 +17,10 @@ Documentation       Locators for Cloud Backup (PERA-5849).
 
 *** Variables ***
 # Entry + intro
-${CB_SETTINGS_ROW}                      xpath=//*[@text='Cloud Backup']
+# The row's own testID, not its label. @text is an ANDROID attribute - iOS exposes a label as
+# @name or @label - so the text match could never have matched here, and it would also break
+# on any localisation. settings_item_cloud_backup is on the row and was visible in a device dump.
+${CB_SETTINGS_ROW}                      accessibility_id=settings_item_cloud_backup
 ${CB_INTRO_SCREEN}                      accessibility_id=cloud_backup_intro_screen
 ${CB_INTRO_STEPS}                       accessibility_id=cloud_backup_intro_steps
 ${CB_INTRO_CONTINUE}                    accessibility_id=cloud_backup_intro_continue_button
