@@ -16,7 +16,11 @@ ${ACC_RECEIVE_BUTTON}               accessibility_id=receive_button
 
 # --- Account switcher / list (bottom sheet) ---
 ${ACC_MENU_ADD_BUTTON}              accessibility_id=account_menu_add_account_button
-${ACC_MENU_SEARCH_BUTTON}           accessibility_id=account_menu_search_button
+# The switcher became a drawer, so the search control is account_drawer_search_button there; the
+# older account_menu_search_button still exists on the sheet AccountSelection and the card funding
+# picker use. Match either, as the Android harness already does, so this does not depend on which
+# surface the build opens.
+${ACC_MENU_SEARCH_BUTTON}           xpath=//*[@name='account_drawer_search_button' or @name='account_menu_search_button']
 ${ACC_MENU_CLOSE_BUTTON}            accessibility_id=account_menu_close_button
 
 # --- Add-account options screen ---
