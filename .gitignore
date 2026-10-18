@@ -79,3 +79,8 @@ results_*/
 
 # symlink to the newest run_ios_guard.sh output dir
 results_ios_latest
+
+# Throwaway on-device probes: a probe dumps the view tree to explain a failure and is
+# never part of the suite. Named so it is impossible to sweep into a commit by accident.
+Tests/ZZProbe*.robot
+results_probe*

@@ -668,6 +668,10 @@ Changing Node to Testnet after creating a new wallet
 
 Enable Node Developer Mode
     [Documentation]    Switches Developer Mode on so the per-chain network rows render.
+    ...                Twin of settings.Enable Developer Mode In Node Settings; the two resource
+    ...                trees cannot import each other (three keyword names collide between
+    ...                common.resource and common_session.resource), so the Settings suite keeps
+    ...                its own copy. Change both.
     ...                Without it the Node Settings screen builds no chain sections at all and
     ...                there is no radio to tap. Idempotent, and deliberately one-way: turning
     ...                Developer Mode back off reverts the chain to mainnet, so a flow that

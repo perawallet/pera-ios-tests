@@ -229,6 +229,8 @@ Enable Developer Mode In Node Settings
     [Documentation]    Switches Developer Mode on so the per-chain network rows render, and waits
     ...                for the container rather than assuming the toggle took effect.
     ...                Idempotent: returns early when the rows are already showing.
+    ...                Twin of onboarding.Enable Node Developer Mode - the two resource trees
+    ...                cannot import each other, so change both.
     [Tags]    Settings    Developer    Node
     ${already}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${NODE_SETTINGS_CHAIN_NETWORKS}
