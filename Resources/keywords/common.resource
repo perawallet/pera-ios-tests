@@ -355,6 +355,18 @@ Robust Tap
     ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
     Return From Keyword If    ${done}
 
+    # Third rung: clear the dismissible prompts and tap again. On v7.2.0 the PIN security
+    # prompt sits over Home from the first tap and never auto-dismisses, and it produces
+    # exactly the PERA-4851 signature below - present, enabled, visible=false. Without this
+    # rung a prompt anyone can close gets reported as an unfixable app defect that "no tap
+    # strategy can bypass", which sends the reader somewhere there is nothing to find.
+    Run Keyword And Ignore Error    Wait Clear Of Startup Prompts    quiet_seconds=2    rounds=8
+    Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
+    Run Keyword And Ignore Error    Click Element    ${locator}
+    ${done}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${expected}    timeout=${timeout}
+    Return From Keyword If    ${done}
+
     Diagnose Touch Blocking Overlay    ${locator}    ${pre_visible}    ${pre_enabled}
 
 Swipe Back From Pushed Screen
