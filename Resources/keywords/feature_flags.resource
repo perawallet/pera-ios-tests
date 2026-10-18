@@ -42,7 +42,12 @@ Unlock Debug Tools
     # becomes the literal "'x'".
     ${x}=    Evaluate    int($loc['x']) + int($size['width']) // 2
     ${y}=    Evaluate    int($loc['y']) + int($size['height']) // 2
-    Rapid Tap    ${x}    ${y}    taps=10    interval_ms=120
+    # ELEVEN, not ten. iOS swallows the FIRST press of a W3C pointer sequence: a burst of ten
+    # left the app asking for one more, twice, and a burst of one moved the counter not at all.
+    # A settle pause after move_to_location was tried and made it worse - with it a probe showed
+    # the screen completely unchanged after ten taps, so the sequence stopped delivering at all.
+    # One extra tap is the measured compensation, and the loop below is the net if it ever drifts.
+    Rapid Tap    ${x}    ${y}    taps=11    interval_ms=120
     Sleep    2s
     # Ten taps land as nine. A device probe on 2026-10-17 caught the app still showing
     # "Debug tools will enable in 1 taps" after a ten-tap burst - the first pointer_down of a
