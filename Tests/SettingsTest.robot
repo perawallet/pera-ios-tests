@@ -72,13 +72,16 @@ Test User should be able to navigate to Developer Settings and verify all option
     Go Back to Settings Screen
 
 Test User should be able to navigate to Node Settings from Developer Settings
-    [Documentation]    Navigate Developer Settings → Node Settings, verify both Mainnet and
-    ...                Testnet radio buttons are visible, then return to Settings screen.
+    [Documentation]    Navigate Developer Settings → Node Settings, switch Developer Mode on and
+    ...                verify the alternative-network radios are offered, then return to Settings.
+    ...                There is no mainnet radio: mainnet is the non-developer default, so only
+    ...                the testnet-tier networks get a row.
     [Tags]    Settings    Developer    Node    p1    severity:major    reliability:stable
     Navigate to Developer Settings
     Navigate to Node Settings
-    Wait Until Page Contains Element    ${NODE_SETTINGS_MAINNET_RADIO}    timeout=30s
+    Enable Developer Mode In Node Settings
     Wait Until Page Contains Element    ${NODE_SETTINGS_TESTNET_RADIO}    timeout=30s
+    Wait Until Page Contains Element    ${NODE_SETTINGS_BETANET_RADIO}    timeout=30s
     Capture Page Screenshot
     Go Back to Developer Settings Screen
     Go Back to Settings Screen

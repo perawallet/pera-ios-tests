@@ -212,16 +212,31 @@ Verify Developer Settings Elements
     Log    Developer settings screen visible with Node Settings item confirmed.
 
 Navigate to Node Settings
-    [Documentation]    Navigate from the Developer Settings screen to Node Settings.
-    ...                Assumes the caller has already navigated to Developer Settings.
-    ...                Waits for mainnet radio (accessible:true) not node_settings_screen
-    ...                (PWView, accessible:false — invisible on Android).
+    [Documentation]    Opens Node Settings and anchors on the SCREEN, not on a network radio.
+    ...
+    ...                The radios are gated: SettingsDeveloperNodeSettingsScreen builds no chain
+    ...                sections at all unless Developer Mode is on, so on a fresh wallet there are
+    ...                no radios here. Waiting on one made arriving at the screen
+    ...                indistinguishable from the screen being broken.
     [Tags]    Settings    Developer    Node
     Wait Until Page Contains Element    ${DEVELOPER_SETTINGS_NODE_ITEM}    timeout=30s
     Click Element    ${DEVELOPER_SETTINGS_NODE_ITEM}
-    Wait Until Page Contains Element    ${NODE_SETTINGS_MAINNET_RADIO}    timeout=30s
+    Wait Until Page Contains Element    ${NODE_SETTINGS_SCREEN}    timeout=30s
     Capture Page Screenshot
     Log    Successfully navigated to Node Settings screen.
+
+Enable Developer Mode In Node Settings
+    [Documentation]    Switches Developer Mode on so the per-chain network rows render, and waits
+    ...                for the container rather than assuming the toggle took effect.
+    ...                Idempotent: returns early when the rows are already showing.
+    [Tags]    Settings    Developer    Node
+    ${already}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${NODE_SETTINGS_CHAIN_NETWORKS}
+    IF    ${already}    RETURN
+    common_session.Scroll Until In View    ${NODE_SETTINGS_DEV_MODE_SWITCH}
+    Click Element    ${NODE_SETTINGS_DEV_MODE_SWITCH}
+    Wait Until Page Contains Element    ${NODE_SETTINGS_CHAIN_NETWORKS}    timeout=20s
+    Capture Page Screenshot
 
 Go Back to Developer Settings Screen
     [Documentation]    Navigate back one level to return to the Developer Settings screen.
@@ -361,28 +376,36 @@ Verify Wallet Connect Empty State
     Log    Wallet Connect empty state confirmed — connect button visible.
 
 Expand Advanced Security Panel
-    [Documentation]    Tap the "Advanced Security Settings" panel header to expand it.
-    ...                The panel uses PWTouchableOpacity with no testID — clicking the title
-    ...                text via XPath bubbles up to the parent press handler.
-    ...                On a fresh wallet the panel starts collapsed (isAdvancedSecurityEnabled=false).
+    [Documentation]    Brings the Advanced Security toggles on screen, expanding the panel only
+    ...                when it is actually collapsed.
+    ...
+    ...                TitledExpandablePanel is passed startExpanded=isAdvancedSecurityEnabled, so
+    ...                the panel usually arrives already open. Tapping the header then COLLAPSES
+    ...                it and the toggles disappear — which is why the toggle cases failed waiting
+    ...                15s for a control that had just been hidden by their own setup. The header
+    ...                carries no testID, so it is reached through its title text.
     [Tags]    Settings    Security
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_ADVANCED_PANEL_HEADER}    timeout=30s
-    Click Element    ${SETTINGS_SECURITY_ADVANCED_PANEL_HEADER}
-    Sleep    0.5s
+    ${already}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}
+    IF    not ${already}
+        Click Element    ${SETTINGS_SECURITY_ADVANCED_PANEL_HEADER}
+        Sleep    1.5s
+        FOR    ${i}    IN RANGE    4
+            ${seen}=    Run Keyword And Return Status
+            ...    Page Should Contain Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}
+            IF    ${seen}    BREAK
+            Run Keyword And Ignore Error    Swipe By Percent    50    75    50    35
+            Sleep    0.5s
+        END
+    END
     Capture Page Screenshot
-    Log    Advanced Security panel expanded.
 
 Toggle Rekey Support And Restore
     [Documentation]    Enable the Rekey Support toggle, capture screenshot, then disable it
     ...                to leave the app in a clean state. Requires the Advanced Security panel
     ...                to be expanded first.
-    ...
-    ...                There is no Advanced Security panel on this build - settings_advanced_* is a
-    ...                different screen entirely. The toggle sits directly on the Security screen,
-    ...                simply further down it.
     [Tags]    Settings    Security
-    # The toggle lives near the bottom of the Security screen, so it can be in the tree and
-    # below the fold at once - the state where a 15s wait and then a tap both fail.
     common_session.Scroll Until In View    ${SETTINGS_SECURITY_REKEY_TOGGLE}
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}    timeout=15s
     Click Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}
@@ -396,13 +419,7 @@ Toggle Asset Freeze Support And Restore
     [Documentation]    Enable the Asset Freeze Support toggle, capture screenshot, then disable it
     ...                to leave the app in a clean state. Requires the Advanced Security panel
     ...                to be expanded first.
-    ...
-    ...                There is no Advanced Security panel on this build - settings_advanced_* is a
-    ...                different screen entirely. The toggle sits directly on the Security screen,
-    ...                simply further down it.
     [Tags]    Settings    Security
-    # The toggle lives near the bottom of the Security screen, so it can be in the tree and
-    # below the fold at once - the state where a 15s wait and then a tap both fail.
     common_session.Scroll Until In View    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}    timeout=15s
     Click Element    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}
