@@ -59,8 +59,11 @@ FF-04 Cloud Backup Override Reports Its New Value
     ${override}=    Set Variable    accessibility_id=feature_flag_override_${FF_CLOUD_BACKUP_KEY}
     common.Robust Tap    ${override}    ${override}
     Sleep    1s
-    ${checked}=    Get Element Attribute    ${override}    checked
+    # `checked` is an Android attribute. iOS reports a switch's state in `value`, as "1"/"0",
+    # and asking for `checked` there is rejected outright rather than returning false - which is
+    # how this case failed on iOS while asserting correctly on Android.
+    ${state}=    Read Switch State    ${override}
     Should Be Equal
-    ...    ${checked}
-    ...    true
+    ...    ${state}
+    ...    on
     ...    msg=The enable_cloud_backup override switch did not read as on after being toggled, so the flag was not actually set and any Cloud Backup suite built on this would fail at its first screen for the wrong reason.
