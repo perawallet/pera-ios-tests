@@ -76,8 +76,13 @@ Open Feature Flags Screen
     # below the fold at once - the state in which every tap silently fails.
     common.Scroll Until Element Present    ${SETTINGS_ITEM_DEVELOPER}
     common.Robust Tap    ${SETTINGS_ITEM_DEVELOPER}    ${FF_DEBUG_TOOLS_ITEM}
+    # Every rung needs the same treatment, not just the first: each of these screens is a list,
+    # and a row can be in the tree and below the fold at once. FF-02 failed on
+    # debug_tools_feature_flags_item reporting visible and enabled while no tap reached it.
+    common.Scroll Until Element Present    ${FF_DEBUG_TOOLS_ITEM}
     common.Robust Tap    ${FF_DEBUG_TOOLS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
     Wait Until Page Contains Element    ${FF_FEATURE_FLAGS_ITEM}    timeout=20s
+    common.Scroll Until Element Present    ${FF_FEATURE_FLAGS_ITEM}
     common.Robust Tap    ${FF_FEATURE_FLAGS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
     Capture Page Screenshot
 
@@ -96,3 +101,21 @@ Enable Feature Flag
     common.Robust Tap    ${override}    ${override}
     Sleep    1s
     Capture Page Screenshot
+
+Read Switch State
+    [Documentation]    Returns "on" or "off" for a switch, on either platform.
+    ...
+    ...                The platforms disagree on where the state lives. Android exposes `checked`
+    ...                as "true"/"false"; iOS exposes `value` as "1"/"0" and REJECTS a request for
+    ...                `checked` rather than returning false, so a case written against Android
+    ...                fails on iOS with "Attribute 'checked' is not valid for element" - which
+    ...                reads like a broken locator rather than a platform difference.
+    [Arguments]    ${locator}
+    ${ok}    ${checked}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    checked
+    IF    '${ok}' == 'PASS' and '${checked}' != '${None}'
+        ${state}=    Set Variable If    '${checked}'.lower() == 'true'    on    off
+        RETURN    ${state}
+    END
+    ${value}=    Get Element Attribute    ${locator}    value
+    ${state}=    Set Variable If    '${value}' == '1' or '${value}'.lower() == 'true'    on    off
+    RETURN    ${state}
