@@ -124,8 +124,12 @@ Create New Wallet For Staking Suite
     Wait Until Page Contains Element    accessibility_id=name_account_name_input    timeout=30s
     Input Text    accessibility_id=name_account_name_input    TestAccount
     Click Element    accessibility_id=name_account_finish_button
-    # Wait Until Page Contains Element    accessibility_id=account_screen    timeout=60s
-    Log    New wallet created — on AccountScreen.
+    # account_screen is a PWScreen with accessible=false, which is why the check here was
+    # commented out and replaced by a Log that simply asserted success. A setup that only
+    # CLAIMS the wallet was created reports its failure several keywords later, somewhere
+    # that looks like a different bug. account_selection_button is the real arrival signal,
+    # and it is what Create Quick Test Wallet already waits for.
+    Wait Until Page Contains Element    accessibility_id=account_selection_button    timeout=60s
     Dismiss PIN Security Prompt If Present
     Dismiss Banners Carousel Modal If Present For Staking Suite
 
