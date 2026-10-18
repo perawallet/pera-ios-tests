@@ -100,7 +100,6 @@ ${DEVELOPER_SETTINGS_SCREEN}                        accessibility_id=developer_s
 ${DEVELOPER_SETTINGS_NODE_ITEM}                     accessibility_id=developer_settings_node_item
 # NOTE: dispenser_item only shows on Testnet; menu_item only shows when developerMenuEnabled preference is on
 ${DEVELOPER_SETTINGS_DISPENSER_ITEM}                accessibility_id=developer_settings_dispenser_item
-${DEVELOPER_SETTINGS_MENU_ITEM}                     accessibility_id=developer_settings_menu_item
 
 # Support section settings items
 # testID pattern: settings_item_${page.title.toLowerCase().replace(/\s+/g,'_')}
