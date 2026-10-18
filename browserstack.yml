@@ -7,13 +7,17 @@ acceptInsecureCerts: true
 idleTimeout: 600
 
 projectName: "Pera Algo Wallet iOS"
-buildName: "RN RC v7.1.8-rc.3"
+buildName: "v7.2.0-alpha.2"
 
 networkLogs: true
 debug: true
 # BrowserStack Test Observability dashboard (parity with Android) — richer run reporting + AI analysis.
 testObservability: true
-app: bs://b70e43927cada0e68e3a4c6cf2c937996a025356
+# alpha2-patched.ipa, the locally AppGroup-patched v7.2.0-alpha.2.
+# This is the default on purpose: the id used to live in a side config that every
+# run had to remember to point BROWSERSTACK_CONFIG_FILE at, so forgetting it ran a
+# build five releases old and reported the results as if they were current.
+app: bs://dc16b17f9e8731128f303187691e07785f4167e4
 platforms:
   - platformName: ios
     platformVersion: 17
