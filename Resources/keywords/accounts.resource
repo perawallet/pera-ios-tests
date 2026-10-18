@@ -103,17 +103,31 @@ Verify Account Switcher Controls
     Open Account Switcher
     Page Should Contain Element    ${ACC_MENU_ADD_BUTTON}
     Page Should Contain Element    ${ACC_MENU_SEARCH_BUTTON}
-    Page Should Contain Element    ${ACC_MENU_CLOSE_BUTTON}
+    # No close control is asserted: the switcher is a drawer now and the app dismisses it by
+    # swiping or tapping beside it. Asserting a button the build no longer renders tested our
+    # locator, not the app.
     Capture Page Screenshot
     common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
 
 Close Account Switcher Returns Home
-    [Documentation]    ACC-05: the close control dismisses the switcher (its add-account control, a
-    ...                switcher-only element, disappears) and the account detail action panel is back.
+    [Documentation]    ACC-05: dismissing the switcher returns to the account detail screen.
+    ...
+    ...                The switcher became a drawer with no close control - the app dismisses it by
+    ...                swiping it away or tapping beside it - so the journey is the swipe and the
+    ...                assertion is arriving back on the detail screen, not a button that no longer
+    ...                exists. The Android harness made the same change when the drawer landed.
+    ...
+    ...                This mattered beyond its own case: leaving the drawer open hid more_button,
+    ...                and the three cases after it all failed waiting 40s for it.
     Open Account Switcher
-    Click Element    ${ACC_MENU_CLOSE_BUTTON}
-    Wait Until Page Does Not Contain Element    ${ACC_MENU_ADD_BUTTON}    timeout=15s
-    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=15s
+    ${h}=    Get Window Height
+    ${w}=    Get Window Width
+    ${y}=    Evaluate    int(${h} / 2)
+    Run Keyword And Ignore Error    Swipe
+    ...    start_x=${{int(${w} * 0.75)}}    start_y=${y}    end_x=${{int(${w} * 0.05)}}    end_y=${y}    duration=500
+    Sleep    1s
+    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=20s
     Capture Page Screenshot
 
 Open Add Account From Switcher
