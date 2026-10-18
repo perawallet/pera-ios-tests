@@ -168,6 +168,11 @@ Open Account Options Panel
     # a backdrop one of those left behind swallows the tap; the sheet then never opens and the
     # failure reads as a missing option row rather than as the missed tap it is. An Android device
     # probe confirmed the rows themselves ship and are exposed, so the locator is not at fault.
+    # Get back to the account screen first. ACC-08 navigates to Settings and passes there, so the
+    # three cases after it started on a screen that has no more_button at all and each waited the
+    # full 40s for it. Peeling sheets cannot help with that - there is no sheet, just the wrong
+    # screen - which is why this is a tab tap and not another dismissal.
+    Ensure On Account Screen
     FOR    ${attempt}    IN RANGE    3
         Run Keyword And Ignore Error    Peel Open Bottom Sheets
         Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=40s
@@ -318,3 +323,24 @@ Remove Account Executes
     Should Be True    ${after} == ${before} - 1    Removal did not drop the account count (${before} -> ${after})
     common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Capture Page Screenshot
+
+Ensure On Account Screen
+    [Documentation]    Start on the account detail screen, whatever the last case left behind.
+    ...
+    ...                Returns after a single fast probe when it is already there, which is the
+    ...                common case, so this costs nothing where nothing is wrong.
+    ${here}=    common.Element Is Present    ${ACC_MORE_BUTTON}
+    IF    ${here}    RETURN
+    Log    Not on the account screen; returning to it before the test body runs.    level=WARN
+    Run Keyword And Ignore Error    Peel Open Bottom Sheets
+    FOR    ${i}    IN RANGE    4
+        ${back}=    common.Element Is Present    ${ACC_MORE_BUTTON}
+        IF    ${back}    RETURN
+        ${tab}=    common.Element Is Present    ${ACC_HOME_TAB}
+        IF    ${tab}
+            Run Keyword And Ignore Error    Click Element    ${ACC_HOME_TAB}
+        ELSE
+            Run Keyword And Ignore Error    Click Element    ${BACK_BUTTON}
+        END
+        Sleep    1s
+    END
