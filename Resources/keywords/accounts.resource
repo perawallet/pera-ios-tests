@@ -60,10 +60,16 @@ Verify Account Detail Screen
 Open Menu Tab
     [Documentation]    Tap the Menu bottom tab (tab_menu_button). Clear any lingering backdrop first
     ...                so it can't swallow the tap. Anchors on menu_settings_button.
+    ...
+    ...                Re-taps rather than tapping once. Clearing the backdrop is not enough on its
+    ...                own: a first-run prompt arriving after Home swallows the tap, and the wait
+    ...                below then fails on menu_settings_button - an item that only exists once the
+    ...                Menu tap has landed. Same shape that took ContactsTest to 0/13 before it was
+    ...                fixed the same way.
     common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
     Sleep    1s
     Wait Until Page Contains Element    ${ACC_MENU_TAB}    timeout=30s
-    Click Element    ${ACC_MENU_TAB}
+    common.Tap Until Screen Changes    ${ACC_MENU_TAB}    ${ACC_MENU_SETTINGS_BUTTON}
     Wait Until Page Contains Element    ${ACC_MENU_SETTINGS_BUTTON}    timeout=30s
 
 Verify Menu Tab Entries
