@@ -110,44 +110,49 @@ Answer Cloud Backup Verify Quiz
     END
 
 Answer Cloud Backup Verify Quiz Once
-    [Documentation]    ONE pass over the items, pairing each item with its OWN "Select word #N"
-    ...                label by document order over a single page source.
+    [Documentation]    ONE pass over the items, choosing each answer from the OPTIONS the app
+    ...                rendered rather than from a label pairing.
     ...
-    ...                The previous version asked each item for its label with a
-    ...                `following-sibling::XCUIElementTypeStaticText[...]` query taking the FIRST
-    ...                match. That is correct only while every item's own label is in the tree. The
-    ...                quiz is a virtualised list: once the screen has been scrolled - which the
-    ...                wrong-answer case does - rows above the viewport are dropped and item 0's
-    ...                query returns ITEM 1's label. Measured on Android v7.2.0-alpha.2,
-    ...                2026-10-14: items 0 and 1 both read "Select word #4" while item 2 read "#8".
-    ...                pickDistinctIndexes guarantees distinct positions, so two items sharing one
-    ...                is proof the PAIRING was wrong, not the app - and it cost nine failures that
-    ...                read as "the verify step stayed blocked after every word was answered".
+    ...                buildQuestions draws an item's distractors from the wordlist with the
+    ...                correct words removed, so each item offers exactly one of the three words
+    ...                the quiz is asking about. Finding it needs no pairing at all - which is the
+    ...                part that keeps breaking, because "Select word #N" is a sibling of its item
+    ...                on Android and a child on iOS, and a virtualised list can drop either.
+    ...                Measured here 2026-10-18: pairing sent item 1 after a word its options did
+    ...                not contain, the item stayed unanswered, and CB-08 reported the verify step
+    ...                as blocked "after every word was answered".
     ...
-    ...                Reading one source and walking it in order cannot make that mistake, and an
-    ...                item with no label is reported rather than given its neighbour's.
+    ...                The label still decides where an item happens to offer two passphrase words
+    ...                - the quiz asks about three of twelve, so a distractor can be one of the
+    ...                other nine - but only then.
     [Arguments]    @{words}
-    ${pairs}=    Read Quiz Challenge
-    ${count}=    Get Length    ${pairs}
-    Should Be True    ${count} > 0
-    ...    msg=The verify screen rendered no items, so nothing is actually checked before the backup key is accepted.
-    FOR    ${i}    IN    @{pairs}
-        ${n}=    Get From Dictionary    ${pairs}    ${i}
-        ${zero_based}=    Evaluate    ${n} - 1
-        ${word}=    Get From List    ${words}    ${zero_based}
+    ${src}=    Read Quiz Source
+    ${answers}=    Choose Quiz Answers    ${src}    ${words}
+    ${count}=    Get Length    ${answers}
+    Should Be True
+    ...    ${count} > 0
+    ...    msg=The verify screen rendered no answerable items, so nothing is actually checked before the backup key is accepted.
+    FOR    ${i}    IN    @{answers}
+        ${word}=    Get From Dictionary    ${answers}    ${i}
         ${option}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}_option_${word}']
-        # Tolerant: a missing option means the challenge re-rolled under this pass, which the
-        # caller's loop handles by reading it again.
         ${found}=    Run Keyword And Return Status
         ...    common.Scroll Until Element Present    ${option}
         IF    ${found}
             common.Robust Tap    ${option}    ${CB_VERIFY_PROCEED}
         ELSE
-            Log
-            ...    Option ${word} not offered for item ${i} (asked for word #${n}); re-reading the challenge.
-            ...    level=WARN
+            Log    Option ${word} not offered for item ${i}; re-reading the challenge.    level=WARN
         END
     END
+
+Read Quiz Source
+    [Documentation]    Scrolls the quiz back to the top and returns one page source for the whole
+    ...                challenge, so every item is read from the same snapshot.
+    FOR    ${j}    IN RANGE    4
+        Swipe By Percent    50    35    50    75
+        Sleep    0.4s
+    END
+    ${src}=    Get Source
+    RETURN    ${src}
 
 Read Quiz Challenge
     [Documentation]    Returns {item index: word position} for the quiz as it stands, scrolling the
@@ -175,24 +180,23 @@ Read Quiz Challenge
     RETURN    ${pairs}
 
 Answer Cloud Backup Verify Quiz With One Wrong Word
-    [Documentation]    Answers the quiz exactly as the correct-answer path does, except that ONE
-    ...                item is given a deliberately incorrect word. Returns the wrong word used.
+    [Documentation]    Answers the quiz as the correct path does, except that ONE item is given a
+    ...                deliberately incorrect word. Returns the wrong word used.
     ...
-    ...                Fills the wrong answer FIRST rather than answering correctly and then
-    ...                replacing one selection. Selection state is a STYLE only (BackupQuizItem
-    ...                sets no accessibilityState and no selected attribute), so a replacement that
-    ...                silently failed is indistinguishable from the app accepting a wrong answer -
-    ...                one a test bug, the other a p0. One tap per item removes the question.
+    ...                Fills the wrong answer FIRST rather than replacing an already-correct
+    ...                selection: selection state is a style only, so a replacement that silently
+    ...                failed is indistinguishable from the app accepting a wrong answer - one a
+    ...                test bug, the other a p0.
     [Arguments]    ${wrong_index}    @{words}
-    ${pairs}=    Read Quiz Challenge
-    ${count}=    Get Length    ${pairs}
-    Should Be True    ${count} > 0
-    ...    msg=The verify screen rendered no items, so nothing is actually checked before the backup key is accepted.
+    ${src}=    Read Quiz Source
+    ${answers}=    Choose Quiz Answers    ${src}    ${words}
+    ${count}=    Get Length    ${answers}
+    Should Be True
+    ...    ${count} > 0
+    ...    msg=The verify screen rendered no answerable items, so nothing is actually checked before the backup key is accepted.
     ${wrong_word}=    Set Variable    ${EMPTY}
-    FOR    ${i}    IN    @{pairs}
-        ${n}=    Get From Dictionary    ${pairs}    ${i}
-        ${zero_based}=    Evaluate    ${n} - 1
-        ${correct}=    Get From List    ${words}    ${zero_based}
+    FOR    ${i}    IN    @{answers}
+        ${correct}=    Get From Dictionary    ${answers}    ${i}
         IF    ${i} == ${wrong_index}
             ${word}=    Pick A Distractor For Quiz Item    ${i}    ${correct}
             ${wrong_word}=    Set Variable    ${word}
