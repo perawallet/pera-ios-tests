@@ -126,12 +126,18 @@ ${APP_INTEGRITY_VERIFY_TOKEN_BUTTON}                accessibility_id=app_integri
 # Node Settings Screen
 ${NODE_SETTINGS_SCREEN}                             accessibility_id=node_settings_screen
 # The radios carry the CHAIN in their id now - node_settings_<chainId>_<networkId>_radio, e.g.
-# node_settings_algorand_mainnet_radio - since the screen became a per-chain network list
-# (NodeSettingsChainNetworks). The old chain-less ids do not exist on any build that ships that
-# screen. Matching on the suffix keeps this working whatever chains the build offers, which is the
-# point: the case asserts that both networks are offered, not which chain they belong to.
-${NODE_SETTINGS_MAINNET_RADIO}                      xpath=//*[substring(@name, string-length(@name) - 13) = '_mainnet_radio']
-${NODE_SETTINGS_TESTNET_RADIO}                      xpath=//*[substring(@name, string-length(@name) - 13) = '_testnet_radio']
+# node_settings_algorand_testnet_radio - since the screen became a per-chain network list
+# (NodeSettingsChainNetworks). There is no MAINNET radio on any build: the screen filters to
+# network.tier == 'testnet', because mainnet is the non-developer default and only the
+# alternative networks get a row. Waiting on a _mainnet_radio suffix waited for something that
+# cannot render.
+#
+# The list is also gated - SettingsDeveloperNodeSettingsScreen returns no sections at all unless
+# Developer Mode is on - so the switch must be flipped before any radio can be asserted.
+${NODE_SETTINGS_DEV_MODE_SWITCH}                    accessibility_id=node_settings_developer_mode_switch
+${NODE_SETTINGS_CHAIN_NETWORKS}                     accessibility_id=node_settings_chain_networks
+${NODE_SETTINGS_TESTNET_RADIO}                      accessibility_id=node_settings_algorand_testnet_radio
+${NODE_SETTINGS_BETANET_RADIO}                      accessibility_id=node_settings_algorand_betanet_radio
 
 # Wallet Connect Details Screen
 ${WALLET_CONNECT_DETAILS_SCREEN}                    accessibility_id=wallet_connect_details_screen
