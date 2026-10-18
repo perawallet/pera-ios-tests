@@ -98,7 +98,15 @@ ${MENU_BUTTON}                              accessibility_id=tab_menu_button
 ${SETTINGS_ICON}                            accessibility_id=menu_settings_button
 ${DEVELOPER_SETTINGS_ITEM}                  accessibility_id=settings_item_developer_settings
 ${NODE_SETTINGS_ITEM}                       accessibility_id=developer_settings_node_item
-${TESTNET_OPTION}                           accessibility_id=node_settings_testnet_radio
+# Network rows carry the chain in their id - node_settings_<chainId>_<networkId>_radio - and
+# the whole list is gated behind Developer Mode, which SettingsDeveloperNodeSettingsScreen uses
+# to decide whether to build any chain sections at all. The flat node_settings_testnet_radio id
+# exists on no build. Switching Developer Mode back off also reverts the selection to mainnet,
+# so a flow that needs testnet must leave it on.
+${ONB_NODE_SCREEN}                          accessibility_id=node_settings_screen
+${ONB_NODE_DEV_MODE_SWITCH}                 accessibility_id=node_settings_developer_mode_switch
+${ONB_NODE_CHAIN_NETWORKS}                  accessibility_id=node_settings_chain_networks
+${TESTNET_OPTION}                           accessibility_id=node_settings_algorand_testnet_radio
 ${BACK_BUTTON}                              accessibility_id=icon back
 ${HOME_BUTTON}                              xpath=//XCUIElementTypeButton[@name="Home"]
 
