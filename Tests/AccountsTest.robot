@@ -48,13 +48,6 @@ ACC-07 Receive QR Opens From Button Panel
     [Tags]    smoke    p0    severity:critical    reliability:stable    rc
     Open Receive QR From Panel
 
-ACC-08 Menu Navigates To Settings
-    [Documentation]    Runs LAST: Settings is a pushed screen that hides the tab bar on iOS, so the
-    ...                teardown can't reliably return Home afterward — keeping it last prevents any
-    ...                cascade into other cases.
-    [Tags]    regression    p1    severity:major    reliability:stable
-    Menu Navigates To Settings
-
 ACC-R1 Remove Account Shows Confirmation Then Cancel
     [Documentation]    PERA-4686: staged until a build carries the account-options-row testIDs.
     ...                Opens Remove via account_option_remove-account, asserts remove_account_confirm_button,
@@ -98,3 +91,16 @@ ACC-P2-2 Remove Account Executes
     ...    needs-testid
     ...    needs-build-2026-08-24
     Remove Account Executes
+
+ACC-08 Menu Navigates To Settings
+    [Documentation]    Runs LAST, and must stay last: Settings is a pushed screen that hides the
+    ...                tab bar on iOS, so nothing can reliably return Home afterward.
+    ...
+    ...                It stopped being last when the ACC-R cases were added below it, and the
+    ...                cascade its own note warns about duly happened - R1, R2 and R3 each waited
+    ...                the full 40s for more_button on a screen that does not have one. Moving it
+    ...                back to the end is the fix the note already described; a recovery guard was
+    ...                tried first and cost more than the problem, taking the suite from about
+    ...                fifteen minutes to forty.
+    [Tags]    regression    p1    severity:major    reliability:stable
+    Menu Navigates To Settings
