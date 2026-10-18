@@ -257,21 +257,25 @@ CB-15 The Accounts Row Opens The Account List And Offers This Device's Wallet
     Page Should Contain Element
     ...    ${CB_ACCOUNT_ROW_ANY}
     ...    message=The cloud-backup account list rendered no account rows, so the wallet on this device is not offered for backup.
-    # The row must declare a DEFINITE state. "Neither" is the dangerous outcome: a user reading that
-    # screen would have no way to tell whether their account is protected.
+    # The row must declare a DEFINITE state, one way or the other. "Neither" is the dangerous
+    # outcome: a user reading that screen would have no way to tell whether their account is
+    # protected.
+    #
+    # The state ICONS cannot be read on iOS. PWIcon sets accessibilityElementsHidden when it has
+    # no accessibilityLabel and no onPress, and that removes the element from the iOS
+    # accessibility tree entirely, testID and all. Android still exposes the id as a resource-id,
+    # which is why the same assertion passes there. That is an app-side accessibility gap rather
+    # than a locator fault, and worth raising on its own account: a status icon that carries
+    # meaning is invisible to a screen reader too.
+    #
+    # So assert the state through what IS observable here. The Back Up action is rendered only
+    # while the account is not backed up (DeviceAccountRow: isBackedUp ? undefined : <PWButton/>),
+    # so its presence or absence says the same thing the icon would.
+    ${not_backed_up}=    common.Element Is Present    ${CB_ACCOUNT_BACK_UP}
     ${backed_up}=    common.Element Is Present    ${CB_ACCOUNT_BACKED_UP}
-    ${not_backed_up}=    common.Element Is Present    ${CB_ACCOUNT_NOT_BACKED_UP}
     Should Be True
-    ...    ${backed_up} or ${not_backed_up}
-    ...    msg=The account row shows neither the backed-up nor the not-backed-up indicator, so the screen does not say whether this account is protected.
-    # And when it says NOT backed up, it must offer the way to fix that. The button is deliberately
-    # absent once the account is covered, so asserting it unconditionally would fail against correct
-    # app behaviour.
-    IF    ${not_backed_up}
-        Page Should Contain Element
-        ...    ${CB_ACCOUNT_BACK_UP}
-        ...    message=The account is marked NOT backed up but the row offers no Back Up action, so it can never be added to the backup.
-    END
+    ...    ${not_backed_up} or ${backed_up}
+    ...    msg=The account row offers no Back Up action and shows no backed-up indicator, so the screen says nothing about whether this account is protected - and if it is not, there is no way to add it.
 
 CB-16 The Contacts Row Opens The Contact List
     [Tags]    CloudBackup    p2    severity:major    reliability:stable
