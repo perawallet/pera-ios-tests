@@ -38,7 +38,8 @@ FF-02 Feature Flags Screen Is Reachable
     [Tags]    FeatureFlags    p1    severity:major    reliability:stable
     common.Robust Tap    ${FF_DEBUG_TOOLS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
     Wait Until Page Contains Element    ${FF_FEATURE_FLAGS_ITEM}    timeout=20s
-    common.Robust Tap    ${FF_FEATURE_FLAGS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
+    # Anchor on the screen this opens, not on the row being tapped: see Open Feature Flags Screen.
+    common.Robust Tap    ${FF_FEATURE_FLAGS_ITEM}    accessibility_id=feature_flag_expand_${FF_CLOUD_BACKUP_KEY}
 
 FF-03 Cloud Backup Flag Exposes An Override Switch
     [Documentation]    The expand switch must reveal a separate override switch. Asserts the

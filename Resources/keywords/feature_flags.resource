@@ -83,7 +83,12 @@ Open Feature Flags Screen
     common.Robust Tap    ${FF_DEBUG_TOOLS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
     Wait Until Page Contains Element    ${FF_FEATURE_FLAGS_ITEM}    timeout=20s
     common.Scroll Until Element Present    ${FF_FEATURE_FLAGS_ITEM}
-    common.Robust Tap    ${FF_FEATURE_FLAGS_ITEM}    ${FF_FEATURE_FLAGS_ITEM}
+    # Anchor on a row of the screen this OPENS, not on the row being tapped. Tapping Feature
+    # Flags navigates away, so the item cannot still be there afterwards, and asking for it as
+    # the post-condition made Robust Tap exhaust every delivery method and report "every tap
+    # delivery method failed" on a tap that had worked every time. FF-02 and CB-01 both spent
+    # several runs looking like a tap problem because of it.
+    common.Robust Tap    ${FF_FEATURE_FLAGS_ITEM}    accessibility_id=feature_flag_expand_${FF_CLOUD_BACKUP_KEY}
     Capture Page Screenshot
 
 Enable Feature Flag
@@ -111,9 +116,12 @@ Read Switch State
     ...                fails on iOS with "Attribute 'checked' is not valid for element" - which
     ...                reads like a broken locator rather than a platform difference.
     [Arguments]    ${locator}
+    # $ok / $checked without braces: with '${checked}' Robot pastes the value INTO the expression,
+    # and on iOS that value is an error message containing its own quotes, which made the
+    # condition unparseable. Passing the Python objects keeps the text out of the syntax.
     ${ok}    ${checked}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    checked
-    IF    '${ok}' == 'PASS' and '${checked}' != '${None}'
-        ${state}=    Set Variable If    '${checked}'.lower() == 'true'    on    off
+    IF    $ok == 'PASS' and $checked is not None
+        ${state}=    Set Variable If    $checked.lower() == 'true'    on    off
         RETURN    ${state}
     END
     ${value}=    Get Element Attribute    ${locator}    value
