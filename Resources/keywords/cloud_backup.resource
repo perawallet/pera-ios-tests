@@ -126,8 +126,7 @@ Answer Cloud Backup Verify Quiz Once
     ...                - the quiz asks about three of twelve, so a distractor can be one of the
     ...                other nine - but only then.
     [Arguments]    @{words}
-    ${src}=    Read Quiz Source
-    ${answers}=    Choose Quiz Answers    ${src}    ${words}
+    ${answers}=    Read Quiz Answers    @{words}
     ${count}=    Get Length    ${answers}
     Should Be True
     ...    ${count} > 0
@@ -144,15 +143,34 @@ Answer Cloud Backup Verify Quiz Once
         END
     END
 
-Read Quiz Source
-    [Documentation]    Scrolls the quiz back to the top and returns one page source for the whole
-    ...                challenge, so every item is read from the same snapshot.
-    FOR    ${j}    IN RANGE    4
-        Swipe By Percent    50    35    50    75
-        Sleep    0.4s
+Read Quiz Answers
+    [Documentation]    Returns {item index: word to tap}, gathered across the WHOLE list.
+    ...
+    ...                One snapshot is not enough, and that is a regression this keyword exists to
+    ...                undo. The quiz is virtualised, so a source taken at the top holds only the
+    ...                items currently on screen; reading once left the items below the fold with
+    ...                no answer at all, the quiz part-filled and Proceed disabled. CB-08 reported
+    ...                it as blocked and the wrong-word case's submit did nothing, because there
+    ...                was nothing to submit. The Android harness went 18/18 to 7/18 on exactly
+    ...                that, which is how it was caught.
+    ...
+    ...                Each item is scrolled into view and read where it is, then merged.
+    [Arguments]    @{words}
+    @{items}=    Get WebElements    ${CB_VERIFY_ITEM_ANY}
+    ${count}=    Get Length    ${items}
+    ${answers}=    Create Dictionary
+    FOR    ${i}    IN RANGE    ${count}
+        ${item}=    Set Variable    xpath=//*[@name='cloud_backup_verify_item_${i}']
+        Run Keyword And Ignore Error    common.Scroll Until Element Present    ${item}
+        ${src}=    Get Source
+        ${here}=    Choose Quiz Answers    ${src}    ${words}
+        ${has}=    Run Keyword And Return Status    Dictionary Should Contain Key    ${here}    ${i}
+        IF    ${has}
+            ${word}=    Get From Dictionary    ${here}    ${i}
+            Set To Dictionary    ${answers}    ${i}    ${word}
+        END
     END
-    ${src}=    Get Source
-    RETURN    ${src}
+    RETURN    ${answers}
 
 Read Quiz Challenge
     [Documentation]    Returns {item index: word position} for the quiz as it stands, scrolling the
@@ -188,8 +206,7 @@ Answer Cloud Backup Verify Quiz With One Wrong Word
     ...                failed is indistinguishable from the app accepting a wrong answer - one a
     ...                test bug, the other a p0.
     [Arguments]    ${wrong_index}    @{words}
-    ${src}=    Read Quiz Source
-    ${answers}=    Choose Quiz Answers    ${src}    ${words}
+    ${answers}=    Read Quiz Answers    @{words}
     ${count}=    Get Length    ${answers}
     Should Be True
     ...    ${count} > 0
