@@ -61,12 +61,6 @@ class FastTap:
         finger = PointerInput(interaction.POINTER_TOUCH, "finger")
         actions = ActionBuilder(driver, mouse=finger)
         actions.pointer_action.move_to_location(x, y)
-        # Settle after the move before the first press. Without it iOS loses the FIRST tap of the
-        # sequence: measured 2026-10-18 on v7.2.0-alpha.2, a burst of ten left the app still asking
-        # for one more, and a burst of one moved the counter not at all -- zero of one delivered.
-        # The pointer has to be at rest before the press is treated as a tap rather than part of
-        # the move.
-        actions.pointer_action.pause(0.1)
         for _ in range(taps):
             actions.pointer_action.pointer_down()
             actions.pointer_action.pause(0.04)
