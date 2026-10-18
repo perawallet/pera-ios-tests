@@ -802,6 +802,12 @@ Suppress PIN Prompt Permanently
     ...                session where the prompt reappears (~3s display delay), then tap
     ...                "Don't ask again" (onDismiss → setPreference → MMKV) to persist it.
     ...                No-op if the preference is already set (prompt never appears).
+    ...
+    ...                The relaunch is the risky part, and it is a SETUP step: when the app came
+    ...                back on the Welcome screen instead of Home, the suite died here and every
+    ...                case in it reported "parent suite setup failed", which says nothing about
+    ...                multisig. Recover rather than take the whole suite down with it — a
+    ...                suppression we could not persist is worth far less than the 6 cases.
     Terminate Application    ${PHASE4_BUNDLE_ID}
     Sleep    2s
     Activate Application    ${PHASE4_BUNDLE_ID}
@@ -812,7 +818,12 @@ Suppress PIN Prompt Permanently
         Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    1s
     END
-    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    ${home}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
+    IF    ${home}    RETURN
+    Log    Relaunch did not come back on Home; rebuilding the wallet before the suite continues.    level=WARN
+    Ensure Account Exists
+    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
 
 Dismiss PIN Prompt If Present
     [Documentation]    Defensive session-level dismiss. Used inside the deeplink flow in case
