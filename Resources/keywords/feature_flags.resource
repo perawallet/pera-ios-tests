@@ -54,7 +54,10 @@ Unlock Debug Tools
         ${short}=    common_session.Session Element Is Present    ${DEBUG_TOOLS_COUNTDOWN}
         IF    not ${short}    BREAK
         ${text}=    Get Text    ${DEBUG_TOOLS_COUNTDOWN}
-        ${remaining}=    Evaluate    int(__import__('re').search(r'(\d+)', '''${text}''').group(1))
+        ${remaining}=    Evaluate    next(int(w) for w in '''${text}'''.split() if w.isdigit())
+        # No regex on purpose: a backslash class like \d has to survive this file, Robot's own
+        # escaping and Evaluate, and it did not - it reached the device as (d+), matched nothing,
+        # and the keyword died on NoneType.group while having read the countdown correctly.
         Log    App reports ${remaining} more tap(s) needed: "${text}"    level=WARN
         Rapid Tap    ${x}    ${y}    taps=${remaining}    interval_ms=120
         Sleep    2s
