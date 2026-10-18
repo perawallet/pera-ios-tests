@@ -661,9 +661,25 @@ Changing Node to Testnet after creating a new wallet
     Click Element    ${DEVELOPER_SETTINGS_ITEM}
     Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
     Click Element    ${NODE_SETTINGS_ITEM}
+    Enable Node Developer Mode
     Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
     Click Element    ${TESTNET_OPTION}
     Log    Node changed to Testnet successfully
+
+Enable Node Developer Mode
+    [Documentation]    Switches Developer Mode on so the per-chain network rows render.
+    ...                Without it the Node Settings screen builds no chain sections at all and
+    ...                there is no radio to tap. Idempotent, and deliberately one-way: turning
+    ...                Developer Mode back off reverts the chain to mainnet, so a flow that
+    ...                needs testnet must leave it on.
+    Wait Until Page Contains Element    ${ONB_NODE_SCREEN}    timeout=30s
+    ${listed}=    Run Keyword And Return Status
+    ...    Page Should Contain Element    ${ONB_NODE_CHAIN_NETWORKS}
+    IF    ${listed}    RETURN
+    Run Keyword And Ignore Error    Scroll Down    ${ONB_NODE_DEV_MODE_SWITCH}
+    Wait Until Element Is Visible    ${ONB_NODE_DEV_MODE_SWITCH}    timeout=30s
+    Click Element    ${ONB_NODE_DEV_MODE_SWITCH}
+    Wait Until Page Contains Element    ${ONB_NODE_CHAIN_NETWORKS}    timeout=20s
 
 Import accounts using Universal wallet passphrases
     [Documentation]   Importing an universal wallet only after fresh app launch

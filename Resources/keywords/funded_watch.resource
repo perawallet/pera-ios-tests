@@ -60,6 +60,7 @@ Switch To Testnet Via Menu
     Click Element    ${DEVELOPER_SETTINGS_ITEM}
     Wait Until Element Is Visible    ${NODE_SETTINGS_ITEM}    timeout=30s
     Click Element    ${NODE_SETTINGS_ITEM}
+    Enable Node Developer Mode
     Wait Until Element Is Visible    ${TESTNET_OPTION}    timeout=30s
     Click Element    ${TESTNET_OPTION}
     Sleep    2s
