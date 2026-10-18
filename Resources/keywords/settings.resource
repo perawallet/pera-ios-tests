@@ -376,7 +376,14 @@ Toggle Rekey Support And Restore
     [Documentation]    Enable the Rekey Support toggle, capture screenshot, then disable it
     ...                to leave the app in a clean state. Requires the Advanced Security panel
     ...                to be expanded first.
+    ...
+    ...                There is no Advanced Security panel on this build - settings_advanced_* is a
+    ...                different screen entirely. The toggle sits directly on the Security screen,
+    ...                simply further down it.
     [Tags]    Settings    Security
+    # The toggle lives near the bottom of the Security screen, so it can be in the tree and
+    # below the fold at once - the state where a 15s wait and then a tap both fail.
+    common_session.Scroll Until In View    ${SETTINGS_SECURITY_REKEY_TOGGLE}
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}    timeout=15s
     Click Element    ${SETTINGS_SECURITY_REKEY_TOGGLE}
     Capture Page Screenshot
@@ -389,7 +396,14 @@ Toggle Asset Freeze Support And Restore
     [Documentation]    Enable the Asset Freeze Support toggle, capture screenshot, then disable it
     ...                to leave the app in a clean state. Requires the Advanced Security panel
     ...                to be expanded first.
+    ...
+    ...                There is no Advanced Security panel on this build - settings_advanced_* is a
+    ...                different screen entirely. The toggle sits directly on the Security screen,
+    ...                simply further down it.
     [Tags]    Settings    Security
+    # The toggle lives near the bottom of the Security screen, so it can be in the tree and
+    # below the fold at once - the state where a 15s wait and then a tap both fail.
+    common_session.Scroll Until In View    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}
     Wait Until Page Contains Element    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}    timeout=15s
     Click Element    ${SETTINGS_SECURITY_ASSET_FREEZE_TOGGLE}
     Capture Page Screenshot

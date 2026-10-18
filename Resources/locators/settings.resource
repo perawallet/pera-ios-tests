@@ -125,8 +125,13 @@ ${APP_INTEGRITY_VERIFY_TOKEN_BUTTON}                accessibility_id=app_integri
 
 # Node Settings Screen
 ${NODE_SETTINGS_SCREEN}                             accessibility_id=node_settings_screen
-${NODE_SETTINGS_MAINNET_RADIO}                      accessibility_id=node_settings_mainnet_radio
-${NODE_SETTINGS_TESTNET_RADIO}                      accessibility_id=node_settings_testnet_radio
+# The radios carry the CHAIN in their id now - node_settings_<chainId>_<networkId>_radio, e.g.
+# node_settings_algorand_mainnet_radio - since the screen became a per-chain network list
+# (NodeSettingsChainNetworks). The old chain-less ids do not exist on any build that ships that
+# screen. Matching on the suffix keeps this working whatever chains the build offers, which is the
+# point: the case asserts that both networks are offered, not which chain they belong to.
+${NODE_SETTINGS_MAINNET_RADIO}                      xpath=//*[substring(@name, string-length(@name) - 13) = '_mainnet_radio']
+${NODE_SETTINGS_TESTNET_RADIO}                      xpath=//*[substring(@name, string-length(@name) - 13) = '_testnet_radio']
 
 # Wallet Connect Details Screen
 ${WALLET_CONNECT_DETAILS_SCREEN}                    accessibility_id=wallet_connect_details_screen
