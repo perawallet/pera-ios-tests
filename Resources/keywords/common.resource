@@ -76,6 +76,11 @@ Open Test Application
     Assert App Reached A First Screen
     Ensure Account Exists
     Dismiss Random Overlays
+    # The prompts that matter arrive AFTER Home, so the one-shot sweep above cannot see them.
+    # Without this the first tap of the first case is swallowed and the suite reports whatever
+    # that tap was meant to reveal - which is how the overlay detector kept firing on
+    # account_selection_button.
+    Wait Clear Of Startup Prompts
 
 Wait For App To Leave Splash
     [Documentation]    Fail once, here, when the build does not finish launching.
@@ -204,10 +209,42 @@ Dismiss PIN Prompt If Showing
 
 Dismiss Random Overlays
     [Documentation]    Clears known first-run overlays without waiting when absent.
+    ...
+    ...                One pass only. A prompt that has not arrived yet is not cleared by looking
+    ...                for it once — see Wait Clear Of Startup Prompts, which is what a suite setup
+    ...                should use.
     Dismiss Overlay If Present    accessibility_id=age-gate-declaration-confirm
     Dismiss Overlay If Present    accessibility_id=I am 18 or older
     Dismiss Overlay If Present    accessibility_id=pin_security_prompt_not_now_button
     Dismiss Overlay If Present    xpath=//XCUIElementTypeButton[@name="Allow"]
+
+Wait Clear Of Startup Prompts
+    [Documentation]    Dismiss first-run prompts until none has appeared for several seconds.
+    ...
+    ...                The PIN, analytics-consent and banner prompts arrive about three seconds
+    ...                AFTER Home renders, so a setup that checks for them once has usually
+    ...                finished checking before they exist. They then sit over the screen and
+    ...                swallow the first tap of whatever runs next, and the suite reports whichever
+    ...                element that tap was supposed to reveal.
+    ...
+    ...                Waiting out the arrival window is the only check that cannot miss them: keep
+    ...                dismissing until a few seconds pass with nothing new. One combined probe per
+    ...                round, so a quiet round costs a single driver call.
+    [Arguments]    ${quiet_seconds}=4    ${rounds}=40
+    ${any}=    Set Variable
+    ...    xpath=//*[@name='pin_security_prompt_not_now_button' or @name='pin_security_prompt_dont_ask_button' or @name='analytics_consent_prompt_decline_button' or @name='banners_carousel_modal_close' or @name='age-gate-declaration-confirm']
+    ${quiet_since}=    Evaluate    time.time()    modules=time
+    FOR    ${i}    IN RANGE    ${rounds}
+        ${shown}=    Element Is Present    ${any}
+        IF    ${shown}
+            Run Keyword And Ignore Error    Click Element    ${any}
+            ${quiet_since}=    Evaluate    time.time()    modules=time
+        ELSE IF    ${{time.time() - $quiet_since}} > ${quiet_seconds}
+            RETURN
+        END
+        Sleep    0.5s
+    END
+    Log    Startup prompts kept reappearing; continuing anyway.    level=WARN
 
 Dismiss Overlay If Present
     [Arguments]    ${locator}
