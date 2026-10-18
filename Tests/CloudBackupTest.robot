@@ -1,11 +1,6 @@
 *** Settings ***
 Documentation       Cloud Backup - PERA-5849 (iOS).
 ...
-...                 NOT VALIDATED ON DEVICE - iOS runs are blocked on PERA-4851 and the
-...                 enterprise-signing blocker. Written in parity with the Android suite, which is
-...                 green on device; do not read a green badge here as evidence until a real iOS
-...                 run exists.
-...
 ...                 The store-key and wrong-answer cases are ALSO parked here, for an
 ...                 Android-proven product reason rather than an iOS one: a CORRECT quiz answer
 ...                 calls registerBackup, which needs a deviceId from POST /api/v3/devices, and
@@ -271,11 +266,22 @@ CB-15 The Accounts Row Opens The Account List And Offers This Device's Wallet
     # So assert the state through what IS observable here. The Back Up action is rendered only
     # while the account is not backed up (DeviceAccountRow: isBackedUp ? undefined : <PWButton/>),
     # so its presence or absence says the same thing the icon would.
+    #
+    # The Back Up button sits at the END of the row, below the fold on a short screen, and iOS
+    # leaves anything outside the viewport out of the snapshot entirely - so look for it the way
+    # a user would, by scrolling, before concluding it is not offered.
+    Run Keyword And Ignore Error    common.Scroll Until Element Present    ${CB_ACCOUNT_BACK_UP}
     ${not_backed_up}=    common.Element Is Present    ${CB_ACCOUNT_BACK_UP}
     ${backed_up}=    common.Element Is Present    ${CB_ACCOUNT_BACKED_UP}
+    # Name what the screen DID offer when neither is found. Without it this case reports only
+    # that two ids were absent, which is the one thing a screenshot already tells you.
+    ${src}=    Get Source
+    ${offered}=    Evaluate
+    ...    sorted(set(re.findall(r"cloud_backup_account[a-z0-9_]*|backup_account_row[a-z0-9_]*", $src)))
+    ...    modules=re
     Should Be True
     ...    ${not_backed_up} or ${backed_up}
-    ...    msg=The account row offers no Back Up action and shows no backed-up indicator, so the screen says nothing about whether this account is protected - and if it is not, there is no way to add it.
+    ...    msg=The account row offers no Back Up action and shows no backed-up indicator, so the screen says nothing about whether this account is protected - and if it is not, there is no way to add it. The row ids actually on screen were: ${offered}
 
 CB-16 The Contacts Row Opens The Contact List
     [Tags]    CloudBackup    p2    severity:major    reliability:stable
