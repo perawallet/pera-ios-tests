@@ -329,18 +329,17 @@ Ensure On Account Screen
     ...
     ...                Returns after a single fast probe when it is already there, which is the
     ...                common case, so this costs nothing where nothing is wrong.
+    ...
+    ...                Recovery is common.Ensure On Home Or Relaunch, not a hand-rolled walk back.
+    ...                An earlier version tapped the Home tab and fell back to the nav-bar back
+    ...                button, and it could not recover from where it was actually being called:
+    ...                ACC-08 leaves the app on Settings, which is a PUSHED screen with no bottom
+    ...                tab bar at all, so there is no Home tab to tap. The shared keyword clears
+    ...                the prompts, waits for Home, and relaunches once if it still misses - the
+    ...                one recovery that works from anywhere, including a screen Back cannot leave.
     ${here}=    common.Element Is Present    ${ACC_MORE_BUTTON}
     IF    ${here}    RETURN
-    Log    Not on the account screen; returning to it before the test body runs.    level=WARN
+    Log    Not on the account screen; recovering before the test body runs.    level=WARN
     Run Keyword And Ignore Error    Peel Open Bottom Sheets
-    FOR    ${i}    IN RANGE    4
-        ${back}=    common.Element Is Present    ${ACC_MORE_BUTTON}
-        IF    ${back}    RETURN
-        ${tab}=    common.Element Is Present    ${ACC_HOME_TAB}
-        IF    ${tab}
-            Run Keyword And Ignore Error    Click Element    ${ACC_HOME_TAB}
-        ELSE
-            Run Keyword And Ignore Error    Click Element    ${BACK_BUTTON}
-        END
-        Sleep    1s
-    END
+    Run Keyword And Ignore Error    common.Ensure On Home Or Relaunch
+    Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=30s
