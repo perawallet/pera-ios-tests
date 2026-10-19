@@ -144,7 +144,10 @@ Ensure On Home Or Relaunch
         Sleep    2s
         Run Keyword And Ignore Error    Activate Application    ${IOS_BUNDLE_ID}
         Sleep    4s
-        Run Keyword And Ignore Error    Dismiss PIN Prompt If Showing
+        # A relaunch re-arms the whole first-run prompt sequence, and those prompts arrive a
+        # few seconds after Home renders - so checking for them once, here, usually checks
+        # before they exist. Wait the arrival window out instead.
+        Run Keyword And Ignore Error    Wait Clear Of Startup Prompts    quiet_seconds=3    rounds=20
         Run Keyword And Ignore Error    Dismiss Banners Carousel Modal If Present
         Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=30s
     END
@@ -216,6 +219,10 @@ Dismiss Random Overlays
     Dismiss Overlay If Present    accessibility_id=age-gate-declaration-confirm
     Dismiss Overlay If Present    accessibility_id=I am 18 or older
     Dismiss Overlay If Present    accessibility_id=pin_security_prompt_not_now_button
+    # "Help improve Pera" is a full-height bottom sheet, so while it is up Home is present
+    # but not visible - which reads as "the wallet is gone" and sent several suites looking
+    # for a lost account that was sitting right behind it.
+    Dismiss Overlay If Present    accessibility_id=analytics_consent_prompt_decline_button
     Dismiss Overlay If Present    xpath=//XCUIElementTypeButton[@name="Allow"]
 
 Wait Clear Of Startup Prompts
