@@ -814,10 +814,14 @@ Suppress PIN Prompt Permanently
     Sleep    2s
     ${pin_visible}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${PIN_PROMPT_DONT_ASK_BUTTON}    timeout=15s
+    # The PIN prompt is not the only thing a relaunch brings back: the analytics-consent sheet
+    # arrives in the same window and covers Home, so the wait below timed out on a screen that
+    # was there all along.
     IF    ${pin_visible}
         Click Element    ${PIN_PROMPT_DONT_ASK_BUTTON}
         Sleep    1s
     END
+    Run Keyword And Ignore Error    common.Wait Clear Of Startup Prompts    quiet_seconds=3    rounds=20
     ${home}=    Run Keyword And Return Status
     ...    Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=20s
     IF    ${home}    RETURN
