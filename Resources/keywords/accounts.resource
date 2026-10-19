@@ -175,6 +175,10 @@ Open Account Options Panel
     Ensure On Account Screen
     FOR    ${attempt}    IN RANGE    3
         Run Keyword And Ignore Error    Peel Open Bottom Sheets
+        # A promo banner is a full-screen modal, not a bottom sheet, so peeling backdrops
+        # leaves it up and all three taps below land on it. The screenshot at the failure
+        # showed the "Pera 7.0" card sitting over a perfectly healthy account screen.
+        Run Keyword And Ignore Error    common.Dismiss Banners Carousel Modal If Present
         Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=40s
         common.Click If Present    ${ACC_MORE_BUTTON}
         ${opened}=    Run Keyword And Return Status
