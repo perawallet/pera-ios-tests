@@ -92,3 +92,18 @@ ${CARD_WALLET_CLAIM_CTA}            accessibility_id=card-wallet-balance-claim-c
 ${NUMPAD_1}                         accessibility_id=numpad_key_1
 ${NUMPAD_0}                         accessibility_id=numpad_key_0
 ${NUMPAD_DELETE}                    accessibility_id=numpad_key_delete
+
+# ---- Tier 3 dashboard / card management (read-only asserts; never freeze/report-confirm) ----
+${CARD_DASH_MORE}                   accessibility_id=pera_card_account_more_button
+${CARD_TAB_OVERVIEW}                accessibility_id=pera_card_tab_overview
+${CARD_TAB_DETAILS}                 accessibility_id=pera_card_tab_details
+${CARD_REVEAL_BTN}                  accessibility_id=pera_card_reveal_button
+${CARD_FUNDING_ACCOUNT_ROW}         accessibility_id=pera_card_funding_account_row
+${CARD_ACCOUNTS_DETAILS_ROW}        accessibility_id=pera_card_accounts_details_row
+${CARD_SET_PIN_ROW}                 accessibility_id=pera_card_set_pin_row
+${CARD_FREEZE_ROW}                  accessibility_id=pera_card_freeze_row
+${CARD_REPORT_LOST_ROW}             accessibility_id=pera_card_report_lost_row
+${CARD_REPORT_SUSPICIOUS_ROW}       accessibility_id=pera_card_report_suspicious_row
+${CARD_ACCOUNT_DETAILS_SHEET}       accessibility_id=card_account_details_sheet
+${CARD_TX_SCREEN}                   accessibility_id=card_transactions_screen
+${CARD_TX_EMPTY}                    accessibility_id=card_transactions_empty
