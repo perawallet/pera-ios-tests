@@ -42,3 +42,19 @@ Element Should Be Interactable
     ...                disabled/enabled CTA can be proven without moving past it.
     [Arguments]    ${locator}    ${expected}
     Element Attribute Should Match    ${locator}    enabled    ${expected}
+
+Reach Pera Card Dashboard
+    [Documentation]    Open the card dashboard. SKIPS when there is no authenticated Baanx card
+    ...                session: the dashboard is session-guarded, so without a sandbox card the
+    ...                connected row routes to sign-in / onboarding instead. The whole money suite
+    ...                needs this, so a missing session skips the case rather than failing it.
+    accounts.Open Account Switcher
+    ${connected}=    common.Element Is Present    ${CARD_CONNECTED_ROW}
+    IF    ${connected}
+        common.Robust Tap    ${CARD_CONNECTED_ROW}    ${CARD_DASH_SCREEN}    timeout=20s
+    END
+    ${on_dash}=    common.Element Is Present    ${CARD_DASH_SCREEN}
+    IF    not ${on_dash}
+        Skip
+        ...    Pera Card dashboard not reachable — needs an authenticated Baanx sandbox card session (the dashboard is session-guarded). The money suite requires a provisioned card.
+    END
