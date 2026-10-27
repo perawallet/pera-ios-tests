@@ -95,8 +95,10 @@ ${NUMPAD_DELETE}                    accessibility_id=numpad_key_delete
 
 # ---- Tier 3 dashboard / card management (read-only asserts; never freeze/report-confirm) ----
 ${CARD_DASH_MORE}                   accessibility_id=pera_card_account_more_button
-${CARD_TAB_OVERVIEW}                accessibility_id=pera_card_tab_overview
-${CARD_TAB_DETAILS}                 accessibility_id=pera_card_tab_details
+# The card Overview/Details tabs have no testID yet (PWTabView doesn't thread
+# one — app infra TODO), so fall back to the visible tab label.
+${CARD_TAB_OVERVIEW}                xpath=//*[@name='pera_card_tab_overview' or @name='Overview' or @label='Overview']
+${CARD_TAB_DETAILS}                 xpath=//*[@name='pera_card_tab_details' or @name='Card Details' or @label='Card Details']
 ${CARD_REVEAL_BTN}                  accessibility_id=pera_card_reveal_button
 ${CARD_FUNDING_ACCOUNT_ROW}         accessibility_id=pera_card_funding_account_row
 ${CARD_ACCOUNTS_DETAILS_ROW}        accessibility_id=pera_card_accounts_details_row
