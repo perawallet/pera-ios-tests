@@ -33,7 +33,7 @@ RK-07 Rescan Can Be Skipped
 RK-08 Rekey To Ledger Intro Opens From Account Options
     [Documentation]    The ledger destination opens its intro screen. Advancing past it needs a
     ...                paired Ledger over BLE, so this stops at the intro and the rest is excluded.
-    [Tags]    Rekey    rekey_ledger    ExcludeFromCI
+    [Tags]    Rekey    rekey_ledger    ExcludeFromCI    needs-ledger
     Open Rekey Option    ${RK_OPT_TO_LEDGER}
     Verify Rekey Intro Screen    ${RK_LDG_INTRO_SCREEN}    ${RK_LDG_INTRO_START}
 
@@ -45,7 +45,7 @@ RK-09 Rekey To Standard Reaches Confirmation
     ...                ExcludeFromCI: the CI wallet is a single unfunded account, so the target
     ...                picker is empty and the fee-bearing confirm can't be reached — funded
     ...                execution tier only (cf. REK-01, which asserts the underfunded guard).
-    [Tags]    Rekey    rekey_standard    critical    mnemonic    ExcludeFromCI
+    [Tags]    Rekey    rekey_standard    critical    mnemonic    ExcludeFromCI    needs-funded
     Open Rekey Option    ${RK_OPT_TO_STANDARD}
     Start Rekey From Intro    ${RK_STD_INTRO_START}    ${RK_STD_SELECT_TARGET_SCREEN}
     Click Element    ${RK_TARGET_ROW_ANY}
@@ -59,7 +59,7 @@ RK-10 Undo Rekey Confirmation Opens For A Rekeyed Account
     ...                ExcludeFromCI: needs a pre-rekeyed account (import via
     ...                MNEMONIC_24_REKEYED_ACCOUNT) AND still needs its own navigation authored — the
     ...                body only waits for the undo-confirm screen without opening it.
-    [Tags]    Rekey    undo_rekey    critical    mnemonic    ExcludeFromCI
+    [Tags]    Rekey    undo_rekey    critical    mnemonic    ExcludeFromCI    wip
     Wait Until Page Contains Element    ${RK_UNDO_CONFIRM_SCREEN}    timeout=20s
     Page Should Contain Element    ${RK_UNDO_CONFIRM_CTA}
     Capture Page Screenshot

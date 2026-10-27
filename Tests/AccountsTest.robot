@@ -76,7 +76,7 @@ ACC-P2-1 Switch Account Via Switcher Row
     ...    severity:major
     ...    reliability:stable
     ...    needs-testid
-    ...    needs-build-2026-08-24
+    ...    wip
     Switch Account Via Switcher Row
 
 ACC-P2-2 Remove Account Executes
@@ -89,7 +89,7 @@ ACC-P2-2 Remove Account Executes
     ...    severity:major
     ...    reliability:stable
     ...    needs-testid
-    ...    needs-build-2026-08-24
+    ...    wip
     Remove Account Executes
 
 ACC-08 Menu Navigates To Settings
