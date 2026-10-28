@@ -1,6 +1,6 @@
 # Coverage Matrix — iOS
 
-Generated from the suite tags (`docs/CLASSIFICATION.md`) via a dry-run — regenerate with `python3 scripts/gen_coverage.py`. **35 suites · 283 cases · 222 run in CI · 20 in the RC mandatory set.**
+Generated from the suite tags (`docs/CLASSIFICATION.md`) via a dry-run — regenerate with `python3 scripts/gen_coverage.py`. **36 suites · 289 cases · 222 run in CI · 20 in the RC mandatory set.**
 
 | Suite | Total | p0 | p1 | p2 | rc | In CI |
 |---|---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,7 @@ Generated from the suite tags (`docs/CLASSIFICATION.md`) via a dry-run — regen
 | DuressPinLockTest | 3 | 2 | 1 | 0 | 1 | 3 |
 | DuressPinTest | 4 | 2 | 1 | 1 | 2 | 4 |
 | DuressPinWipeTest | 3 | 2 | 1 | 0 | 1 | 3 |
+| EvmMultichainTest | 6 | 0 | 3 | 3 | 0 | 0 |
 | FeatureFlagsTest | 4 | 0 | 4 | 0 | 0 | 4 |
 | MultisigPart2Test | 8 | 0 | 6 | 2 | 0 | 8 |
 | MultisigPhase2Test | 6 | 1 | 1 | 4 | 1 | 6 |
@@ -39,4 +40,4 @@ Generated from the suite tags (`docs/CLASSIFICATION.md`) via a dry-run — regen
 | SwapProviderHistoryTest | 9 | 0 | 7 | 2 | 0 | 9 |
 | TransactionsTest | 5 | 3 | 2 | 0 | 2 | 4 |
 | WalletConnectTest | 8 | 1 | 7 | 0 | 0 | 0 |
-| **Total** | **283** | **35** | **167** | **71** | **20** | **222** |
+| **Total** | **289** | **35** | **170** | **74** | **20** | **222** |
