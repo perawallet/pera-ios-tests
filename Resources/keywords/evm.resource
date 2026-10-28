@@ -25,3 +25,13 @@ Close Account Options Panel
     [Documentation]    Dismisses the account-options bottom sheet back to Home for the cases that
     ...                assert on the home assets list (the network filter).
     Run Keyword And Ignore Error    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
+
+Reach EVM Transaction Review
+    [Documentation]    Phase 3 precondition: a connected dApp must send an EVM transaction over
+    ...                WalletConnect for the review sheet to appear — that needs the wc-harness AND a
+    ...                funded EVM account. Without them this SKIPS rather than fails, so the suite is
+    ...                honest about its precondition until the environment exists.
+    ${reachable}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${EVM_REVIEW_AMOUNT}    timeout=8s
+    Skip If    not ${reachable}
+    ...    EVM transaction review not reachable — needs the wc-harness and a funded EVM account (Phase 3).

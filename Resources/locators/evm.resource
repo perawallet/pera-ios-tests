@@ -39,3 +39,15 @@ ${EVM_ADD_ASSET_FILTER_ETH}         accessibility_id=add_asset_network_filter_et
 
 # The add-network success toast carries no testID — assert by text.
 ${EVM_TOAST_ETH_ADDED}              Ethereum added
+
+# --- Phase 3: EVM dApp transaction review (needs wc-harness + a funded EVM account) ---
+${EVM_REVIEW_AMOUNT}                accessibility_id=ethereum_review_amount
+${EVM_REVIEW_FROM}                  accessibility_id=ethereum_detail_from
+${EVM_REVIEW_TO}                    accessibility_id=ethereum_detail_to
+${EVM_REVIEW_MAX_FEE}               accessibility_id=ethereum_max_fee
+${EVM_REVIEW_VIEW_DETAILS}          accessibility_id=ethereum_view_details
+${EVM_REVIEW_PREVIEW_ROW}           accessibility_id=transaction_preview_row
+${EVM_APPROVAL_ASSET}               accessibility_id=ethereum_approval_asset
+${EVM_APPROVAL_SPENDER}             accessibility_id=ethereum_approval_spender
+${EVM_APPROVAL_REVOKE_NOTE}         accessibility_id=ethereum_approval_revoke_note
+${EVM_CONTRACT_CALL_WARNING}        accessibility_id=ethereum_contract_call_warning
