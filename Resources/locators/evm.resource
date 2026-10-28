@@ -33,5 +33,9 @@ ${EVM_ASSET_FILTER_ALL}             accessibility_id=asset_network_filter_all
 ${EVM_ASSET_FILTER_ALGO}            accessibility_id=asset_network_filter_algorand
 ${EVM_ASSET_FILTER_ETH}             accessibility_id=asset_network_filter_ethereum
 
+# --- Add-asset network chips (Add Asset search; from build config, fund-free) ---
+${EVM_ADD_ASSET_FILTER_ALGO}        accessibility_id=add_asset_network_filter_algorand
+${EVM_ADD_ASSET_FILTER_ETH}         accessibility_id=add_asset_network_filter_ethereum
+
 # The add-network success toast carries no testID — assert by text.
 ${EVM_TOAST_ETH_ADDED}              Ethereum added
