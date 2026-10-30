@@ -29,6 +29,18 @@ Force Tags          Evm    Multichain    ExcludeFromCI    wip
 
 
 *** Test Cases ***
+EVM-00 Multichain Network Filter Renders On Home
+    [Documentation]    On a multichain build the Home assets list shows the network filter with
+    ...                All / Algorand / Ethereum chips for a fresh wallet — driven by build config
+    ...                (chains.enabled includes ethereum), with NO account-options interaction.
+    ...                Presence-only (no taps). Device-VERIFIED on Android (2026-10-30); iOS stays
+    ...                reliability:unverified until a signed multichain IPA is available.
+    [Tags]    smoke    evm    p1    severity:major    reliability:unverified
+    Wait Until Page Contains Element    ${EVM_ASSET_FILTER}    timeout=30s
+    Page Should Contain Element    ${EVM_ASSET_FILTER_ALL}
+    Page Should Contain Element    ${EVM_ASSET_FILTER_ALGO}
+    Page Should Contain Element    ${EVM_ASSET_FILTER_ETH}
+
 EVM-01 Networks Section Lists Algorand And Ethereum
     [Documentation]    The account-options sheet has a "Networks" section listing the account on
     ...                Algorand (copy/QR) and offering Ethereum as a network (add or, once added,
