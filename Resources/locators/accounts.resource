@@ -37,6 +37,10 @@ ${ACC_OPT_REMOVE}                   accessibility_id=account_option_remove-accou
 ${ACC_OPT_RENAME}                   accessibility_id=account_option_rename-account
 ${ACC_OPT_VIEW_PASSPHRASE}          accessibility_id=account_option_view-passphrase
 ${ACC_OPT_COPY_ADDRESS}             accessibility_id=account_option_copy-address
+# The #2175 redesign made copy per-network (account_network_<chain>_copy) and dropped the generic
+# copy-address option, so it is no longer the sheet's always-present row. The header title is, and
+# it is what the app's own account-options-networks integration spec anchors on.
+${ACC_OPT_HEADER}                   accessibility_id=account_options_header-title
 # --- Rename sheet (PERA-4686) ---
 ${ACC_RENAME_INPUT}                 accessibility_id=rename_account_input
 ${ACC_RENAME_SAVE}                  accessibility_id=rename_account_save_button
