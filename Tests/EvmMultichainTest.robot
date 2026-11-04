@@ -10,9 +10,12 @@ Documentation       EVM / multichain — iOS. Fund-free slice of the new multich
 ...                 the end state (Ethereum present) rather than "addable", and the add helper is a
 ...                 no-op once the account is already on Ethereum.
 ...
-...                 PARKED (ExcludeFromCI, reliability:unverified): dry-run clean but NOT yet
-...                 device-verified — needs a green device run on a clean multichain staging build
-...                 (requires config chains.enabled to include 'ethereum', which is the default).
+...                 COMPLETE + dry-run clean, kept ExcludeFromCI + reliability:unverified. The Android
+...                 mirror of this suite is DEVICE-VERIFIED 9/9 (drawer-close + locator fixes proven on
+...                 device); iOS stays unverified only because no signed MULTICHAIN iOS build exists to
+...                 run it on (the shared build is Algorand-only and the local resign path can't enable
+...                 Ethereum). Un-park once a signed multichain IPA with chains.enabled incl. 'ethereum'
+...                 is available — the ONE remaining dependency (tracked PERA-6321).
 
 Library             AppiumLibrary
 Resource            ../Resources/keywords/common.resource
@@ -25,7 +28,7 @@ Suite Setup         Open Test Application
 Suite Teardown      Close app
 Test Teardown       Run Keyword And Ignore Error    Close Account Options Panel
 
-Force Tags          Evm    Multichain    ExcludeFromCI    wip
+Force Tags          Evm    Multichain    ExcludeFromCI    needs-evm-ci-build
 
 
 *** Test Cases ***
