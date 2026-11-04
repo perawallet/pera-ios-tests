@@ -130,6 +130,32 @@ Close Account Switcher Returns Home
     Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=20s
     Capture Page Screenshot
 
+Close Account Switcher
+    [Documentation]    Dismiss the account-switcher DRAWER if it is open. It has no close control and
+    ...                the backdrop does not reliably dismiss it — the app closes it by swiping it
+    ...                away (the same swipe as Close Account Switcher Returns Home, device-proven on
+    ...                iOS). Idempotent: returns early when the drawer is not open. Mirrors the Android
+    ...                keyword. Needed because the open drawer's panel covers more_button and swallows
+    ...                the tap, so Open Account Options Panel must close it first.
+    ${open}=    common.Element Is Present    ${ACC_MENU_ADD_BUTTON}
+    Return From Keyword If    not ${open}
+    ${h}=    Get Window Height
+    ${w}=    Get Window Width
+    ${y}=    Evaluate    int(${h} / 2)
+    FOR    ${attempt}    IN RANGE    3
+        Run Keyword And Ignore Error
+        ...    Swipe
+        ...    start_x=${{int(${w} * 0.75)}}
+        ...    start_y=${y}
+        ...    end_x=${{int(${w} * 0.05)}}
+        ...    end_y=${y}
+        ...    duration=500
+        Sleep    1s
+        Run Keyword And Ignore Error    common.Click If Present    ${ACC_BOTTOM_SHEET_BACKDROP}
+        ${gone}=    common.Element Is Absent    ${ACC_MENU_ADD_BUTTON}
+        IF    ${gone}    BREAK
+    END
+
 Open Add Account From Switcher
     [Documentation]    ACC-06: the switcher "+" opens the Add Account options (create / import / watch).
     ...                Self-closes: close the Add Account screen, then the switcher.
@@ -174,6 +200,11 @@ Open Account Options Panel
     # screen - which is why this is a tab tap and not another dismissal.
     Ensure On Account Screen
     FOR    ${attempt}    IN RANGE    3
+        # The account-switcher drawer, open over Home, covers more_button and swallows the tap (its
+        # panel sits on top; the scrim is pointerEvents=none so a tap can't dismiss it). Close it by
+        # swiping it away first — device-proven on Android against the EVM staging build; iOS mirrors
+        # the recipe with its own proven swipe and awaits an iOS build to verify.
+        Run Keyword And Ignore Error    Close Account Switcher
         Run Keyword And Ignore Error    Peel Open Bottom Sheets
         # A promo banner is a full-screen modal, not a bottom sheet, so peeling backdrops
         # leaves it up and all three taps below land on it. The screenshot at the failure
