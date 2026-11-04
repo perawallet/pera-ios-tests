@@ -45,9 +45,9 @@ ${EVM_TOAST_ETH_ADDED}              Ethereum added
 
 # --- Phase 3: EVM dApp transaction review (needs wc-harness + a funded EVM account) ---
 ${EVM_REVIEW_AMOUNT}                accessibility_id=ethereum_review_amount
-${EVM_REVIEW_FROM}                  accessibility_id=ethereum_detail_from
-${EVM_REVIEW_TO}                    accessibility_id=ethereum_detail_to
-${EVM_REVIEW_MAX_FEE}               accessibility_id=ethereum_max_fee
+${EVM_REVIEW_SENDER}                accessibility_id=ethereum_review_sender
+${EVM_REVIEW_ASSET}                 accessibility_id=ethereum_review_asset
+${EVM_REVIEW_FEE}                   accessibility_id=ethereum_review_fee
 ${EVM_REVIEW_VIEW_DETAILS}          accessibility_id=ethereum_view_details
 ${EVM_REVIEW_PREVIEW_ROW}           accessibility_id=transaction_preview_row
 ${EVM_APPROVAL_ASSET}               accessibility_id=ethereum_approval_asset
