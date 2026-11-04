@@ -91,8 +91,7 @@ Navigate To Create Multisig Screen
 
 Navigate Back To Home
     [Documentation]    Fast teardown. Exits immediately if already home. Otherwise fires targeted back presses.
-    ${already_home}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=1s
+    ${already_home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
     Return From Keyword If    ${already_home}
     # If the import screen is showing (e.g. after a deeplink), dismiss it first.
     # Use Page Contains (not Element Is Visible) because import-shared-account-screen
@@ -101,7 +100,7 @@ Navigate Back To Home
     ...    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
     IF    ${import_present}
         ${ignore_visible}=    Run Keyword And Return Status
-        ...    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    timeout=2s
+        ...    Element State Is    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
         IF    ${ignore_visible}
             Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
         ELSE
@@ -110,11 +109,10 @@ Navigate Back To Home
         Sleep    2s
         # exitAccountFlow() navigates home — check now before the generic loop fires
         ${home_after_ignore}=    Run Keyword And Return Status
-        ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=3s
+        ...    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
         Return From Keyword If    ${home_after_ignore}
     END
-    ${dialog_visible}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}    timeout=1s
+    ${dialog_visible}=    Run Keyword And Return Status    Element State Is    ${MULTISIG_INTRO_DIALOG}    visible
     IF    ${dialog_visible}
         Tap At Coordinates    200    80
         Sleep    0.5s
@@ -136,8 +134,7 @@ Navigate Back To Home
     # If the targeted gestures didn't land us home (e.g. a size='modal' sheet whose
     # swipe-to-dismiss was absorbed by its ScrollView), relaunch to guarantee a clean
     # home state. This breaks cascades where one stuck sheet fails every later test.
-    ${home}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
+    ${home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
     IF    not ${home}    Recover To Home Via Relaunch
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
@@ -200,8 +197,7 @@ Dismiss Modal Sheet And Return Home
     FOR    ${i}    IN RANGE    3
         Run Keyword And Ignore Error    Swipe    start_x=196    start_y=70    end_x=196    end_y=750    duration=500
         Sleep    1s
-        ${home}=    Run Keyword And Return Status
-        ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=3s
+        ${home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
         Return From Keyword If    ${home}
     END
     Recover To Home Via Relaunch
@@ -245,7 +241,7 @@ Add Own Wallet Account As Participant
     Wait Until Element Is Visible    ${ACCOUNT_RESULT_ROW_FIRST}    timeout=15s
     Click Element    ${ACCOUNT_RESULT_ROW_FIRST}
     Sleep    2s
-    Wait Until Keyword Succeeds    5x    2s    Element Should Be Visible    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Expect Element    ${CREATE_MULTISIG_CONTINUE_BUTTON}    visible    timeout=10s    retry_interval=2s
 
 # ─── Screen Transitions ────────────────────────────────────────────────────────
 
@@ -335,12 +331,12 @@ Create Shared Account 2 Of 3 Happy Path
 
 Verify Introduction Dialog Appears And Return
     Navigate To Multisig Introduction Dialog
-    Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}
+    Expect Element    ${MULTISIG_INTRO_DIALOG}    visible
     Navigate Back To Home
 
 Dismiss Introduction Dialog Via Backdrop And Return
     Navigate To Multisig Introduction Dialog
-    Element Should Be Visible    ${MULTISIG_INTRO_DIALOG}
+    Expect Element    ${MULTISIG_INTRO_DIALOG}    visible
     Tap At Coordinates    200    80
     Wait Until Page Does Not Contain Element    ${MULTISIG_INTRO_DIALOG}    timeout=10s
     Navigate Back To Home
@@ -362,7 +358,7 @@ Before You Create Proceed Test
     Proceed To Set Threshold Screen
     Proceed To Before You Create Sheet
     Proceed To Name Screen
-    Element Should Be Visible    ${NAME_ACCOUNT_FINISH_BUTTON}
+    Expect Element    ${NAME_ACCOUNT_FINISH_BUTTON}    visible
     Navigate Back To Home
 
 Invalid Address Shows No Add Icon
@@ -403,8 +399,8 @@ Shared Account Cannot Be Added As Participant
 Remove Participant Test
     Navigate To Create Multisig Screen
     Add Own Wallet Account As Participant
-    Element Should Be Visible    ${PARTICIPANT_ITEM_FIRST}
-    Element Should Be Visible    ${PARTICIPANT_REMOVE_FIRST}
+    Expect Element    ${PARTICIPANT_ITEM_FIRST}    visible
+    Expect Element    ${PARTICIPANT_REMOVE_FIRST}    visible
     Click Element    ${PARTICIPANT_REMOVE_FIRST}
     Page Should Not Contain Element    ${PARTICIPANT_ITEM_FIRST}
     Navigate Back To Home
@@ -412,7 +408,7 @@ Remove Participant Test
 Edit Participant Name Test
     Navigate To Create Multisig Screen
     Add Participant By Address    ${PARTICIPANT_1}
-    Element Should Be Visible    ${PARTICIPANT_EDIT_FIRST}
+    Expect Element    ${PARTICIPANT_EDIT_FIRST}    visible
     Click Element    ${PARTICIPANT_EDIT_FIRST}
     Wait Until Element Is Visible    accessibility_id=contact_name_input    timeout=15s
     Navigate Back To Home
@@ -420,7 +416,7 @@ Edit Participant Name Test
 Continue Disabled With One Participant Test
     Navigate To Create Multisig Screen
     Add Participant By Address    ${PARTICIPANT_1}
-    Element Should Be Disabled    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Expect Element    ${CREATE_MULTISIG_CONTINUE_BUTTON}    disabled
     Navigate Back To Home
 
 Max 16 Participants Enforced Test
@@ -464,13 +460,12 @@ Threshold Increment Disabled At Max Test
     Add Participant By Address    ${PARTICIPANT_3}
     Proceed To Set Threshold Screen
     FOR    ${i}    IN RANGE    16
-        ${enabled}=    Run Keyword And Return Status
-        ...    Element Should Be Enabled    ${THRESHOLD_INCREMENT_BUTTON}
+        ${enabled}=    Run Keyword And Return Status    Element State Is    ${THRESHOLD_INCREMENT_BUTTON}    enabled
         IF    not ${enabled}    BREAK
         Click Element    ${THRESHOLD_INCREMENT_BUTTON}
         Sleep    0.3s
     END
-    Element Should Be Disabled    ${THRESHOLD_INCREMENT_BUTTON}
+    Expect Element    ${THRESHOLD_INCREMENT_BUTTON}    disabled
     Navigate Back To Home
 
 Threshold Decrement Disabled At One Test
@@ -483,7 +478,7 @@ Threshold Decrement Disabled At One Test
     Click Element    ${THRESHOLD_DECREMENT_BUTTON}
     ${threshold}=    Get Text    ${THRESHOLD_VALUE}
     Should Be Equal As Strings    ${threshold}    1
-    Element Should Be Disabled    ${THRESHOLD_DECREMENT_BUTTON}
+    Expect Element    ${THRESHOLD_DECREMENT_BUTTON}    disabled
     Navigate Back To Home
 
 Custom Name Persists On Home Screen Test
@@ -567,8 +562,7 @@ Dismiss Account Options Sheet
 Ensure Home Or Recover
     [Documentation]    Confirms we're back on Home; if a sheet-dismiss gesture missed and we're not,
     ...                relaunch to recover so the failure doesn't cascade into later tests.
-    ${home}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=8s
+    ${home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
     IF    not ${home}    Recover To Home Via Relaunch
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 
@@ -629,7 +623,7 @@ Shared Account Detail Shows M Of N Test
     # shared_account_threshold uses getTestProps → accessibilityLabel=testID (not the value).
     # Can only verify it's visible. shared_account_participant_count uses ParticipantCount which
     # explicitly overrides accessibilityLabel={String(count)}, so Get Text returns "3".
-    Element Should Be Visible    ${SHARED_ACCOUNT_THRESHOLD}
+    Expect Element    ${SHARED_ACCOUNT_THRESHOLD}    visible
     ${count}=    Get Text    ${SHARED_ACCOUNT_PARTICIPANT_COUNT}
     Should Be Equal As Strings    ${count}    3
     Dismiss Account Options Sheet
@@ -692,7 +686,7 @@ No Standard Rekey Options For Shared Account Test
     Open Account Options For Account    ${PHASE3_SETUP_ACCOUNT_NAME}
     Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Ledger')]
     Page Should Not Contain Element    xpath=//*[contains(@label, 'Rekey to Standard')]
-    Element Should Be Visible    xpath=//*[contains(@label, 'Rekey to Shared Account')]
+    Expect Element    xpath=//*[contains(@label, 'Rekey to Shared Account')]    visible
     # OPTIONS sheet is size='modal' — its drag-handle swipe is absorbed by the ScrollView
     # intermittently; use the robust dismissal (retry + relaunch fallback) like D-01.
     Dismiss Modal Sheet And Return Home
@@ -708,7 +702,7 @@ Duplicate Participant Accepted Test
     Add Participant By Address    ${PARTICIPANT_1}
     Wait Until Page Contains Element    ${PARTICIPANT_ITEM_FIRST}    timeout=10s
     Wait Until Page Contains Element    ${PARTICIPANT_ITEM_SECOND}    timeout=10s
-    Element Should Be Enabled    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Expect Element    ${CREATE_MULTISIG_CONTINUE_BUTTON}    enabled
     Navigate Back To Home
 
 Create Shared Account 1 Of 8 Test
@@ -732,7 +726,7 @@ Create Shared Account 1 Of 8 Test
     END
     # threshold_value uses getTestProps → accessibilityLabel=testID (not the number).
     # Verify threshold=1 indirectly: decrement button is disabled only at min (1).
-    Element Should Be Disabled    ${THRESHOLD_DECREMENT_BUTTON}
+    Expect Element    ${THRESHOLD_DECREMENT_BUTTON}    disabled
     ${participant_count}=    Get Text    ${PARTICIPANT_COUNT_VALUE}
     Should Be Equal As Strings    ${participant_count}    8
     Proceed To Before You Create Sheet
@@ -750,7 +744,7 @@ Create Shared Account All Own Accounts Test
     Add Own Wallet Account As Participant
     Wait Until Page Contains Element    ${PARTICIPANT_ITEM_FIRST}    timeout=10s
     Wait Until Page Contains Element    ${PARTICIPANT_ITEM_SECOND}    timeout=10s
-    Element Should Be Enabled    ${CREATE_MULTISIG_CONTINUE_BUTTON}
+    Expect Element    ${CREATE_MULTISIG_CONTINUE_BUTTON}    enabled
     Proceed To Set Threshold Screen
     Proceed To Before You Create Sheet
     Proceed To Name Screen
@@ -832,8 +826,7 @@ Suppress PIN Prompt Permanently
 Dismiss PIN Prompt If Present
     [Documentation]    Defensive session-level dismiss. Used inside the deeplink flow in case
     ...                the prompt still races in front of the import screen.
-    ${pin_visible}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${PIN_PROMPT_NOT_NOW_BUTTON}    timeout=2s
+    ${pin_visible}=    Run Keyword And Return Status    Element State Is    ${PIN_PROMPT_NOT_NOW_BUTTON}    visible
     IF    ${pin_visible}
         Click Element    ${PIN_PROMPT_NOT_NOW_BUTTON}
         Sleep    1s
@@ -844,15 +837,14 @@ Navigate Back To Home Phase4
     ...                exitAccountFlow() → navigation.reset. If that doesn't resolve to the home
     ...                screen (deeplink re-fire race or slow reset), falls back to terminate +
     ...                activate so the next test starts from a guaranteed clean state.
-    ${already_home}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=2s
+    ${already_home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
     Return From Keyword If    ${already_home}
     # Try to dismiss the import screen gracefully first.
     ${import_present}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
     IF    ${import_present}
         ${ignore_visible}=    Run Keyword And Return Status
-        ...    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    timeout=2s
+        ...    Element State Is    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
         IF    ${ignore_visible}
             Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
         ELSE
@@ -860,8 +852,7 @@ Navigate Back To Home Phase4
         END
         Sleep    3s
     END
-    ${already_home}=    Run Keyword And Return Status
-    ...    Element Should Be Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=5s
+    ${already_home}=    Run Keyword And Return Status    Element State Is    ${ACCOUNT_SELECTION_BUTTON}    visible
     Return From Keyword If    ${already_home}
     # Graceful dismiss didn't land on Home — terminate + activate to guarantee clean state.
     # exitAccountFlow() → navigation.reset can race with a pending deeplink re-fire on iOS.
@@ -897,8 +888,8 @@ Import Shared Account Screen Loads Test
     ...                with the Ignore and Add buttons visible.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
     Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}    visible
 
 Import Screen Lists All Participants Test
     [Documentation]    B-08: import screen lists at least one participant row, including P1.
@@ -911,7 +902,7 @@ Import Ignore Dismisses Without Adding Test
     [Documentation]    B-03: tapping Ignore dismisses the import screen and returns to Home
     ...                without adding the account.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
     Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
     Page Should Not Contain Element    xpath=//*[contains(@label, '${PHASE4_KNOWN_MSIG_ADDRESS}')]
@@ -922,7 +913,7 @@ Import Tap Add Saves Account Test
     ...                "Finish Account Creation" there saves the account and returns Home.
     ...                Must run before F-04 (duplicate check depends on this account existing).
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}    visible
     Click Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
     Wait Until Element Is Visible    ${NAME_ACCOUNT_FINISH_BUTTON}    timeout=15s
     Click Element    ${NAME_ACCOUNT_FINISH_BUTTON}
@@ -941,8 +932,8 @@ Non Participant Can Import Shared Account Test
     ...                import it as a watch-only shared account. Import screen shows normally.
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
     Page Should Contain Element    ${IMPORT_SHARED_ACCOUNT_SCREEN}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}    visible
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
 
 Import Duplicate Already In Wallet Test
     [Documentation]    F-04: deeplinking an address already in the wallet (added by B-02)
@@ -957,8 +948,8 @@ Import Duplicate Already In Wallet Test
         Skip    ${why}
     END
     Open Import Shared Account Via Deeplink    ${PHASE4_KNOWN_MSIG_ADDRESS}
-    Element Should Be Disabled    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}
-    Element Should Be Visible    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_ADD_BUTTON}    disabled
+    Expect Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}    visible
     Click Element    ${IMPORT_SHARED_ACCOUNT_IGNORE_BUTTON}
     Wait Until Element Is Visible    ${ACCOUNT_SELECTION_BUTTON}    timeout=15s
 

@@ -157,11 +157,9 @@ Navigate To Known State
     FOR    ${i}    IN RANGE    8
         Dismiss Random Overlays
         ${home}=    Run Keyword And Return Status
-        ...    Element Should Be Visible
-        ...    accessibility_id=account_selection_button
+        ...    Element State Is    accessibility_id=account_selection_button    visible
         ${welcome}=    Run Keyword And Return Status
-        ...    Element Should Be Visible
-        ...    accessibility_id=onboarding_create_wallet_button
+        ...    Element State Is    accessibility_id=onboarding_create_wallet_button    visible
         IF    ${home} or ${welcome}    RETURN
         ${backed}=    Run Keyword And Return Status    Click Element    accessibility_id=navigation_back_button
         IF    not ${backed}
@@ -484,7 +482,7 @@ Dismiss Blocking Overlays
 Element Is Visible Now
     [Documentation]    Fast visibility probe: True/False in about a second, whatever the answer.
     ...
-    ...                Element Should Be Visible resolves the element through the same finder as
+    ...                Element State Is resolves the element through the same finder as
     ...                every other assertion, so it honours the implicit timeout and a NEGATIVE
     ...                answer costs the full wait. Dropping the timeout for the probe and restoring
     ...                it afterwards makes "no prompt is up" - by far the common case in a launch
@@ -500,10 +498,29 @@ Element Is Visible Now
     ${old}=    Get Appium Timeout
     ${prev_failure_kw}=    Register Keyword To Run On Failure    No Operation
     Set Appium Timeout    ${probe_timeout}
-    ${visible}=    Run Keyword And Return Status    Element Should Be Visible    ${locator}
+    ${visible}=    Run Keyword And Return Status    Element State Is    ${locator}    visible
     Set Appium Timeout    ${old}
     Register Keyword To Run On Failure    ${prev_failure_kw}
     RETURN    ${visible}
+
+Element State Is
+    [Documentation]    One immediate check of whether ${locator} is ${state}, with no retrying.
+    ...
+    ...                Expect Element replaces the deprecated Element Should Be * keywords, but it
+    ...                is not a drop-in for a probe: it retries until its timeout, while the old
+    ...                keywords answered once. A probe's caller is already deciding what to do with
+    ...                a False, so retrying inside it only delays that decision - and the retry loop
+    ...                sleeps one whole retry_interval after its last failed attempt before giving
+    ...                up. A timeout this short runs the loop exactly once, which is what the
+    ...                keyword it replaced did.
+    ...
+    ...                This does NOT make a negative answer cheap: the element finder still pays the
+    ...                implicit Appium timeout, so a "no" costs the full wait. Element Is Visible Now
+    ...                is the keyword that drops the timeout for the probe and restores it after.
+    ...
+    ...                ${state} is visible, not visible, enabled or disabled.
+    [Arguments]    ${locator}    ${state}
+    Expect Element    ${locator}    ${state}    timeout=0.1s    retry_interval=0s
 
 Element Is Present
     [Documentation]    Fast presence probe: True/False in about a second, whatever the answer.
