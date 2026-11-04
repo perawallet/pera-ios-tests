@@ -48,7 +48,8 @@ If the user has an existing wallet, the UI should indicate that and give an opti
     Wait Until Page Contains Element    ${ACCOUNT_SELECTION_BUTTON}    timeout=60s
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ADD_A_NEW_ACCOUNT}    timeout=30s
-    ${ADD_ACCOUNT}=    Run Keyword And Return Status    Element Should Be Visible    ${ADD_A_NEW_ACCOUNT}
+    ${ADD_ACCOUNT}=    Run Keyword And Return Status
+    ...    Expect Element    ${ADD_A_NEW_ACCOUNT}    visible    timeout=0.1s    retry_interval=0s
     Should Be True    ${ADD_ACCOUNT}    No element is visible
     Log    Add a new account option is visible for exisiting wallet
 
@@ -65,7 +66,7 @@ User should be able to choose from different ways to import an existing wallet
     ...    ${ALGORAND_SECURE_BACKUP}
 
     FOR    ${element}    IN    @{IMPORT_ACCOUNT_OPTIONS}
-        Element Should Be Visible    ${element}    message=Account import option is missing
+        Expect Element    ${element}    visible    message=Account import option is missing
     END
     Log    ✅ All 5 account recovery options are visible and available
 
@@ -98,8 +99,7 @@ Importing a Wallet with Rekeyed account
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
     ${already_enabled}=    Run Keyword And Return Status
-    ...    Element Should Be Enabled
-    ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
         Sleep    1.5s
@@ -192,8 +192,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
     ${already_enabled}=    Run Keyword And Return Status
-    ...    Element Should Be Enabled
-    ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
+    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
         Sleep    1.5s
@@ -220,7 +219,8 @@ Rescanning Process For Rekeyed Accounts
     ...    timeout=90s
 
     IF    '${element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
-        ${already_enabled}=    Run Keyword And Return Status    Element Should Be Enabled    ${CHOOSE_REKEYED_ACCOUNT}
+        ${already_enabled}=    Run Keyword And Return Status
+        ...    Expect Element    ${CHOOSE_REKEYED_ACCOUNT}    enabled    timeout=0.1s    retry_interval=0s
         IF    not ${already_enabled}
             Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
             Sleep    1s
@@ -309,8 +309,7 @@ Handle Post Recovery Flow
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
         # Accounts may be pre-selected — only click Select All if Continue is still disabled
         ${already_enabled}=    Run Keyword And Return Status
-        ...    Element Should Be Enabled
-        ...    ${IMPORT_SELECT_CONTINUE_BUTTON}
+        ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
         IF    not ${already_enabled}
             Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
             Sleep    1.5s
@@ -800,7 +799,7 @@ Verify See Other Options Toggle Shows Additional Options
     Click Element    ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}
     Sleep    2s
     Wait Until Element Is Visible    ${ADD_ACCOUNT_WATCH_BUTTON}    timeout=15s
-    Element Should Be Visible    ${ADD_ACCOUNT_WATCH_BUTTON}
+    Expect Element    ${ADD_ACCOUNT_WATCH_BUTTON}    visible
     Scroll Down    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_CREATE_ALGO25_BUTTON}    timeout=15s
 
@@ -840,10 +839,10 @@ Verify All Import Options Accessible Via TestID
     Click Element    ${IMPORT_AN_ACCOUNT}
     Handle Terms Gate If Present
     Wait Until Element Is Visible    ${IMPORT_OPTION_RECOVER_WALLET}    timeout=30s
-    Element Should Be Visible    ${IMPORT_OPTION_RECOVER_WALLET}
-    Element Should Be Visible    ${IMPORT_OPTION_RECOVER_QR}
-    Element Should Be Visible    ${IMPORT_OPTION_PAIR_LEDGER}
-    Element Should Be Visible    ${IMPORT_OPTION_PERA_WEB}
-    Element Should Be Visible    ${IMPORT_OPTION_ASB}
+    Expect Element    ${IMPORT_OPTION_RECOVER_WALLET}    visible
+    Expect Element    ${IMPORT_OPTION_RECOVER_QR}    visible
+    Expect Element    ${IMPORT_OPTION_PAIR_LEDGER}    visible
+    Expect Element    ${IMPORT_OPTION_PERA_WEB}    visible
+    Expect Element    ${IMPORT_OPTION_ASB}    visible
     Capture Page Screenshot
     Log    All 5 import options accessible via testID: recover, qr, ledger, peraweb, asb

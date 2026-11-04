@@ -327,7 +327,7 @@ Configuration Custom Slippage Out Of Range Shows Error
     Wait Until Page Contains Element    ${SWAP_CONFIG_SLIPPAGE_INPUT}    timeout=10s
     Input Text    ${SWAP_CONFIG_SLIPPAGE_INPUT}    99
     Sleep    1s
-    Element Should Be Disabled    ${SWAP_CONFIG_APPLY}
+    Expect Element    ${SWAP_CONFIG_APPLY}    disabled
     Capture Page Screenshot
 
 Configuration Shows Slippage Presets
@@ -347,7 +347,7 @@ Configuration Valid Custom Slippage Is Accepted
     Wait Until Page Contains Element    ${SWAP_CONFIG_SLIPPAGE_INPUT}    timeout=10s
     Input Text    ${SWAP_CONFIG_SLIPPAGE_INPUT}    5
     Sleep    1s
-    Element Should Be Enabled    ${SWAP_CONFIG_APPLY}
+    Expect Element    ${SWAP_CONFIG_APPLY}    enabled
     Click Element    ${SWAP_CONFIG_APPLY}
     Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
     Capture Page Screenshot
@@ -703,7 +703,7 @@ Configuration Custom Balance Percentage Applies
     Input Text    ${SWAP_CONFIG_BALANCE_INPUT}    40
     Sleep    1s
     Page Should Not Contain Element    ${SWAP_CONFIG_BALANCE_ERROR}
-    Element Should Be Enabled    ${SWAP_CONFIG_APPLY}
+    Expect Element    ${SWAP_CONFIG_APPLY}    enabled
     Click Element    ${SWAP_CONFIG_APPLY}
     Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
     Capture Page Screenshot

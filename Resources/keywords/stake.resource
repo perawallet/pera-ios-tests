@@ -222,7 +222,7 @@ Verify Disclaimer Accept Button Disabled
         # with a clear reason rather than false-fail. Possible app regression — pending product/
         # team confirmation of the intended disclaimer scroll-gate behaviour [stake disclaimer].
         ${disabled}=    Run Keyword And Return Status
-        ...    Element Should Be Disabled    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}
+        ...    Expect Element    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}    disabled    timeout=0.1s    retry_interval=0s
         IF    not ${disabled}
             Skip
             ...    iOS reports the staking disclaimer Accept button ENABLED before scroll (isScrolledToBottom true on first render — initial onScroll/contentSize race). Scroll-gate not assertable; pending app/product confirmation [stake disclaimer].
@@ -248,7 +248,7 @@ Verify Disclaimer Accept Button Enabled
     [Documentation]    Verify the Accept button is now enabled after scrolling to the bottom
     ...                of the disclaimer content.
     [Tags]    Staking    Disclaimer
-    Element Should Be Enabled    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}
+    Expect Element    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}    enabled
     Capture Page Screenshot
     Log    Accept button is now enabled after scrolling to bottom.
 
