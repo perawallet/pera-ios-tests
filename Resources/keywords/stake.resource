@@ -221,8 +221,8 @@ Verify Disclaimer Accept Button Disabled
         # bottom-sheet ScrollView). When that happens the scroll-gate cannot be asserted, so SKIP
         # with a clear reason rather than false-fail. Possible app regression — pending product/
         # team confirmation of the intended disclaimer scroll-gate behaviour [stake disclaimer].
-        ${disabled}=    Run Keyword And Return Status
-        ...    Expect Element    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}    disabled    timeout=0.1s    retry_interval=0s
+        ${disabled}=    Run Keyword And Return Status    Expect Element
+        ...    ${STAKING_DISCLAIMER_ACCEPT_BUTTON}    disabled    timeout=0.01s    retry_interval=0.01s
         IF    not ${disabled}
             Skip
             ...    iOS reports the staking disclaimer Accept button ENABLED before scroll (isScrolledToBottom true on first render — initial onScroll/contentSize race). Scroll-gate not assertable; pending app/product confirmation [stake disclaimer].

@@ -49,7 +49,7 @@ If the user has an existing wallet, the UI should indicate that and give an opti
     Click Element    ${ACCOUNT_SELECTION_BUTTON}
     Wait Until Element Is Visible    ${ADD_A_NEW_ACCOUNT}    timeout=30s
     ${ADD_ACCOUNT}=    Run Keyword And Return Status
-    ...    Expect Element    ${ADD_A_NEW_ACCOUNT}    visible    timeout=0.1s    retry_interval=0s
+    ...    Expect Element    ${ADD_A_NEW_ACCOUNT}    visible    timeout=0.01s    retry_interval=0.01s
     Should Be True    ${ADD_ACCOUNT}    No element is visible
     Log    Add a new account option is visible for exisiting wallet
 
@@ -99,7 +99,7 @@ Importing a Wallet with Rekeyed account
     Wait Until Element Is Visible    ${SELECT_ALL_ADDRESS_CHECKBOX}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
     ${already_enabled}=    Run Keyword And Return Status
-    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
+    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.01s    retry_interval=0.01s
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ADDRESS_CHECKBOX}
         Sleep    1.5s
@@ -192,7 +192,7 @@ Import/Recover an account with rekeyed account skiped earlier
     Wait Until Any Element Is Visible    ${SELECT_ALL_ACCOUNTS_BUTTON}    timeout=90s
     # Accounts may be pre-selected — clicking Select All when checked would deselect and disable Continue
     ${already_enabled}=    Run Keyword And Return Status
-    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
+    ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.01s    retry_interval=0.01s
     IF    not ${already_enabled}
         Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
         Sleep    1.5s
@@ -220,7 +220,7 @@ Rescanning Process For Rekeyed Accounts
 
     IF    '${element_found}' == '${CHOOSE_REKEYED_ACCOUNT}'
         ${already_enabled}=    Run Keyword And Return Status
-        ...    Expect Element    ${CHOOSE_REKEYED_ACCOUNT}    enabled    timeout=0.1s    retry_interval=0s
+        ...    Expect Element    ${CHOOSE_REKEYED_ACCOUNT}    enabled    timeout=0.01s    retry_interval=0.01s
         IF    not ${already_enabled}
             Click Element    xpath=//*[contains(@name, 'import_rekeyed_addresses_item_checkbox_')]
             Sleep    1s
@@ -309,7 +309,7 @@ Handle Post Recovery Flow
     IF    '${element_found}' == '${SELECT_ALL_ACCOUNTS_BUTTON}'
         # Accounts may be pre-selected — only click Select All if Continue is still disabled
         ${already_enabled}=    Run Keyword And Return Status
-        ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.1s    retry_interval=0s
+        ...    Expect Element    ${IMPORT_SELECT_CONTINUE_BUTTON}    enabled    timeout=0.01s    retry_interval=0.01s
         IF    not ${already_enabled}
             Click Element    ${SELECT_ALL_ACCOUNTS_BUTTON}
             Sleep    1.5s
