@@ -107,7 +107,13 @@ ${ONB_NODE_SCREEN}                          accessibility_id=node_settings_scree
 ${ONB_NODE_DEV_MODE_SWITCH}                 accessibility_id=node_settings_developer_mode_switch
 ${ONB_NODE_CHAIN_NETWORKS}                  accessibility_id=node_settings_chain_networks
 ${TESTNET_OPTION}                           accessibility_id=node_settings_algorand_testnet_radio
-${BACK_BUTTON}                              accessibility_id=icon back
+# BACK_BUTTON is defined in contacts/settings/stake (navigation_back_button) AND in
+# multisig/onboarding ('icon back'). Robot resolves a colliding variable from the FIRST
+# imported resource file, so which back button a suite got depended on its import order -
+# six suites (CloudBackup, the four Duress ones, FeatureFlags) import both. All five
+# definitions now match EITHER id, which is the union of what the two forms matched, so the
+# order no longer decides and each screen still finds its own back button.
+${BACK_BUTTON}                              xpath=//*[@name='navigation_back_button' or @name='icon back']
 ${HOME_BUTTON}                              xpath=//XCUIElementTypeButton[@name="Home"]
 
 # ── Algorand Secure Backup (ASB) ───────────────────────────────────────────────

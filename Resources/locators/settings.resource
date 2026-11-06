@@ -158,4 +158,10 @@ ${PIN_SECURITY_PROMPT_SET_PIN_BUTTON}               accessibility_id=pin_securit
 ${PIN_SECURITY_PROMPT_DONT_ASK_BUTTON}              accessibility_id=pin_security_prompt_dont_ask_button
 
 # Navigation Elements
-${BACK_BUTTON}                                      accessibility_id=navigation_back_button
+# BACK_BUTTON is defined in contacts/settings/stake (navigation_back_button) AND in
+# multisig/onboarding ('icon back'). Robot resolves a colliding variable from the FIRST
+# imported resource file, so which back button a suite got depended on its import order -
+# six suites (CloudBackup, the four Duress ones, FeatureFlags) import both. All five
+# definitions now match EITHER id, which is the union of what the two forms matched, so the
+# order no longer decides and each screen still finds its own back button.
+${BACK_BUTTON}                                      xpath=//*[@name='navigation_back_button' or @name='icon back']
