@@ -54,14 +54,15 @@ ${SWAP_CONFIRM_WARNING}                 accessibility_id=swap-confirm-warning
 ${SWAP_PAIR_HISTORY_WIDGET}             accessibility_id=swap-pair-history-widget
 ${SWAP_PAIR_HISTORY_SEE_ALL}            accessibility_id=swap-pair-history-see-all
 ${SWAP_HISTORY_LIST}                    accessibility_id=swap-history-list
-${SWAP_TOP_PAIRS}                       accessibility_id=swap-top-pairs
 
 # ── Swap-V2 gap coverage: provider manual-select + Top-5 ─────────────────────
 ${SWAP_PROVIDER_OPTION_NONAUTO}         xpath=//*[starts-with(@name,'swap-provider-option-') and @name!='swap-provider-option-auto']
-# Top-pair rows are swap-top-pair-1..5 (the app passes index+1, so there is no -0). Match by
-# prefix: the trailing hyphen keeps 'swap-top-pairs-skeleton-N' out.
-${SWAP_TOP_PAIR_FIRST}                  xpath=(//*[starts-with(@name,'swap-top-pair-')])[1]
-${SWAP_TOP_PAIR_ANY}                    xpath=//*[starts-with(@name,'swap-top-pair-')]
+# The swap form's pair strip is the user's OWN swap history on the selected chain
+# (useDistinctPairsHistoryQuery), not a global top-5: PERA-5921 replaced swap-top-pairs /
+# swap-top-pair-N with swap-pair-history-widget / swap-pair-chip-<assetIn>-<assetOut>.
+# The widget renders nothing at all when that history is empty, which is every fund-free run.
+${SWAP_PAIR_CHIP_FIRST}                 xpath=(//*[starts-with(@name,'swap-pair-chip-')])[1]
+${SWAP_PAIR_CHIP_ANY}                   xpath=//*[starts-with(@name,'swap-pair-chip-')]
 
 # ── Swap-V2 Batch-2 (need app testIDs shipping via swap-ui-testids PR) ────────
 ${SWAP_INFO_BUTTON}                     accessibility_id=swap_info_button
@@ -87,14 +88,16 @@ ${SWAP_EMPTY_STATE_ANY}                 xpath=//*[@name='Nothing to swap' or @la
 ${SWAP_INSUFFICIENT_BALANCE}            accessibility_id=swap_insufficient_balance
 ${SWAP_NO_MATCHING_ASSETS}              xpath=//*[@name='No Matching Assets' or @label='No Matching Assets']
 ${SWAP_HISTORY_EMPTY_TITLE}             xpath=//*[@name='No swaps yet' or @label='No swaps yet']
-${SWAP_TOP_PAIRS_TITLE}                 xpath=//*[@name='Top 5 Swaps' or @label='Top 5 Swaps']
+${SWAP_PAIR_HISTORY_TITLE}              xpath=//*[@name='Swap History' or @label='Swap History']
 
 # History rows are swap-history-item-<uuid> — match by prefix, the id is server-side.
 ${SWAP_HISTORY_ROW_ANY}                 xpath=(//*[starts-with(@name,'swap-history-item-')])[1]
 
 # Configuration: custom balance percentage.
 ${SWAP_CONFIG_BALANCE_INPUT}            accessibility_id=swap-config-balance-input
-${SWAP_CONFIG_BALANCE_CUSTOM}           accessibility_id=swap-config-balance-chip-custom
+# There is no custom balance CHIP - BALANCE_PRESETS is [25,50,75,100] and the free-form value goes
+# straight into the input above. Only slippage has a custom chip. A swap-config-balance-chip-custom
+# locator sat here and has never matched anything.
 ${SWAP_CONFIG_BALANCE_ERROR}            xpath=//*[contains(@name,'Balance percentage must be between') or contains(@label,'Balance percentage must be between')]
 
 # Account-selection rows, for the balance-sort assertion.
