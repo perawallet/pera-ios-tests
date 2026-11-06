@@ -106,3 +106,24 @@ ${SWAP_ACCOUNT_ROW_ANY}                 xpath=//*[starts-with(@name,'account_swi
 # USDC (mainnet 31566704) is verified and pooled against ALGO — a stable probe for the
 # receive picker listing trusted, in-pool assets.
 ${SWAP_USDC_RECEIVE_ROW}                xpath=//*[@name='swap-asset-item-31566704' or @name='asset-list-item-31566704']
+
+# ── Multichain swap (PERA-5921..5924) ────────────────────────────────────────
+# The chain filter is a FilterSelection whose chips are <prefix>_all and <prefix>_<chainId>.
+# toChainFilterOptions returns [] for fewer than two chains, so on a single-network build the
+# whole accessory is absent - that absence is the only part of this testable without one.
+${SWAP_FROM_CHAIN_FILTER}               accessibility_id=swap_from_chain_filter
+${SWAP_TO_CHAIN_FILTER}                 accessibility_id=swap_to_chain_filter
+${SWAP_FROM_CHAIN_CHIP_ALL}             accessibility_id=swap_from_chain_filter_all
+${SWAP_TO_CHAIN_CHIP_ALL}               accessibility_id=swap_to_chain_filter_all
+${SWAP_FROM_CHAIN_CHIP_ANY}             xpath=//*[starts-with(@name,'swap_from_chain_filter_')]
+${SWAP_TO_CHAIN_CHIP_ANY}               xpath=//*[starts-with(@name,'swap_to_chain_filter_')]
+# Confirmation detail rows carry the quote's own numbers; they need a priced quote to exist.
+${SWAP_CONFIRM_ROUTE}                   accessibility_id=swap-confirm-route
+${SWAP_CONFIRM_NETWORK_FEE}             accessibility_id=swap-confirm-network-fee
+${SWAP_CONFIRM_PROVIDER_FEE}            accessibility_id=swap-confirm-provider-fee
+${SWAP_CONFIRM_RECEIVE_ACCOUNT}         accessibility_id=swap-confirm-receive-account
+${SWAP_CONFIRM_CROSS_CHAIN_NOTE}        accessibility_id=swap-confirm-cross-chain-note
+${SWAP_CONFIRM_SPEND_APPROVAL_NOTE}     accessibility_id=swap-confirm-spend-approval-note
+${SWAP_CONFIRM_INSUFFICIENT_FEE}        accessibility_id=swap-confirm-insufficient-fee
+${SWAP_RECEIVING_ACCOUNT}               accessibility_id=swap_receiving_account
+${SWAP_TRACKED_ORDERS}                  accessibility_id=swap_tracked_orders
