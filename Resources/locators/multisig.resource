@@ -41,7 +41,13 @@ ${NAME_ACCOUNT_CLEAR_BUTTON}                accessibility_id=name_account_clear_
 ${NAME_ACCOUNT_FINISH_BUTTON}               accessibility_id=name_account_finish_button
 
 # ── General Navigation ─────────────────────────────────────────────────────────
-${BACK_BUTTON}                              accessibility_id=icon back
+# BACK_BUTTON is defined in contacts/settings/stake (navigation_back_button) AND in
+# multisig/onboarding ('icon back'). Robot resolves a colliding variable from the FIRST
+# imported resource file, so which back button a suite got depended on its import order -
+# six suites (CloudBackup, the four Duress ones, FeatureFlags) import both. All five
+# definitions now match EITHER id, which is the union of what the two forms matched, so the
+# order no longer decides and each screen still finds its own back button.
+${BACK_BUTTON}                              xpath=//*[@name='navigation_back_button' or @name='icon back']
 ${ACCOUNT_SELECTION_BUTTON}                 accessibility_id=account_selection_button
 ${ACCOUNT_MENU_ADD_BUTTON}                  accessibility_id=account_menu_add_account_button
 ${ACCOUNT_MENU_CLOSE_BUTTON}                accessibility_id=account_menu_close_button
