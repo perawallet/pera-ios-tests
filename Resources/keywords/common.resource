@@ -599,3 +599,60 @@ Click If Present
     ${ok}=    Run Keyword And Return Status    Click Element    ${locator}
     Register Keyword To Run On Failure    ${prev_failure_kw}
     RETURN    ${ok}
+
+# ─── Reading a rendered value on iOS ─────────────────────────────────────────
+# These live here rather than beside the swap keywords that first needed them: any suite that
+# has to assert a number on iOS needs the same three steps, and importing swap to borrow them
+# would be a nonsense dependency.
+
+Extract First Number
+    [Documentation]    Pull the first number out of a display string, tolerating thousands
+    ...                separators and a currency prefix. Returns None when there is none.
+    [Arguments]    ${raw}
+    # [.] rather than \. — a backslash does not survive the trip into Evaluate, and an
+    # unescaped dot matches a SPACE, so "Vestige V4 0.09" yielded "4 0" and crashed float().
+    ${num}=    Evaluate
+    ...    (lambda m: float(m.group(0).replace(',', '')) if m else None)(__import__('re').search(r'[0-9][0-9,]*(?:[.][0-9]+)?', r'''${raw}'''))
+    RETURN    ${num}
+
+Get Displayed Amount
+    [Documentation]    Read the number a value element actually shows on iOS.
+    ...
+    ...                Get Text on these returns the element's `name`, which is the testID — so a
+    ...                case asserting on the amount received the literal string
+    ...                "swap-receive-amount" and failed for the wrong reason. The rendered number
+    ...                lives in `value`/`label`, or in a descendant static text when the node is a
+    ...                container.
+    [Arguments]    ${locator}
+    ${v}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    value
+    ${status}    ${text}=    Set Variable    ${v}[0]    ${v}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
+    ${l}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    label
+    ${status}    ${text}=    Set Variable    ${l}[0]    ${l}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
+    # Fall back to a descendant static text: when the node is a plain container the number
+    # lives in a child, and Get Text on the container returns its `name` — the testID — which
+    # is what made this assert on the literal string "swap-receive-amount".
+    ${d}=    Run Keyword And Ignore Error    Get Text    ${locator}/XCUIElementTypeStaticText[1]
+    ${status}    ${text}=    Set Variable    ${d}[0]    ${d}[1]
+    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
+    ...    Return From Keyword    ${text}
+    ${t}=    Run Keyword And Ignore Error    Get Text    ${locator}
+    ${status}    ${text}=    Set Variable    ${t}[0]    ${t}[1]
+    Run Keyword If    '${status}' == 'PASS'    Return From Keyword    ${text}
+    RETURN    ${EMPTY}
+
+Amount Is Masked By Its Test Id
+    [Documentation]    True when the only text an element exposes is its own testID.
+    ...
+    ...                getTestProps sets accessibilityLabel to the testID, and on iOS that
+    ...                overrides value, name AND label — on the element and its child alike. A
+    ...                device dump shows all three reading "swap-receive-amount", so the rendered
+    ...                number is not in the accessibility tree at all and no locator can reach it.
+    ...                Reading the id back as if it were a value is what made these assert on the
+    ...                literal string.
+    [Arguments]    ${text}    ${test_id}
+    ${masked}=    Evaluate    '${text}'.strip() == '${test_id}'
+    RETURN    ${masked}

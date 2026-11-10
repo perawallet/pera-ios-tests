@@ -14,10 +14,31 @@
 # read through Extract Price and asserted positive (new Assert Provider Row Quotes A Price),
 # the manual selection must actually change the row, and the price-impact warning must carry
 # words rather than render an empty slot. Fixed on BOTH platforms in the same shape.
-AccountsExecutionTest::PORT-01 Funded Account Shows Portfolio And ALGO Holding  # 3 existence-only assertion(s)
-AccountsExecutionTest::TX-D2 Payment Transaction Detail Shows Fields  # 7 existence-only assertion(s)
+#
+# 2026-11-10 (2): four left. PORT-01 and TX-D2 were written around a note saying iOS cannot read
+# a value because the testID overrides name/label/value. That is only half right: Get Text does
+# return the identifier, but the figure is still in `value`/`label` or a descendant static text,
+# which is exactly what Get Displayed Amount walks — so both now assert the funded balance and
+# the transaction amount, Skipping loudly where the value is genuinely masked rather than
+# passing on a string they never read. S-A-04 read the word "Balance" (the locator matches the
+# LABEL) and now reads the figure, as Android's S-A-04 already did. S-F-01 now requires the
+# confirmation sheet to quote a rate and a minimum received above zero.
+#
+# Confirmation Value Should Be Present was itself part of the problem: it asserted
+# `Should Not Be Empty` on Get Text, which on iOS is the testID — never empty — so every caller
+# passed on the identifier. It reads through Get Displayed Amount now.
+#
+# The three below stay, each for a stated reason rather than for lack of attention:
+#   EVM-R2 / EVM-R3 — Reach EVM Transaction Review calls `Skip If` when the review sheet is
+#     unreachable, and without the wc-harness and a funded EVM account it is unreachable on
+#     every run. Both Skip, always. Assertions would clear them from this file without changing
+#     one executed line, which is the kind of green this gate exists to prevent.
+#   EVM-05 — the value is not reachable from the test side at all. account_algorand_min_balance
+#     sits on the ROW (AlgorandAccountSection), whose first static text is the label "Minimum
+#     balance"; the figure is an AssetAmount nested inside an InfoButton below it. Reading the
+#     row yields the label, so an assertion here would Skip for a reason that is not true. The
+#     fix is app-side and one line: give that AssetAmount its own testID. Until then this is an
+#     honest gap, not a test defect.
 EvmDappReviewTest::EVM-R2 Token Approval Review Warns On Unlimited Allowance  # 2 existence-only assertion(s)
 EvmDappReviewTest::EVM-R3 Review Opens Full Transaction Details  # 1 existence-only assertion(s)
 EvmMultichainTest::EVM-05 Algorand Row Expands To Min Balance And Rekey  # 7 existence-only assertion(s)
-SwapFormTest::S-A-04 Selected Asset Balance Is Displayed  # 8 existence-only assertion(s)
-SwapFundedTest::S-F-01 Swap Button Opens Confirmation Sheet  # 9 existence-only assertion(s)
