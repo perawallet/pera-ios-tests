@@ -9,6 +9,11 @@
 # thirteen (SwapFormTest S-B-01/02/04/05/07/08) were fixed the same day and are not listed; these
 # seven are real debt that was hidden, identical in kind to the Android repo's own remaining list.
 # S-E-01/02/03 and S-F-02 are the same cases Android still owes.
+#
+# 2026-11-10: the four provider/price-impact cases left for real — the provider row is now
+# read through Extract Price and asserted positive (new Assert Provider Row Quotes A Price),
+# the manual selection must actually change the row, and the price-impact warning must carry
+# words rather than render an empty slot. Fixed on BOTH platforms in the same shape.
 AccountsExecutionTest::PORT-01 Funded Account Shows Portfolio And ALGO Holding  # 3 existence-only assertion(s)
 AccountsExecutionTest::TX-D2 Payment Transaction Detail Shows Fields  # 7 existence-only assertion(s)
 EvmDappReviewTest::EVM-R2 Token Approval Review Warns On Unlimited Allowance  # 2 existence-only assertion(s)
@@ -16,7 +21,3 @@ EvmDappReviewTest::EVM-R3 Review Opens Full Transaction Details  # 1 existence-o
 EvmMultichainTest::EVM-05 Algorand Row Expands To Min Balance And Rekey  # 7 existence-only assertion(s)
 SwapFormTest::S-A-04 Selected Asset Balance Is Displayed  # 8 existence-only assertion(s)
 SwapFundedTest::S-F-01 Swap Button Opens Confirmation Sheet  # 9 existence-only assertion(s)
-SwapFundedTest::S-F-02 High Price Impact Warning For Large Amount  # 11 existence-only assertion(s)
-SwapProviderHistoryTest::S-E-01 Provider Row Shown With Quote  # 8 existence-only assertion(s)
-SwapProviderHistoryTest::S-E-02 Open Provider Sheet And Apply Auto  # 10 existence-only assertion(s)
-SwapProviderHistoryTest::S-E-03 Provider Can Be Selected Manually  # 10 existence-only assertion(s)
