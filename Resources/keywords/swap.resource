@@ -371,11 +371,30 @@ Configuration Slippage Preset Applies
     Capture Page Screenshot
 
 Configuration Balance Preset Applies
-    [Documentation]    S-D-04: a balance-% preset chip is selectable; Apply closes the sheet.
+    [Documentation]    S-D-04: the 50% balance preset chip puts 50 in the balance-percentage field,
+    ...                and Apply closes the sheet.
+    ...
+    ...                It used to tap the chip and assert only that the sheet closed, which a chip
+    ...                wired to nothing passes. The chip is not a separate control from the field:
+    ...                BalancePercentageSection gives each preset
+    ...                onPress={() => onTextChange(String(preset))}, so pressing 50% IS a write of
+    ...                "50" into swap-config-balance-input — the same field S-D-07 reads back after
+    ...                typing into it. Reading it here asserts the press actually carried its
+    ...                percentage.
+    ...
+    ...                The resulting pay amount is balance-dependent (0 on an unfunded account), so
+    ...                as in S-D-07 the value asserted is the one the field holds, not the one it
+    ...                computes.
     Open Swap Configuration Sheet
     Wait Until Page Contains Element    accessibility_id=swap-config-balance-chip-50    timeout=10s
     Click Element    accessibility_id=swap-config-balance-chip-50
     Sleep    1s
+    ${held}=    Get Text    ${SWAP_CONFIG_BALANCE_INPUT}
+    ${pct}=    Extract First Number    ${held}
+    Should Be True    $pct is not None
+    ...    The balance field shows no readable percentage after the 50% chip was pressed: "${held}".
+    Should Be True    $pct == 50
+    ...    The 50% chip left the balance percentage at ${pct} — the chip did not apply its own value.
     Click Element    ${SWAP_CONFIG_APPLY}
     Wait Until Page Contains Element    ${SWAP_PAY_INPUT}    timeout=20s
     Capture Page Screenshot
@@ -467,6 +486,9 @@ Swap Button Opens Confirmation Sheet
     ...    Wait Until Page Contains Element    ${SWAP_CONFIRM_SLIDE}    timeout=20s
     Run Keyword If    not ${opened}    Skip
     ...    Swap CTA did not open the confirmation — requires a funded account (Tier-2).
+    # A confirmation sheet that opens with no deal in it is the failure worth catching; the
+    # slide control existing says only that the sheet mounted.
+    Assert Swap Confirmation States A Deal
     Capture Page Screenshot
 
 High Price Impact Warning For Large Amount
@@ -639,10 +661,24 @@ Open Swap Account Dropdown
     Capture Page Screenshot
 
 Verify Swap Balance Displayed
-    [Documentation]    Main-Swap-UI: the selected asset balance is shown on the swap form.
+    [Documentation]    S-A-04 (Main-Swap-UI): the selected asset balance is shown on the swap form.
+    ...
+    ...                ${SWAP_BALANCE_LABEL} matches any element whose name or label contains
+    ...                "Balance", so the existence check was satisfied by the LABEL alone — the row
+    ...                could read "Balance" with no figure beside it and still pass. Android's
+    ...                S-A-04 was fixed the same way and reads the figure; this is that assertion
+    ...                on the iOS reader, which has to walk value/label/descendant because Get Text
+    ...                returns the identifier here.
     Navigate To Swap
     Wait Until Page Contains Element    ${SWAP_BALANCE_LABEL}    timeout=20s
-    Page Should Contain Element    ${SWAP_BALANCE_LABEL}
+    ${raw}=    Get Displayed Amount    ${SWAP_BALANCE_LABEL}
+    ${num}=    Extract First Number    ${raw}
+    Run Keyword If
+    ...    $num is None
+    ...    Skip
+    ...    The balance row exposes no figure to iOS accessibility — it reads "${raw}". Needs the balance value carrying its own testID without replacing the label.
+    Should Be True    $num >= 0
+    ...    Swap balance parsed as ${num}; a displayed balance can never be negative.
     Capture Page Screenshot
 
 Verify Choose An Asset Empty State
@@ -697,16 +733,6 @@ Assert No Live Quote Value
         Should Be True    $num is None or $num == 0
         ...    The form still shows a live receive amount of "${raw}" for ${context}.
     END
-
-Extract First Number
-    [Documentation]    Pull the first number out of a display string, tolerating thousands
-    ...                separators and a currency prefix. Returns None when there is none.
-    [Arguments]    ${raw}
-    # [.] rather than \. — a backslash does not survive the trip into Evaluate, and an
-    # unescaped dot matches a SPACE, so "Vestige V4 0.09" yielded "4 0" and crashed float().
-    ${num}=    Evaluate
-    ...    (lambda m: float(m.group(0).replace(',', '')) if m else None)(__import__('re').search(r'[0-9][0-9,]*(?:[.][0-9]+)?', r'''${raw}'''))
-    RETURN    ${num}
 
 Extract Price
     [Documentation]    Pull a DECIMAL amount out of a display string. Prices always carry a
@@ -994,12 +1020,43 @@ Confirmation Value Should Be Present
     [Documentation]    Assert one confirmation detail value is rendered AND carries visible text.
     ...                Presence alone is not enough: an empty value node is exactly the defect
     ...                these cases exist to catch.
+    ...
+    ...                This read `Get Text`, which on iOS returns the element's `name` — and the
+    ...                name IS the testID. So "is rendered but empty" could never fire: the text
+    ...                compared was the literal string "swap-confirm-rate", which is never empty,
+    ...                and every caller passed on the identifier rather than the value. The same
+    ...                mistake is documented on Get Displayed Amount, which already walks
+    ...                value/label/descendant to find the figure; it is used here now, and a value
+    ...                that still comes back as nothing but its own id Skips loudly instead of
+    ...                passing silently.
     [Arguments]    ${locator}    ${name}
     Wait Until Page Contains Element    ${locator}    timeout=15s
-    ${text}=    Get Text    ${locator}
+    ${text}=    Get Displayed Amount    ${locator}
+    ${test_id}=    Evaluate    '''${locator}'''.split('=', 1)[-1]
+    ${masked}=    Amount Is Masked By Its Test Id    ${text}    ${test_id}
+    Run Keyword If
+    ...    ${masked}
+    ...    Skip
+    ...    iOS exposes only the testID for ${name} (getTestProps overrides the label), so its value is unreachable — needs the id applied without replacing the label.
     Should Not Be Empty    ${text}    ${name} is rendered but empty on the confirmation sheet.
     Log    ${name} = ${text}
     RETURN    ${text}
+
+Assert Swap Confirmation States A Deal
+    [Documentation]    Assert the confirm sheet quotes a rate and a minimum received worth
+    ...                signing — the smallest set of values that must hold before any swap.
+    ...                Mirrors the Android keyword of the same name.
+    ...
+    ...                Minimum received is the floor on what comes back; at 0 the swap authorises
+    ...                losing the whole input, which is the one outcome no case should pass.
+    ${rate}=    Confirmation Value Should Be Present    ${SWAP_CONFIRM_RATE_VALUE}    Rate
+    ${min_raw}=    Confirmation Value Should Be Present    ${SWAP_CONFIRM_MIN_RECEIVED_VALUE}    Minimum received
+    ${min}=    Extract First Number    ${min_raw}
+    Should Be True    $min is not None
+    ...    Minimum received is not a readable number: "${min_raw}".
+    Should Be True
+    ...    $min > 0
+    ...    The confirmation sheet quotes a minimum received of ${min} — signing it would authorise losing the entire pay amount.
 
 Confirmation Shows Rate Provider And Slippage
     [Documentation]    S-F-03 (PERA-2795 7.4/7.5/7.6): the confirmation sheet states the rate, the
@@ -1085,48 +1142,6 @@ Open Swap History Row Summary
     Capture Page Screenshot
     Swipe Back From Pushed Screen
 # ─── PERA-2795 remaining checklist coverage ─────────────────────────────────
-
-Get Displayed Amount
-    [Documentation]    Read the number a value element actually shows on iOS.
-    ...
-    ...                Get Text on these returns the element's `name`, which is the testID — so a
-    ...                case asserting on the amount received the literal string
-    ...                "swap-receive-amount" and failed for the wrong reason. The rendered number
-    ...                lives in `value`/`label`, or in a descendant static text when the node is a
-    ...                container.
-    [Arguments]    ${locator}
-    ${v}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    value
-    ${status}    ${text}=    Set Variable    ${v}[0]    ${v}[1]
-    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
-    ...    Return From Keyword    ${text}
-    ${l}=    Run Keyword And Ignore Error    Get Element Attribute    ${locator}    label
-    ${status}    ${text}=    Set Variable    ${l}[0]    ${l}[1]
-    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
-    ...    Return From Keyword    ${text}
-    # Fall back to a descendant static text: when the node is a plain container the number
-    # lives in a child, and Get Text on the container returns its `name` — the testID — which
-    # is what made this assert on the literal string "swap-receive-amount".
-    ${d}=    Run Keyword And Ignore Error    Get Text    ${locator}/XCUIElementTypeStaticText[1]
-    ${status}    ${text}=    Set Variable    ${d}[0]    ${d}[1]
-    Run Keyword If    '${status}' == 'PASS' and $text and '${text}' != '${EMPTY}'
-    ...    Return From Keyword    ${text}
-    ${t}=    Run Keyword And Ignore Error    Get Text    ${locator}
-    ${status}    ${text}=    Set Variable    ${t}[0]    ${t}[1]
-    Run Keyword If    '${status}' == 'PASS'    Return From Keyword    ${text}
-    RETURN    ${EMPTY}
-
-Amount Is Masked By Its Test Id
-    [Documentation]    True when the only text an element exposes is its own testID.
-    ...
-    ...                getTestProps sets accessibilityLabel to the testID, and on iOS that
-    ...                overrides value, name AND label — on the element and its child alike. A
-    ...                device dump shows all three reading "swap-receive-amount", so the rendered
-    ...                number is not in the accessibility tree at all and no locator can reach it.
-    ...                Reading the id back as if it were a value is what made these assert on the
-    ...                literal string.
-    [Arguments]    ${text}    ${test_id}
-    ${masked}=    Evaluate    '${text}'.strip() == '${test_id}'
-    RETURN    ${masked}
 
 Receive Amount Renders Decimal Precision
     [Documentation]    S-B-09 (PERA-2795, Entering Amounts): assets are quoted to several decimal

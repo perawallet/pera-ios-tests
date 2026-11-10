@@ -35,12 +35,31 @@ PORT-01 Funded Account Shows Portfolio And ALGO Holding
     ...                (asset_row_0) is shown — a funded-only signal (a 0-balance account shows the
     ...                deposit empty-state instead of an ALGO row). KQB4 holds ~1058 testnet ALGO.
     ...                Read-only. NOTE: unlike Android, iOS can't read the exact value text — the testID
-    ...                overrides the element's name/label/value with the identifier — so the funded
-    ...                assertion uses the ALGO-holding row's presence rather than the value string.
+    ...                overrides the element's name/label/value with the identifier.
+    ...
+    ...                That note was only half right, and it cost this case its assertion. Get Text
+    ...                does return the identifier on iOS, but the rendered figure is still in the
+    ...                element's `value`/`label` or in a descendant static text — which is exactly
+    ...                what Get Displayed Amount walks. So the portfolio value IS readable here,
+    ...                and this case now asserts the same non-zero balance Android's PORT-01 does
+    ...                (KQB4 holds ~1058 testnet ALGO) instead of only that the element rendered.
+    ...                Where the value is genuinely masked — getTestProps setting
+    ...                accessibilityLabel to the testID really does hide it on some elements — the
+    ...                case Skips with that reason rather than passing on a string it never read.
     [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_ACC_PORTFOLIO}    timeout=40s
     Page Should Contain Element    ${IOS_ACC_PORTFOLIO_VALUE}
     Wait Until Element Is Visible    ${IOS_ALGO_ROW}    timeout=20s
+    ${val}=    Get Displayed Amount    ${IOS_ACC_PORTFOLIO_VALUE}
+    ${masked}=    Amount Is Masked By Its Test Id    ${val}    portfolio_primary_value
+    Run Keyword If
+    ...    ${masked}
+    ...    Skip
+    ...    iOS exposes only the testID for the portfolio value (getTestProps overrides the label), so the rendered figure is unreachable — needs the id applied without replacing the label.
+    Should Match Regexp
+    ...    ${val}
+    ...    [1-9]
+    ...    msg=The portfolio headline reads "${val}" on an account holding ~1058 testnet ALGO — a funded account showing no non-zero figure is the defect this case exists to catch.
     Capture Page Screenshot
 
 AF-03 Funded ALGO Asset Detail Opens
@@ -66,8 +85,14 @@ TX-D1 Transaction Detail Opens From History
 
 TX-D2 Payment Transaction Detail Shows Fields
     [Documentation]    Funded (watch KQB4): open the first (payment) tx detail and assert the payment
-    ...                field rows render — amount / from / to / fee (transaction_detail_* testIDs).
-    ...                Read-only. Mirrors Android TX-D2 (presence, not value text — see PORT-01 note).
+    ...                field rows render AND the amount row states an amount.
+    ...
+    ...                A transaction detail exists to tell the user what moved. Asserting only that
+    ...                the four rows rendered passes a detail screen with four empty values, which
+    ...                is the failure a user would actually notice. The amount is read through Get
+    ...                Displayed Amount (see PORT-01: the figure lives in value/label, not in the
+    ...                text Get Text returns on iOS), and Skips rather than passes where the
+    ...                testID genuinely masks it.
     [Tags]    regression    testnet-exec    ExcludeFromCI    wip    p0    severity:blocker    reliability:stable
     Wait Until Element Is Visible    ${IOS_HISTORY_TAB}    timeout=40s
     Click Element    ${IOS_HISTORY_TAB}
@@ -78,6 +103,15 @@ TX-D2 Payment Transaction Detail Shows Fields
     Page Should Contain Element    ${IOS_TX_DETAIL_FROM}
     Page Should Contain Element    ${IOS_TX_DETAIL_TO}
     Page Should Contain Element    ${IOS_TX_DETAIL_FEE}
+    ${amt}=    Get Displayed Amount    ${IOS_TX_DETAIL_AMOUNT}
+    ${masked}=    Amount Is Masked By Its Test Id    ${amt}    transaction_detail_amount
+    Run Keyword If
+    ...    ${masked}
+    ...    Skip
+    ...    iOS exposes only the testID for the transaction amount (getTestProps overrides the label), so the rendered figure is unreachable — needs the id applied without replacing the label.
+    ${num}=    Extract First Number    ${amt}
+    Should Be True    $num is not None
+    ...    The transaction detail's amount row reads "${amt}" — a payment detail that states no amount.
     Capture Page Screenshot
 
 NFT-D1 Collectible Detail Opens From NFTs Tab
