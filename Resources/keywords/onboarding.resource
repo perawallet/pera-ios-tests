@@ -2,6 +2,9 @@
 Library     AppiumLibrary
 Resource    ../locators/onboarding.resource
 Resource    ../variables/common.resource
+# Needed for Expect Element. No cycle: keywords/common.resource imports the onboarding LOCATORS,
+# not these keywords, and the two files share no keyword name.
+Resource    common.resource
 Library     Collections
 Library     String
 Library     DateTime
@@ -37,6 +40,7 @@ After a successful wallet creation there should be a confetti animation or Portf
     Click Element    ${ACCOUNT_MENU_ADD_BUTTON}
     Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
+    Pass Add Account Options Step If Present
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
@@ -773,6 +777,7 @@ Add New Account To Existing HD Wallet
     Navigate To Add Account Screen
     Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
     Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
+    Pass Add Account Options Step If Present
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=60s
     Click Element    ${FINISH_BUTTON}
     Dismiss PIN Security Prompt If Present
@@ -846,3 +851,58 @@ Verify All Import Options Accessible Via TestID
     Expect Element    ${IMPORT_OPTION_ASB}    visible
     Capture Page Screenshot
     Log    All 5 import options accessible via testID: recover, qr, ledger, peraweb, asb
+
+Pass Add Account Options Step If Present
+    [Documentation]    "Add account" on the AddAccount screen no longer creates the account: its
+    ...                onPress pushes an AddAccountOptions step, and the first row of that step
+    ...                (add_account_options_multichain_button) is what builds the account and moves
+    ...                on to naming. Tapping Add and then waiting for the naming screen therefore
+    ...                waits for a screen that never arrives.
+    ...
+    ...                Tolerant on purpose: builds from before that step go straight to naming, and
+    ...                one suite that works across the rollout beats a flag day. It cannot hide a
+    ...                drifted id - nothing is asserted here, and every caller still has to reach
+    ...                the naming screen immediately afterwards, so a tap that does not land fails
+    ...                there rather than passing quietly.
+    ${present}=    Run Keyword And Return Status
+    ...    Wait Until Element Is Visible    ${ADD_ACCOUNT_OPTIONS_BUTTON}    timeout=12s
+    Return From Keyword If    not ${present}
+    Click Element    ${ADD_ACCOUNT_OPTIONS_BUTTON}
+
+Open Naming Screen For A Second Account
+    [Documentation]    Creates a wallet named ${TEST_ACCOUNT_NAME}, then adds a SECOND account to
+    ...                that same wallet and stops on its naming screen, so a test can work on a
+    ...                name the wallet already uses.
+    Create A New Wallet
+    Navigate To Add Account Screen
+    Wait Until Element Is Visible    ${ADD_ACCOUNT_ADD_BUTTON}    timeout=30s
+    Click Element    ${ADD_ACCOUNT_ADD_BUTTON}
+    Pass Add Account Options Step If Present
+    Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD}    timeout=60s
+
+Type Account Name
+    [Documentation]    Replaces whatever the naming field holds with ${name}. The field arrives
+    ...                pre-filled with the app's own suggestion, so clearing first is not optional.
+    [Arguments]    ${name}
+    Clear Text    ${ACCOUNT_NAME_FIELD}
+    Input Text    ${ACCOUNT_NAME_FIELD}    ${name}
+
+Account Name Should Be Refused As Taken
+    [Documentation]    Proves the app REFUSES ${name}: the name-taken error shows AND Finish is
+    ...                disabled. Both halves matter - an error message that does not actually block
+    ...                the tap would still let a user end up with two accounts called the same
+    ...                thing, and the account picker is then the only thing standing between them
+    ...                and a send from the wrong one.
+    [Arguments]    ${name}
+    Type Account Name    ${name}
+    Wait Until Page Contains Element    ${ACCOUNT_NAME_TAKEN_ERROR}    timeout=15s
+    Expect Element    ${FINISH_BUTTON}    disabled    timeout=10s    retry_interval=1s
+
+Account Name Should Be Accepted
+    [Documentation]    The complement of Account Name Should Be Refused As Taken: the error clears
+    ...                and Finish comes back. Without it the refusal test would also pass against a
+    ...                screen that refuses every name.
+    [Arguments]    ${name}
+    Type Account Name    ${name}
+    Wait Until Page Does Not Contain Element    ${ACCOUNT_NAME_TAKEN_ERROR}    timeout=10s
+    Expect Element    ${FINISH_BUTTON}    enabled    timeout=10s    retry_interval=1s

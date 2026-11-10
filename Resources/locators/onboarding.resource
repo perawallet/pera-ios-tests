@@ -13,7 +13,17 @@ ${IMPORT_AN_ACCOUNT}                        accessibility_id=onboarding_import_a
 # ── Name Account Screen ────────────────────────────────────────────────────────
 ${ACCOUNT_NAME_FIELD}                       accessibility_id=name_account_name_input
 ${FINISH_BUTTON}                            accessibility_id=name_account_finish_button
+# NameAccountForm renders the clear icon as `value ? <PWTouchableIcon .../> : undefined`, so this
+# element's ABSENCE is the app's own statement that the field is empty. On iOS that matters twice
+# over: Get Text on the input returns the testID, never the typed text, so reading the field back
+# could not tell an empty field from a full one.
+${ACCOUNT_NAME_CLEAR_BUTTON}                accessibility_id=name_account_clear_button
+# The duplicate-name error has no testID of its own - NameAccountForm hands it to PWInput as
+# errorMessage - so match the sentence. A fragment, not the whole string: the copy is a full
+# sentence and a wording change would break the test without the behaviour changing.
+${ACCOUNT_NAME_TAKEN_ERROR}                 xpath=//*[contains(@name,'already have an account with this name') or contains(@label,'already have an account with this name') or contains(@value,'already have an account with this name')]
 ${TEST_ACCOUNT_NAME}                        Ashish
+${SECOND_ACCOUNT_NAME}                      Ashish Second
 
 # ── Post-creation prompts ──────────────────────────────────────────────────────
 ${PIN_PROMPT_DONT_ASK_BUTTON}               accessibility_id=pin_security_prompt_dont_ask_button
@@ -31,6 +41,9 @@ ${ADD_A_NEW_ACCOUNT}                        accessibility_id=account_menu_add_ac
 
 # ── AddAccount Screen ──────────────────────────────────────────────────────────
 ${ADD_ACCOUNT_ADD_BUTTON}                   accessibility_id=add_account_add_button
+# The first row of the AddAccountOptions step, and the one that actually builds the account:
+# add_account_add_button no longer creates anything, it pushes that step.
+${ADD_ACCOUNT_OPTIONS_BUTTON}               accessibility_id=add_account_options_multichain_button
 ${ADD_ACCOUNT_SEE_OTHER_OPTIONS_BUTTON}     accessibility_id=add_account_see_other_options_button
 ${ADD_ACCOUNT_CLOSE_BUTTON}                 accessibility_id=add_account_close_button
 ${ADD_ACCOUNT_IMPORT_BUTTON}                accessibility_id=add_account_import_button
