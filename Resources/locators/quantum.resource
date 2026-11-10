@@ -41,7 +41,11 @@ ${QM_TYPE_LABEL}                    xpath=//*[@name='account_type_label' or @nam
 # ── Passphrase (a quantum mnemonic is 25 words, an ed25519 one 24) ──
 ${QM_PASSPHRASE_GRID}               accessibility_id=view_passphrase_bottom_sheet_grid
 # Each word now carries its own id; the grid-descendant form stays as the fallback.
-${QM_PASSPHRASE_WORD_ANY}           xpath=//*[starts-with(@name,'view_passphrase_bottom_sheet_word_')]
+# The id is `passphrase_word_<n>` (PassphraseGrid), NOT
+# `view_passphrase_bottom_sheet_word_<n>` — that spelling has never existed in the app, so this
+# matched nothing and every run silently fell through to the text-reading fallback.
+# `view_passphrase_bottom_sheet_grid` IS real, which is why the fallback kept working.
+${QM_PASSPHRASE_WORD_ANY}           xpath=//*[starts-with(@name,'passphrase_word_')]
 ${QM_PASSPHRASE_WORD_FALLBACK}      xpath=//*[@name='view_passphrase_bottom_sheet_grid']//XCUIElementTypeStaticText
 
 # ── Signing restrictions (NOT flag-gated themselves; they need a quantum signer) ──

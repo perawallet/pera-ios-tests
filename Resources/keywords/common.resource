@@ -214,6 +214,11 @@ Dismiss Random Overlays
     ...                One pass only. A prompt that has not arrived yet is not cleared by looking
     ...                for it once — see Wait Clear Of Startup Prompts, which is what a suite setup
     ...                should use.
+    # The LABEL match is the one that works. AgeDeclarationContent sets testID='age-gate-declaration'
+    # on the ConfirmActionContent, and ConfirmActionLayout only gives the confirm button a testID
+    # when an explicit `confirmTestID` is passed — the age gate passes none, so there is no
+    # `age-gate-declaration-confirm` element and never was. Kept first so it starts working the day
+    # the app adds that prop; until then it is a no-op and the label below does the dismissing.
     Dismiss Overlay If Present    accessibility_id=age-gate-declaration-confirm
     Dismiss Overlay If Present    accessibility_id=I am 18 or older
     Dismiss Overlay If Present    accessibility_id=pin_security_prompt_not_now_button
