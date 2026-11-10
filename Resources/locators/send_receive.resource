@@ -10,6 +10,16 @@ Library     AppiumLibrary
 
 # ─── Account overview entry (ButtonPanel funded / NoFundsButtonPanel unfunded) ───
 ${SR_SEND_BUTTON}                       accessibility_id=send_button
+# A new first step in BOTH money flows: SendFundsRoutes and useReceiveFundsRoutes now choose
+# ChainSelection as the INITIAL route whenever `needsChainSelection(options)` holds, which is
+# `options.length > 1 || options.some(o => !o.isEnabled)` — true for a Universal wallet with any
+# EVM chain listed, enabled or not. So Send no longer opens on asset selection and Receive no
+# longer opens on the QR view.
+# ChainSelectionList composes `${testIDPrefix}_row_${chainId}`, and ALGORAND_CHAIN_ID is the
+# literal 'algorand'. Pinned to Algorand on purpose: tapping "whatever row is first" on a money
+# flow could pick an EVM chain and send on the wrong network.
+${SR_SEND_CHAIN_ALGORAND}               accessibility_id=send_chain_row_algorand
+${SR_RECEIVE_CHAIN_ALGORAND}            accessibility_id=receive_chain_row_algorand
 ${SR_RECEIVE_BUTTON}                    accessibility_id=receive_button
 ${SR_MORE_BUTTON}                       accessibility_id=more_button
 ${SR_SHOW_QR_BUTTON}                    accessibility_id=show_qr_button
