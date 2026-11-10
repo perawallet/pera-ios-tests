@@ -1,4 +1,17 @@
 *** Settings ***
+Documentation       Onboarding suite - iOS.
+...
+...                 KNOWN PARITY GAP, recorded here so it is not mistaken for an oversight: three
+...                 Android onboarding cases have no counterpart in this file —
+...                 "Reimporting A Wallet Already In Pera Says So", "Nothing Left To Import Offers
+...                 Go To Wallet Instead" and "Two Wallets Make The App Ask Which One To Derive
+...                 From". All three need a seed to be IMPORTED, and iOS mnemonic entry is not
+...                 automatable on BrowserStack real devices: Fill Mnemonic Word Fields documents
+...                 the four paths that were tried and why each failed, and Skips unconditionally.
+...                 Writing the cases here anyway would add three permanent skippers that read as
+...                 coverage and assert nothing, which is the failure this repo has been clearing
+...                 out. They land the day the app exposes a way to inject a full mnemonic.
+
 Resource            ../Resources/keywords/common.resource
 Resource            ../Resources/keywords/onboarding.resource
 
