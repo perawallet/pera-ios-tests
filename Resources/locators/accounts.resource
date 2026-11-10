@@ -13,6 +13,10 @@ ${ACC_SELECTION_BUTTON}             accessibility_id=account_selection_button
 ${ACC_HOME_TAB}                     xpath=//XCUIElementTypeButton[@name="Home" or @label="Home"]
 ${ACC_MORE_BUTTON}                  accessibility_id=more_button
 ${ACC_RECEIVE_BUTTON}               accessibility_id=receive_button
+# Receive now opens on a chain picker whenever needsChainSelection holds
+# (options.length > 1 || any option not enabled) - true for a Universal wallet that
+# merely lists an EVM chain. Pinned to Algorand by chain id, never the first row.
+${ACC_RECEIVE_CHAIN_ALGORAND}       accessibility_id=receive_chain_row_algorand
 
 # --- Account switcher / list (bottom sheet) ---
 ${ACC_MENU_ADD_BUTTON}              accessibility_id=account_menu_add_account_button

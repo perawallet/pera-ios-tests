@@ -181,6 +181,12 @@ Open Receive QR From Panel
     ...                Self-closes via the backdrop, and confirms Home is back before the next test.
     Wait Until Page Contains Element    ${ACC_RECEIVE_BUTTON}    timeout=30s
     Click Element    ${ACC_RECEIVE_BUTTON}
+    # Receive stopped opening straight on the QR view: useReceiveFundsRoutes takes ChainSelection
+    # as the INITIAL route when needsChainSelection holds. Tolerant, and it asserts nothing - the
+    # copy-address wait below is still what proves the QR view was reached.
+    ${chain}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${ACC_RECEIVE_CHAIN_ALGORAND}    timeout=10s
+    IF    ${chain}    Click Element    ${ACC_RECEIVE_CHAIN_ALGORAND}
     Wait Until Page Contains Element    ${ACC_RECEIVE_COPY_ADDRESS}    timeout=20s
     Page Should Contain Element    ${ACC_RECEIVE_SHARE_ADDRESS}
     Capture Page Screenshot
