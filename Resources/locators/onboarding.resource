@@ -100,6 +100,11 @@ ${RESCAN_REKEYED_ACCOUNTS}                  accessibility_id=rescan-rekeyed-add
 ${MORE_BUTTON}                              accessibility_id=more_button
 ${SEE_WALLET_STRUCTURE_BUTTON}              accessibility_id=See wallet structure
 ${SCAN_NEW_ADDRESSES_BUTTON}                xpath=//XCUIElementTypeOther[@name="Scan new addresses"]
+# A scan now always ends on a result screen (ScanAccountsResultScreen, a PWResultView), whether it
+# found anything or not. PWResultView composes its buttons as `${testID}-primary`/`-secondary`, so
+# the primary id below is real even though that exact string appears nowhere in the app source.
+${SCAN_ACCOUNTS_RESULT}                     accessibility_id=scan_accounts_result
+${SCAN_ACCOUNTS_RESULT_PRIMARY}             accessibility_id=scan_accounts_result-primary
 
 # ── Recovery Passphrase Fields — use dynamic locator in keywords ───────────────
 # Pattern: accessibility_id=import_account_word_input_${index} where index is 0-based

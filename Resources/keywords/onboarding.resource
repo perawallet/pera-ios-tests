@@ -217,8 +217,14 @@ Import/Recover an account with rekeyed account skiped earlier
     Dismiss Notification Prompt If Present
 
 Rescanning Process For Rekeyed Accounts
+    [Documentation]    Handles wherever "Scan new addresses" lands. Three outcomes are accepted
+    ...                because they belong to different builds: a scan now always ends on a result
+    ...                screen, where it used to drop straight onto the rekeyed-address selection or
+    ...                simply return Home. Anything else still fails - the point of listing them is
+    ...                to require one, not to wave the scan through.
     ${element_found}=    Wait Until Any Element Is Visible
     ...    ${CHOOSE_REKEYED_ACCOUNT}
+    ...    ${SCAN_ACCOUNTS_RESULT}
     ...    ${ACCOUNT_SELECTION_BUTTON}
     ...    timeout=90s
 
@@ -231,6 +237,10 @@ Rescanning Process For Rekeyed Accounts
         END
         Click Element    ${CHOOSE_REKEYED_ACCOUNT}
         Log    Rescan complete — handled ImportRekeyedAddressesScreen
+    ELSE IF    '${element_found}' == '${SCAN_ACCOUNTS_RESULT}'
+        # The result screen states the outcome itself, found or not; dismiss it with its primary.
+        Click Element    ${SCAN_ACCOUNTS_RESULT_PRIMARY}
+        Log    Rescan complete — handled ScanAccountsResultScreen
     ELSE IF    '${element_found}' == '${ACCOUNT_SELECTION_BUTTON}'
         Log    Rescan complete — no new rekeyed accounts found, back on home
     ELSE
