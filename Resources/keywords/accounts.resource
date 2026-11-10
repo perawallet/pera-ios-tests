@@ -297,6 +297,13 @@ Add Account To Wallet
     Click Element    ${ACC_MENU_ADD_BUTTON}
     Wait Until Page Contains Element    ${ACC_ADD_ADD_BUTTON}    timeout=20s
     Click Element    ${ACC_ADD_ADD_BUTTON}
+    # Tolerant: add_account_add_button stopped creating the account and now pushes an
+    # AddAccountOptions step whose first row builds it. Builds from before that step go straight to
+    # naming. Nothing is asserted here and the naming screen is still waited for below, so a tap
+    # that does not land fails there rather than passing quietly.
+    ${options}=    Run Keyword And Return Status
+    ...    Wait Until Page Contains Element    ${ACC_ADD_OPTIONS_BUTTON}    timeout=12s
+    IF    ${options}    Click Element    ${ACC_ADD_OPTIONS_BUTTON}
     Wait Until Page Contains Element    ${ACC_NAME_FINISH_BUTTON}    timeout=60s
     Click Element    ${ACC_NAME_FINISH_BUTTON}
     # Settle: dismiss the PIN prompt if it appears, then wait for Home. iOS sometimes leaves a

@@ -62,6 +62,7 @@ ${ACC_REMOVE_CANCEL_BUTTON}         accessibility_id=remove_account_cancel_butto
 ${ACC_REMOVE_BACKUP_CONTINUE}       accessibility_id=remove_account_backup_continue_button
 ${ACC_REMOVE_BACKUP_CANCEL}         accessibility_id=remove_account_backup_cancel_button
 ${ACC_ADD_ADD_BUTTON}               accessibility_id=add_account_add_button
+${ACC_ADD_OPTIONS_BUTTON}           accessibility_id=add_account_options_multichain_button
 ${ACC_NAME_FINISH_BUTTON}           accessibility_id=name_account_finish_button
 
 # --- Receive QR (shared with send/receive) ---
