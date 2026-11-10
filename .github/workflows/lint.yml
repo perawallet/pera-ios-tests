@@ -53,3 +53,13 @@ jobs:
       # money-context tests that assert nothing.
       - name: Value-assertion gate (blocking)
         run: python3 scripts/check_value_assertions.py
+
+      # Structural dryrun over EVERY suite, parked ones INCLUDED. A dryrun executes nothing: it
+      # resolves imports and keyword names, so excluding ExcludeFromCI buys no speed and costs
+      # coverage. Parked cases are exactly the ones that rot unseen - nothing runs them for weeks,
+      # so a keyword renamed out from under them surfaces only on the day someone un-parks, which
+      # is the worst moment to discover it. The local pre-push hook ran this with
+      # --exclude ExcludeFromCI and CI did not run it at all, leaving 87 of 307 cases with no
+      # structural check anywhere.
+      - name: Structural dryrun, parked suites included (blocking)
+        run: python3 -m robot --dryrun --output NONE --report NONE --log NONE Tests/
