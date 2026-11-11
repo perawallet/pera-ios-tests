@@ -15,7 +15,7 @@ Documentation       EVM / multichain — iOS. Fund-free slice of the new multich
 ...                 device); iOS stays unverified only because no signed MULTICHAIN iOS build exists to
 ...                 run it on (the shared build is Algorand-only and the local resign path can't enable
 ...                 Ethereum). Un-park once a signed multichain IPA with chains.enabled incl. 'ethereum'
-...                 is available — the ONE remaining dependency (tracked PERA-6321).
+...                 is available — the ONE remaining dependency (needs a signed multichain iOS CI build; no Linear tracker yet).
 
 Library             AppiumLibrary
 Resource            ../Resources/keywords/common.resource

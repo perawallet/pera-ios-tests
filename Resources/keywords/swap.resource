@@ -1329,7 +1329,7 @@ Receive Asset Picker Offers No Chain Filter On A Single Network
 
 Pay Asset Picker Chain Filter Lists All And Each Network
     [Documentation]    SW-CF-03: with more than one network the pay picker carries the filter, an
-    ...                All chip and one chip per network. Needs a multichain build (PERA-6321).
+    ...                All chip and one chip per network. Needs a current multichain CI build.
     Open Pay Asset Selector
     Wait Until Page Contains Element    ${SWAP_FROM_CHAIN_FILTER}    timeout=20s
     Page Should Contain Element    ${SWAP_FROM_CHAIN_CHIP_ALL}
