@@ -54,6 +54,12 @@ jobs:
       - name: Value-assertion gate (blocking)
         run: python3 scripts/check_value_assertions.py
 
+      - name: Stable-claim gate (blocking)
+        # reliability:stable must be backed by a recorded device PASS, not by a tag someone
+        # typed. A broken test is loud and cheap; a test that passes while asserting nothing
+        # manufactures confidence in a path nobody covers.
+        run: python3 scripts/check_stable_claims.py
+
       # Structural dryrun over EVERY suite, parked ones INCLUDED. A dryrun executes nothing: it
       # resolves imports and keyword names, so excluding ExcludeFromCI buys no speed and costs
       # coverage. Parked cases are exactly the ones that rot unseen - nothing runs them for weeks,
