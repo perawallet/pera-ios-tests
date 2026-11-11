@@ -95,6 +95,13 @@ Open Account Switcher
     ${already_open}=    Run Keyword And Return Status
     ...    Page Should Contain Element    ${ACC_MENU_ADD_BUTTON}
     Return From Keyword If    ${already_open}
+    # v7.2.0's analytics-consent sheet ("Help improve Pera") renders a few seconds after Home; its
+    # full-screen scrim silently eats the selector tap (the selector is clickable above it, so the
+    # tap no-ops and the drawer never opens). Android device-proven 2026-11-11 (pera-android-tests
+    # 9ba7ae4): before/after a11y trees were identical until the sheet was declined. The launch-time
+    # sweep races this late sheet, so decline it here too. iOS mirrors the fix; awaits an iOS device
+    # path to verify. Tolerant — a no-op on builds before v7.2.0.
+    Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
     Robust Tap    ${ACC_SELECTION_BUTTON}    ${ACC_MENU_ADD_BUTTON}    timeout=15s
 
 Verify Account Switcher Controls
@@ -171,6 +178,8 @@ Open Account Options Sheet
     [Documentation]    ACC-07: the account-detail "more" opens the account-options sheet (the
     ...                account-type-info header is a reliable anchor). Self-closes via the backdrop.
     Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=30s
+    # v7.2.0 consent sheet can cover more_button and eat this tap (see Open Account Switcher).
+    Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
     Click Element    ${ACC_MORE_BUTTON}
     Wait Until Page Contains Element    ${ACC_TYPE_INFO_BUTTON}    timeout=15s
     Capture Page Screenshot
@@ -216,6 +225,8 @@ Open Account Options Panel
         # leaves it up and all three taps below land on it. The screenshot at the failure
         # showed the "Pera 7.0" card sitting over a perfectly healthy account screen.
         Run Keyword And Ignore Error    common.Dismiss Banners Carousel Modal If Present
+        # v7.2.0 consent sheet can cover more_button and eat this tap (see Open Account Switcher).
+        Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
         Wait Until Page Contains Element    ${ACC_MORE_BUTTON}    timeout=40s
         common.Click If Present    ${ACC_MORE_BUTTON}
         ${opened}=    Run Keyword And Return Status

@@ -16,8 +16,8 @@ ${QM_IMPORT_QUANTUM_NOTE}           accessibility_id=import_account_quantum_note
 ${QM_IMPORT_ALGO25_BUTTON}          accessibility_id=import_options_algo25_button
 
 # ── Rekey-to-quantum (testIDs composed from testIdPrefix='rekey-to-quantum') ──
-${QM_REKEY_OPTION}                  accessibility_id=rekey_option_quantum
-${QM_REKEY_OPTION_STANDARD}         accessibility_id=rekey_option_standard
+${QM_REKEY_OPTION}                  accessibility_id=rekey_option_quantum_title
+${QM_REKEY_OPTION_STANDARD}         accessibility_id=rekey_option_standard_title
 ${QM_REKEY_INTRO_SCREEN}            accessibility_id=rekey-to-quantum-intro-screen
 ${QM_REKEY_INTRO_START}             accessibility_id=rekey-to-quantum-intro-start
 ${QM_REKEY_SELECT_TARGET}           accessibility_id=rekey-to-quantum-select-target-screen
