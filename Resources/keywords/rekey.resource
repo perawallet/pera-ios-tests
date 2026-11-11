@@ -28,7 +28,7 @@ Open Rekey Option
     # composition.
     ${unified}=    Run Keyword And Return Status
     ...    Scroll Options Sheet Until Visible    ${RK_OPT_REKEY_ACCOUNT}
-    IF    ${unified} and '${target_type}' != '${EMPTY}'
+    IF    $unified and $target_type
         Click Element    ${RK_OPT_REKEY_ACCOUNT}
         ${offered}=    Run Keyword And Return Status
         ...    Wait Until Page Contains Element    ${target_type}    timeout=15s

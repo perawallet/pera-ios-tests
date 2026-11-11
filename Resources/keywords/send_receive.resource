@@ -192,6 +192,21 @@ Enter Recipient Address
 
 Select Own Account As Recipient
     [Documentation]    Enters the account's own address (self-send) and taps its result row.
+    ...
+    ...                DO NOT REVIVE AS-IS. This premise is wrong and was proved wrong on Android
+    ...                (device-measured, 2026-11-11): SelectDestinationScreen passes
+    ...                excludeAddress={senderAddress} and useAddressSearchView filters that address
+    ...                out, so the sender is never offered as a destination and this keyword waits
+    ...                for a row the app deliberately removed. The shared app code means iOS behaves
+    ...                the same; it simply has no live caller here to expose it.
+    ...
+    ...                The fix on Android was to send to the wallet's OTHER account and locate its
+    ...                row by the composed testID account_result_row_<full address> — the only case
+    ...                AddressSearchRow gives an id to. On iOS the funded account is 46BWX, so the
+    ...                recipient is the 24-word one; the send rule allows those two and no other.
+    ...                Never match the row by address text: ReceiveFundsRoutes/SendFundsRoutes set
+    ...                detachInactiveScreens={false}, so screens behind the visible one stay in the
+    ...                page source and a text match taps a background screen silently.
     ...                Positional Tap for the bottom-sheet result row (see Select First Send Asset).
     Enter Recipient Address    ${SR_SELF_ADDRESS}
     Wait Until Page Contains Element    ${SR_ACCOUNT_RESULT_ROW_ANY}    timeout=15s

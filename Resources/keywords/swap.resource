@@ -43,6 +43,9 @@ Navigate To Swap
         Run Keyword And Ignore Error    Reset Swap App By Relaunch
         Wait Until Page Contains Element    ${SWAP_TAB}    timeout=40s
     END
+    # v7.2.0's analytics-consent sheet can cover the Swap tab and eat this tap (Android device-proven;
+    # the consent sheet cost 154 failures naming swap-pay-input there). Decline it before tapping.
+    Run Keyword And Ignore Error    common.Dismiss Blocking Overlays
     Click Element    ${SWAP_TAB}
     Dismiss Swap Age Gate If Present
     Dismiss Swap Introduction If Present

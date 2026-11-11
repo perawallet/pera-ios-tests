@@ -51,11 +51,14 @@ ${RK_OPT_SCAN_REKEYED}              accessibility_id=account_option_scan-rekeyed
 # target-type sheet. Builds older than 2026-08-25 still show the old rows, so both
 # shapes are kept and the keyword tries the new one first.
 ${RK_OPT_REKEY_ACCOUNT}             accessibility_id=account_option_rekey-account
-${RK_TYPE_STANDARD}                 accessibility_id=rekey_option_standard
-${RK_TYPE_LEDGER}                   accessibility_id=rekey_option_ledger
+# Rekey option rows render as '<type>_title' / '<type>_description' (testID + '_title'); the bare
+# id never renders (device bundle has only *_title/_description — shared JS testID, so same on iOS).
+# Bundle-confirmed 2026-11-11 on the Android APK; iOS mirrors (awaits an iOS device path to verify).
+${RK_TYPE_STANDARD}                 accessibility_id=rekey_option_standard_title
+${RK_TYPE_LEDGER}                   accessibility_id=rekey_option_ledger_title
 # Quantum is gated on the enable_quantum_accounts remote-config flag (default false), so
 # its ABSENCE means the flag is off — not that the locator is stale.
-${RK_TYPE_QUANTUM}                  accessibility_id=rekey_option_quantum
+${RK_TYPE_QUANTUM}                  accessibility_id=rekey_option_quantum_title
 
 # ── Rekey to quantum ──────────────────────────────────────────────────────────
 ${RK_QTM_INTRO_SCREEN}              accessibility_id=rekey-to-quantum-intro-screen
