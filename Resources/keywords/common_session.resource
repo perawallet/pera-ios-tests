@@ -120,7 +120,17 @@ Tap Sheet Backdrop On iOS
     Execute Script    mobile: tap    x=${x}    y=${y}
 
 Import Test Account Android
-    [Documentation]    Android-specific import using existing Android functionality
+    [Documentation]    Android-specific import using existing Android functionality.
+    ...
+    ...                DEAD IN THIS REPO. `import_a_wallet_button` and `algo25_wallet_button` are
+    ...                Android ids and are not rendered by the iOS app — verified against app
+    ...                source 2026-11-12. The only caller guards it with
+    ...                `Run Keyword If not ${is_ios}`, so it never executes here; that guard is the
+    ...                only reason these three 30s waits have never cost a run.
+    ...
+    ...                Kept rather than deleted because the guard is load-bearing: removing the
+    ...                keyword means touching the shared session setup. Flagged so nobody reads
+    ...                these ids as evidence that iOS renders them.
     Wait Until Page Contains Element    accessibility_id=import_a_wallet_button    timeout=30s
     Click Element    accessibility_id=import_a_wallet_button
     Wait Until Page Contains Element    accessibility_id=recover_wallet_button    timeout=30s
