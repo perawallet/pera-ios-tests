@@ -44,6 +44,16 @@ Reach Funded Account Overview
     Click Element    ${ALGO25_WALLET}
     Wait Until Page Contains Element    ${RECOVER_ALGO25_BUTTON}    timeout=40s
     Click Element    ${RECOVER_ALGO25_BUTTON}
+    # DOES NOT EXIST. `debug_import_mnemonic_input` and `debug_import_mnemonic_submit` are not in
+    # the app — verified against app source 2026-11-12, and the drift gate cannot see it because
+    # it reports them as unresolved only, which nobody was reading. They were written in hope of
+    # an injection affordance that was never built, so these two waits can only ever time out.
+    #
+    # Harmless today ONLY because every caller of this keyword is commented out. Do not uncomment
+    # anything here expecting the mnemonic to go in: iOS word-entry on BrowserStack is the open
+    # blocker (clipboard blocked, typing mangles the 25 words, QR-only), and it needs an app-side
+    # affordance first. Leaving the lines in place, named, rather than deleting them, so the ask
+    # stays visible.
     # Inject the full mnemonic in one event via the debug affordance.
     Wait Until Page Contains Element    accessibility_id=debug_import_mnemonic_input    timeout=30s
     Input Text    accessibility_id=debug_import_mnemonic_input    ${MNEMONIC_25_WORD}
