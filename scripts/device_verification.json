@@ -1,0 +1,87 @@
+{
+  "AST-01 Add Asset Search Finds USDC": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-02 Opt In Confirmation Sheet Shows Then Cancel": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-M1 Manage Assets Sheet Opens": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-M2 Asset Sort Options Render": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-M3 Asset Filter Options Render": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-M4 Remove Assets Screen Opens": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-P2-1 Apply Asset Sort": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "AST-P2-2 Apply Asset Filter": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "D-01 Discover Tab Loads Web Content": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "D-03 Discover Reloads After Tab Switch": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "ONR-01 Fund Tab Opens The Buy Screen": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "ONR-02 Buy Screen Switches Fund And History Tabs": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "ONR-03 Buy Screen Shows Region Chip": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "TX-01 History Tab Shows Empty State": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "TX-02 Account Tabs Switch Overview And History": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "TX-03 NFTs Tab Shows Empty State": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  },
+  "TX-04 Notifications Center Opens": {
+    "build": "bs://dc16b17f9e8731128f303187691e07785f4167e4",
+    "recorded": "2026-11-12",
+    "runtime": "Rebot 7.4.2 (Python 3.13.6 on darwin)"
+  }
+}
