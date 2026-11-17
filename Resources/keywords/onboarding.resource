@@ -28,6 +28,20 @@ Create a new wallet and name the new wallet
     Wait Until Element Is Visible    ${ACCOUNT_NAME_FIELD}    timeout=30s
     Input Text    ${ACCOUNT_NAME_FIELD}    ${TEST_ACCOUNT_NAME}
     Wait Until Element Is Visible    ${FINISH_BUTTON}    timeout=30s
+    # KNOWN EXPOSURE, deliberately not "fixed" here yet. app 930a30c23 (2026-11-12) added a
+    # networks section below the name input on the naming screen — it renders whenever
+    # networkRows.length > 1 — which makes the form taller and can push Finish below the fold.
+    #
+    # Android converted every Finish tap to a scroll-then-tap helper, because there the failure is
+    # MEASURED and severe: Appium calls a below-viewport element clickable, the tap lands on the
+    # system navigation bar, and the app drops to the launcher. iOS has no such nav bar, this repo
+    # has no scroll-into-view helper at all, and no iOS device run has been made against a build
+    # new enough to contain the feature (the fund-free slice runs a 2026-10-18 build — see
+    # PER-3050). Porting the Android fix on that basis would be reasoning across platforms from an
+    # unmeasured premise.
+    #
+    # So: named rather than changed. When iOS gets a build from 2026-11-12 or later, run the
+    # onboarding suites and see whether Finish is still reachable before writing anything.
     Click Element    ${FINISH_BUTTON}
     Dismiss Notification Prompt If Present
     Log    New wallet created and named successfully
