@@ -158,7 +158,23 @@ Reject Sign Request
     ...                No chain write (the txn is a self amount-0 payment, never submitted).
     Connect Then Open Sign Request
     Click Element    ${WC_SIGN_REJECT}
-    Wait Until Page Does Not Contain Element    ${WC_SIGN_SHEET_ANY}    timeout=25s
+    # Scoped to the sheet ITSELF, not ${WC_SIGN_SHEET_ANY}. That locator is a seven-way OR that
+    # also names signing_transaction_review and signing-confirm-slide — inner screens of
+    # SigningRoutes, which sets detachInactiveScreens={false} and so keeps them in the page source
+    # after they stop being current. An absence oracle over those can fail while the sheet has in
+    # fact closed.
+    #
+    # Shared app code, so this is the same defect as the Android repo's and was found by checking
+    # rather than by a failure here. Stated as what it is: REASONED from the navigator, not
+    # measured on an iOS device — this repo has no device path to the WC suites. It may also
+    # explain the ~1/7 BrowserStack-only flake recorded against WC-03/WC-04, but that is a
+    # hypothesis; the change stands without it, because the wide locator is wrong in shape here.
+    #
+    # Note the cross-repo id check does NOT catch this: both repos name the same ids, so there is
+    # no divergence to see. That gate finds "fixed on one platform only", not "wrong on both".
+    ${sheet_gone}=    Set Variable
+    ...    xpath=//*[@name='sign-request-view' or @label='sign-request-view' or @name='signing_reject_button' or @label='signing_reject_button']
+    Wait Until Page Does Not Contain Element    ${sheet_gone}    timeout=25s
     Capture Page Screenshot
 
 Approve Sign Request
