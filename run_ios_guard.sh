@@ -2,8 +2,8 @@
 # Clean iOS baseline: each suite in its own isolated browserstack-sdk run so a hang/kill/cascade
 # in one can't corrupt the others. Stall-guard kills a suite silent for STALL_SECS. Correct secrets
 # sourced so mnemonic-length failures don't recur. rc.2 build pinned in browserstack.yml.
-cd /Users/anshoo/PeraAlgoWallet/pera-ios-tests
-set -a; source /Users/anshoo/PeraAlgoWallet/.test-secrets.env 2>/dev/null; set +a
+cd $HOME/PeraAlgoWallet/pera-ios-tests
+set -a; source $HOME/PeraAlgoWallet/.test-secrets.env 2>/dev/null; set +a
 # Do NOT wipe a previous run's results: an accidental second invocation destroyed a
 # complete 15-suite baseline once. Keep each run in its own timestamped directory.
 OUT="${OUT:-results_ios_$(date +%Y%m%d_%H%M%S)}"
